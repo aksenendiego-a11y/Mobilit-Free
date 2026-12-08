@@ -1,0 +1,19 @@
+{
+  "author": {
+    "name": "Mobilit-Free"
+  },
+  "license": "CC-BY-4.0",
+  "added": "2026-12-08",
+  "language": "en",
+  "title": "Mobility",
+  "goal": "general",
+  "level": "beginner",
+  "split": "full-body",
+  "duration": 20,
+  "tags": [
+    "home",
+    "mobility"
+  ],
+  "description": "Upper, lower and full-body mobility, three days a week. No equipment.",
+  "builtin": "mobility"
+}

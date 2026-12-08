@@ -2,8 +2,18 @@
 // its own weights, and the muscles' names in the app's language; the watch adds up the sets.
 import { describe, expect, it } from 'vitest'
 import { buildSnapshot, buildReady, fitSnapshot } from './watch-sync.js'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
 import { musclesOf, MUSCLES, MUSCLE_NAME } from './muscles.js'
+
+// Mobilit-Free fork: 1173 (a barbell bench press), 0001 and the burpee (1160)
+// are not in the filtered catalogue; custom stand-ins under their original ids
+// keep the muscle shapes the watch snapshot reads. The burpee keeps its
+// cardiovascular-system primary, so the snapshot still has to drop that row.
+registerCustom([
+  { id: '1173', n: 'barbell bench press', bp: 'chest', tg: 'pectorals', mg: 'front delts', sm: ['front delts', 'triceps'], eq: 'barbell', mv: 2, custom: true },
+  { id: '0001', n: 'barbell bench press', bp: 'chest', tg: 'pectorals', mg: 'front delts', sm: ['front delts', 'triceps'], eq: 'barbell', mv: 2, custom: true },
+  { id: '1160', n: 'burpee', bp: 'cardio', tg: 'cardiovascular system', mg: 'quadriceps', sm: ['quadriceps', 'glutes', 'chest'], eq: 'body weight', mv: 2, custom: true },
+])
 
 const ID = '1173' // a barbell bench press
 const state = () => ({ unit: 'kg', restSec: 90, active: { id: 'w1', name: 'Push', start: 1, cur: 0, entries: [{ id: ID, sets: [{ w: 60, r: 8 }] }] } })

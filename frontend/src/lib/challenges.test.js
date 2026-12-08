@@ -7,6 +7,25 @@ import {
 import { mergeStates } from './sync-merge.js'
 import { convertStateUnit } from './units.js'
 import * as api from '../../../api/sync-stamps.js'
+import { registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: the bench, squat, curl, row, crunch, press, pull-up,
+// chin-up, push-up and run are not in the filtered catalogue; custom stand-ins
+// under their original ids keep the names (pull-ups/push-ups are counted by
+// name) and the muscle shapes (groups count only weight-1 muscles) the
+// challenges read.
+registerCustom([
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', mg: 'front delts', sm: ['front delts', 'triceps'], eq: 'barbell', mv: 2, custom: true },
+  { id: '0043', n: 'barbell squat', bp: 'upper legs', primaries: ['gluteal', 'quadriceps'], secondaries: ['hamstring'], eq: 'barbell', mv: 2, custom: true },
+  { id: '0031', n: 'barbell curl', bp: 'upper arms', tg: 'biceps', eq: 'barbell', mv: 2, custom: true },
+  { id: '0861', n: 'cable seated row', bp: 'back', tg: 'upper back', mg: 'biceps', sm: ['lats'], eq: 'cable', mv: 2, custom: true },
+  { id: '0274', n: 'floor crunch', bp: 'waist', tg: 'abs', eq: 'body weight', mv: 2, custom: true },
+  { id: '0997', n: 'band shoulder press', bp: 'shoulders', tg: 'front delts', eq: 'resistance band', mv: 2, custom: true },
+  { id: '0652', n: 'pull-up', bp: 'back', tg: 'lats', eq: 'body weight', mv: 2, custom: true },
+  { id: '1326', n: 'chin-up', bp: 'back', tg: 'biceps', eq: 'body weight', mv: 2, custom: true },
+  { id: '0662', n: 'push-up', bp: 'chest', tg: 'pectorals', eq: 'body weight', mv: 2, custom: true },
+  { id: '0685', n: 'run', bp: 'cardio', tg: 'quadriceps', mg: 'calves', sm: ['calves', 'hamstrings'], eq: 'body weight', mv: 2, custom: true },
+])
 
 // Catalogue ids: barbell bench press, full squat, curl, cable row, floor crunch, band shoulder
 // press, pull-up, chin-up, push-up, run.

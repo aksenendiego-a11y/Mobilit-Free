@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { restNextLine, restOverTitle } from './rest-next.js'
 
 const S = (entries, over = {}) => ({ unit: 'kg', active: { id: 'a', cur: 0, entries }, ...over })
-const bench = { id: '0025', target: { mode: 'reps' }, sets: [{ w: 80, r: 8, done: true }, { w: 80, r: 8, done: false }] }
+const bench = { id: '10857', target: { mode: 'reps' }, sets: [{ w: 80, r: 8, done: true }, { w: 80, r: 8, done: false }] }
 
 describe('the next set, in a line', () => {
   it('names the exercise with weight × reps', () => {

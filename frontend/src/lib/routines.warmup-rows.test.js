@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { routineChangesFromEntry, updateRoutineFromEntry, ownWarmupsChange } from './routines.js'
 import { buildPlanBundle, parsePlan } from './plan-share.js'
 
-const BENCH = '0025'
+const BENCH = '10857'
 const warm = (w, r, extra = {}) => ({ w, r, done: true, phase: 'warmup', warmup: true, ...extra })
 const work = (w = 60, r = 5) => ({ w, r, done: true })
 const routineWith = slot => ({ id: 'R', name: 'Push', ex: [{ id: BENCH, sets: 3, reps: 5, weight: 60, ...slot }] })

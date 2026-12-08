@@ -9,12 +9,13 @@ import { createRoot } from 'react-dom/client'
 import { useStore, DEF } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { barWeightSheet, plateInventorySheet, barDefaultsSheet } from './sheets.jsx'
-import { EXIDX } from './lib/exercises.js'
+import { EXIDX, registerCustom } from './lib/exercises.js'
 import { loadKindFor, baseWeightFor } from './lib/plates.js'
 import { barWeightFor } from './lib/bar.js'
 
-const SQUAT = '0043'      // barbell
-const COCOONS = '0260'    // body weight
+const SQUAT = '10857'     // barbell jefferson curl: a barbell exercise in this catalogue
+const COCOONS = '3244'    // abdominal stretch: body weight in this catalogue
+registerCustom([{ id: 'olympic-barbell', n: 'olympic barbell lift', bp: 'back', eq: 'olympic barbell', tg: 'quadriceps', custom: true }])
 const LEG_PRESS = EXIDX['0585'] ? '0585' : Object.values(EXIDX).find(e => e.eq === 'leverage machine').id
 const DUMBBELL = Object.values(EXIDX).find(e => e.eq === 'dumbbell').id
 
@@ -233,13 +234,16 @@ describe('plate inventory sheet', () => {
 // Discord: "Add short olympic bar (15kg)". Quick picks in the editor, and one bar per type for the
 // whole profile (S.barDefaults) that every exercise without its own bar follows.
 describe('your bars', () => {
-  const OLY = Object.values(EXIDX).find(e => e.eq === 'olympic barbell').id
+  // Mobilit-Free fork: no olympic-barbell exercise in this catalogue; the subject is a
+  // custom exercise carrying that equipment (see bar-defaults.test.js).
+  const OLY = 'olympic-barbell'
   const chip = (root, text) => [...root.querySelectorAll('.chip')].find(b => b.textContent.trim() === text)
   const block = (host, label) => stepperOf(host, label).closest('.cfgrow').parentElement
   beforeEach(() => {
     globalThis.IS_REACT_ACT_ENVIRONMENT = true
     useUI.setState({ sheets: [], toasts: [] })
-    useStore.setState({ S: { ...JSON.parse(JSON.stringify(DEF)), unit: 'lb' }, user: null })
+    useStore.setState({ S: { ...JSON.parse(JSON.stringify(DEF)), unit: 'lb', customEx: [{ id: 'olympic-barbell', n: 'olympic barbell lift', bp: 'back', eq: 'olympic barbell', tg: 'quadriceps', custom: true }] }, user: null })
+    registerCustom([{ id: 'olympic-barbell', n: 'olympic barbell lift', bp: 'back', eq: 'olympic barbell', tg: 'quadriceps', custom: true }])
     document.body.innerHTML = ''
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(root => root.unmount()) }) })

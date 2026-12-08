@@ -13,7 +13,7 @@ import { buildCompletedWorkout } from './finish-workout.js'
 import { buildSnapshot } from './watch-sync.js'
 import * as coachPayload from '../../../api/coach/core/payload.js'
 
-const BENCH = EXDB.find(e => e.eq === 'barbell' && /bench press/.test(e.n)).id
+const BENCH = EXDB.find(e => e.eq === 'barbell').id   // barbell jefferson curl: the first barbell exercise in this catalogue
 const CURL = EXDB.find(e => e.eq === 'dumbbell' && /curl/.test(e.n)).id
 const MACHINE = EXDB.find(e => e.eq === 'leverage machine').id
 const clone = o => JSON.parse(JSON.stringify(o))

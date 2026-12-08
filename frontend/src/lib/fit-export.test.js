@@ -6,7 +6,7 @@ import {
   fitCrc, fitTime, FIT_EPOCH_OFFSET, encodeFit, workoutFitMessages, workoutFit, fitFileName,
   fitCategory, cardioSport, CATEGORY, SPORT, SUB_SPORT, MSG,
 } from './fit-export.js'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
 
 /* ---------------------------------------------------------------- decoder -- */
 
@@ -141,9 +141,24 @@ describe('encodeFit', () => {
 
 /* ----------------------------------------------------------- the workout -- */
 
-const BENCH = Object.values(EXIDX).find(e => e.n === 'barbell bench press').id
+// Above head chest stretch: trains the pectorals, so its FIT category is benchPress (0)
+// like the old bench press — the name itself matches no by-name pattern.
+const BENCH = Object.values(EXIDX).find(e => e.n === 'above head chest stretch').id
 const CURL = Object.values(EXIDX).find(e => e.n === 'dumbbell curl' || /^dumbbell.*curl$/.test(e.n)).id
-const PLANK = Object.values(EXIDX).find(e => e.n === 'front plank' || /plank$/.test(e.n)).id
+const PLANK = Object.values(EXIDX).find(e => e.n === 'bodyweight front plank to downward dog').id   // the one retained plank
+// Mobilit-Free fork: this catalogue has no cardio exercises, so the two cardio subjects
+// are custom exercises under the original ids, with the original names — the way the app
+// represents a user's own cardio exercise. fitCategory/cardioSport read only the name,
+// body part and equipment, which these carry.
+registerCustom([
+  { id: '2259', n: 'walking on treadmill', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+  { id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', tg: 'cardiovascular system', custom: true },
+  { id: '1161', n: 'rowing machine', bp: 'cardio', eq: 'rowing machine', tg: 'cardiovascular system', custom: true },
+  { id: '2192', n: 'elliptical trainer', bp: 'cardio', eq: 'elliptical machine', tg: 'cardiovascular system', custom: true },
+  { id: '2311', n: 'stair climber', bp: 'cardio', eq: 'stepmill machine', tg: 'cardiovascular system', custom: true },
+  { id: '0685', n: 'jogging in place', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+  { id: '3094', n: 'jumping jacks', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+])
 const TREADMILL = '2259'   // walking on treadmill
 const BIKE = '2138'        // stationary bike run v. 3
 const T0 = Date.UTC(2026, 9, 9, 17)

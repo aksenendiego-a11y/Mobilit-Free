@@ -22,8 +22,11 @@ vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn(), beep: vi.fn(), chime:
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})), beacon: vi.fn(), appBase: () => '/' }))
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
-const BENCH = '0289'
-const SQUAT = '0043'
+// Mobilit-Free fork: the old subjects are gone, so the map is exercised with retained
+// ones — a dumbbell jefferson curl (top muscle: lower-back) and a kettlebell goblet
+// squat (top muscle: quadriceps). CHEST/QUADS keep their names below as labels.
+const BENCH = '7329'
+const SQUAT = '2993'
 const top = id => Object.entries(musclesOf(EXIDX[id])).sort((a, b) => b[1] - a[1])[0][0]
 const CHEST = top(BENCH)
 const QUADS = top(SQUAT)
@@ -128,7 +131,7 @@ describe('Session muscles sheet (#670)', () => {
   })
 
   it('shows whole sets, not the fractions a secondary muscle adds up to', () => {
-    // Bench is 0.4 of a set for the shoulders: one ticked of three is 0.4/1.2, a single set 0/0.4.
+    // The curl is 0.4 of a set for each secondary muscle: one ticked of three is 0.4/1.2, a single set 0/0.4.
     const shoulder = Object.entries(musclesOf(EXIDX[BENCH])).find(([, v]) => v > 0 && v < 0.5)[0]
     setActive([entry(BENCH, [row(true), row(), row()])])
     render(<SessionMuscles close={() => {}} />)

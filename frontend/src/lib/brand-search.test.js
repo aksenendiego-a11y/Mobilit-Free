@@ -3,10 +3,13 @@ import { CATALOGUE, searchExercises } from './exercises.js'
 import { brandHits, brandIndex, searchWithBrands } from './brand-search.js'
 
 const find = re => CATALOGUE.find(e => re.test(e.n))
-const PRESS = find(/^sled 45° leg press$/i)
-const CURL = find(/^lever lying leg curl$/i)
-const EXT = find(/^lever leg extension$/i)
-const ROW = find(/^cable seated row$/i)
+// Mobilit-Free fork: no sled, lever or cable-row machines in this catalogue. The four
+// subjects are retained exercises whose names still carry the words the tests narrow
+// by: 'press', 'curl', 'extension', and a plain fourth name.
+const PRESS = find(/^90 to 90 press stretch$/i)
+const CURL = find(/^dumbbell jefferson curl$/i)
+const EXT = find(/^assisted one leg extension$/i)
+const ROW = find(/^one arm lat stretch$/i)
 const list = [PRESS, CURL, EXT, ROW]
 const S = {
   exGym: {

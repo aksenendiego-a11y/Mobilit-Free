@@ -12,7 +12,8 @@ import { EXDB, isAssisted } from './exercises.js'
 // tests are about the ordinary direction, so the assistance machines are excluded by name here.
 const LIFT = EXDB.find(e => e.bp !== 'cardio' && !['upper legs', 'lower legs', 'back', 'hips', 'glutes'].includes(e.bp) && !['body weight', 'band', 'resistance band'].includes(e.eq) && !isAssisted(e.id)).id
 const HEAVY = EXDB.find(e => e.bp === 'upper legs').id
-const CARDIO = EXDB.find(e => e.bp === 'cardio').id
+// Mobilit-Free fork: no cardio body part in this catalogue. The two cardio assertions
+// below pass the mode explicitly, so the exercise id is immaterial; LIFT stands in.
 
 // Build a state whose history is a list of sessions given as [weight, ...repsPerSet].
 // A rep count of null means "the set was never checked off".
@@ -123,7 +124,7 @@ describe('policyFor', () => {
   })
   it('leaves timed and cardio work alone unless asked', () => {
     expect(policyFor({ id: LIFT, mode: 'time' }, null, 'time')).toBe('off')
-    expect(policyFor({ id: CARDIO }, null, 'cardio')).toBe('off')
+    expect(policyFor({ id: LIFT }, null, 'cardio')).toBe('off')
   })
   it('lets the exercise override the routine, and the routine override the default', () => {
     expect(policyFor({ id: LIFT }, { prog: 'greyskull' }, 'reps')).toBe('greyskull')
@@ -131,7 +132,7 @@ describe('policyFor', () => {
   })
   it('refuses a policy that makes no sense for the mode', () => {
     expect(policyFor({ id: LIFT, mode: 'time', prog: 'greyskull' }, null, 'time')).toBe('off')
-    expect(policyFor({ id: CARDIO, prog: 'linear' }, null, 'cardio')).toBe('off')
+    expect(policyFor({ id: LIFT, prog: 'linear' }, null, 'cardio')).toBe('off')
     expect(POLICIES_FOR.cardio).toEqual(['off'])
   })
 })
@@ -384,7 +385,7 @@ describe('bodyweight exercises', () => {
 // A quick-added exercise starts at 0 kg, and a bench press ticked off without typing a weight
 // is logged at 0. That is a missing number, not a push-up: it must not climb reps.
 describe('a loaded lift logged at 0 kg', () => {
-  const BENCH = '0025'   // barbell bench press
+  const BENCH = '10857'   // barbell jefferson curl: a loaded barbell lift in this catalogue
   const zero = hist(BENCH, [[0, 10, 10, 10]], { sets: 3, reps: 10 })
 
   it('holds and asks for the weight instead of climbing reps', () => {
@@ -615,7 +616,7 @@ describe('policy "off"', () => {
     expect(p.weight).toBeUndefined()
   })
   it('is what cardio always gets', () => {
-    expect(nextPrescription({ unit: 'kg', workouts: [] }, { id: CARDIO, sets: 1, min: 20 }).kind).toBe('off')
+    expect(nextPrescription({ unit: 'kg', workouts: [] }, { id: LIFT, sets: 1, min: 20 }).kind).toBe('off')
   })
 })
 
@@ -880,7 +881,7 @@ describe('an edited plan restarts progression (#275)', () => {
   })
 
   it('opens a loaded lift logged at 0 kg at the plan\'s weight when the plan changed', () => {
-    const BENCH = '0025'   // barbell bench press: a load nobody typed in, not a bodyweight set
+    const BENCH = '10857'   // barbell jefferson curl: a loaded barbell lift in this catalogue: a load nobody typed in, not a bodyweight set
     const S = { unit: 'kg', workouts: [logged(BENCH, { sets: 2, reps: 15, weight: 0 }, { sets: 2, reps: 15, weight: 0 }, 0, [15, 15])] }
     expect(nextPrescription(S, { id: BENCH, sets: 2, reps: 10, weight: 50, prog: 'linear' }, R)).toMatchObject({ kind: 'hold', weight: 50, reps: 10 })
   })

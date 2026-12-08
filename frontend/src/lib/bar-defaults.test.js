@@ -9,9 +9,14 @@ import { convertStateUnit } from './units.js'
 import { mergeStates, stampChange, stampEdits, stampRestore } from './sync-merge.js'
 import * as Server from '../../../api/sync-stamps.js'
 import { EXDB } from './exercises-data.js'
+import { registerCustom } from './exercises.js'
 
 const idOf = eq => EXDB.find(e => e.eq === eq).id
-const OLY = idOf('olympic barbell'), BB = idOf('barbell'), EZ = idOf('ez barbell'), DB = idOf('dumbbell')
+// Mobilit-Free fork: no olympic-barbell exercise in this catalogue, so the olympic-bar
+// subject is a custom exercise carrying that equipment — the way the app represents a
+// user's own lift on a bar the catalogue does not list.
+registerCustom([{ id: 'olympic-barbell', n: 'olympic barbell lift', bp: 'back', eq: 'olympic barbell', tg: 'quadriceps', custom: true }])
+const OLY = 'olympic-barbell', BB = idOf('barbell'), EZ = idOf('ez barbell'), DB = idOf('dumbbell')
 const clone = v => JSON.parse(JSON.stringify(v))
 
 describe('precedence: exercise override, then your bar, then the built-in', () => {

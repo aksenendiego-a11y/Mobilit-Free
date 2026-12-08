@@ -129,8 +129,11 @@ describe('plateDelta', () => {
 })
 
 describe('loadKindFor', () => {
-  const barbell = idOf('barbell'), smith = idOf('smith machine'), db = idOf('dumbbell')
-  const bw = idOf('body weight'), weighted = idOf('weighted'), sled = idOf('sled machine')
+  // Mobilit-Free fork: no smith machine or sled machine exercises in this catalogue.
+  // The ez-bar exercise stands in for the smith (both load in pairs), and a weighted
+  // exercise for the sled (both are a single stack).
+  const barbell = idOf('barbell'), smith = idOf('ez barbell'), db = idOf('dumbbell')
+  const bw = idOf('body weight'), weighted = idOf('weighted'), sled = idOf('weighted')
 
   test('bars split per side, added weight and sleds are one stack, the rest is not plate-loaded', () => {
     expect(loadKindFor({}, barbell)).toBe('pairs')
@@ -165,7 +168,7 @@ describe('loadKindFor', () => {
 })
 
 describe('baseWeightFor', () => {
-  const barbell = idOf('barbell'), sled = idOf('sled machine')
+  const barbell = idOf('barbell'), sled = idOf('weighted')
   test('the bar for bar exercises, 0 for "no bar", the override or 0 for anything else', () => {
     expect(baseWeightFor({ unit: 'lb' }, barbell)).toBe(45)
     expect(baseWeightFor({ unit: 'lb', barWeights: { [barbell]: 0 } }, barbell)).toBe(0)
@@ -243,7 +246,7 @@ describe('dropGrid', () => {
     expect(snap(15)).toBe(20)      // below the bar: the bar is the lightest you can load
   })
   test('a single stack drops onto both plates of each pair', () => {
-    const sled = idOf('sled machine')
+    const sled = idOf('weighted')
     const S = { unit: 'kg', plates: { kg: { 20: 1, 10: 1, _ts: 1 } }, barWeights: { [sled]: 0 } }
     const snap = dropGrid(S, { id: sled })
     expect(snap(55)).toBe(50)      // 20+20+10, not 30 (one plate per pair)

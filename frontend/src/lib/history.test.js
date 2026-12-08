@@ -1,14 +1,19 @@
 import { describe, it, expect } from 'vitest'
 import { nextTrainingDay, modeOf, isTimed, fmtSec, setLabel, defaultConfig, pickedExerciseConfig, lastLoggedShape, buildSets, freestyleConfig, exLine, workoutVolume, bestWeightFor, bestWeightForEntry, completedRepsOf, metricRowsForEntry, effortOf, stepEffort, capEffort, isBw, isPerSide, sideReps, repStep, cascadeWeight, insertWarmupRow, makeWarmupAt, canBeWarmup, makeWorkAt, removeRowAt, removeLastSet, setSpanAt, workSetsDone, setsDone, setsDoneActive, setUnits, doneUnits, setUnitsTotal, pairAdjacent, unpairSuperset, supersetUnits, sessionSections, applyIntensifierPlan, pinnedNoteFor, exNoteFor, effectiveRoutineIds, effectiveRoutines, effectiveRoutineId, effectiveRoutine, lastEntryFor, entryExcluded, entryRoutineId, setsRepsOf, newExDefaultsOf, NEW_EX_DEFAULTS } from './history.js'
 import { makeSideSet, setSideField, toggleSide, WEIGHT_ORIGIN_MANUAL } from './workout-model.js'
-import { EXDB } from './exercises.js'
+import { EXDB, registerCustom } from './exercises.js'
 import { todayISO, isoOf } from './format.js'
 
-// Real ids out of the shipped catalogue, so the body-part fallback is exercised for real.
-const CARDIO = EXDB.find(e => e.bp === 'cardio').id
-// A *loaded* lift: the catalogue's first non-cardio entry is a sit-up, which since issue #32
-// defaults to bodyweight and would quietly send every label test down the other path.
-const LIFT = EXDB.find(e => e.bp !== 'cardio' && e.eq !== 'body weight').id
+// Mobilit-Free fork: this catalogue has no cardio body part (cardio exercises were
+// removed), so the cardio subject is a custom exercise with bp 'cardio' — the way the
+// app itself represents a user's own cardio exercise. Its equipment is body weight,
+// like the catalogue's old cardio entry.
+registerCustom([{ id: 'custom-cardio', n: 'treadmill run', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true }])
+const CARDIO = 'custom-cardio'
+// A *loaded* lift: a barbell exercise in this catalogue (barbell jefferson curl). The
+// old find (first non-cardio, non-bodyweight entry) would land on an assisted chin
+// tuck here, and assisted exercises progress downwards, which these tests are not about.
+const LIFT = '10857'
 const BW = EXDB.find(e => e.eq === 'body weight').id
 
 describe('modeOf', () => {
@@ -338,24 +343,24 @@ describe('defaultConfig', () => {
     expect('bodyweight' in defaultConfig(LIFT)).toBe(false)
   })
   it('starts a catalogue hold as a timed hold, and leaves how a saved entry reads alone', () => {
-    const PLANK = '0463'
+    const PLANK = '3244' // abdominal stretch: a bodyweight hold in this catalogue
     expect(defaultConfig(PLANK)).toEqual({ sets: 3, sec: 45, weight: 0, mode: 'time', bodyweight: true })
     expect(defaultConfig(PLANK, 'reps')).toMatchObject({ reps: 10, mode: 'reps' })
     expect(modeOf({ id: PLANK })).toBe('reps')
-    expect(defaultConfig('0464').mode).toBe('reps') // a plank with a twist moves
+    expect(defaultConfig('4500').mode).toBe('reps') // a plank that moves (front plank to downward dog)
   })
 })
 
 describe('pickedExerciseConfig', () => {
   it('starts a one-arm or one-leg exercise per side, ten reps a side', () => {
-    // 4837 dumbbell single arm bent over row, 1027 assisted single leg press
-    expect(pickedExerciseConfig('4837')).toMatchObject({ mode: 'reps', side: true, reps: 20 })
-    expect(isPerSide(pickedExerciseConfig('1027'))).toBe(true)
-    expect(pickedExerciseConfig('4837', 'time')).toMatchObject({ mode: 'time', side: true, sec: 45 })
+    // 10742 lying single arm slide (one arm), 1952 assisted one leg extension (one leg)
+    expect(pickedExerciseConfig('10742')).toMatchObject({ mode: 'reps', side: true, reps: 20 })
+    expect(isPerSide(pickedExerciseConfig('1952'))).toBe(true)
+    expect(pickedExerciseConfig('10742', 'time')).toMatchObject({ mode: 'time', side: true, sec: 45 })
   })
   it('leaves everything else as defaultConfig has it', () => {
     expect(pickedExerciseConfig('1801')).toEqual(defaultConfig('1801'))   // one arm lat stretch
-    expect(pickedExerciseConfig('0667')).toEqual(defaultConfig('0667'))   // raise single leg push up
+    expect(pickedExerciseConfig('10857')).toEqual(defaultConfig('10857'))   // raise single leg push up
     expect(pickedExerciseConfig(LIFT)).toEqual(defaultConfig(LIFT))
     expect(pickedExerciseConfig(CARDIO)).toEqual(defaultConfig(CARDIO))
   })
@@ -364,7 +369,7 @@ describe('pickedExerciseConfig', () => {
     const S = { newExDefaults: { sets: 2, reps: 8, sec: 30 } }
     expect(pickedExerciseConfig(LIFT, undefined, S)).toMatchObject({ mode: 'reps', sets: 2, reps: 8 })
     expect(pickedExerciseConfig(LIFT, 'time', S)).toMatchObject({ mode: 'time', sets: 2, sec: 30 })
-    expect(pickedExerciseConfig('4837', undefined, S)).toMatchObject({ side: true, sets: 2, reps: 16 })   // 8 a side
+    expect(pickedExerciseConfig('10742', undefined, S)).toMatchObject({ side: true, sets: 2, reps: 16 })   // 8 a side
     expect(pickedExerciseConfig(CARDIO, undefined, S)).toEqual(defaultConfig(CARDIO))
     expect(defaultConfig(LIFT)).toMatchObject({ sets: 3, reps: 10 })                                       // the base under saved targets stays
     expect(pickedExerciseConfig(LIFT, undefined, {})).toEqual(defaultConfig(LIFT))
@@ -376,7 +381,7 @@ describe('pickedExerciseConfig', () => {
     expect(newExDefaultsOf({ newExDefaults: 'nope' })).toEqual(NEW_EX_DEFAULTS)
   })
   it('keeps defaultConfig flat, so a saved target without the flag stays one row a set', () => {
-    expect('side' in defaultConfig('4837')).toBe(false)
+    expect('side' in defaultConfig('10742')).toBe(false)
   })
   it('starts the way the exercise was logged last time: a timed hold, per side, or both', () => {
     const last = sets => ({ workouts: [{ d: '2026-01-01', entries: [{ id: LIFT, sets }] }] })
@@ -399,7 +404,7 @@ describe('pickedExerciseConfig', () => {
     expect(pickedExerciseConfig(LIFT, undefined, reps)).toEqual(defaultConfig(LIFT))
     const run = { workouts: [{ d: '2026-01-01', entries: [{ id: CARDIO, sets: [{ sec: 600, done: true }] }] }] }
     expect(pickedExerciseConfig(CARDIO, undefined, run)).toEqual(defaultConfig(CARDIO))
-    expect(pickedExerciseConfig('4837', undefined, reps)).toMatchObject({ side: true })   // one arm still per side
+    expect(pickedExerciseConfig('10742', undefined, reps)).toMatchObject({ side: true })   // one arm still per side
   })
 })
 
@@ -522,7 +527,7 @@ describe('freestyleConfig', () => {
   // the same ramp the in-session button uses. A plan without the field must not change shape.
   it('adds no rows when the config asks for no warm-ups', () => {
     const S = { exWeights: {}, workouts: [] }
-    const cfg = { id: '0025', mode: 'reps', sets: 2, reps: 5, weight: 100 }
+    const cfg = { id: '10857', mode: 'reps', sets: 2, reps: 5, weight: 100 }
     expect(buildSets(S, cfg)).toEqual([
       { w: 100, r: 5, done: false },
       { w: 100, r: 5, done: false },
@@ -531,7 +536,7 @@ describe('freestyleConfig', () => {
 
   it('prepends the planned warm-ups as a ramp toward the work weight', () => {
     const S = { exWeights: {}, workouts: [] }
-    const cfg = { id: '0025', mode: 'reps', sets: 2, reps: 5, weight: 100, warmupSets: 3 }
+    const cfg = { id: '10857', mode: 'reps', sets: 2, reps: 5, weight: 100, warmupSets: 3 }
     const rows = buildSets(S, cfg, { step: 2.5 })
     expect(rows.map(r => r.w)).toEqual([50, 75, 87.5, 100, 100])
     expect(rows.slice(0, 3).every(r => r.phase === 'warmup')).toBe(true)
@@ -542,19 +547,19 @@ describe('freestyleConfig', () => {
   // with. A barbell rung never goes under the bar; everything without a bar ramps as before.
   it('never ramps a barbell warm-up below the bar it is done with', () => {
     const S = { unit: 'lb', exWeights: {}, workouts: [] }
-    const bench = { id: '0025', mode: 'reps', sets: 3, reps: 10, weight: 55, warmupSets: 1 }
+    const bench = { id: '10857', mode: 'reps', sets: 3, reps: 10, weight: 55, warmupSets: 1 }
     expect(buildSets(S, bench, { step: 5 }).map(r => r.w)).toEqual([45, 55, 55, 55])
     // two rungs from the bar: 45, then half the gap left
     expect(buildSets(S, { ...bench, warmupSets: 2 }, { step: 5 }).map(r => r.w).slice(0, 2)).toEqual([45, 50])
     // heavy lifts ramp exactly as before: every rung is above the bar anyway
     expect(buildSets(S, { ...bench, weight: 135, warmupSets: 3 }, { step: 5 }).map(r => r.w).slice(0, 3)).toEqual([65, 100, 115])
     // the athlete's own bar weight wins, and "no bar" (0) floors nothing
-    expect(buildSets({ ...S, barWeights: { '0025': 35 } }, bench, { step: 5 })[0].w).toBe(35)
-    expect(buildSets({ ...S, barWeights: { '0025': 0 } }, bench, { step: 5 })[0].w).toBe(25)
+    expect(buildSets({ ...S, barWeights: { '10857': 35 } }, bench, { step: 5 })[0].w).toBe(35)
+    expect(buildSets({ ...S, barWeights: { '10857': 0 } }, bench, { step: 5 })[0].w).toBe(25)
     // a bar heavier than the work weight still never makes a warm-up heavier than the work set
-    expect(buildSets({ ...S, barWeights: { '0025': 65 } }, bench, { step: 5 })[0].w).toBe(55)
+    expect(buildSets({ ...S, barWeights: { '10857': 65 } }, bench, { step: 5 })[0].w).toBe(55)
     // a dumbbell lift has no bar: half, as always
-    expect(buildSets(S, { id: '0289', mode: 'reps', sets: 1, reps: 10, weight: 50, warmupSets: 1 }, { step: 5 })[0].w).toBe(25)
+    expect(buildSets(S, { id: '7329', mode: 'reps', sets: 1, reps: 10, weight: 50, warmupSets: 1 }, { step: 5 })[0].w).toBe(25)
     // the in-session button takes the same floor
     const rows = [{ w: 55, r: 10, done: false }]
     expect(insertWarmupRow(rows, 'reps', bench, 5, 45)[0].w).toBe(45)
@@ -562,11 +567,12 @@ describe('freestyleConfig', () => {
   })
 
   it('an added warm-up on an assistance machine gives more help, ramping down to the work weight', () => {
-    // 0017 assisted pull-up: 40 (1.5 × 25 rounded up to the step), then halfway down to 35
+    // No retained catalogue exercise is assisted, so the flag rides on the target itself,
+    // the way a saved target carries it: 40 (1.5 × 25 rounded up to the step), then halfway down to 35
     const rows = [{ w: 25, r: 10, done: false }]
-    const one = insertWarmupRow(rows, 'reps', { id: '0017' }, 5)
+    const one = insertWarmupRow(rows, 'reps', { id: '3150', assisted: true }, 5)
     expect(one[0].w).toBe(40)
-    expect(insertWarmupRow(one, 'reps', { id: '0017' }, 5)[1].w).toBe(35)
+    expect(insertWarmupRow(one, 'reps', { id: '3150', assisted: true }, 5)[1].w).toBe(35)
   })
 
   it('caps the planned warm-ups and ignores nonsense values', () => {

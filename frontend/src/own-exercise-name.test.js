@@ -13,7 +13,9 @@ import { shareCardModel } from './lib/share-card.js'
 import { workoutText } from './lib/workout-text.js'
 
 const read = f => readFileSync(fileURLToPath(new URL(f, import.meta.url)), 'utf8')
-const BENCH = Object.values(EXIDX).find(e => e.n === 'barbell bench press')
+// Mobilit-Free fork: 'barbell bench press' is removed; the barbell jefferson curl stands in
+// as the catalogue lift whose title-casing the test pins.
+const BENCH = Object.values(EXIDX).find(e => e.n === 'barbell jefferson curl')
 afterEach(() => registerCustom([]))
 
 describe('own exercise names are shown as typed', () => {
@@ -31,8 +33,8 @@ describe('own exercise names are shown as typed', () => {
 
   it('the catalogue keeps its title-casing (#290)', () => {
     expect(exerciseNameClass(BENCH)).toBe('capitalize')
-    expect(exerciseNameText(BENCH)).toBe('Barbell Bench Press')
-    expect(exerciseNameFor(BENCH)).toBe('barbell bench press')
+    expect(exerciseNameText(BENCH)).toBe('Barbell Jefferson Curl')
+    expect(exerciseNameFor(BENCH)).toBe('barbell jefferson curl')
   })
 
   it('the share card and the workout as text write it as typed, next to a title-cased catalogue lift', () => {
@@ -43,11 +45,11 @@ describe('own exercise names are shown as typed', () => {
     const S = { unit: 'kg', workouts: [w], routines: [], customEx: [EXIDX['c-turm']] }
     const nameOf = e => exerciseNameFor(EXIDX[e.id])
     const card = shareCardModel(w, { state: S, unit: 'kg', nameOf })
-    expect(card.lifts.map(l => l.name)).toEqual(['am Turm', 'Barbell Bench Press'])
+    expect(card.lifts.map(l => l.name)).toEqual(['am Turm', 'Barbell Jefferson Curl'])
     const text = workoutText(w, { state: S, unit: 'kg', nameOf })
     expect(text).toContain('am Turm')
     expect(text).not.toContain('Am Turm')
-    expect(text).toContain('Barbell Bench Press')
+    expect(text).toContain('Barbell Jefferson Curl')
   })
 
   it('no stylesheet title-cases a name that arrives already cased', () => {

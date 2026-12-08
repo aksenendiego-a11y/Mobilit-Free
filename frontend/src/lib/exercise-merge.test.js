@@ -3,8 +3,8 @@ import { mergeExercise, undoMerge, mergePreview, mergeBlocked, mergedInto, merge
 import { mergeStates, stampChange } from './sync-merge.js'
 import { allExercises, EXIDX, registerCustom } from './exercises.js'
 
-const BENCH = '0025'   // barbell bench press (catalogue)
-const SQUAT = '0043'   // barbell squat (catalogue)
+const BENCH = '10857'  // barbell jefferson curl (catalogue; was 0025 barbell bench press, removed)
+const SQUAT = '2993'   // kettlebell goblet squat mobility (catalogue; was 0043 barbell squat, removed)
 const CUSTOM = 'c_benchfn'
 const clone = v => JSON.parse(JSON.stringify(v))
 const custom = { id: CUSTOM, n: 'Bench Press (Barbell)', bp: 'chest', eq: 'barbell', custom: true, tg: 'pectorals', media: { hash: 'abc', kind: 'image' }, _ts: 1 }

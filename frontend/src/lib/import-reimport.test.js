@@ -11,15 +11,17 @@ const base = customEx => ({ _ts: 1, workouts: [], customEx, bodyweight: [], exWe
 const custom = (id, n) => ({ id, n, custom: true, eq: 'custom', tg: '', desc: '', bp: 'chest' })
 const ids = S => new Set(S.workouts.flatMap(w => w.entries.map(e => e.id)))
 
+// Mobilit-Free fork: 'Bench Press (Barbell)' is removed; the barbell jefferson curl stands in
+// as the name the catalogue knows.
 const CSV = day => [
   'Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps,Distance,Seconds,Notes,Workout Notes,RPE',
-  `${day} 18:00:00,Push,1h,Bench Press (Barbell),1,80,5,0,0,,,`,
+  `${day} 18:00:00,Push,1h,Barbell Jefferson Curl,1,80,5,0,0,,,`,
 ].join('\n')
 
 describe('re-importing an exercise an earlier import made a custom one', () => {
   it('the catalogue knows the name now; the custom one keeps the history', () => {
-    expect(EXIDX[matchExercise('Bench Press (Barbell)')]).toBeTruthy()
-    const own = custom(importId('im', 'Strong|bench press (barbell)'), 'bench press (barbell)')
+    expect(EXIDX[matchExercise('Barbell Jefferson Curl')]).toBeTruthy()
+    const own = custom(importId('im', 'Strong|barbell jefferson curl'), 'barbell jefferson curl')
     const S = base([own])
     S.workouts = [{ id: 'w0', d: '2026-08-01', entries: [{ id: own.id, sets: [{ w: 75, r: 5 }] }] }]
     const parsed = parseWorkoutCSV(CSV('2026-09-01'), { unit: 'kg', customEx: S.customEx })
@@ -30,7 +32,7 @@ describe('re-importing an exercise an earlier import made a custom one', () => {
   })
 
   it('found by its name too, renamed only in case and spacing, whatever id it got', () => {
-    const own = custom('k3x9old', 'Bench  Press (barbell)')
+    const own = custom('k3x9old', 'Barbell  Jefferson Curl')
     const S = base([own])
     mergeImport(S, parseWorkoutCSV(CSV('2026-09-01'), { unit: 'kg', customEx: S.customEx }))
     expect(ids(S)).toEqual(new Set(['k3x9old']))
@@ -39,7 +41,7 @@ describe('re-importing an exercise an earlier import made a custom one', () => {
   it('without a custom one of that name it is matched as before', () => {
     const S = base([])
     mergeImport(S, parseWorkoutCSV(CSV('2026-09-01'), { unit: 'kg', customEx: S.customEx }))
-    expect(ids(S)).toEqual(new Set([matchExercise('Bench Press (Barbell)')]))
+    expect(ids(S)).toEqual(new Set([matchExercise('Barbell Jefferson Curl')]))
   })
 
   it('Hevy: a template the id map has learnt since stays on the custom exercise it was imported as', () => {

@@ -212,15 +212,20 @@ test('every curated language still ships a name pack, and every pack is enabled'
 // (issue #631); the mirror guards the reverse slip in a future batch: an extension translated as
 // \"Beinbeugen\". Real catalogue entries both ways, so the rule is tested exactly as the
 // translator will meet it.
+// Mobilit-Free fork: 0585 (lever leg extension) and 0586 (lever lying leg curl) are removed.
+// The extension direction still has a real entry — 1952, the only retained exercise whose
+// English name says "leg extension" — and its German name has to carry the "assisted" and
+// "one leg" qualifiers too. No retained exercise is a leg curl, so the curl direction is
+// pinned on the name the rule reads (checkName only reads an entry's `n` and `eq`).
 test('the movement rule fires in both directions', () => {
-  const extension = EXIDX.get('0585')   // lever leg extension
-  expect(checkName(extension, 'Beinstrecken an der Hebelmaschine')).toEqual([])
-  expect(checkName(extension, 'Beinbeugen an der Hebelmaschine'))
-    .toContainEqual({ rule: 'movement', fix: 'Write \"Beinstrecken\" in \"Beinbeugen an der Hebelmaschine\": a leg extension straightens the knee, and \"Beinbeugen\" is the leg curl.' })
-  const curl = EXIDX.get('0586')        // lever lying leg curl
-  expect(checkName(curl, 'Liegendes Beinbeugen an der Hebelmaschine')).toEqual([])
-  expect(checkName(curl, 'Liegendes Beinstrecken an der Hebelmaschine'))
-    .toContainEqual({ rule: 'movement', fix: 'Write \"Beinbeugen\" in \"Liegendes Beinstrecken an der Hebelmaschine\": a leg curl bends the knee, and \"Beinstrecken\" is the leg extension.' })
+  const extension = EXIDX.get('1952')   // assisted one leg extension
+  expect(checkName(extension, 'Assistiert einbeiniges Beinstrecken')).toEqual([])
+  expect(checkName(extension, 'Assistiert einbeiniges Beinbeugen'))
+    .toContainEqual({ rule: 'movement', fix: 'Write "Beinstrecken" in "Assistiert einbeiniges Beinbeugen": a leg extension straightens the knee, and "Beinbeugen" is the leg curl.' })
+  const curl = { n: 'lying leg curl', eq: 'body weight' }   // no retained leg curl; the rule reads n/eq only
+  expect(checkName(curl, 'Liegendes Beinbeugen')).toEqual([])
+  expect(checkName(curl, 'Liegendes Beinstrecken'))
+    .toContainEqual({ rule: 'movement', fix: 'Write "Beinbeugen" in "Liegendes Beinstrecken": a leg curl bends the knee, and "Beinstrecken" is the leg extension.' })
 })
 
 for (const lang of EXERCISE_NAME_LANGS) {
@@ -321,7 +326,8 @@ for (const lang of EXERCISE_NAME_LANGS) {
     if (rules.loanword) {
       test('keeps loanword names without duplicating the English title', () => {
         _setLangState(lang, {}, null, pack)
-        expect(exerciseNameFor(EXIDX.get('1160'))).toBe('burpee')
+        // Was 1160 'burpee', removed; 2871 'teaser' is the retained loanword in every pack.
+        expect(exerciseNameFor(EXIDX.get('2871'))).toBe('teaser')
       })
     }
   })

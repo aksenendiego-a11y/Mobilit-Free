@@ -1,5 +1,7 @@
 // #903: an exercise shown by one of its other names ("Pec deck" for "lever seated fly"),
 // everywhere it is named, while ids, exports and the catalogue title stay what they were.
+// Mobilit-Free fork: 1162 (barbell standing military press) is removed; the butterfly yoga
+// flaps stand in — "Fly" is still one of its other names.
 import { afterEach, expect, it } from 'vitest'
 import { registerExerciseAliases, shownNameOf } from './exercise-aliases.js'
 import { exerciseNameFor, exerciseNameClass, exerciseOwnName } from './i18n-core.js'
@@ -8,7 +10,7 @@ import { CATALOGUE } from './exercises.js'
 import { stampEdits, mergeStates, sinceReset } from './sync-merge.js'
 
 afterEach(() => registerExerciseAliases({}))
-const ex = CATALOGUE.find(e => e.id === '1162')
+const ex = CATALOGUE.find(e => e.id === '4867')
 
 it('shows the picked other name as typed, and the own name again once it leaves the list', () => {
   registerExerciseAliases({ [ex.id]: ['Pec deck', 'Fly'] }, { [ex.id]: 'pec DECK' })

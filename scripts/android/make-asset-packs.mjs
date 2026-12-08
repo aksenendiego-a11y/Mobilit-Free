@@ -41,7 +41,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const ANDROID = path.join(ROOT, 'frontend/android')
 // Play's limit is 1.5 GB per asset pack; a margin below it for the pack's own overhead.
 export const PART_MAX_BYTES = 1400 * 1024 * 1024
-const PROBE_EX = '0001'   // lib/anim-packs.js probeFor: the drawing the app checks a pack by
+const PROBE_EX = '1168'   // Mobilit-Free fork: was '0001', removed from the filtered catalogue; lib/anim-packs.js probeFor: the drawing the app checks a pack by
 
 /** anim-480-male → anim_480_male (a Gradle module and Play pack name). */
 export const moduleName = (id, part = 0) => id.replace(/-/g, '_') + (part ? `_p${part}` : '')

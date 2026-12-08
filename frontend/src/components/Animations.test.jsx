@@ -12,7 +12,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 vi.hoisted(() => { vi.stubEnv('VITE_CLIP_EXT', 'webp') })
 const mocks = vi.hoisted(() => ({
   MOBILE: true, available: true, channel: 'appstore', ready: new Set(), downloads: [], sheets: [], writes: 0,
-  S: { gifSize: 'full', exFigure: 'female', workouts: [{ id: 'w1', entries: [{ id: '0001' }] }] },
+  S: { gifSize: 'full', exFigure: 'female', workouts: [{ id: 'w1', entries: [{ id: '1168' }] }] },
 }))
 vi.mock('../lib/mobile.js', () => ({ get MOBILE() { return mocks.MOBILE } }))
 vi.mock('../lib/channel.js', () => ({ getChannel: async () => mocks.channel }))
@@ -59,7 +59,7 @@ const fire = (el, type) => act(() => { el.dispatchEvent(new Event(type)) })
 beforeEach(async () => {
   localStorage.clear()
   Object.assign(mocks, { MOBILE: true, available: true, channel: 'appstore', ready: new Set(), downloads: [], sheets: [], writes: 0 })
-  mocks.S = { gifSize: 'full', exFigure: 'female', workouts: [{ id: 'w1', entries: [{ id: '0001' }] }] }
+  mocks.S = { gifSize: 'full', exFigure: 'female', workouts: [{ id: 'w1', entries: [{ id: '1168' }] }] }
   packs._resetAnimPacks()
   host = document.createElement('div')
   document.body.appendChild(host)
@@ -120,34 +120,34 @@ describe('the setting', () => {
 })
 
 describe('what the animation shows', () => {
-  const ex = EXIDX['0001']   // drawn on both figures: the female drawing is 2476
+  const ex = EXIDX['1168']   // Mobilit-Free fork: was 0001, removed; 1168 is drawn on both figures, its female drawing is 1055
   it('the chosen pack first; one that will not load hands over to the next, then the built-in file, then the still', async () => {
     mocks.ready.add('anim-720-female'); mocks.ready.add('anim-360-female')
     packs.writePrefs({ choice: 720 })
     await packs.refresh()
     await mount(<Media ex={ex} />)
-    expect(img().getAttribute('src')).toBe('app://files/packs/anim-720-female/2476.webp')
+    expect(img().getAttribute('src')).toBe('app://files/packs/anim-720-female/1055.webp')
     fire(img(), 'error')
-    expect(img().getAttribute('src')).toBe('app://files/packs/anim-360-female/2476.webp')
+    expect(img().getAttribute('src')).toBe('app://files/packs/anim-360-female/1055.webp')
     fire(img(), 'error')
-    expect(img().getAttribute('src')).toBe('exercise-media/clip/2476.webp')
+    expect(img().getAttribute('src')).toBe('exercise-media/clip/1055.webp')
     fire(img(), 'error')
-    expect(img().getAttribute('src')).toBe('exercise-media/still/2476.webp')
+    expect(img().getAttribute('src')).toBe('exercise-media/still/1055.webp')
   })
   it('still only shows the still, and a tap does not start anything', async () => {
     packs.writePrefs({ choice: 'still' })
     await packs.refresh()
     await mount(<Media ex={ex} />)
-    expect(img().getAttribute('src')).toMatch(/exercise-media\/still\/2476\.webp$/)
+    expect(img().getAttribute('src')).toMatch(/exercise-media\/still\/1055\.webp$/)
     expect(host.querySelector('.gifhint')).toBeNull()
     act(() => { host.querySelector('.exmedia').click() })
-    expect(img().getAttribute('src')).toMatch(/still\/2476\.webp$/)
+    expect(img().getAttribute('src')).toMatch(/still\/1055\.webp$/)
   })
   it('a pack not downloaded yet: the built-in file meanwhile, never a blank', async () => {
     packs.writePrefs({ choice: 1080 })
     await packs.refresh()
     await mount(<Media ex={ex} />)
-    expect(img().getAttribute('src')).toBe('exercise-media/clip/2476.webp')
+    expect(img().getAttribute('src')).toBe('exercise-media/clip/1055.webp')
   })
 })
 

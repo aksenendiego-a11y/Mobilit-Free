@@ -11,8 +11,8 @@ import {
 const S = {
   unit: 'kg', week: {},
   routines: [
-    { id: 'a', name: 'A', ex: [{ id: '0025', sets: 3, reps: 5 }, { id: '0027', sets: 3, reps: 8 }] },
-    { id: 'b', name: 'B', ex: [{ id: '0027', sets: 3, reps: 8 }, { id: '0289', sets: 3, reps: 10 }] },
+    { id: 'a', name: 'A', ex: [{ id: '1167', sets: 3, reps: 5 }, { id: '1339', sets: 3, reps: 8 }] },
+    { id: 'b', name: 'B', ex: [{ id: '1339', sets: 3, reps: 8 }, { id: '7329', sets: 3, reps: 10 }] },
   ],
 }
 const okFetch = () => vi.fn(async () => ({ ok: true, blob: async () => new Blob([new Uint8Array([1, 2, 3])], { type: 'image/webp' }) }))
@@ -25,7 +25,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.resetModules(); vi.
 
 describe('printPictureSource', () => {
   it('is the catalogue still, never an animation', () => {
-    const src = printPictureSource(S, '0025')
+    const src = printPictureSource(S, '1167')
     expect(src.kind).toBe('catalogue')
     expect(src.url).toMatch(/^exercise-media\/still\/[^/]+\.webp$/)
     expect(src.url).not.toMatch(/clip|anim-|\.mp4|\.gif/)
@@ -43,10 +43,10 @@ describe('printPictureSource', () => {
     vi.doMock('./mobile.js', async orig => ({ ...await orig(), MOBILE: true }))
     const pics = await import('./print-pictures.js')
     const { gifSrc, EXIDX: idx } = await import('./exercises.js')
-    const src = pics.printPictureSource(S, '0025', idx)
+    const src = pics.printPictureSource(S, '1167', idx)
     expect(src.url).toMatch(/^exercise-media\/still\//)
-    expect(gifSrc(idx['0025'])).toMatch(/clip\/.*\.webp$/)   // the animation path the app shows is another file
-    expect(src.url).not.toBe(gifSrc(idx['0025']))
+    expect(gifSrc(idx['1167'])).toMatch(/clip\/.*\.webp$/)   // the animation path the app shows is another file
+    expect(src.url).not.toBe(gifSrc(idx['1167']))
   })
 
   it('a custom exercise prints its poster, a small photo itself, a link or nothing not at all', () => {
@@ -66,16 +66,16 @@ describe('loadPrintPictures', () => {
   it('loads each printed exercise once, as a data URL', async () => {
     const fetchImpl = okFetch()
     const out = await loadPrintPictures(S, { fetchImpl, decode: size(180, 180) })
-    expect(Object.keys(out).sort()).toEqual(['0025', '0027', '0289'])
+    expect(Object.keys(out).sort()).toEqual(['1167', '1339', '7329'])
     expect(fetchImpl).toHaveBeenCalledTimes(3)
     for (const v of Object.values(out)) expect(isPrintPicture(v)).toBe(true)
     expect(fetchImpl.mock.calls.every(([u]) => u.startsWith('exercise-media/still/'))).toBe(true)
   })
 
   it('only one routine\'s exercises for a routine printout', async () => {
-    expect(printedExerciseIds(S, 'a')).toEqual(['0025', '0027'])
+    expect(printedExerciseIds(S, 'a')).toEqual(['1167', '1339'])
     const out = await loadPrintPictures(S, { routineId: 'a', fetchImpl: okFetch(), decode: size(180, 180) })
-    expect(Object.keys(out).sort()).toEqual(['0025', '0027'])
+    expect(Object.keys(out).sort()).toEqual(['1167', '1339'])
   })
 
   it(`refuses a catalogue file larger than ${PRINT_PICTURE_MAX_PX} px`, async () => {
@@ -87,7 +87,7 @@ describe('loadPrintPictures', () => {
     let n = 0
     const fetchImpl = vi.fn(async url => {
       n++
-      if (url.includes(EXIDX['0025'].img.replace(/\..*$/, ''))) throw new Error('offline')
+      if (url.includes(EXIDX['1167'].img.replace(/\..*$/, ''))) throw new Error('offline')
       return n % 2 ? { ok: false } : { ok: true, blob: async () => new Blob([new Uint8Array([1])]) }
     })
     const out = await loadPrintPictures(S, { fetchImpl, decode: async () => null })
@@ -95,11 +95,11 @@ describe('loadPrintPictures', () => {
   })
 
   it('stops waiting at the deadline and keeps what came in', async () => {
-    const fetchImpl = vi.fn(url => url.includes(EXIDX['0025'].img.replace(/\..*$/, ''))
+    const fetchImpl = vi.fn(url => url.includes(EXIDX['1167'].img.replace(/\..*$/, ''))
       ? Promise.resolve({ ok: true, blob: async () => new Blob([new Uint8Array([1])]) })
       : new Promise(() => {}))
     const out = await loadPrintPictures(S, { fetchImpl, decode: size(180, 180), timeoutMs: 50 })
-    expect(Object.keys(out)).toEqual(['0025'])
+    expect(Object.keys(out)).toEqual(['1167'])
   })
 
   it('reads a custom photo from the local store, whatever its size in px', async () => {

@@ -1,6 +1,10 @@
 import { describe, it, expect, vi } from 'vitest'
 import { exerciseHistory, HISTORY_SESSIONS, bestSetFor } from './exercise-history.js'
-import { EXDB } from './exercises-data.js'
+import { registerCustom } from './exercises.js'
+// No retained exercise is an assistance machine: the catalogue has no leverage-machine
+// exercise whose name contains "assist", so the least-help tests use a custom one.
+registerCustom([{ id: '0017', n: 'assisted pull-up', bp: 'upper arms', eq: 'leverage machine', tg: 'biceps', assisted: true, custom: true }])
+const ASSISTED = '0017'
 import { estimate1RM, e1rmSeries } from './onerm.js'
 import { lastEntryFor } from './history.js'
 import { nextPrescription } from './progression.js'
@@ -18,7 +22,7 @@ const warm = (w, r) => ({ w, r, done: true, phase: 'warmup' })
 
 describe('exerciseHistory', () => {
   it('puts Best and PR on the least help on an assistance machine', () => {
-    const id = EXDB.find(e => e.eq === 'leverage machine' && /assist/i.test(e.n)).id
+    const id = ASSISTED
     const S = { workouts: [60, 50, 40].map((w, i) => ({ id: 'a' + i, d: iso(i), start: T0 + i * DAY,
       entries: [{ id, target: { mode: 'reps' }, sets: [work(w, 8)] }] })) }
     const h = exerciseHistory(S, id)
@@ -229,7 +233,7 @@ describe('bestSetFor', () => {
   })
 
   it('takes the least help on an assistance machine, and nothing when nothing was logged', () => {
-    const id = EXDB.find(e => e.eq === 'leverage machine' && /assist/i.test(e.n)).id
+    const id = ASSISTED
     const S = { workouts: [0, 1, 2].map(i => ({ id: 'a' + i, d: iso(i), start: T0 + i * DAY,
       entries: [{ id, target: { mode: 'reps' }, sets: [work([30, 20, 0][i], 8)] }] })) }
     expect(bestSetFor(S, id, 'reps').set).toMatchObject({ w: 20, r: 8 })

@@ -152,7 +152,7 @@ describe('undulating days', () => {
   })
 
   it('leaves a bodyweight lift with nothing loaded to the bodyweight climb', () => {
-    const pushup = EXDB.find(e => e.eq === 'body weight' && /push-up/.test(e.n) && !isAssisted(e.id))
+    const pushup = EXDB.find(e => e.id === '4500')   // front plank to downward dog: body weight, reps, nothing loaded
     const c = { id: pushup.id, sets: 3, reps: 10, weight: 0, mode: 'reps', prog: 'undulating', bodyweight: true }
     const r = rig(c)
     r.train()

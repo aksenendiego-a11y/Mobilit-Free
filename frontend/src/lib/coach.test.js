@@ -89,9 +89,12 @@ describe('plan fingerprint', () => {
   it('moves for the rep ceiling and the two v1.2.4 flags', () => {
     // These are plan fields a user can edit by hand, so a proposal computed before the edit
     // has to read as stale afterwards. They were in canonicalPlan and not in the hash.
+    // The first slot is a retained bodyweight exercise here, so flipping its flag off really
+    // changes what the fingerprint resolves (0001 no longer resolves as bodyweight).
     const S = state()
+    S.routines[0].ex[0] = { ...S.routines[0].ex[0], id: '4500' }
     for (const [field, value] of Object.entries({ repsMax: 20, bodyweight: false, side: true })) {
-      const edited = state(); edited.routines[0].ex[0][field] = value
+      const edited = JSON.parse(JSON.stringify(S)); edited.routines[0].ex[0][field] = value
       expect(planHash(edited), field).not.toBe(planHash(S))
     }
   })

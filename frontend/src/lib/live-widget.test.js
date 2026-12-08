@@ -7,6 +7,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 vi.mock('./mobile.js', () => ({ MOBILE: true, nativePlatform: async () => 'ios' }))
 vi.mock('@capacitor/core', () => ({ registerPlugin: () => ({}) }))
 
+import { registerCustom } from './exercises.js'
+registerCustom([{ id: '0025', n: 'Bench press', bp: 'chest', eq: 'barbell', tg: 'pectorals', img: '0025.webp', custom: true }])
+
 const LA = await import('./live-activity.js')
 const T = await import('./live-tiles.js')
 const J = await import('./live-adjust.js')

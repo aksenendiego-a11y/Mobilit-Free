@@ -11,7 +11,7 @@ import { convertWeight } from './units.js'
 
 // Pyramid sets (CONTEXT.md): one rep target per set, in order, a set's target being a number or
 // "max". No load is prescribed and the exercise is never progressed automatically.
-const LIFT = '0025'
+const LIFT = '10857'
 const PYR = [12, 8, 6, PYRAMID_MAX, 12]
 const pyramidCfg = (extra = {}) => ({ id: LIFT, mode: 'reps', sets: 5, reps: 12, weight: 0, pyramid: PYR, ...extra })
 

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { legacySyncKey, startTimeOf, sameWorkout, retimeWorkout, rebuildPrHistory, moveWorkout, durationMinOf, setWorkoutDuration } from './workout-date.js'
 import { backfillStart } from './backfill.js'
+import { registerCustom } from './exercises.js'
+// No retained exercise is an assistance machine, so the assisted tests use a custom.
+registerCustom([{ id: '0017', n: 'assisted pull-up', bp: 'upper arms', eq: 'leverage machine', tg: 'biceps', assisted: true, custom: true }])
 
 const set = w => ({ w, r: 5, done: true })
 const entry = (id, w) => ({ id, sets: [set(w)] })

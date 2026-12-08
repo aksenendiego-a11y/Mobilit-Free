@@ -5,7 +5,14 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
-import { EXIDX } from './lib/exercises.js'
+import { EXIDX, registerCustom } from './lib/exercises.js'
+
+// No cardio body part remains in the retained catalogue: the removed cardio
+// entries ride as the user's own exercises.
+registerCustom([
+  { id: '2259', n: 'walking on treadmill', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+  { id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', tg: 'cardiovascular system', custom: true },
+])
 import { DEF, useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { exConfigSheet } from './sheets.jsx'

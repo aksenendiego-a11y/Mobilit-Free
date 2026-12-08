@@ -3,6 +3,9 @@
 import { describe, it, expect } from 'vitest'
 import { routineSlotIndex, routineChangesFromEntry, updateRoutineFromEntry } from './routines.js'
 import { MAX_PLANNED_WARMUPS } from './history.js'
+import { registerCustom } from './exercises.js'
+// No cardio exercise survives in the retained catalogue, so the bike is a custom.
+registerCustom([{ id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', tg: 'cardiovascular system', custom: true }])
 
 const BENCH = '0025'    // barbell bench press
 const ROW = '0027'      // barbell bent over row

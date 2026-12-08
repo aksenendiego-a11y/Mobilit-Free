@@ -59,13 +59,13 @@ describe('server/client reading rules agree', () => {
   }
 
   it('an explicit flag beats the catalogue, on both sides', () => {
-    const bodyweightEx = exOr('0001')
-    expect(uiIsBw({ id: '0001' })).toBe(true)
-    expect(srvIsBw({ id: '0001' }, bodyweightEx)).toBe(true)
+    const bodyweightEx = exOr('4500')
+    expect(uiIsBw({ id: '4500' })).toBe(true)
+    expect(srvIsBw({ id: '4500' }, bodyweightEx)).toBe(true)
     // A dip done with a belt turns it off; the server must agree, or it keeps reading the
     // added load as no load.
-    expect(uiIsBw({ id: '0001', bodyweight: false })).toBe(false)
-    expect(srvIsBw({ id: '0001', bodyweight: false }, bodyweightEx)).toBe(false)
+    expect(uiIsBw({ id: '4500', bodyweight: false })).toBe(false)
+    expect(srvIsBw({ id: '4500', bodyweight: false }, bodyweightEx)).toBe(false)
   })
 })
 

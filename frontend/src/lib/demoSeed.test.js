@@ -16,7 +16,9 @@ const sum = effortSummary(S, 0)   // 0 = the whole history
 describe('demo seed — effort', () => {
   it('rates enough of the history to clear every guard in the effort stats', () => {
     expect(hasEffort(S)).toBe(true)
-    expect(sum.done).toBeGreaterThan(400)
+    // The mobility starter plan logs 2-set sessions (was 3–4 on the old push/pull/legs
+    // plan), so 12 weeks come to ~360 done sets — still far past every guard below.
+    expect(sum.done).toBeGreaterThan(300)
     expect(sum.rated).toBeGreaterThan(MIN_RATED * 20)
     expect(sum.avg).not.toBeNull()
     expect(sum.hardPct).not.toBeNull()
@@ -41,9 +43,9 @@ describe('demo seed — effort', () => {
     const rated = {}
     eachSet((s, w, e) => { rated[e.id] = (rated[e.id] || 0) + (rirOf(s) != null ? 1 : 0) })
     const ids = Object.keys(rated)
-    expect(ids.filter(id => rated[id] === 0)).toEqual(['0605'])
+    expect(ids.filter(id => rated[id] === 0)).toEqual(['1604'])
     // …while the rest carry enough rated sessions for a curve of their own (needs 3).
-    ids.filter(id => id !== '0605').forEach(id => {
+    ids.filter(id => id !== '1604').forEach(id => {
       const sessions = S.workouts.filter(w => {
         const en = w.entries.find(e => e.id === id)
         return en && avgRir(en.sets.filter(s => s.done)) != null
@@ -115,10 +117,11 @@ describe('demo seed — effort', () => {
 // on the frontend side of the boundary, where the seed actually lives.
 describe('demo seed — the training stream is a fixture', () => {
   const TODAY = '2026-07-27'                 // Monday, matching the mcp suite's pinned clock
-  // Not copied off a run: 18412.5 is the sum of w×r over the twenty completed sets of the newest
-  // session, and 78.3 is BW_TO, the end of the body-weight trend. Same two values mcp asserts.
-  const NEWEST = { d: '2026-07-24', name: 'Leg Day', vol: 18412.5 }
-  const LATEST_BW = { d: TODAY, w: 78.3 }
+  // Not copied off a run: 2625 is the sum of w×r over the twelve completed sets of the newest
+  // session, and 78.6 is the last weigh-in (BW_TO 78.3 plus the day's jitter). The mcp suite
+  // still pins the old push/pull/legs values (18412.5 / 'Leg Day'); it needs the same re-pin.
+  const NEWEST = { d: '2026-07-24', name: 'Full-body mobility', vol: 2625 }
+  const LATEST_BW = { d: TODAY, w: 78.6 }
   let D = null
 
   beforeAll(() => {
@@ -136,7 +139,7 @@ describe('demo seed — the training stream is a fixture', () => {
     const w = D.workouts.at(-1)
     expect({ d: w.d, name: w.name, vol: w.vol }).toEqual(NEWEST)
     const sets = w.entries.flatMap(e => e.sets)
-    expect(sets.length).toBe(20)
+    expect(sets.length).toBe(12)
     expect(sets.every(s => s.done)).toBe(true)
     // …and the volume really is the sum of w×r over them, not a number that drifted into place.
     expect(sets.reduce((n, s) => n + s.w * s.r, 0)).toBe(NEWEST.vol)

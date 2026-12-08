@@ -2,6 +2,16 @@ import { describe, it, expect } from 'vitest'
 import { buildSessionEntries, plannedConfigOf, builtOutOfProgression } from './session-start.js'
 import { readSession } from './progression.js'
 import { isWarmupRow } from './workout-model.js'
+import { registerCustom } from './exercises.js'
+// No retained exercise is an assistance machine (see exercise-history.test.js), so the
+// assisted warm-up tests use a custom assisted pull-up.
+registerCustom([
+  { id: '0017', n: 'assisted pull-up', bp: 'upper arms', eq: 'leverage machine', tg: 'biceps', assisted: true, custom: true },
+  // The barbell re-ramp test needs a barbell lift on a light body part (chest, 2.5 kg step
+  // = 5 lb): the retained barbells are all on heavy body parts, whose 5 kg step would
+  // progress 50 lb to 60, not 55.
+  { id: '0025', n: 'barbell bench press', bp: 'chest', eq: 'barbell', tg: 'pectorals', custom: true },
+])
 
 // The session builder used by the live start and by "log a past workout".
 describe('buildSessionEntries', () => {

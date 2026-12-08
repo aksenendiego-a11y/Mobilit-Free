@@ -6,7 +6,7 @@ import {
 import { EXIDX, registerCustom } from './exercises.js'
 import { youtubeSearchUrl } from './youtube.js'
 
-const BENCH = '0025', CURL = '0463', PLANK = '8221', RAISE = '0334'
+const BENCH = '10857', CURL = '7329', PLANK = '4500', RAISE = '6077'
 const custom = { id: 'cx1', n: 'Zercher carry ü 💪', bp: 'upper legs', eq: 'barbell', custom: true }
 
 const state = (over = {}) => ({
@@ -261,7 +261,7 @@ describe('routine links: importing', () => {
 
 describe('Watch on YouTube', () => {
   it('searches the English catalogue name plus "form", spaces as +', () => {
-    expect(youtubeSearchUrl(EXIDX[BENCH])).toBe('https://www.youtube.com/results?search_query=barbell+bench+press+form')
+    expect(youtubeSearchUrl(EXIDX[BENCH])).toBe('https://www.youtube.com/results?search_query=barbell+jefferson+curl+form')
   })
   it('encodes what needs encoding, and a custom exercise searches its own name', () => {
     expect(youtubeSearchUrl({ id: 'c', n: 'Zercher  carry & 3/4 #1 ü', custom: true }))

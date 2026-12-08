@@ -9,7 +9,7 @@ import { exConfigSheet } from './sheets.jsx'
 
 // The warm-up line under "Warm-up sets" promised they stay out of volume, which stopped being true
 // for a profile with Settings > Units > "Count warm-ups in volume" (#719) switched on.
-const ex = EXDB.find(e => e.id === '0009')
+const ex = EXDB.find(e => e.id === '10857')
 const mounted = []
 
 function render(sheet) {

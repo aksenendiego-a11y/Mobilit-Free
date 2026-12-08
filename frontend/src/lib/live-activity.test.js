@@ -8,6 +8,9 @@ const h = vi.hoisted(() => { vi.stubEnv('VITE_MOBILE', '1'); return { platform: 
 vi.mock('./mobile.js', () => ({ MOBILE: true, nativePlatform: async () => h.platform }))
 vi.mock('@capacitor/core', () => ({ registerPlugin: name => h.registered?.(name) }))
 
+import { registerCustom } from './exercises.js'
+registerCustom([{ id: '0025', n: 'Barbell Bench Press', bp: 'chest', eq: 'barbell', tg: 'pectorals', custom: true }])
+
 const L = await import('./live-activity.js')
 
 const set = (over = {}) => ({ w: 60, r: 8, done: false, ...over })

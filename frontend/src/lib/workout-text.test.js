@@ -134,15 +134,17 @@ describe('workoutText speed unit', () => {
 describe('workoutText exercise names per language', () => {
   const packs = import.meta.glob('../exercise-names/*.js', { eager: true, import: 'default' })
   const w = { id: 'w2', d: '2026-09-03', start: 0, end: 0, name: 'Push', vol: 0,
-    entries: [{ id: '0025', target: { mode: 'reps' }, sets: [{ w: 60, r: 8, done: true }] }] }
+    entries: [{ id: '1368', target: { mode: 'reps' }, sets: [{ w: 60, r: 8, done: true }] }] }
   const nameLine = () => workoutText(w, { unit: 'kg', nameOf: e => exerciseNameFor(EXIDX[e.id]) }).split('\n\n')[1].split('\n')[0]
   afterEach(() => _setLangState('en', {}, null, null))
 
   it('keeps German as the pack writes it, sentence-cases Russian and title-cases the other lower-case packs', () => {
+    // Ankle circles: one of the three retained exercises the Japanese pack still
+    // translates (ja only carries 1368, 1403 and 0716), so every pack has a name.
     const expected = {
-      de: 'Bankdrücken mit Langhantel', es: 'Press De Banca Con Barra', fr: 'Développé Couché À La Barre',
-      it: 'Panca Piana Con Bilanciere', 'pt-BR': 'Supino Com Barra', ru: 'Жим штанги лёжа', // sentence case (#1247) hu: 'Fekvenyomás Rúddal',
-      pl: 'Wyciskanie Sztangi Na Ławce Płaskiej',
+      de: 'Fußkreisen', es: 'Círculos De Tobillo', fr: 'Cercles De Chevilles',
+      it: 'Rotazioni Delle Caviglie', 'pt-BR': 'Círculos De Tornozelo', ru: 'Вращение голеностопом', // sentence case (#1247) hu: 'Bokakörzés',
+      pl: 'Krążenia Stóp',
     }
     for (const lang of EXERCISE_NAME_LANGS) {
       const pack = packs[`../exercise-names/${lang}.js`]
@@ -152,6 +154,6 @@ describe('workoutText exercise names per language', () => {
       expect(nameLine(), lang).toBe(expected[lang] ?? (name === name.toLocaleUpperCase() ? name : nameLine()))
     }
     _setLangState('en', {}, null, null)
-    expect(nameLine()).toBe('Barbell Bench Press')
+    expect(nameLine()).toBe('Ankle Circles')
   })
 })

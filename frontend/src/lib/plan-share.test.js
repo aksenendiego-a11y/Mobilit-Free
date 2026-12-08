@@ -4,7 +4,7 @@ import { buildPlanBundle, mergePlan, parsePlan } from './plan-share.js'
 // There was no test file for plan sharing at all, which is how a whole prescription field
 // went missing without anyone noticing.
 const stateWith = ex => ({
-  routines: [{ id: 'r1', name: 'Push', ex: [{ id: '0025', sets: 3, reps: 5, weight: 100, ...ex }] }],
+  routines: [{ id: 'r1', name: 'Push', ex: [{ id: '10857', sets: 3, reps: 5, weight: 100, ...ex }] }],
   week: {}, customEx: [],
 })
 const roundTrip = ex => parsePlan(JSON.stringify(buildPlanBundle(stateWith(ex), 'Plan'))).routines[0].ex[0]
@@ -14,8 +14,8 @@ describe('plan-share units', () => {
     const source = {
       unit: 'kg', week: {}, customEx: [],
       routines: [{ id: 'r', name: 'Strength', ex: [
-        { id: '0025', mode: 'reps', sets: 3, reps: 5, weight: 60, inc: 2.5 },
-        { id: '0007', mode: 'time', sets: 1, sec: 30, weight: 20, inc: 5 },
+        { id: '10857', mode: 'reps', sets: 3, reps: 5, weight: 60, inc: 2.5 },
+        { id: '3244', mode: 'time', sets: 1, sec: 30, weight: 20, inc: 5 },
       ] }],
     }
     const bundle = buildPlanBundle(source, 'Strength')
@@ -29,7 +29,7 @@ describe('plan-share units', () => {
   it('converts pounds back to kilograms and merges the converted prescription', () => {
     const source = {
       unit: 'lb', week: {}, customEx: [],
-      routines: [{ id: 'r', name: 'Strength', ex: [{ id: '0025', sets: 3, reps: 5, weight: 135, inc: 10 }] }],
+      routines: [{ id: 'r', name: 'Strength', ex: [{ id: '10857', sets: 3, reps: 5, weight: 135, inc: 10 }] }],
     }
     const bundle = buildPlanBundle(source, 'Strength')
     const target = { unit: 'kg', routines: [], customEx: [], week: {} }
@@ -41,7 +41,7 @@ describe('plan-share units', () => {
     const legacy = {
       opengym_plan: 1, name: 'Legacy', summary: 'old export',
       week: { 1: 'r' }, customEx: [],
-      routines: [{ id: 'r', name: 'Strength', ex: [{ id: '0025', sets: 3, reps: 5, weight: 60, inc: 2.5 }] }],
+      routines: [{ id: 'r', name: 'Strength', ex: [{ id: '10857', sets: 3, reps: 5, weight: 60, inc: 2.5 }] }],
     }
     const parsed = parsePlan(legacy, 'lb')
     expect(parsed.unit).toBe('lb')
@@ -51,7 +51,7 @@ describe('plan-share units', () => {
   it('accepts legacy root omissions and the older weightUnit marker', () => {
     const legacy = {
       opengym_plan: 1, weightUnit: 'lbs', legacyNote: 'kept as metadata',
-      routines: [{ id: 'r', name: 'Strength', ex: [{ id: '0025', sets: 3, reps: 5, weight: 135, inc: 10 }] }],
+      routines: [{ id: 'r', name: 'Strength', ex: [{ id: '10857', sets: 3, reps: 5, weight: 135, inc: 10 }] }],
     }
     const parsed = parsePlan(legacy, 'kg')
     expect(parsed.routines[0].ex[0]).toMatchObject({ weight: 61.25, inc: 5 })
@@ -65,7 +65,7 @@ describe('what survives a shared plan', () => {
     const hold = roundTrip({ mode: 'time', sec: 30, sets: 2, reps: undefined, weight: undefined, side: true })
     expect(hold).toMatchObject({ mode: 'time', sec: 30, sets: 2, side: true })
     expect(roundTrip({ side: true }).side).toBe(true)
-    const cardio = parsePlan(JSON.stringify(buildPlanBundle({ routines: [{ id: 'r1', name: 'Run', ex: [{ id: '0025', sets: 1, mode: 'cardio', min: 20, side: true }] }], week: {}, customEx: [] }, 'Plan'))).routines[0].ex[0]
+    const cardio = parsePlan(JSON.stringify(buildPlanBundle({ routines: [{ id: 'r1', name: 'Run', ex: [{ id: '10857', sets: 1, mode: 'cardio', min: 20, side: true }] }], week: {}, customEx: [] }, 'Plan'))).routines[0].ex[0]
     expect(cardio.side).toBeUndefined()
   })
 
@@ -171,14 +171,14 @@ describe('what survives a shared plan', () => {
   })
 
   it('clamps a hand-edited warm-up count instead of showing it verbatim', () => {
-    const bundle = { opengym_plan: 1, name: 'x', routines: [{ id: 'r', name: 'R', ex: [{ id: '0025', sets: 3, reps: 5, warmupSets: 999 }] }], week: {}, customEx: [] }
+    const bundle = { opengym_plan: 1, name: 'x', routines: [{ id: 'r', name: 'R', ex: [{ id: '10857', sets: 3, reps: 5, warmupSets: 999 }] }], week: {}, customEx: [] }
     expect(parsePlan(bundle).routines[0].ex[0].warmupSets).toBe(5)
   })
 
   // A plan file is someone else's data: a rest that arrives as a string would reach the timer's
   // arithmetic as one, and a negative or garbage one has no meaning to keep.
   it('normalises a hand-edited rest to a positive whole number or drops it', () => {
-    const withRest = restSec => ({ opengym_plan: 1, name: 'x', routines: [{ id: 'r', name: 'R', ex: [{ id: '0025', sets: 3, reps: 5, restSec }] }], week: {}, customEx: [] })
+    const withRest = restSec => ({ opengym_plan: 1, name: 'x', routines: [{ id: 'r', name: 'R', ex: [{ id: '10857', sets: 3, reps: 5, restSec }] }], week: {}, customEx: [] })
     expect(parsePlan(withRest('120')).routines[0].ex[0].restSec).toBe(120)
     expect(parsePlan(withRest(90.6)).routines[0].ex[0].restSec).toBe(91)
     expect('restSec' in parsePlan(withRest(-30)).routines[0].ex[0]).toBe(false)
@@ -187,7 +187,7 @@ describe('what survives a shared plan', () => {
 
   // A step as a string passed "> 0" and then reached the weight sums and the watch's wheel as one.
   it('reads a hand-edited step as a number, or drops it', () => {
-    const withInc = inc => ({ opengym_plan: 1, name: 'x', routines: [{ id: 'r', name: 'R', ex: [{ id: '0025', sets: 3, reps: 5, inc }] }], week: {}, customEx: [] })
+    const withInc = inc => ({ opengym_plan: 1, name: 'x', routines: [{ id: 'r', name: 'R', ex: [{ id: '10857', sets: 3, reps: 5, inc }] }], week: {}, customEx: [] })
     expect(parsePlan(withInc('0.5')).routines[0].ex[0].inc).toBe(0.5)
     expect(parsePlan(withInc(2.5)).routines[0].ex[0].inc).toBe(2.5)
     expect('inc' in parsePlan(withInc('abc')).routines[0].ex[0]).toBe(false)
@@ -197,12 +197,12 @@ describe('what survives a shared plan', () => {
   // The floors are the config sheet's own (count >= 1, pct >= 5); a value that is present but
   // out of range is pulled up to the floor, while a missing one falls back to the default.
   it('clamps out-of-range intensifier numbers to the floors the app enforces', () => {
-    const bundle = { opengym_plan: 1, name: 'x', routines: [{ id: 'r', name: 'R', ex: [{ id: '0025', sets: 3, reps: 5, intensifier: { type: 'dropset', count: 0, pct: -5 } }] }], week: {}, customEx: [] }
+    const bundle = { opengym_plan: 1, name: 'x', routines: [{ id: 'r', name: 'R', ex: [{ id: '10857', sets: 3, reps: 5, intensifier: { type: 'dropset', count: 0, pct: -5 } }] }], week: {}, customEx: [] }
     expect(parsePlan(bundle).routines[0].ex[0].intensifier).toEqual({ type: 'dropset', count: 1, pct: 5 })
   })
 
   it('falls back to the default drop percentage when the file omits it', () => {
-    const bundle = { opengym_plan: 1, name: 'x', routines: [{ id: 'r', name: 'R', ex: [{ id: '0025', sets: 3, reps: 5, intensifier: { type: 'dropset' } }] }], week: {}, customEx: [] }
+    const bundle = { opengym_plan: 1, name: 'x', routines: [{ id: 'r', name: 'R', ex: [{ id: '10857', sets: 3, reps: 5, intensifier: { type: 'dropset' } }] }], week: {}, customEx: [] }
     expect(parsePlan(bundle).routines[0].ex[0].intensifier).toEqual({ type: 'dropset', count: 1, pct: 20 })
   })
 })
@@ -212,9 +212,9 @@ describe('what survives a shared plan', () => {
 describe('superset meta in a shared plan', () => {
   const superset = {
     routines: [{ id: 'r1', name: 'Arms', ex: [
-      { id: '0025', sets: 3, reps: 10, sg: 'a', sgName: 'Arms finisher', sgRest: 90 },
-      { id: '0007', sets: 3, reps: 12, sg: 'a', sgName: 'Arms finisher', sgRest: 90 },
-      { id: '0025', sets: 2, reps: 8 },
+      { id: '10857', sets: 3, reps: 10, sg: 'a', sgName: 'Arms finisher', sgRest: 90 },
+      { id: '3244', sets: 3, reps: 12, sg: 'a', sgName: 'Arms finisher', sgRest: 90 },
+      { id: '10857', sets: 2, reps: 8 },
     ] }],
     week: {}, customEx: [],
   }
@@ -233,7 +233,7 @@ describe('superset meta in a shared plan', () => {
   })
 
   it('leaves the fields out when the superset has neither', () => {
-    const plain = { ...superset, routines: [{ id: 'r1', name: 'A', ex: [{ id: '0025', sets: 3, reps: 10, sg: 'a' }] }] }
+    const plain = { ...superset, routines: [{ id: 'r1', name: 'A', ex: [{ id: '10857', sets: 3, reps: 10, sg: 'a' }] }] }
     const e = parsePlan(JSON.stringify(buildPlanBundle(plain, 'Plan'))).routines[0].ex[0]
     expect(e.sg).toBe('a')
     expect('sgName' in e || 'sgRest' in e).toBe(false)
@@ -243,17 +243,17 @@ describe('superset meta in a shared plan', () => {
   // writes it, the rest becomes a positive whole number of seconds or nothing.
   it('normalises a hand-edited name and rest, or drops them', () => {
     const long = '  ' + 'x'.repeat(100) + '  '
-    const [e] = parsePlan(withEx([{ id: '0025', sets: 3, reps: 5, sg: 'a', sgName: long, sgRest: '75.4' }])).routines[0].ex
+    const [e] = parsePlan(withEx([{ id: '10857', sets: 3, reps: 5, sg: 'a', sgName: long, sgRest: '75.4' }])).routines[0].ex
     expect(e.sgName).toBe('x'.repeat(40))
     expect(e.sgRest).toBe(75)
-    const [bad] = parsePlan(withEx([{ id: '0025', sets: 3, reps: 5, sg: 'a', sgName: { evil: 1 }, sgRest: -30 }])).routines[0].ex
+    const [bad] = parsePlan(withEx([{ id: '10857', sets: 3, reps: 5, sg: 'a', sgName: { evil: 1 }, sgRest: -30 }])).routines[0].ex
     expect('sgName' in bad || 'sgRest' in bad).toBe(false)
-    const [blank] = parsePlan(withEx([{ id: '0025', sets: 3, reps: 5, sg: 'a', sgName: '   ', sgRest: 'abc' }])).routines[0].ex
+    const [blank] = parsePlan(withEx([{ id: '10857', sets: 3, reps: 5, sg: 'a', sgName: '   ', sgRest: 'abc' }])).routines[0].ex
     expect('sgName' in blank || 'sgRest' in blank).toBe(false)
   })
 
   it('drops the meta from an exercise that is not in a superset', () => {
-    const [e] = parsePlan(withEx([{ id: '0025', sets: 3, reps: 5, sgName: 'Orphan', sgRest: 60 }])).routines[0].ex
+    const [e] = parsePlan(withEx([{ id: '10857', sets: 3, reps: 5, sgName: 'Orphan', sgRest: 60 }])).routines[0].ex
     expect('sgName' in e || 'sgRest' in e).toBe(false)
     // and the export never writes it there either
     const out = buildPlanBundle(stateWith({ sgName: 'Orphan', sgRest: 60 }), 'Plan').routines[0].ex[0]
@@ -265,8 +265,8 @@ describe('superset meta in a shared plan', () => {
 describe('week schedule as a routine-id list', () => {
   const twoRoutines = {
     routines: [
-      { id: 'a', name: 'A', ex: [{ id: '0025', sets: 3, reps: 5 }] },
-      { id: 'b', name: 'B', ex: [{ id: '0031', sets: 3, reps: 8 }] },
+      { id: 'a', name: 'A', ex: [{ id: '10857', sets: 3, reps: 5 }] },
+      { id: 'b', name: 'B', ex: [{ id: '7329', sets: 3, reps: 8 }] },
     ],
     customEx: [],
   }
@@ -294,7 +294,7 @@ describe('week schedule as a routine-id list', () => {
 
   it('mergePlan drops an element whose id did not survive parsing, never writes undefined', () => {
     // 'gone' is not among the bundle routines → ridMap has no entry → filtered out
-    const bundle = { routines: [{ id: 'a', name: 'A', ex: [{ id: '0025', sets: 3, reps: 5 }] }], week: { 1: ['a', 'gone'], 2: ['gone'] }, customEx: [] }
+    const bundle = { routines: [{ id: 'a', name: 'A', ex: [{ id: '10857', sets: 3, reps: 5 }] }], week: { 1: ['a', 'gone'], 2: ['gone'] }, customEx: [] }
     const target = { routines: [], week: {}, customEx: [] }
     mergePlan(target, bundle, { schedule: true })
     expect(target.week[1]).toEqual([target.routines[0].id])
@@ -414,11 +414,11 @@ describe('parsePlan refuses a file that is not a plan in words', () => {
 describe('distance work in a shared plan (night QA 146)', () => {
   it('a carry keeps its metres and load, a lift switched to distance stays distance', () => {
     const carry = parsePlan(JSON.stringify(buildPlanBundle({ routines: [{ id: 'r1', name: 'Carry', ex: [
-      { id: '2133', sets: 3, mode: 'distance', m: 40, weight: 24 },
-      { id: '0025', sets: 3, mode: 'distance', m: 30, weight: 40 },
+      { id: '2993', sets: 3, mode: 'distance', m: 40, weight: 24 },
+      { id: '10857', sets: 3, mode: 'distance', m: 30, weight: 40 },
     ] }], week: {}, customEx: [] }, 'Plan'))).routines[0].ex
-    expect(carry[0]).toMatchObject({ id: '2133', sets: 3, mode: 'distance', m: 40, weight: 24 })
-    expect(carry[1]).toMatchObject({ id: '0025', sets: 3, mode: 'distance', m: 30, weight: 40 })
+    expect(carry[0]).toMatchObject({ id: '2993', sets: 3, mode: 'distance', m: 40, weight: 24 })
+    expect(carry[1]).toMatchObject({ id: '10857', sets: 3, mode: 'distance', m: 30, weight: 40 })
     expect(carry[1].reps).toBeUndefined()
   })
 })

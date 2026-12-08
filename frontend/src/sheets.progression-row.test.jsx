@@ -7,9 +7,9 @@ import { useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { exConfigSheet } from './sheets.jsx'
 
-// A weighted machine exercise: double progression adds the two rep steppers and the
+// A weighted barbell exercise: double progression adds the two rep steppers and the
 // Epley deload stepper, four in one row (QA C6).
-const ex = EXDB.find(e => e.id === '0009')
+const ex = EXDB.find(e => e.id === '10857')
 const mounted = []
 
 function renderConfig(cfg) {

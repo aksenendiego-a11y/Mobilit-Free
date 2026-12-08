@@ -17,7 +17,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const clone = value => JSON.parse(JSON.stringify(value))
 
 const BENCH = '0025'    // barbell bench press
-const PUSHUP = '0662'   // push-up, body weight
+const PUSHUP = '4500'   // front plank to downward dog, body weight
 const warm = (w, r, done) => ({ w, r, done, phase: 'warmup', warmup: true })
 const work = (w, r, done) => ({ w, r, done })
 const entry = (id, sets) => ({ id, target: { sets: sets.length, reps: 5, mode: 'reps' }, sets })

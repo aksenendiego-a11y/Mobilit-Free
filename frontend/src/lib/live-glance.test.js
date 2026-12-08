@@ -7,6 +7,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 vi.mock('./mobile.js', () => ({ MOBILE: true, nativePlatform: async () => 'ios' }))
 vi.mock('@capacitor/core', () => ({ registerPlugin: () => ({}) }))
 
+// The live samples are fixed workouts of removed strength lifts (bench, row, pull-up):
+// their names and stills only resolve once the ids exist, so the samples are re-registered
+// here as customs with their original names.
+import { registerCustom } from './exercises.js'
+registerCustom([
+  { id: '0025', n: 'Bench press', bp: 'chest', eq: 'barbell', tg: 'pectorals', img: '0025.webp', custom: true },
+  { id: '0027', n: 'Barbell Row', bp: 'back', eq: 'barbell', tg: 'lats', img: '0027.webp', custom: true },
+  { id: '0652', n: 'Pull-up', bp: 'back', eq: 'body weight', tg: 'lats', img: '0652.webp', custom: true },
+])
+
 const G = await import('./live-glance.js')
 const LL = await import('./live-layout.js')
 const LA = await import('./live-activity.js')

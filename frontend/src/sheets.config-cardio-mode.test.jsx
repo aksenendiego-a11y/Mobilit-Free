@@ -6,7 +6,14 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
-import { EXDB, EXIDX } from './lib/exercises.js'
+import { EXDB, EXIDX, registerCustom } from './lib/exercises.js'
+
+// No cardio or distance exercise remains in the retained catalogue: the
+// removed entries ride as the user's own exercises.
+registerCustom([
+  { id: '3556', n: 'high knees', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+  { id: '4428', n: 'sled push', bp: 'upper legs', eq: 'sled machine', tg: 'quads', ds: true, custom: true },
+])
 import { modeOf } from './lib/history.js'
 import { DEF, useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
@@ -73,7 +80,7 @@ describe('a cardio exercise logged as sets x reps (#678)', () => {
   })
 
   it('a strength exercise offers Reps, Time and Distance (carries, sleds: Reddit, #1011)', () => {
-    const bench = EXDB.find(e => e.bp === 'chest' && e.eq === 'barbell')
+    const bench = EXIDX['10857']
     const v = open(bench)
     expect(v.modes()).toEqual(['Reps', 'Time', 'Distance'])
   })

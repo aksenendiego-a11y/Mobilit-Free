@@ -3,7 +3,11 @@
 import { describe, it, expect } from 'vitest'
 import { libraryLinkFromUrl, libraryBase, fetchLibraryRoutine, authorFromEntries } from './library-link.js'
 
-const BENCH = '0025', CURL = '0463'
+// Mobilit-Free fork: DEFAULT_INDEX_URL is '' (no community index yet), so the default
+// library base is null. These tests pass the library's index explicitly instead of
+// relying on the default, and pin that a missing default returns null, not a throw.
+const AT = 'https://opengym.ch/routines/index.json'
+const BENCH = '10857', CURL = '1801'
 const plan = (over = {}) => ({
   opengym_plan: 1, exported: '2026-11-08', name: 'Bar and floor', unit: 'kg', week: { 1: ['r0'], 4: ['r1'] },
   routines: [
@@ -24,7 +28,7 @@ describe('library links', () => {
       'https://opengym.ch/routines/Bar-And-Floor/',
       'https://opengym.ch/routines/bar-and-floor/index.html',
     ]) {
-      expect(libraryLinkFromUrl(url), url).toEqual({
+      expect(libraryLinkFromUrl(url, AT), url).toEqual({
         kind: 'routine', slug: 'bar-and-floor',
         pageUrl: 'https://opengym.ch/routines/bar-and-floor/',
         planUrl: 'https://opengym.ch/routines/plans/bar-and-floor.opengym-plan.json',
@@ -34,13 +38,13 @@ describe('library links', () => {
   })
 
   it('sends the pages that are not a routine to the website, as index.html', () => {
-    expect(libraryLinkFromUrl('https://opengym.ch/routines/')).toEqual({ kind: 'page', browserUrl: 'https://opengym.ch/routines/index.html' })
-    expect(libraryLinkFromUrl('https://opengym.ch/routines')).toEqual({ kind: 'page', browserUrl: 'https://opengym.ch/routines/index.html' })
-    expect(libraryLinkFromUrl('https://opengym.ch/routines/submit/')).toEqual({ kind: 'page', browserUrl: 'https://opengym.ch/routines/submit/index.html' })
-    expect(libraryLinkFromUrl('https://opengym.ch/routines/plans/x.opengym-plan.json')?.kind).toBe('page')
-    expect(libraryLinkFromUrl('https://opengym.ch/routines/media/0025.webp')?.kind).toBe('page')
-    expect(libraryLinkFromUrl('https://opengym.ch/routines/index.json')?.kind).toBe('page')
-    expect(libraryLinkFromUrl('https://opengym.ch/routines/a/b/')?.kind).toBe('page')
+    expect(libraryLinkFromUrl('https://opengym.ch/routines/', AT)).toEqual({ kind: 'page', browserUrl: 'https://opengym.ch/routines/index.html' })
+    expect(libraryLinkFromUrl('https://opengym.ch/routines', AT)).toEqual({ kind: 'page', browserUrl: 'https://opengym.ch/routines/index.html' })
+    expect(libraryLinkFromUrl('https://opengym.ch/routines/submit/', AT)).toEqual({ kind: 'page', browserUrl: 'https://opengym.ch/routines/submit/index.html' })
+    expect(libraryLinkFromUrl('https://opengym.ch/routines/plans/x.opengym-plan.json', AT)?.kind).toBe('page')
+    expect(libraryLinkFromUrl('https://opengym.ch/routines/media/10857.webp', AT)?.kind).toBe('page')
+    expect(libraryLinkFromUrl('https://opengym.ch/routines/index.json', AT)?.kind).toBe('page')
+    expect(libraryLinkFromUrl('https://opengym.ch/routines/a/b/', AT)?.kind).toBe('page')
   })
 
   it('leaves everything else alone', () => {
@@ -50,6 +54,11 @@ describe('library links', () => {
     }
   })
 
+  it('returns null, never a throw, when no library index is configured', () => {
+    expect(() => libraryLinkFromUrl('https://opengym.ch/routines/bar-and-floor/')).not.toThrow()
+    expect(libraryLinkFromUrl('https://opengym.ch/routines/bar-and-floor/')).toBe(null)
+  })
+
   it('also reads the library this instance points the Coach at', () => {
     const at = 'https://lib.example.org/gym/routines/index.json'
     expect(libraryBase(at)).toBe('https://lib.example.org/gym/routines/')
@@ -57,14 +66,14 @@ describe('library links', () => {
       kind: 'routine', slug: 'hotel-hiit', planUrl: 'https://lib.example.org/gym/routines/plans/hotel-hiit.opengym-plan.json',
     })
     expect(libraryLinkFromUrl('https://lib.example.org/gym/routines/hotel-hiit/')).toBe(null)
-    expect(libraryLinkFromUrl('https://opengym.ch/routines/x/', at)?.slug).toBe('x')
+    expect(libraryLinkFromUrl('https://opengym.ch/routines/x/', at)).toBe(null) // fork: no default library, so only the instance's own index is read
     expect(libraryBase('http://plain.example/index.json')).toBe(null)
     expect(libraryBase('nope')).toBe(null)
   })
 })
 
 describe('fetching a library routine', () => {
-  const link = libraryLinkFromUrl('https://opengym.ch/routines/bar-and-floor/')
+  const link = libraryLinkFromUrl('https://opengym.ch/routines/bar-and-floor/', AT)
 
   it('fetches the plan file and reads it like an imported one, with the author', async () => {
     const asked = []
@@ -79,7 +88,9 @@ describe('fetching a library routine', () => {
   })
 
   it('asks the index for the author when an older plan file has none', async () => {
-    const b = await fetchLibraryRoutine(link, { fetchImpl: answer(plan()), authorOf: async l => authorFromEntries([{ url: 'https://opengym.ch/routines/bar-and-floor/', author: 'Bea' }], l) })
+    // Fork: the index address is passed explicitly (no default library configured).
+    const authorOf = l => authorFromEntries([{ url: 'https://opengym.ch/routines/bar-and-floor/', author: 'Bea' }], l, AT)
+    const b = await fetchLibraryRoutine(link, { fetchImpl: answer(plan()), authorOf })
     expect(b.from).toBe('Bea')
     const none = await fetchLibraryRoutine(link, { fetchImpl: answer(plan()), authorOf: async () => { throw new Error('offline') } })
     expect(none.from).toBe('')

@@ -27,7 +27,7 @@ import { handleScannedText, scanQrCode } from './ScanCode.jsx'
 import { openLibraryLink, _resetLibraryLinksForTests } from './LibraryLink.jsx'
 import { libraryLinkFromUrl } from '../lib/library-link.js'
 
-const plan = { opengym_plan: 1, name: 'Bar and floor', unit: 'kg', week: { 1: ['r0'] }, routines: [{ id: 'r0', name: 'Day A', ex: [{ id: '0025', sets: 3, reps: 8 }] }], customEx: [] }
+const plan = { opengym_plan: 1, name: 'Bar and floor', unit: 'kg', week: { 1: ['r0'] }, routines: [{ id: 'r0', name: 'Day A', ex: [{ id: '10857', sets: 3, reps: 8 }] }], customEx: [] }
 const ok = body => async () => ({ ok: true, status: 200, text: async () => JSON.stringify(body) })
 
 beforeEach(() => {
@@ -91,7 +91,7 @@ describe('a scanned code goes to its handler', () => {
 })
 
 describe('opening a library link', () => {
-  const link = libraryLinkFromUrl('https://opengym.ch/routines/bar-and-floor/')
+  const link = libraryLinkFromUrl('https://opengym.ch/routines/bar-and-floor/', 'https://opengym.ch/routines/index.json')
 
   it('offline: a friendly sheet that opens the website instead', async () => {
     expect(await openLibraryLink(link, { fetchImpl: async () => { throw new TypeError('offline') } })).toBe(false)
@@ -109,7 +109,7 @@ describe('opening a library link', () => {
   })
 
   it('a page that is not a routine goes straight to the website', async () => {
-    await openLibraryLink(libraryLinkFromUrl('https://opengym.ch/routines/submit/'))
+    await openLibraryLink(libraryLinkFromUrl('https://opengym.ch/routines/submit/', 'https://opengym.ch/routines/index.json'))
     expect(m.opened).toEqual(['https://opengym.ch/routines/submit/index.html'])
     expect(m.toasts).toEqual([])
   })

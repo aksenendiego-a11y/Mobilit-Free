@@ -48,7 +48,10 @@ export function libraryLinkFromUrl(raw, indexAddress = null) {
   try { u = new URL(raw.trim()) } catch { return null }
   if (u.protocol !== 'https:' && u.protocol !== 'http:') return null
   const host = u.hostname.toLowerCase()
-  const bases = [DEFAULT_BASE]
+  // Mobilit-Free fork: DEFAULT_INDEX_URL is '' (no community index yet), so
+  // libraryBase() returns null and DEFAULT_BASE is null. A null base must be
+  // skipped, not fed to `new URL()` — that threw "Invalid URL" for every link.
+  const bases = [DEFAULT_BASE].filter(Boolean)
   const own = indexAddress ? libraryBase(indexAddress) : null
   if (own && own !== DEFAULT_BASE) bases.push(own)
   for (const base of bases) {

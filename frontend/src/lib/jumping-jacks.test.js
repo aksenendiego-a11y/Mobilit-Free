@@ -1,8 +1,28 @@
 import { describe, expect, it } from 'vitest'
-import { EXIDX, isCardio } from './exercises.js'
+import { EXIDX, isCardio, registerCustom } from './exercises.js'
 import { buildSets, defaultConfig, exLine, modeOf, setLabel } from './history.js'
 import { modeForEntry } from './workout-model.js'
 import { repeatSessionEntries } from './session-repeat.js'
+
+// Mobilit-Free fork: the jumping-jack variants are not in the filtered
+// catalogue (no cardio body part survives); custom stand-ins under their
+// original ids keep the shape issue #678 reads — body-weight equipment, and
+// not cardio, so they open at reps. The walking and cycling fixtures get
+// stand-ins too, with bp 'cardio' and the equipment their pace reads.
+registerCustom([
+  { id: '3094', n: 'jumping jack', bp: 'full body', eq: 'body weight', custom: true },
+  { id: '3224', n: 'jumping jack v. 2', bp: 'full body', eq: 'body weight', custom: true },
+  { id: '0501', n: 'jumping jack v. 3', bp: 'full body', eq: 'body weight', custom: true },
+  { id: '7555', n: 'jumping jack v. 4', bp: 'full body', eq: 'body weight', custom: true },
+  { id: '3108', n: 'jumping jack v. 5', bp: 'full body', eq: 'body weight', custom: true },
+  { id: '0264', n: 'jumping jack v. 6', bp: 'full body', eq: 'body weight', custom: true },
+  { id: '0610', n: 'jumping jack v. 7', bp: 'full body', eq: 'body weight', custom: true },
+  { id: '2465', n: 'jumping jack v. 8', bp: 'full body', eq: 'body weight', custom: true },
+  { id: '0516', n: 'jumping jack', bp: 'full body', eq: 'body weight', custom: true },
+  { id: '0645', n: 'jumping jack', bp: 'full body', eq: 'body weight', custom: true },
+  { id: '2258', n: 'walking', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '0798', n: 'stationary bike run', bp: 'cardio', eq: 'stationary bike', custom: true },
+])
 
 // Issue #678: these countable movements used to open the running-style min/speed form.
 const JACKS = ['3094', '3224', '0501', '7555', '3108', '0264', '0610', '2465']

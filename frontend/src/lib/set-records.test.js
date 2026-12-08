@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { recordBaseline, recordKindsOf, entryRecords, savedEntryRecords, recordHint, repRecordTable, repsRecordAt, repFactor, liveRecordsOn, recordHintsOn, recordSoundOn } from './set-records.js'
 import { sessionPrs, isWeightPr } from './finish-workout.js'
 import { estimate1RM } from './onerm.js'
+import { registerCustom } from './exercises.js'
+// No retained exercise is an assistance machine, so the assisted tests use a custom.
+registerCustom([{ id: '0017', n: 'assisted pull-up', bp: 'upper arms', eq: 'leverage machine', tg: 'biceps', assisted: true, custom: true }])
 
 const BENCH = '0025'
 const ASSISTED = '0017'

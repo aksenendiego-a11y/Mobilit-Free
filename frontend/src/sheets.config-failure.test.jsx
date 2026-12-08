@@ -9,7 +9,9 @@ import { exConfigSheet, setsLine } from './sheets.jsx'
 import { bindUI } from './components/ui.jsx'
 
 // Sets to failure: "Last set to failure" on the exercise's settings, written only when on.
-const ex = EXDB.find(e => e.id === '0009')
+// Mobilit-Free fork: 0009 (assisted chest dip) was removed; the stand-in is a retained
+// weighted exercise in this catalogue (ez bar preacher arms stretch).
+const ex = EXDB.find(e => e.id === '1820')
 const mounted = []
 
 function render(sheet) {

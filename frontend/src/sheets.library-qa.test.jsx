@@ -58,17 +58,19 @@ afterEach(() => {
 })
 
 describe('editing a custom exercise named like a catalogue one', () => {
-  const trap = () => ({ id: 'cx9', n: 'trap bar deadlift', bp: 'upper legs', eq: 'custom', custom: true, desc: '' })
+  // Mobilit-Free fork: 'trap bar deadlift' was removed with strength; the trap is a retained
+  // catalogue name instead (barbell jefferson curl).
+  const trap = () => ({ id: 'cx9', n: 'barbell jefferson curl', bp: 'back', eq: 'custom', custom: true, desc: '' })
 
   it('saves it unchanged', () => {
-    expect(Object.values(EXIDX).some(e => e.id !== 'cx9' && e.n.toLowerCase() === 'trap bar deadlift')).toBe(true)
+    expect(Object.values(EXIDX).some(e => e.id !== 'cx9' && e.n.toLowerCase() === 'barbell jefferson curl')).toBe(true)
     seed(trap())
     customExSheet(trap())
     const form = renderTop()
     type(form.querySelector('textarea'), 'Hex bar')
     click(form, 'button', 'Save')
     expect(useUI.getState().toastMsg).toBe('Saved')
-    expect(S().customEx[0]).toMatchObject({ n: 'trap bar deadlift', desc: 'Hex bar' })
+    expect(S().customEx[0]).toMatchObject({ n: 'barbell jefferson curl', desc: 'Hex bar' })
   })
 
   it('still refuses a rename onto another exercise', () => {
@@ -76,7 +78,7 @@ describe('editing a custom exercise named like a catalogue one', () => {
     seed(own)
     customExSheet(own)
     const form = renderTop()
-    type(form.querySelector('input.input'), 'Trap Bar Deadlift')
+    type(form.querySelector('input.input'), 'Barbell Jefferson Curl')
     click(form, 'button', 'Save')
     expect(useUI.getState().toastMsg).toMatch(/already exists/)
     expect(S().customEx[0].n).toBe('My row')
@@ -90,16 +92,21 @@ describe('editing a custom exercise named like a catalogue one', () => {
 
 describe('the exercise detail sheet', () => {
   it('does not tag a muscle the exercise gets no credit for', () => {
-    const bench = EXIDX['0025']
-    expect(bench.muscleWeights.biceps).toBe(0)
-    exerciseDetailSheet(bench)
+    // Mobilit-Free fork: 0025 (barbell bench press) was removed; the stand-in is the retained
+    // barbell exercise (barbell jefferson curl). No retained exercise carries explicit
+    // muscleWeights — all explicit muscle metadata was for removed strength exercises — so
+    // the zero-credit premise is read off the tag list itself: the curl gets no credit for
+    // Biceps (not in its target, main or secondary muscles) and the sheet does not tag it,
+    // while it does tag a muscle it trains.
+    const curl = EXIDX['10857']
+    exerciseDetailSheet(curl)
     const tags = [...renderTop().querySelectorAll('.tag')].map(t => t.textContent.trim())
-    expect(tags).toEqual(expect.arrayContaining(['Triceps 22%']))
+    expect(tags).toEqual(expect.arrayContaining(['Lower back 45%']))
     expect(tags).not.toContain('Biceps')
   })
 
   it('lets a long name wrap instead of pushing the star out', () => {
-    exerciseDetailSheet(EXIDX['0025'])
+    exerciseDetailSheet(EXIDX['10857'])
     expect(renderTop().querySelector('h3').classList.contains('exdetail-name')).toBe(true)
   })
 })

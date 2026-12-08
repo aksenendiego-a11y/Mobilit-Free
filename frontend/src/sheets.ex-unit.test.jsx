@@ -11,7 +11,9 @@ import { withExUnit } from './lib/ex-unit.js'
 import { bindUI } from './components/ui.jsx'
 import { EXIDX } from './lib/exercises.js'
 
-const BENCH = '0025'   // barbell bench press
+// Mobilit-Free fork: 0025 (barbell bench press) was removed; the stand-in is the retained
+// barbell exercise in this catalogue (barbell jefferson curl).
+const BENCH = '10857'
 
 const mounted = []
 function mountTopSheet() {

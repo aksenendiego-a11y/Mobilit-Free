@@ -11,7 +11,10 @@ import { exConfigSheet } from './sheets.jsx'
 // rest-pause's reps and rest) or a range (the Epley deload) were clamped on every keystroke, like
 // the workout duration was: an emptied field snapped back to its minimum and the digits typed next
 // landed after it, so a weight drop retyped as 20 read 520 and a deload typed as 80 read 95.
-const ex = EXDB.find(e => e.id === '0009')   // a weighted machine exercise: Epley deload applies
+// Mobilit-Free fork: 0009 (assisted chest dip, a weighted machine exercise) was removed;
+// the stand-in is a retained leverage-machine exercise in this catalogue (pilates machine
+// lying knee extension), so the Epley deload still applies.
+const ex = EXDB.find(e => e.id === '10655')
 const mounted = []
 
 function renderConfig(cfg) {

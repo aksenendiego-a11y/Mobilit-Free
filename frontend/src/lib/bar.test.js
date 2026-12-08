@@ -6,19 +6,26 @@ import V13_IDS from './catalogue-v13-ids.json' with { type: 'json' }
 const idOf = eq => EXDB.find(e => e.eq === eq).id
 
 describe('bar equipment', () => {
-  // 228 is the v1.3 catalogue's count; the v1.4 additions only add to it.
-  test('covers the five bar types and the 228 v1.3 catalogue exercises they carry', () => {
+  // Mobilit-Free fork: the v1.3 catalogue carried 228 bar exercises; the filtered
+  // catalogue keeps only 3 — 2 barbell (10857, 2992) and 1 ez barbell (1820) — and
+  // no olympic barbell, smith machine or trap bar exercise. The five bar types are
+  // still the ones the app knows (BAR_EQ is unchanged); only the catalogue behind
+  // them shrank. None of the 3 is a v1.3 id (they were added after v1.3).
+  test('covers the five bar types and the retained catalogue exercises they carry', () => {
     expect([...BAR_EQ].sort()).toEqual(['barbell', 'ez barbell', 'olympic barbell', 'smith machine', 'trap bar'])
     const legacy = new Set(V13_IDS)
-    expect(EXDB.filter(e => legacy.has(e.id) && BAR_EQ.has(e.eq)).length).toBe(228)
-    for (const eq of BAR_EQ) expect(EXDB.some(e => e.eq === eq), eq).toBe(true)
+    expect(EXDB.filter(e => BAR_EQ.has(e.eq)).length).toBe(3)
+    expect(EXDB.filter(e => legacy.has(e.id) && BAR_EQ.has(e.eq)).length).toBe(0)
+    for (const eq of ['barbell', 'ez barbell']) expect(EXDB.some(e => e.eq === eq), eq).toBe(true)
+    for (const eq of ['olympic barbell', 'smith machine', 'trap bar']) expect(EXDB.some(e => e.eq === eq), eq).toBe(false)
   })
 
   test('usesBar answers for ids and exercise objects alike', () => {
-    for (const eq of BAR_EQ) {
+    for (const eq of [...BAR_EQ].filter(eq => EXDB.some(e => e.eq === eq))) {
       expect(usesBar(idOf(eq)), eq).toBe(true)
       expect(usesBar({ eq }), eq).toBe(true)
     }
+    for (const eq of BAR_EQ) expect(usesBar({ eq }), eq).toBe(true)
     expect(usesBar({ eq: 'dumbbell' })).toBe(false)
     expect(usesBar({ eq: 'body weight' })).toBe(false)
     expect(usesBar('no-such-id')).toBe(false)

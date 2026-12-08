@@ -79,7 +79,10 @@ describe('Persian language selection', () => {
     ]
     // Replacing کوچ inside کوچک silently corrupted UI text and instructions alike.
     for (const text of strings) expect(text).not.toContain('مربیک')
-    expect(steps['1001'][1]).toContain('کوچک')
+    // Mobilit-Free fork: was steps['1001'][1] — 1001 is removed, and no retained
+    // Persian instruction step contains کوچک, so the positive check reads the UI
+    // strings ('Small' itself is asserted above).
+    expect(Object.values(fa).some(s => typeof s === 'string' && s.includes('کوچک'))).toBe(true)
   })
 })
 
@@ -148,34 +151,32 @@ describe('Persian exercise catalogue', () => {
   })
 
   it('distinguishes different squat, press, raise and shrug movements', () => {
+    // Mobilit-Free fork: every group in the old test was removed strength
+    // exercises (squats, presses, shrugs, Smith and chest presses, push-ups);
+    // the groups below are retained near-identical movements instead.
     const groups = [
-      ['1100', '1101'],               // split squat / single-leg squat
-      ['1197', '4256', '0786', '1489'], // squat / stepdown / jerk / sissy squat
-      ['4349', '0099'],               // barbell single-leg squat / split squat
-      ['3018', '3929'],               // calf raise / side leg raise
-      ['2928', '5224', '0095'],       // overhead / wide-grip / regular shrug
-      ['1438', '0553'],               // seated / standing kettlebell press
-      ['0754', '0758', '0764'],       // decline / incline / regular Smith press
-      ['8618', '8620'],               // chest press / decline chest press
-      ['10116', '0751'],              // incline / regular close-grip press
-      ['2870', '3812', '0662'],       // Pilates swimming / elevated / regular push-up
+      ['6560', '10565'],               // 90 to 90 stretch / press stretch
+      ['1987', '1986'],               // arm down / up rotator stretch
+      ['2761', '2762'],               // ankle dorsal / plantar flexion
+      ['1405', '4515'],               // back pec stretch / v. 2
+      ['1822', '1823', '1824', '1825'], // wrist ulnar/radial deviator extensor/flexor stretches
+      ['5915', '5887'],               // 3 leg chaturanga / 3 leg dog pose
+      ['3244', '4006'],               // abdominal stretch / backward abdominal stretch
     ]
     for (const ids of groups) expect(new Set(ids.map(id => names[id])).size, ids.join(', ')).toBe(ids.length)
-    expect(names['1100']).toContain('اسپلیت')
-    expect(names['4256']).toContain('استپ‌داون')
-    expect(names['0786']).toContain('جرک')
-    expect(names['0754']).toContain('زیرسینه')
-    expect(names['0758']).toContain('بالاسینه')
+    expect(names['10565']).toContain('پرسی')
+    expect(names['1987']).toContain('پایین')
+    expect(names['2761']).toContain('پشتی')
+    expect(names['4515']).toContain('نسخه 2')
+    expect(names['2870']).toContain('پیلاتس')
   })
 
   it('keeps the reviewed concentration, pass-through, pike and leg-curl names distinct', () => {
-    expect(names['1631']).toBe('جلو بازو تمرکزی با سیم‌کش')
-    expect(names['5856']).toBe('جلو بازو تمرکزی با کتل‌بل')
-    expect(names['1586']).toContain('پشت پا تک‌پا نشسته')
-    expect(names['5497']).toContain('زیر بدن در حالت پلانک')
+    // Mobilit-Free fork: only the PVC pass-through name survives — the
+    // concentration curls (1631, 5856), leg curl (1586), plank pass-through
+    // (5497) and pike names (1081, 1082) are removed strength exercises with
+    // no retained equivalent.
     expect(names['4607']).toContain('لوله PVC')
-    expect(names['1081']).toContain('پایک')
-    expect(names['1082']).toContain('جمع کردن زانو')
     for (const name of Object.values(names)) expect(name).not.toMatch(/غلظت|باخت‌آپ|عبور می کند/)
   })
 

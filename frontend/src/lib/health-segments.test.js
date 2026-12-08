@@ -7,16 +7,32 @@ import { sessionRecord, healthRecords } from './health-connect.js'
 const T = 1_762_400_000_000
 const w = (entries, over = {}) => ({ id: 'w1', name: 'Push', start: T, end: T + 3_600_000, entries, ...over })
 
+// Mobilit-Free fork: every move in this test is a removed strength exercise,
+// so each is passed as a custom exercise (segmentType and workoutSegments both
+// take one) with its original name and equipment — the name-to-type mapping
+// under test reads names only.
+const STANDINS = [
+  { id: '0025', n: 'barbell bench press', eq: 'barbell' },
+  { id: '0043', n: 'barbell full squat', eq: 'barbell' },
+  { id: '0032', n: 'barbell deadlift', eq: 'barbell' },
+  { id: '0334', n: 'dumbbell lateral raise', eq: 'dumbbell' },
+  { id: '0294', n: 'dumbbell biceps curl', eq: 'dumbbell' },
+  { id: '0652', n: 'pull-up', eq: 'body weight' },
+  { id: '2330', n: 'cable lat pulldown', eq: 'cable' },
+  { id: '0739', n: 'lever leg press', eq: 'leverage machine' },
+  { id: '0463', n: 'plank', eq: 'body weight' },
+]
+
 describe('segmentType', () => {
   it('names the moves Health Connect knows and calls the rest weightlifting', () => {
-    expect(segmentType('0025')).toBe('bench_press')       // barbell bench press
-    expect(segmentType('0043')).toBe('squat')             // barbell full squat
-    expect(segmentType('0032')).toBe('deadlift')
-    expect(segmentType('0334')).toBe('dumbbell_lateral_raise')
-    expect(segmentType('0294')).toBe('arm_curl')
-    expect(segmentType('0652')).toBe('pull_up')
-    expect(segmentType('2330')).toBe('lat_pull_down')
-    expect(segmentType('0739')).toBe('leg_press')
+    expect(segmentType('0025', STANDINS)).toBe('bench_press')       // barbell bench press
+    expect(segmentType('0043', STANDINS)).toBe('squat')             // barbell full squat
+    expect(segmentType('0032', STANDINS)).toBe('deadlift')
+    expect(segmentType('0334', STANDINS)).toBe('dumbbell_lateral_raise')
+    expect(segmentType('0294', STANDINS)).toBe('arm_curl')
+    expect(segmentType('0652', STANDINS)).toBe('pull_up')
+    expect(segmentType('2330', STANDINS)).toBe('lat_pull_down')
+    expect(segmentType('0739', STANDINS)).toBe('leg_press')
     expect(segmentType('cx1', [{ id: 'cx1', n: 'My weird machine' }])).toBe('weightlifting')
     expect(segmentType('cx2', [{ id: 'cx2', n: 'Bulgarian split squat' }])).toBe('lunge')
   })
@@ -31,7 +47,7 @@ describe('workoutSegments', () => {
     const segs = workoutSegments(w([
       { id: '0025', sets: [{ w: 60, r: 8, done: true, at: T + 120_000 }, { w: 60, r: 8, done: true, at: T + 125_000 }, { w: 60, r: 8, done: false }] },
       { id: '0463', target: { mode: 'time' }, sets: [{ sec: 60, done: true, at: T + 600_000 }] },
-    ]))
+    ]), STANDINS)
     expect(segs).toEqual([
       { start: T + 92_000, end: T + 120_000, type: 'bench_press', reps: 8 },
       { start: T + 120_000, end: T + 125_000, type: 'bench_press', reps: 8 },
@@ -44,12 +60,12 @@ describe('workoutSegments', () => {
       { id: '0294', sets: [{ w: 12, r: 6, done: true, drops: [{ w: 8, r: 6 }], drop: true, at: T + 400_000 }] },
       { id: '2138', target: { mode: 'cardio' }, sets: [{ min: 10, speed: 20, done: true, at: T + 1_000_000 }] },
       { id: '0025', sets: [{ w: 60, r: 5, done: true }] },
-    ]))
+    ]), STANDINS)
     expect(segs.map(s => s.reps)).toEqual([19, expect.any(Number)])
     expect(segs).toHaveLength(2)
   })
   it('stays inside the session, and is empty without times', () => {
-    const segs = workoutSegments(w([{ id: '0025', sets: [{ w: 60, r: 8, done: true, at: T + 5000 }] }]))
+    const segs = workoutSegments(w([{ id: '0025', sets: [{ w: 60, r: 8, done: true, at: T + 5000 }] }]), STANDINS)
     expect(segs[0].start).toBe(T)
     expect(workoutSegments(w([], { start: 0 }))).toEqual([])
   })

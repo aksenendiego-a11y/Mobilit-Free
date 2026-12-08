@@ -1,6 +1,18 @@
 import { describe, expect, test, it } from 'vitest'
 import { activeProfile, exAvailable, eqAvailable, profileEquipment, newProfile, ACC_V, ALL_EQUIPMENT, ACCESSORIES, accessoriesOf } from './equipment.js'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: 0499 (inverted row), 3381 (table inverted row), 0308/0375
+// (dumbbell fly/pullover) and 4318 (floor pullover) are not in the filtered
+// catalogue. They are custom stand-ins under their original ids; what the tests
+// read is the catalogue "needs" (nd) field, which these carry exactly.
+registerCustom([
+  { id: '0499', n: 'inverted row', bp: 'back', tg: 'lats', eq: 'body weight', nd: ['pull-up bar'], custom: true },
+  { id: '3381', n: 'table inverted row', bp: 'back', tg: 'lats', eq: 'body weight', custom: true },
+  { id: '0308', n: 'dumbbell fly', bp: 'chest', tg: 'pectorals', eq: 'dumbbell', nd: ['bench'], custom: true },
+  { id: '0375', n: 'dumbbell pullover', bp: 'chest', tg: 'pectorals', eq: 'dumbbell', nd: ['bench'], custom: true },
+  { id: '4318', n: 'dumbbell pullover on floor', bp: 'chest', tg: 'pectorals', eq: 'dumbbell', custom: true },
+])
 
 // QA 1.3.11: an imported custom exercise is stored with eq "custom", which no profile can tick, so
 // any active profile hid it from the Library, the picker and the muscle explorer for good.

@@ -5,6 +5,16 @@ import { workoutsCSV } from './export-csv.js'
 import { parseWorkoutCSV } from './import-csv.js'
 import { exerciseHistory } from './exercise-history.js'
 import { buildSnapshot } from './watch-sync.js'
+import { registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: the sled push, farmers carry and bench press are not in the
+// filtered catalogue; custom stand-ins under their original ids. The distance
+// mode is read off the `ds` flag, which the carry and sled carry here.
+registerCustom([
+  { id: '4428', n: 'power sled push', bp: 'upper legs', tg: 'quadriceps', eq: 'sled machine', ds: true, custom: true },
+  { id: '2917', n: 'dumbbell farmers carry', bp: 'upper legs', tg: 'quadriceps', eq: 'dumbbell', ds: true, custom: true },
+  { id: '0025', n: 'barbell bench press', bp: 'chest', tg: 'pectorals', eq: 'barbell', custom: true },
+])
 
 // Reddit + #1011/#1012: carries and sleds by distance, a load over metres per set.
 const SLED = '4428' // power sled push

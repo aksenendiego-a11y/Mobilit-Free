@@ -5,7 +5,11 @@ import { describe, expect, it } from 'vitest'
 import { buildPlannedEntry, buildSessionEntry } from './session-start.js'
 import { rowsOnOwned, withDbLoad } from './dumbbells.js'
 import { repeatSessionEntries } from './session-repeat.js'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: 0315 (incline dumbbell biceps curl) is not in the filtered
+// catalogue; a custom stand-in under its original id keeps its equipment.
+registerCustom([{ id: '0315', n: 'Incline Dumbbell Biceps Curl', bp: 'upper arms', tg: 'biceps', eq: 'dumbbell', custom: true }])
 
 const CURL = '0315' // incline biceps curl, the one from the report
 const RACK = [8, 10, 12, 14, 16, 18, 20]

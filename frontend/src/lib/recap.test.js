@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { recapPeriod, recapOf, recapDue } from './recap.js'
 
-const BENCH = '0025'
+// Mobilit-Free fork: 0025 removed; 1167 (dynamic chest stretch, chest primary).
+const BENCH = '1167'
 const wk = (d, n = 3, prs = []) => ({ id: 'w' + d, d, start: new Date(d + 'T10:00:00').getTime(), end: new Date(d + 'T11:00:00').getTime(), prs, entries: [{ id: BENCH, target: { mode: 'reps' }, sets: Array.from({ length: n }, () => ({ w: 100, r: 5, done: true })) }] })
 const S = extra => ({ unit: 'kg', weekStart: 1, bodyweight: [], workouts: [wk('2026-10-20'), wk('2026-10-22', 3, [BENCH]), wk('2026-09-15')], ...extra })
 

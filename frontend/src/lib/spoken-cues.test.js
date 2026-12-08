@@ -4,7 +4,9 @@ vi.mock('./speech.js', () => ({ speak: vi.fn(() => Promise.resolve(true)), voice
 const { speak } = await import('./speech.js')
 const { nextSetAfter, setCueText, restStartText, cues, bindCueState, cuesOn, sampleCue } = await import('./spoken-cues.js')
 
-const BENCH = '0025', SQUAT = '0043'
+// Mobilit-Free fork: 0025/0043 were removed; retained stand-ins with the same
+// shape (a loaded lift with a name the cues can speak).
+const BENCH = '10857', SQUAT = '2993'
 const set = (w, r, done = false, extra = {}) => ({ w, r, done, ...extra })
 const entry = (id, sets, target = { mode: 'reps' }, extra = {}) => ({ id, target, sets, ...extra })
 const S = (entries, extra = {}) => ({ unit: 'kg', spokenCues: true, active: { cur: 0, entries }, ...extra })

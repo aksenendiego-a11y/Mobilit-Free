@@ -37,7 +37,7 @@ function server({ paired = 1, events = [] } = {}) {
 
 const workout = () => ({
   unit: 'kg', restSec: 90, workouts: [], routines: [],
-  active: { id: 'w-1', name: 'Push day', start: Date.now() - 60e3, entries: [{ id: '0025', target: { sets: 2, reps: 8, weight: 60 }, sets: [{ w: 60, r: 8, done: false }, { w: 60, r: 8, done: false }] }] },
+  active: { id: 'w-1', name: 'Push day', start: Date.now() - 60e3, entries: [{ id: '10857', target: { sets: 2, reps: 8, weight: 60 }, sets: [{ w: 60, r: 8, done: false }, { w: 60, r: 8, done: false }] }] },
 })
 
 describe('the relay bridge', () => {
@@ -97,7 +97,7 @@ describe('the relay bridge', () => {
 describe('the sync over the relay', () => {
   it('puts the snapshot on the server and applies what the watch left there, once', async () => {
     vi.useFakeTimers()
-    const ev = { id: 'z-1', type: 'setDone', wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 0, w: 62.5, r: 8, at: 1761743100000, hr: { avg: 128, max: 141 } }
+    const ev = { id: 'z-1', type: 'setDone', wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 0, w: 62.5, r: 8, at: 1761743100000, hr: { avg: 128, max: 141 } }
     const s = server({ events: [ev] })
     const st = store({ S: workout(), ready: true, saveNow: vi.fn(async () => {}) })
     const setDone = vi.fn()
@@ -106,7 +106,7 @@ describe('the sync over the relay', () => {
     await vi.runOnlyPendingTimersAsync()
     const snap = JSON.parse(s.box.snapshot)
     expect(snap.active).toMatchObject({ id: 'w-1', name: 'Push day' })
-    expect(snap.active.entries[0]).toMatchObject({ id: '0025', name: 'Barbell Bench Press' })
+    expect(snap.active.entries[0]).toMatchObject({ id: '10857', name: 'Barbell Jefferson Curl' })
     // no Apple Health on a Zepp watch: nothing to measure there
     expect(snap.settings.health).toBe(false)
     expect(setDone).toHaveBeenCalledTimes(1)

@@ -31,7 +31,7 @@ describe('animations for the watch', () => {
       }
       _setWatchPluginForTest(b)
       writeWatchPrefs({ show: { clip: false } })
-      const S = { unit: 'kg', workouts: [], routines: [], active: { id: 'w-1', start: Date.now() - 60e3, entries: [{ id: '0025', sets: [{ w: 60, r: 8, done: false }] }] } }
+      const S = { unit: 'kg', workouts: [], routines: [], active: { id: 'w-1', start: Date.now() - 60e3, entries: [{ id: '10857', sets: [{ w: 60, r: 8, done: false }] }] } }   // Mobilit-Free fork: 0025 removed; 10857 is retained and carries clip metadata
       const stop = await startWatchSync({ useStore: store({ ready: true, S }), useUI: store({ timer: null }) })
       await vi.runAllTimersAsync()
       expect(b.sendSnapshot).toHaveBeenCalled()

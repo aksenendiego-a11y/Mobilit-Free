@@ -5,6 +5,11 @@ import {
   effortColor, EFFORT_BANDS, EFFORT_PRESETS
 } from './effort.js'
 import { isoOf } from './format.js'
+import { registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: 0017 (assisted pull-up) has no retained equivalent, so it is
+// a custom exercise under its original id (leverage machine + 'assisted' name).
+registerCustom([{ id: '0017', n: 'assisted pull-up', bp: 'back', tg: 'lats', eq: 'leverage machine', custom: true }])
 import { anchorsByWorkout, resolveSetRir } from './recovery.js'
 
 const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d }

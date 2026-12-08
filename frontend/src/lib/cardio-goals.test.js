@@ -5,6 +5,22 @@ import {
 } from './cardio-goals.js'
 import { cardioWeeks, cardioGoalOf } from './lifetime.js'
 import { stampChange, mergeStates } from './sync-merge.js'
+import { registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: the cardio fixtures are not in the filtered catalogue (no
+// cardio body part survives); custom stand-ins under their original ids keep the
+// names and body parts the cardio kind and minutes read. The plank (0463) is
+// deliberately left unknown: it must count as no cardio at all.
+registerCustom([
+  { id: '2197', n: 'run on treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '0685', n: 'run', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '2141', n: 'elliptical', bp: 'cardio', eq: 'elliptical machine', custom: true },
+  { id: '2259', n: 'walking on treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '2258', n: 'walking', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '2612', n: 'jump rope', bp: 'cardio', eq: 'rope', custom: true },
+  { id: '3885', n: 'jump rope with weighted rope', bp: 'cardio', eq: 'rope', custom: true },
+  { id: '0511', n: 'skipping rope', bp: 'cardio', eq: 'rope', custom: true },
+])
 
 const done = (o) => ({ ...o, done: true })
 

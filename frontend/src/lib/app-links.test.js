@@ -64,6 +64,13 @@ const iosClaims = path => {
   return !!hit && !hit.exclude
 }
 
+// Mobilit-Free fork: the app has no community index yet (DEFAULT_INDEX_URL is
+// ''), so libraryLinkFromUrl reads opengym.ch's library only when its index is
+// passed explicitly — the link parsing under test is unchanged, only the
+// default index is gone.
+const INDEX = 'https://opengym.ch/routines/index.json'
+const link = url => libraryLinkFromUrl(url, INDEX)
+
 const ROUTINE_PAGES = ['/routines/bar-and-floor/', '/routines/ppl-six-days/', '/routines/a/']
 const NOT_CLAIMED = ['/routines/', '/routines', '/routines/index.html', '/routines/plans/bar-and-floor.opengym-plan.json',
   '/routines/media/0025.webp', '/routines/assets/routines.css', '/routines/covers/x.jpg', '/routines/index.json',
@@ -81,7 +88,7 @@ describe('app links', () => {
     for (const p of ROUTINE_PAGES) {
       expect(androidClaims(p), 'android ' + p).toBe(true)
       expect(iosClaims(p), 'ios ' + p).toBe(true)
-      expect(libraryLinkFromUrl('https://opengym.ch' + p)?.kind, p).toBe('routine')
+      expect(link('https://opengym.ch' + p)?.kind, p).toBe('routine')
     }
   })
 
@@ -95,14 +102,14 @@ describe('app links', () => {
   it('the submit form: never on iPhone; on Android (no "except" there) the app hands it back', () => {
     expect(iosClaims('/routines/submit/')).toBe(false)
     expect(androidClaims('/routines/submit/')).toBe(true)
-    const back = libraryLinkFromUrl('https://opengym.ch/routines/submit/')
+    const back = link('https://opengym.ch/routines/submit/')
     expect(back.kind).toBe('page')
     expect(androidClaims(new URL(back.browserUrl).pathname)).toBe(false)
   })
 
   it('every way back to the browser is a path neither phone claims', () => {
     for (const p of [...ROUTINE_PAGES, ...NOT_CLAIMED, '/routines/submit/', '/routines/a/b/']) {
-      const l = libraryLinkFromUrl('https://opengym.ch' + p)
+      const l = link('https://opengym.ch' + p)
       if (!l) continue
       const back = new URL(l.browserUrl).pathname
       expect(androidClaims(back), 'android ' + back).toBe(false)

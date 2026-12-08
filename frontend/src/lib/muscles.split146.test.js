@@ -1,7 +1,21 @@
 import { describe, it, expect } from 'vitest'
 import { MUSCLES, MUSCLE_NAME, canonicalMuscle, muscleWeightsOf, musclesOf, muscleGroupsOf, matchesMuscleGroups, exerciseMuscleSnapshot, loadOf, slugWeight, expandSlug, GENERIC } from './muscles.js'
-import { EXDB, EXIDX } from './exercises.js'
+import { EXDB, EXIDX, registerCustom } from './exercises.js'
 import { targetOf } from './muscle-targets.js'
+
+// Mobilit-Free fork: the lateral raise, face pull, overhead press, pull-up,
+// row and bench press are not in the filtered catalogue; custom stand-ins
+// under their original ids (invented stable ids where the original id is not
+// known) keep the muscle shapes the head-split tests read. The finds below
+// read EXIDX, since registerCustom only fills EXIDX.
+registerCustom([
+  { id: 'lateral-raise', n: 'dumbbell lateral raise', bp: 'shoulders', tg: 'side delts', mg: 'front delts', sm: ['front delts', 'traps'], eq: 'dumbbell', mv: 2, custom: true },
+  { id: 'face-pull', n: 'cable face pull', bp: 'shoulders', tg: 'rear delts', mg: 'traps', sm: ['traps', 'upper back'], eq: 'cable', mv: 2, custom: true },
+  { id: '0091', n: 'barbell overhead press', bp: 'shoulders', tg: 'front delts', mg: 'side delts', sm: ['side delts', 'triceps'], eq: 'barbell', mv: 2, custom: true },
+  { id: '0652', n: 'pull-up', bp: 'back', tg: 'lats', mg: 'biceps', sm: ['biceps', 'forearms'], eq: 'body weight', mv: 2, custom: true },
+  { id: '0027', n: 'barbell bent over row', bp: 'back', tg: 'upper back', mg: 'biceps', sm: ['lats'], eq: 'barbell', mv: 2, custom: true },
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', mg: 'front delts', sm: ['front delts', 'triceps'], eq: 'barbell', mv: 2, custom: true },
+])
 
 // The shoulder in three heads and the lats on their own (#638, v1.4.5).
 const byName = n => EXDB.find(e => e.n === n)
@@ -31,11 +45,11 @@ describe('the muscles the map draws', () => {
 
 describe('the catalogue names the head', () => {
   it('a lateral raise trains the side, a face pull the rear, an overhead press the front and side', () => {
-    const raise = EXDB.find(e => /^dumbbell lateral raise$/.test(e.n))
+    const raise = EXIDX['lateral-raise']
     expect(Object.keys(musclesOf(raise))).toContain('side-delts')
-    const face = EXDB.find(e => /face pull/.test(e.n) && e.tg)
+    const face = EXIDX['face-pull']
     expect(musclesOf(face)['rear-delts']).toBe(1)
-    const press = EXDB.find(e => /^barbell (standing )?(overhead|military) press$/.test(e.n) && e.tg)
+    const press = EXIDX['0091']
     const m = musclesOf(press)
     expect(m['front-delts']).toBe(1)
     expect(m['side-delts']).toBeGreaterThan(0)

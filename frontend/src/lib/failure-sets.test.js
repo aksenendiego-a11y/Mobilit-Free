@@ -133,11 +133,12 @@ describe('"Last set to failure" in a plan', () => {
   })
 
   it('travels with a shared plan and reads on its printout', () => {
-    const S = { unit: 'kg', week: {}, customEx: [], routines: [{ id: 'r1', name: 'Push', ex: [{ id: '0025', sets: 3, reps: 5, weight: 100, lastToFailure: true }] }] }
+    // Mobilit-Free fork: 0025 removed; 10857 is the retained barbell stand-in.
+    const S = { unit: 'kg', week: {}, customEx: [], routines: [{ id: 'r1', name: 'Push', ex: [{ id: '10857', sets: 3, reps: 5, weight: 100, lastToFailure: true }] }] }
     const bundle = buildPlanBundle(S, 'Plan')
     expect(bundle.routines[0].ex[0].lastToFailure).toBe(true)
     expect(parsePlan(JSON.stringify(bundle)).routines[0].ex[0].lastToFailure).toBe(true)
-    const off = buildPlanBundle({ ...S, routines: [{ ...S.routines[0], ex: [{ id: '0025', sets: 3, reps: 5, weight: 100 }] }] }, 'Plan')
+    const off = buildPlanBundle({ ...S, routines: [{ ...S.routines[0], ex: [{ id: '10857', sets: 3, reps: 5, weight: 100 }] }] }, 'Plan')
     expect('lastToFailure' in off.routines[0].ex[0]).toBe(false)
     expect(planPrintHTML(S, 'Me')).toContain('Last set to failure')
   })

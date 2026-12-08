@@ -6,13 +6,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildSnapshot, buildReady, applyEvents, bindWatchActions, bindWatchAppActions, drainWatchEvents, _setWatchPluginForTest, _resetWatchSync, SNAPSHOT_VERSION, watchExtras } from './watch-sync.js'
 import { readWatchPrefs } from './watch-settings.js'
 
+// Mobilit-Free fork: 0025 (barbell bench press) and 0001 (3/4 sit-up) were removed;
+// 10857 (barbell jefferson curl) and 1777 (above head chest stretch) are the retained
+// stand-ins, both carrying gif metadata like the originals.
 const state = (over = {}) => ({
   unit: 'kg', restSec: 90, workouts: [], routines: [],
   active: {
     id: 'w-1', name: 'Push day', cur: 1, d: '2026-10-13',
     entries: [
-      { id: '0025', target: { sets: 2, reps: 8, weight: 60 }, sets: [{ w: 60, r: 8, done: true }, { w: 60, r: 8, done: false }] },
-      { id: '0001', target: { sets: 1, reps: 10, restSec: 120 }, sets: [{ w: 20, r: 10, done: false, phase: 'warmup' }] },
+      { id: '10857', target: { sets: 2, reps: 8, weight: 60 }, sets: [{ w: 60, r: 8, done: true }, { w: 60, r: 8, done: false }] },
+      { id: '1777', target: { sets: 1, reps: 10, restSec: 120 }, sets: [{ w: 20, r: 10, done: false, phase: 'warmup' }] },
     ],
   },
   ...over,
@@ -28,9 +31,9 @@ describe('the snapshot', () => {
     expect(snap.active).toMatchObject({ id: 'w-1', name: 'Push day', unit: 'kg', cur: 1, restSec: 90, rest: { endsAt: 1760000000000 } })
     expect(snap.active.entries).toHaveLength(2)
     const [a, b] = snap.active.entries
-    expect(a).toMatchObject({ id: '0025', mode: 'reps', restSec: null, last: null })
+    expect(a).toMatchObject({ id: '10857', mode: 'reps', restSec: null, last: null })
     // Title-cased like the phone shows it, not the stored lower-case name.
-    expect(a.name).toBe('Barbell Bench Press')
+    expect(a.name).toBe('Barbell Jefferson Curl')
     expect(a.sets).toEqual([{ w: 60, r: 8, sec: null, done: true, warmup: false }, { w: 60, r: 8, sec: null, done: false, warmup: false }])
     expect(b.restSec).toBe(120)
     expect(b.sets[0].warmup).toBe(true)
@@ -50,13 +53,13 @@ describe('the snapshot', () => {
   })
 
   it('names the last time of an exercise when the history has one', () => {
-    const S = state({ workouts: [{ id: 'old', d: '2026-10-01', entries: [{ id: '0025', target: { sets: 2, reps: 8 }, sets: [{ w: 55, r: 8, done: true }, { w: 55, r: 7, done: true }] }] }] })
+    const S = state({ workouts: [{ id: 'old', d: '2026-10-01', entries: [{ id: '10857', target: { sets: 2, reps: 8 }, sets: [{ w: 55, r: 8, done: true }, { w: 55, r: 7, done: true }] }] }] })
     expect(buildSnapshot(S).active.entries[0].last).toMatch(/55/)
   })
 })
 
 describe('the events from the watch', () => {
-  const ev = (id, over = {}) => ({ id, type: 'setDone', wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 1, w: 62.5, r: 7, at: 1, ...over })
+  const ev = (id, over = {}) => ({ id, type: 'setDone', wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 1, w: 62.5, r: 7, at: 1, ...over })
 
   it('go through the workout screen\'s own action, once each', () => {
     const S = state()
@@ -90,7 +93,7 @@ describe('the native queue', () => {
 
   it('is drained when the workout screen binds, and acknowledged only for what was done', async () => {
     const S = state()
-    const p = plugin([{ id: 'x1', type: 'setDone', wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 1, w: 60, r: 8 }])
+    const p = plugin([{ id: 'x1', type: 'setDone', wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 1, w: 60, r: 8 }])
     _setWatchPluginForTest(p, () => ({ S }))
     const setDone = vi.fn()
     bindWatchActions({ setDone })
@@ -100,7 +103,7 @@ describe('the native queue', () => {
   })
 
   it('without the workout screen nothing is acknowledged: the events stay for later', async () => {
-    const p = plugin([{ id: 'x1', type: 'setDone', wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 1 }])
+    const p = plugin([{ id: 'x1', type: 'setDone', wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 1 }])
     _setWatchPluginForTest(p, () => ({ S: state() }))
     expect(await drainWatchEvents()).toEqual([])
     expect(p.ack).not.toHaveBeenCalled()
@@ -110,7 +113,7 @@ describe('the native queue', () => {
   // has the file mirror back. A tick drained then found no workout and was acknowledged away.
   it('waits for the store to have its copy back before it applies or acknowledges anything', async () => {
     let store = { S: { unit: 'kg', workouts: [], active: null }, ready: false }
-    const p = plugin([{ id: 'x1', type: 'setDone', wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 1, w: 60, r: 8 }])
+    const p = plugin([{ id: 'x1', type: 'setDone', wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 1, w: 60, r: 8 }])
     _setWatchPluginForTest(p, () => store)
     const setDone = vi.fn()
     bindWatchActions({ setDone })
@@ -124,7 +127,7 @@ describe('the native queue', () => {
 
   it('acknowledges only once the change is saved: the queue is its last copy until then', async () => {
     const order = []
-    const p = { drain: async () => ({ events: [{ id: 'x1', type: 'setDone', wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 1 }] }), ack: async () => { order.push('ack') } }
+    const p = { drain: async () => ({ events: [{ id: 'x1', type: 'setDone', wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 1 }] }), ack: async () => { order.push('ack') } }
     const saveNow = vi.fn(async () => { await new Promise(r => setTimeout(r, 5)); order.push('saved') })
     _setWatchPluginForTest(p, () => ({ S: state(), ready: true, saveNow }))
     bindWatchActions({ setDone: () => order.push('applied') })
@@ -141,8 +144,8 @@ describe('the native queue', () => {
 
 describe('starting and finishing on the watch', () => {
   const routines = [
-    { id: 'r-push', name: 'Push', ex: [{ id: '0025', sets: 3, reps: 8, weight: 60 }] },
-    { id: 'r-pull', name: 'Pull', ex: [{ id: '0001', sets: 2, reps: 10 }] },
+    { id: 'r-push', name: 'Push', ex: [{ id: '10857', sets: 3, reps: 8, weight: 60 }] },
+    { id: 'r-pull', name: 'Pull', ex: [{ id: '1777', sets: 2, reps: 10 }] },
   ]
 
   it('the phone keeps today\'s session and the other routines ready, built as Start builds them', () => {
@@ -158,7 +161,7 @@ describe('starting and finishing on the watch', () => {
 
   // A lifter with ten routines saw the tenth missing on the watch: a fixed cap of 8 cut it.
   it('every routine reaches the watch, however many there are', () => {
-    const many = Array.from({ length: 12 }, (_, i) => ({ id: `r${i}`, name: `R${i}`, ex: [{ id: '0025', sets: 1, reps: 5 }] }))
+    const many = Array.from({ length: 12 }, (_, i) => ({ id: `r${i}`, name: `R${i}`, ex: [{ id: '10857', sets: 1, reps: 5 }] }))
     const ready = buildReady({ unit: 'kg', workouts: [], routines: many, week: {}, dayPlan: {} }, '2026-10-13')
     expect(ready.others.map(o => o.name)).toEqual(many.map(r => r.name))
   })
@@ -169,7 +172,10 @@ describe('starting and finishing on the watch', () => {
     const S = { unit: 'kg', workouts: [], routines: [...routines, run], week: { 2: 'r-run' }, dayPlan: {} }
     const ready = buildReady(S, '2026-10-13')
     expect(ready.today.healthType).toBe('running')
-    expect(ready.others.map(o => o.healthType)).toEqual(['strength_training', 'strength_training'])
+    // Mobilit-Free fork: these routines are mobility/stretching now, so their
+    // Apple Health type is flexibility, not strength_training (#799 still holds:
+    // the type follows the session, a run is still a run).
+    expect(ready.others.map(o => o.healthType)).toEqual(['flexibility', 'flexibility'])
     const active = { id: 'w1', name: 'Run', entries: [{ id: '0685', target: { mode: 'cardio', min: 30 }, sets: [{ min: 30, speed: 10 }] }] }
     expect(buildSnapshot({ ...S, active }).active.healthType).toBe('running')
   })
@@ -186,11 +192,11 @@ describe('starting and finishing on the watch', () => {
 
   it('a start from the watch starts the session with the watch\'s id and time, once; the sets after it wait for the workout screen', () => {
     let S = { active: null }
-    const start = vi.fn((ids, opts) => { S = { active: { id: opts.id, entries: [{ id: '0025', sets: [{ w: 60, r: 8, done: false }] }] } } })
+    const start = vi.fn((ids, opts) => { S = { active: { id: opts.id, entries: [{ id: '10857', sets: [{ w: 60, r: 8, done: false }] }] } } })
     bindWatchAppActions({ start })
     const events = [
       { id: 's1', type: 'start', routineIds: ['r-push'], wid: 'watch-1', at: 1700000000000 },
-      { id: 'd1', type: 'setDone', wid: 'watch-1', exId: '0025', entryIdx: 0, setIdx: 0, w: 60, r: 8, at: 1700000100000 },
+      { id: 'd1', type: 'setDone', wid: 'watch-1', exId: '10857', entryIdx: 0, setIdx: 0, w: 60, r: 8, at: 1700000100000 },
     ]
     expect(applyEvents(events, () => ({ S }))).toEqual(['s1'])
     expect(start).toHaveBeenCalledWith(['r-push'], { id: 'watch-1', start: 1700000000000 })
@@ -226,13 +232,13 @@ describe('heart rate from the watch', () => {
     bindWatchActions({ setDone, finish: vi.fn() })
     bindWatchAppActions({ start: vi.fn(), patchSet })
     applyEvents([
-      { id: 'h1', type: 'setDone', wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 1, w: 60, r: 8, at: 5, hr: { avg: 131.2, max: 150 } },
-      { id: 'h2', type: 'setHr', wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 1, restHr: { avg: 112, max: 128 } },
-      { id: 'h3', type: 'setHr', wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 1, restHr: { avg: 9000, max: 1 } },
+      { id: 'h1', type: 'setDone', wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 1, w: 60, r: 8, at: 5, hr: { avg: 131.2, max: 150 } },
+      { id: 'h2', type: 'setHr', wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 1, restHr: { avg: 112, max: 128 } },
+      { id: 'h3', type: 'setHr', wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 1, restHr: { avg: 9000, max: 1 } },
     ], () => ({ S }))
     expect(setDone).toHaveBeenCalledWith(0, 1, { w: 60, r: 8, at: 5, hr: { avg: 131, max: 150 } })
     expect(patchSet).toHaveBeenCalledTimes(1)
-    expect(patchSet).toHaveBeenCalledWith({ wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 1 }, { restHr: { avg: 112, max: 128 } })
+    expect(patchSet).toHaveBeenCalledWith({ wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 1 }, { restHr: { avg: 112, max: 128 } })
   })
 })
 
@@ -241,7 +247,7 @@ describe('the workout\'s animations for the watch', () => {
     const { clipsFor } = await import('./watch-sync.js')
     const { EXIDX } = await import('./exercises.js')
     const clips = clipsFor(state(), {})
-    expect(clips.map(c => c.exId)).toEqual(['0025', '0001'].filter(id => EXIDX[id]?.gif))
+    expect(clips.map(c => c.exId)).toEqual(['10857', '1777'].filter(id => EXIDX[id]?.gif))
     for (const c of clips) {
       expect(c.path).toMatch(/^exercise-media\/clip\/[^/]+\.(mp4|webp)$/)
       expect(c.packId).toBeUndefined()
@@ -296,16 +302,16 @@ describe('the sync cases on the phone', () => {
     const S = state()
     const openWorkout = vi.fn()
     bindWatchAppActions({ start: vi.fn(), patchSet: vi.fn(), openWorkout })
-    expect(applyEvents([{ id: 'q1', type: 'setDone', wid: 'w-1', exId: '0025', entryIdx: 0, setIdx: 1, w: 60, r: 8, at: 5 }], () => ({ S }))).toEqual([])
+    expect(applyEvents([{ id: 'q1', type: 'setDone', wid: 'w-1', exId: '10857', entryIdx: 0, setIdx: 1, w: 60, r: 8, at: 5 }], () => ({ S }))).toEqual([])
     expect(openWorkout).toHaveBeenCalledTimes(1)
   })
 
   it('a tick for a workout the phone already saved goes into that saved workout', () => {
-    const S = { active: null, workouts: [{ id: 'w-old', entries: [{ id: '0025', sets: [{ w: 60, r: 8, done: false }] }] }] }
+    const S = { active: null, workouts: [{ id: 'w-old', entries: [{ id: '10857', sets: [{ w: 60, r: 8, done: false }] }] }] }
     const patchSet = vi.fn()
     bindWatchAppActions({ start: vi.fn(), patchSet })
-    expect(applyEvents([{ id: 'late', type: 'setDone', wid: 'w-old', exId: '0025', entryIdx: 0, setIdx: 0, w: 62.5, r: 7, at: 900, hr: { avg: 120, max: 140 } }], () => ({ S }))).toEqual(['late'])
-    expect(patchSet).toHaveBeenCalledWith({ wid: 'w-old', exId: '0025', entryIdx: 0, setIdx: 0 }, { done: true, w: 62.5, r: 7, at: 900, hr: { avg: 120, max: 140 } }, { ifNewer: 900 })
+    expect(applyEvents([{ id: 'late', type: 'setDone', wid: 'w-old', exId: '10857', entryIdx: 0, setIdx: 0, w: 62.5, r: 7, at: 900, hr: { avg: 120, max: 140 } }], () => ({ S }))).toEqual(['late'])
+    expect(patchSet).toHaveBeenCalledWith({ wid: 'w-old', exId: '10857', entryIdx: 0, setIdx: 0 }, { done: true, w: 62.5, r: 7, at: 900, hr: { avg: 120, max: 140 } }, { ifNewer: 900 })
   })
 
   it('the snapshot carries when each set was ticked, for the later-tick-wins rule on the watch', () => {
@@ -319,13 +325,13 @@ describe('the sync cases on the phone', () => {
 describe('patching a saved workout', () => {
   it('the later change wins; the watch\'s heart rate lands either way; the volume is counted again', async () => {
     const { patchSetIn } = await import('./watch-sync.js')
-    const s = { active: null, workouts: [{ id: 'w', vol: 0, entries: [{ id: '0025', sets: [{ w: 60, r: 8, done: true, at: 2000 }] }] }] }
+    const s = { active: null, workouts: [{ id: 'w', vol: 0, entries: [{ id: '10857', sets: [{ w: 60, r: 8, done: true, at: 2000 }] }] }] }
     const stamp = vi.fn(), recount = vi.fn(w => { w.vol = 1 })
     // the phone's edit (at 2000) is later than the watch's tick (at 1000): numbers stay, hr lands
-    expect(patchSetIn(s, { wid: 'w', exId: '0025', entryIdx: 0, setIdx: 0 }, { done: true, w: 50, r: 5, at: 1000, hr: { avg: 110, max: 120 } }, stamp, { ifNewer: 1000, recount })).toBe(true)
+    expect(patchSetIn(s, { wid: 'w', exId: '10857', entryIdx: 0, setIdx: 0 }, { done: true, w: 50, r: 5, at: 1000, hr: { avg: 110, max: 120 } }, stamp, { ifNewer: 1000, recount })).toBe(true)
     expect(s.workouts[0].entries[0].sets[0]).toEqual({ w: 60, r: 8, done: true, at: 2000, hr: { avg: 110, max: 120 } })
     // a later tick wins
-    patchSetIn(s, { wid: 'w', exId: '0025', entryIdx: 0, setIdx: 0 }, { done: true, w: 65, r: 6, at: 3000 }, stamp, { ifNewer: 3000, recount })
+    patchSetIn(s, { wid: 'w', exId: '10857', entryIdx: 0, setIdx: 0 }, { done: true, w: 65, r: 6, at: 3000 }, stamp, { ifNewer: 3000, recount })
     expect(s.workouts[0].entries[0].sets[0]).toMatchObject({ w: 65, r: 6, at: 3000 })
     expect(recount).toHaveBeenCalledTimes(2)
     expect(s.workouts[0].vol).toBe(1)
@@ -352,7 +358,7 @@ describe('the birth year for the watch zones', () => {
 })
 
 describe('routines on the watch, by folder', () => {
-  const ex = [{ id: '0025', sets: 1, reps: 5 }]
+  const ex = [{ id: '10857', sets: 1, reps: 5 }]
   const R = (id, folder, more = {}) => ({ id, name: id, ex, ...(folder ? { folder } : {}), ...more })
   const ready = (routines, week = {}) => buildReady({ unit: 'kg', workouts: [], routines, week, dayPlan: {} }, '2026-10-13')
 

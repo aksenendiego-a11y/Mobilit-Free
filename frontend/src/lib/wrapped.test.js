@@ -5,10 +5,18 @@ import {
   comparisonFor, personalityOf, longestStreak, biggestPr, bodyChange, daypartOf, wrappedNow, NOW_KEY, NOTIFY_HOUR,
 } from './wrapped.js'
 import { LB_KG } from './units.js'
+import { registerCustom } from './exercises.js'
 
-const BENCH = '0025'      // barbell bench press (chest)
-const SQUAT = '0043'      // barbell full squat (quads)
-const DEAD = '0032'       // barbell deadlift
+// Mobilit-Free fork: 0025/0043/0032 were removed. Retained stand-ins with the
+// same muscle shape: 1167 (dynamic chest stretch, chest primary), 2993
+// (kettlebell goblet squat mobility, quadriceps primary), 10857 (barbell
+// jefferson curl, a loaded barbell lift). 0017 (assisted pull-up) has no
+// retained equivalent, so it is a custom exercise under its original id.
+registerCustom([{ id: '0017', n: 'assisted pull-up', bp: 'back', tg: 'lats', eq: 'leverage machine', custom: true }])
+
+const BENCH = '1167'      // dynamic chest stretch (chest)
+const SQUAT = '2993'      // kettlebell goblet squat mobility (quads)
+const DEAD = '10857'      // barbell jefferson curl (loaded barbell lift)
 const ASSISTED = '0017'   // assisted pull-up, leverage machine
 const CARDIO = '3531'     // a cardio exercise
 

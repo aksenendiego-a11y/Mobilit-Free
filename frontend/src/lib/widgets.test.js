@@ -11,8 +11,8 @@ const { buildWidgetSnapshot, startWidgetSync, _setWidgetPluginForTest, _resetWid
 
 // 2026-10-14 is a Wednesday (getDay 3).
 const TODAY = '2026-10-14'
-const push = { id: 'r1', name: 'Push', ex: [{ id: '0025', sets: 3, reps: 8, weight: 60 }, { id: 'c1', name: 'Cable thing', sets: 2, reps: 12 }] }
-const legs = { id: 'r2', name: 'Legs', ex: [{ id: '0043', sets: 5, reps: 5, weight: 100 }] }
+const push = { id: 'r1', name: 'Push', ex: [{ id: '10857', sets: 3, reps: 8, weight: 60 }, { id: 'c1', name: 'Cable thing', sets: 2, reps: 12 }] }
+const legs = { id: 'r2', name: 'Legs', ex: [{ id: '2993', sets: 5, reps: 5, weight: 100 }] }
 const S = (over = {}) => ({
   unit: 'kg', accent: 'sky', routines: [push, legs], week: { 3: ['r1'], 5: ['r2'] }, dayPlan: {}, workouts: [], bodyweight: [], ...over,
 })
@@ -30,7 +30,7 @@ describe('buildWidgetSnapshot', () => {
     expect(today.exercises[0].line).toMatch(/3 × 8 · 60 kg/)
     expect(today.exercises[1].name).toBe('Cable thing')
     // Title-cased like the app shows it, not the stored lower-case name.
-    expect(today.exercises[0].name).toBe('Barbell Bench Press')
+    expect(today.exercises[0].name).toBe('Barbell Jefferson Curl')  // Mobilit-Free fork: 0025 removed
     expect(typeof today.weekday).toBe('string')
     // A rest day is a day without a name; other days carry no exercise list.
     expect(thu).toMatchObject({ name: null, count: 0 })
@@ -48,8 +48,8 @@ describe('buildWidgetSnapshot', () => {
   })
 
   it('counts the week, the streak and names the last PR with its best weight', () => {
-    const older = { id: 'w0', d: '2026-10-01', end: 1, prs: ['0043'], entries: [{ id: '0043', target: { mode: 'reps' }, sets: [{ w: 90, r: 5, done: true }] }] }
-    const newer = { id: 'w1', d: '2026-10-13', end: 5, prs: ['0025'], entries: [{ id: '0025', target: { mode: 'reps' }, sets: [{ w: 62.5, r: 8, done: true }, { w: 65, r: 6, done: true }] }] }
+    const older = { id: 'w0', d: '2026-10-01', end: 1, prs: ['2993'], entries: [{ id: '2993', target: { mode: 'reps' }, sets: [{ w: 90, r: 5, done: true }] }] }
+    const newer = { id: 'w1', d: '2026-10-13', end: 5, prs: ['10857'], entries: [{ id: '10857', target: { mode: 'reps' }, sets: [{ w: 62.5, r: 8, done: true }, { w: 65, r: 6, done: true }] }] }
     const snap = buildWidgetSnapshot(S({ workouts: [newer, older] }), { today: TODAY })
     expect(snap.week).toEqual({ done: 1, planned: 2 })
     // #753: what is left of the plan rides along for the widgets
@@ -63,7 +63,7 @@ describe('buildWidgetSnapshot', () => {
   })
 
   it('shows a running workout, but not a saved one being edited', () => {
-    const active = { id: 'a1', name: 'Push', start: 1000, entries: [{ id: '0025', sets: [{ done: true }, { done: false }, { done: false }] }] }
+    const active = { id: 'a1', name: 'Push', start: 1000, entries: [{ id: '10857', sets: [{ done: true }, { done: false }, { done: false }] }] }
     expect(buildWidgetSnapshot(S({ active }), { today: TODAY }).active).toEqual({ id: 'a1', name: 'Push', start: 1000, done: 1, total: 3 })
     expect(buildWidgetSnapshot(S({ active: { ...active, editingWorkoutId: 'w9' } }), { today: TODAY }).active).toBeNull()
     expect(buildWidgetSnapshot(S(), { today: TODAY }).active).toBeNull()
@@ -117,10 +117,10 @@ describe('buildWidgetSnapshot: the configurable widget\'s blocks', () => {
   it('counts the PRs of this month and the volume of this week against last week', () => {
     const set = (w, r) => ({ w, r, done: true })
     const ws = [
-      wk('2026-09-30', { prs: ['0025'] }),
-      wk('2026-10-02', { prs: ['0025', '0043'] }),
-      wk('2026-10-07', { entries: [{ id: '0025', target: { mode: 'reps' }, sets: [set(100, 10)] }] }),
-      wk('2026-10-13', { prs: ['0043'], entries: [{ id: '0043', target: { mode: 'reps' }, sets: [set(100, 5), set(100, 5), set(100, 2)] }] }),
+      wk('2026-09-30', { prs: ['10857'] }),
+      wk('2026-10-02', { prs: ['10857', '2993'] }),
+      wk('2026-10-07', { entries: [{ id: '10857', target: { mode: 'reps' }, sets: [set(100, 10)] }] }),
+      wk('2026-10-13', { prs: ['2993'], entries: [{ id: '2993', target: { mode: 'reps' }, sets: [set(100, 5), set(100, 5), set(100, 2)] }] }),
     ]
     const snap = buildWidgetSnapshot(S({ workouts: ws }), { today: TODAY })
     expect(snap.records.month).toBe(3)

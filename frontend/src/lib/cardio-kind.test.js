@@ -5,8 +5,39 @@ import { cardioStartSpeed, kindOfName } from './cardio-kind.js'
 import { defaultConfig, pickedExerciseConfig } from './history.js'
 import { toSpeed } from './speed.js'
 import { EXDB } from './exercises-data.js'
+import { EXIDX, registerCustom } from './exercises.js'
 
-const byName = n => EXDB.find(e => e.n === n)
+// Mobilit-Free fork: no cardio exercise survives in the filtered catalogue, so
+// the named cardio fixtures are custom stand-ins under their original ids
+// (invented stable ids where the original id is not known); byName reads EXIDX
+// instead of EXDB, since registerCustom only fills EXIDX. The strength case at
+// the end still reads EXDB: the retained barbell exercises (10857, 2992) are
+// there, and the first one is a plain reps lift.
+registerCustom([
+  { id: '2259', n: 'walking on treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '3666', n: 'walking on incline treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: 'walk-back', n: 'walking backward on a treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '2258', n: 'walking', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: 'walk-equip', n: 'walk (equipment)', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: 'brisk-walk', n: 'briskly walking', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '2197', n: 'run on treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '0685', n: 'run', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '1161', n: 'rowing (with rowing machine)', bp: 'cardio', eq: 'rowing machine', custom: true },
+  { id: '2311', n: 'walking on stepmill', bp: 'cardio', eq: 'stepmill machine', custom: true },
+  { id: '2192', n: 'elliptical machine walk', bp: 'cardio', eq: 'elliptical machine', custom: true },
+  { id: 'walk-elliptical', n: 'walk elliptical cross trainer', bp: 'cardio', eq: 'elliptical machine', custom: true },
+  { id: 'lever-stepper', n: 'lever stepper', bp: 'cardio', eq: 'leverage machine', custom: true },
+  { id: '0630', n: 'mountain climber', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: 'march-spot', n: 'marching on spot', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: 'walk-knees', n: 'walk (high knees)', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: 'aquabike', n: 'aquabike', bp: 'cardio', eq: 'stationary bike', custom: true },
+  { id: 'bike-walk', n: 'stationary bike walk', bp: 'cardio', eq: 'stationary bike', custom: true },
+  { id: '5214', n: 'riding outdoor bicycle', bp: 'cardio', eq: 'bicycle', custom: true },
+  { id: '3893', n: 'assault bike run', bp: 'cardio', eq: 'stationary bike', custom: true },
+  { id: 'bike-recline', n: 'bicycle recline walk', bp: 'cardio', eq: 'bicycle', custom: true },
+])
+
+const byName = n => Object.values(EXIDX).find(e => e.n === n)
 
 describe('the pace a new cardio exercise starts at', () => {
   it('walking walks: treadmill, incline treadmill, backwards, plain', () => {

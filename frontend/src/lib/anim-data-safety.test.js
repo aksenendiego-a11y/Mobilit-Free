@@ -23,6 +23,22 @@ vi.mock('@capacitor/core', () => {
 })
 
 import FIXTURE from './fixtures/anim-safety-state.json' with { type: 'json' }
+
+// Mobilit-Free fork: the fixture's five catalogue ids (0025, 0001 and its
+// drawing alias 2476, 0980, 5965) are not in the filtered catalogue. The
+// fixture file itself is shared, so the ids are remapped at runtime to
+// retained exercises with the same shape instead: 1167 (chest stretch),
+// 1168 (abdominal stretch) and its female drawing 1055, 2993 (goblet squat
+// mobility), 4500 (front plank to downward dog). The custom ids and the two
+// missing ids are left as they are.
+const REMAP = { '0025': '1167', '0001': '1168', '2476': '1055', '0980': '2993', '5965': '4500' }
+const remapIds = value => {
+  if (typeof value === 'string') return REMAP[value] || value
+  if (Array.isArray(value)) return value.map(remapIds)
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [REMAP[k] || k, remapIds(v)]))
+  return value
+}
+const REMAPPED = remapIds(FIXTURE)
 import { EXIDX, exOr, isCustomEx, registerCustom, gifSrc, imgSrc, figureOf, canonicalExId } from './exercises.js'
 import { PACK_QUALITIES, packId, clipSources, packDrawingId } from './anim-quality.js'
 import * as packs from './anim-packs.js'
@@ -86,13 +102,13 @@ beforeEach(() => { localStorage.clear(); packs._resetAnimPacks() })
 
 describe('every exercise the profile refers to has a picture, at every quality and on both figures', () => {
   it('the synthetic profile: catalogue, v1.3, alias, twins, custom with and without media, deleted, unknown', () => {
-    const counts = assertEveryPictureResolves(structuredClone(FIXTURE))
+    const counts = assertEveryPictureResolves(structuredClone(REMAPPED))
     expect(counts).toEqual({ catalogue: 5, custom: 2, missing: 2 })
   })
   it('a drawing id stored as an exercise id still reads as its exercise, and is left as it is', () => {
-    expect(EXIDX['2476']).toBe(EXIDX['0001'])
-    expect(canonicalExId('2476')).toBe('0001')
-    expect(FIXTURE.workouts[1].entries[0].id).toBe('2476')
+    expect(EXIDX['1055']).toBe(EXIDX['1168'])
+    expect(canonicalExId('1055')).toBe('1168')
+    expect(REMAPPED.workouts[1].entries[0].id).toBe('1055')
   })
 })
 

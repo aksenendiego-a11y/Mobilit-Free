@@ -4,6 +4,14 @@
 // the best set before today (the watch's PRs) and the workout's start (its summary).
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildSnapshot, applyEvents, bindWatchAppActions, patchSetIn, _resetWatchSync } from './watch-sync.js'
+import { registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: 0025 (barbell bench press) was removed; 10857 (barbell
+// jefferson curl) is the retained barbell stand-in. 1431 (assisted standing
+// chin-up) has no retained equivalent, so it is a custom exercise under its
+// original id — the way the app represents a user's own assisted exercise —
+// with the leverage-machine + 'assisted' shape isAssisted reads.
+registerCustom([{ id: '1431', n: 'assisted standing chin-up', bp: 'back', tg: 'lats', eq: 'leverage machine', custom: true }])
 
 beforeEach(() => { localStorage.clear(); _resetWatchSync() })
 
@@ -12,13 +20,13 @@ const sideRow = (Ld = false) => ({ w: 20, r: 16, done: false, sides: { L: { w: 2
 const S = () => ({
   unit: 'kg', restSec: 90, routines: [],
   workouts: [{ id: 'old', d: '2026-10-01', start: 1, entries: [
-    { id: '0025', target: { sets: 1, reps: 8 }, sets: [{ w: 80, r: 5, done: true }, { w: 85, r: 3, done: true }] },
+    { id: '10857', target: { sets: 1, reps: 8 }, sets: [{ w: 80, r: 5, done: true }, { w: 85, r: 3, done: true }] },
     { id: 'plank', target: { mode: 'time', sec: 30 }, sets: [{ sec: 50, done: true }] },
   ] }],
   active: {
     id: 'w-1', name: 'Mixed', cur: 0, d: '2026-10-14', start: 1_800_000_000_000,
     entries: [
-      { id: '0025', target: { sets: 2, reps: 8, weight: 80 }, sets: [{ w: 40, r: 10, done: false, phase: 'warmup' }, { w: 80, r: 6, done: false }] },
+      { id: '10857', target: { sets: 2, reps: 8, weight: 80 }, sets: [{ w: 40, r: 10, done: false, phase: 'warmup' }, { w: 80, r: 6, done: false }] },
       { id: 'plank', target: { mode: 'time', sec: 45 }, sets: [{ sec: 45, done: false }] },
       { id: 'pull', target: { sets: 1, reps: 8, bodyweight: true }, sets: [{ w: 0, r: 8, done: false }] },
       { id: 'split', target: { sets: 1, reps: 16, side: true }, sets: [sideRow(true)] },
@@ -91,7 +99,7 @@ describe('ticks of every kind', () => {
     applyEvents([
       { id: 'a', type: 'setDone', wid: 'w-old', exId: 'split', entryIdx: 0, setIdx: 0, side: 'L', w: 20, r: 8, at: 1 },
       { id: 'b', type: 'setDone', wid: 'w-old', exId: 'plank', entryIdx: 1, setIdx: 0, sec: 40, at: 2 },
-      { id: 'c', type: 'setDone', wid: 'w-old', exId: '0025', entryIdx: 2, setIdx: 0, w: 60, r: 8, side: 'X', at: 3 },
+      { id: 'c', type: 'setDone', wid: 'w-old', exId: '10857', entryIdx: 2, setIdx: 0, w: 60, r: 8, side: 'X', at: 3 },
     ], getState)
     expect(patchSet.mock.calls[0][0]).toMatchObject({ side: 'L' })
     expect(patchSet.mock.calls[1][1]).toMatchObject({ sec: 40, done: true })

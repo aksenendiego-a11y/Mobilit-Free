@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
 import { MUSCLES, musclesOf, sessionLoad, sessionLevels, loadOfWorkouts } from './muscles.js'
+
+// Mobilit-Free fork: the dumbbell bench press and the squat are not in the
+// filtered catalogue; custom stand-ins under their original ids keep the
+// muscle shapes the session map reads.
+registerCustom([
+  { id: '0289', n: 'dumbbell bench press', bp: 'chest', tg: 'pectorals', mg: 'front delts', sm: ['front delts', 'triceps'], eq: 'dumbbell', mv: 2, custom: true },
+  { id: '0043', n: 'barbell squat', bp: 'upper legs', primaries: ['gluteal', 'quadriceps'], secondaries: ['hamstring'], eq: 'barbell', mv: 2, custom: true },
+])
 
 // #670: the live workout's map. `done` is what the ticked sets hit, `planned` the whole session.
 const SQUAT = '0043'

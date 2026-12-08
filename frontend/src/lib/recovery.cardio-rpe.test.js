@@ -5,6 +5,12 @@
 // stays exactly where it was.
 import { describe, expect, it } from 'vitest'
 import { fatigueOf } from './recovery.js'
+import { registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: the treadmill walk is not in the filtered catalogue (no
+// cardio body part survives); a custom stand-in under its original id keeps the
+// muscle shape the fatigue model reads.
+registerCustom([{ id: '2259', n: 'walking on treadmill', bp: 'cardio', tg: 'quadriceps', mg: 'calves', sm: ['calves', 'glutes'], eq: 'treadmill', custom: true }])
 
 const HOUR = 3600000
 const NOW = Date.UTC(2026, 9, 25, 12)

@@ -10,7 +10,7 @@ import { EXIDX } from '../lib/exercises.js'
 describe('the doors', () => {
   it('deterministic: a day of a year always opens to the same thing', () => {
     for (let d = 1; d <= 24; d++) expect(doorFor(d, 2026)).toBe(doorFor(d, 2026))
-    expect(doorFor(2, 2026)).toMatchObject({ kind: 'count', id: '1197', goal: 50 })
+    expect(doorFor(2, 2026)).toMatchObject({ kind: 'count', id: '10551', goal: 50 })   // Mobilit-Free fork: was 1197 (squat), now squat mobilization
   })
 
   it('door 24 is the special one every year; the other 23 are all different', () => {

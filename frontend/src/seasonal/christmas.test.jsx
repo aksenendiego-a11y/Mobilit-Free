@@ -395,7 +395,7 @@ describe('the calendar', () => {
     act(() => button('Start the finisher').click())
     const A = store.S.active
     expect(A.name).toBe('Jingle burner')
-    expect(A.entries.map(e => e.id)).toEqual(['3094', '3948'])
+    expect(A.entries.map(e => e.id)).toEqual(['5978', '2993'])   // Mobilit-Free fork: was jumping jacks + air squat
     expect(A.entries[0].sg).toBeTruthy()
     expect(A.entries[0].sg).toBe(A.entries[1].sg)
     expect(A.entries.every(e => e.sets.length === 4 && e.sets.every(x => x.sec === 30))).toBe(true)
@@ -405,10 +405,10 @@ describe('the calendar', () => {
   it('with a workout running, the exercise of the day joins it at the end instead', async () => {
     store.S.active = { id: 'a', d: '2026-12-04', start: 1, routineIds: [], name: 'Legs', cur: 0, entries: [{ id: '0043', sets: [] }] }
     vi.setSystemTime(new Date(2026, 11, 4, 9))
-    await openDay(4)                                   // door 4 of 2026: kettlebell swings
+    await openDay(4)                                   // door 4 of 2026: kettlebell side lunge
     act(() => button('Add to this workout').click())
     expect(store.S.active.id).toBe('a')
-    expect(store.S.active.entries.map(e => e.id)).toEqual(['0043', '0549'])
+    expect(store.S.active.entries.map(e => e.id)).toEqual(['0043', '11286'])   // Mobilit-Free fork: was kettlebell swing
     expect(ui.toast).toHaveBeenCalledWith('Added to this workout. Finish strong!')
   })
 

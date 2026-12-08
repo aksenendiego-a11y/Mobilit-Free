@@ -6,6 +6,25 @@ import { describe, expect, it } from 'vitest'
 import { bodyLoadOf, bodyweightFor, countsBodyweight } from './bw-load.js'
 import { workoutVolume, sessionVolume, lifetimeVolume } from './history.js'
 import { exerciseHistory } from './exercise-history.js'
+import { EXIDX, registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: pull-ups, dips and push-ups are not in the filtered catalogue,
+// so they are custom stand-ins under their original ids. bodyLoadOf only reads the
+// exercise name and equipment, which these keep exactly (the Ebben et al. shares,
+// the belt/vest variants, the assistance machine, and the two that count nothing).
+registerCustom([
+  { id: '0652', n: 'Pull-Up', bp: 'back', tg: 'lats', eq: 'body weight', custom: true },
+  { id: '0251', n: 'Dip', bp: 'chest', tg: 'triceps', eq: 'body weight', custom: true },
+  { id: '0662', n: 'Push-Up', bp: 'chest', tg: 'pectorals', eq: 'body weight', custom: true },
+  { id: '1182', n: 'Push-Up on Knees', bp: 'chest', tg: 'pectorals', eq: 'body weight', custom: true },
+  { id: '0493', n: 'Incline Push-Up', bp: 'chest', tg: 'pectorals', eq: 'body weight', custom: true },
+  { id: '0279', n: 'Decline Push-Up', bp: 'chest', tg: 'pectorals', eq: 'body weight', custom: true },
+  { id: '0841', n: 'Weighted Pull-Up', bp: 'back', tg: 'lats', eq: 'weighted', custom: true },
+  { id: '0017', n: 'Assisted Pull-Up', bp: 'back', tg: 'lats', eq: 'leverage machine', custom: true },
+  { id: '0129', n: 'Bench Dip', bp: 'upper arms', tg: 'triceps', eq: 'body weight', custom: true },
+  { id: '0970', n: 'Resistance Band Pull-Up', bp: 'back', tg: 'lats', eq: 'resistance band', custom: true },
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', eq: 'barbell', custom: true },
+])
 
 const PULLUP = '0652', DIP = '0251', PUSHUP = '0662', KNEE_PUSHUP = '1182', INCLINE = '0493', DECLINE = '0279'
 const ASSISTED_PULLUP = '0017', WEIGHTED_PULLUP = '0841', BENCH_DIP = '0129', BAND_PULLUP = '0970', BENCH = '0025'

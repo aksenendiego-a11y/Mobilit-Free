@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { bodyweightAt, effectiveLoad, relativeSeries, BW_MAX_GAP_DAYS } from './relative-strength.js'
+import { registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: the lift, dumbbells, belt chin-up, pull-up and assisted
+// chin-up are not in the filtered catalogue; custom stand-ins under their
+// original ids keep the equipment and names the relative-strength math reads
+// (barbell vs bell vs weighted belt vs body weight vs assistance machine, and
+// the one-arm name). The module itself is generic math, usable for any loaded
+// exercise, so it is fixed rather than deleted.
+registerCustom([
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', eq: 'barbell', custom: true },
+  { id: '1175', n: 'dumbbell forward leaning lunge', bp: 'upper legs', tg: 'quadriceps', eq: 'dumbbell', custom: true },
+  { id: '1048', n: 'dumbbell lying one arm rear lateral raise', bp: 'shoulders', tg: 'rear delts', eq: 'dumbbell', custom: true },
+  { id: '2987', n: 'weighted close grip chin-up', bp: 'back', tg: 'biceps', eq: 'weighted', custom: true },
+  { id: '0652', n: 'pull-up', bp: 'back', tg: 'lats', eq: 'body weight', custom: true },
+  { id: '1431', n: 'assisted standing chin-up', bp: 'back', tg: 'biceps', eq: 'leverage machine', custom: true },
+])
 
 const DAY = 86400000
 const LIFT = '0025'

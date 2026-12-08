@@ -84,7 +84,7 @@ describe('downloads', () => {
   it('auto on a phone fetches the 360 pack of the figure shown, over Wi-Fi only, with a probe the pack holds', async () => {
     await packs.refresh()
     expect(await packs.ensureWanted('female', phone)).toBe('ready')
-    expect(mocks.calls).toEqual([['download', 'anim-360-female', true, '2476']])
+    expect(mocks.calls).toEqual([['download', 'anim-360-female', true, '1055']])  // Mobilit-Free fork: probe was 2476 (female drawing of 0001); 1055 is the female drawing of the new probe 1168
     expect(packs.getState().packs['anim-360-female']).toMatchObject({ state: 'ready', progress: 1 })
   })
   it('switching figure fetches the other figure’s pack of the same quality; one already there is left alone', async () => {
@@ -93,7 +93,7 @@ describe('downloads', () => {
     await packs.refresh()
     expect(packs.ensureWanted('male', phone)).toBeNull()
     await packs.ensureWanted('female', phone)
-    expect(mocks.calls).toEqual([['download', 'anim-720-female', true, '2476']])
+    expect(mocks.calls).toEqual([['download', 'anim-720-female', true, '1055']])
   })
   it('still only and built in download nothing', async () => {
     await packs.refresh()

@@ -2,7 +2,22 @@
 // set, offered where a grade means something, and carried everywhere a cardio set is read back.
 import { describe, it, expect } from 'vitest'
 import { INCLINE_MAX, clampIncline, inclineFits, hasIncline, inclineFrom, LEVEL_MAX, clampLevel, levelFits, levelFrom, cardioCol } from './incline.js'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: all nine cardio fixtures are not in the filtered catalogue
+// (no cardio body part survives); custom stand-ins under their original ids keep
+// the names and body parts inclineFits and the cardio set label read.
+registerCustom([
+  { id: '2259', n: 'walking on treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '3666', n: 'walking on incline treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '2192', n: 'elliptical machine walk', bp: 'cardio', eq: 'elliptical machine', custom: true },
+  { id: '2311', n: 'walking on stepmill', bp: 'cardio', eq: 'stepmill machine', custom: true },
+  { id: '0685', n: 'run', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', custom: true },
+  { id: '1161', n: 'rowing (with rowing machine)', bp: 'cardio', eq: 'rowing machine', custom: true },
+  { id: '2612', n: 'jump rope', bp: 'cardio', eq: 'rope', custom: true },
+  { id: '3094', n: 'jumping jack', bp: 'cardio', eq: 'body weight', custom: true },
+])
 import { setLabel, buildSets, insertWarmupRow, copyRowAt, exLine } from './history.js'
 import { buildPlanBundle, parsePlan } from './plan-share.js'
 import { workoutText } from './workout-text.js'

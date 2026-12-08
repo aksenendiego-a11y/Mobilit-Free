@@ -5,8 +5,13 @@ import { reportPrintHTML, workoutPrintHTML, barChartSVG, lineChartSVG } from './
 
 const at = (iso, h = 18) => new Date(iso + `T${String(h).padStart(2, '0')}:00:00`).getTime()
 const workout = (d, entries, extra = {}) => ({ id: 'w' + d, d, start: at(d), end: at(d) + 60 * 60000, name: 'Push', entries, ...extra })
+// Mobilit-Free fork: 0025/0027/0464 removed. 1272 (chest stretch with exercise ball)
+  // is the bench stand-in: chest primary like the bench, but on a stability ball,
+  // so its sets read '100 kg x 5' instead of a bodyweight '+100 kg x 5'. 1339
+  // (exercise ball lat stretch, lats) stands in for the row; 4500 (front plank
+  // to downward dog) for the plank.
 const bench = (w, reps = [5, 5, 5], warm = true) => ({
-  id: '0025',
+  id: '1272',
   sets: [...(warm ? [{ w: w / 2, r: 8, done: true, warmup: true }] : []), ...reps.map(r => ({ w, r, done: true }))],
 })
 
@@ -16,10 +21,10 @@ function state() {
     workouts: [
       workout('2026-09-10', [bench(80)]),                                   // before both ranges
       workout('2026-09-30', [bench(90)]),                                   // the 4 weeks before (prev)
-      workout('2026-10-06', [bench(95)], { prs: ['0025'] }),
+      workout('2026-10-06', [bench(95)], { prs: ['1272'] }),
       workout('2026-10-08', [bench(97.5, [5, 5, 4])]),
-      workout('2026-10-09', [bench(100), { id: '0027', sets: [{ w: 60, r: 8, done: true }, { w: 60, r: 8, done: false }] }], { prs: ['0025', '0025'], note: 'Good one' }),
-      workout('2026-10-14', [{ id: '0464', mode: 'time', sets: [{ sec: 45, done: true }] }]),
+      workout('2026-10-09', [bench(100), { id: '1339', sets: [{ w: 60, r: 8, done: true }, { w: 60, r: 8, done: false }] }], { prs: ['1272', '1272'], note: 'Good one' }),
+      workout('2026-10-14', [{ id: '4500', mode: 'time', sets: [{ sec: 45, done: true }] }]),
     ],
     bodyweight: [{ d: '2026-10-01', w: 81 }, { d: '2026-10-07', w: 80.5 }, { d: '2026-10-14', w: 79.8 }],
   }
@@ -99,10 +104,10 @@ describe('charts data', () => {
     const S = state()
     const r = reportRange('4w', { today: TODAY })
     const [first, second] = topLiftsOf(S, inRange(S, r), r)
-    expect(first.id).toBe('0025')
+    expect(first.id).toBe('1272')
     expect(first.points.map(p => p.d)).toEqual(['2026-09-30', '2026-10-06', '2026-10-08', '2026-10-09'])
     expect(first.change).toBeGreaterThan(0)
-    expect(second.id).toBe('0027')
+    expect(second.id).toBe('1339')
     expect(second.change).toBeNull()               // one session: no change to report
   })
   it('new bests newest first, each with the set behind it', () => {

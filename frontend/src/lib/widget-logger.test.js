@@ -8,7 +8,7 @@ const h = vi.hoisted(() => { vi.stubEnv('VITE_MOBILE', '1'); return { platform: 
 vi.mock('./mobile.js', () => ({ MOBILE: true, nativePlatform: async () => h.platform }))
 
 const W = await import('./widget-logger.js')
-const CURL = '0294'      // dumbbell biceps curl
+const CURL = '7329'      // dumbbell jefferson curl (Mobilit-Free fork: 0294 removed)
 const { buildWidgetSnapshot } = await import('./widgets.js')
 
 const set = (over = {}) => ({ w: 60, r: 8, done: false, ...over })

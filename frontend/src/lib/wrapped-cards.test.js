@@ -3,8 +3,10 @@ import { yearStats } from './wrapped.js'
 import { wrappedCards, layoutWrappedCard, volumeParts, hoursOf, fmtCount, tileRows, comparisonLine } from './wrapped-cards.js'
 import { FORMATS } from './card-draw.js'
 
-const BENCH = '0025'
-const SQUAT = '0043'
+// Mobilit-Free fork: 0025/0043 removed; 1167 (chest) and 2993 (quadriceps) are the
+// retained stand-ins with the same muscle shape.
+const BENCH = '1167'
+const SQUAT = '2993'
 const set = (w, r, done = true) => ({ w, r, done })
 function W(d, hhmm, min, entries, extra = {}) {
   const start = new Date(d + 'T' + hhmm + ':00').getTime()
@@ -35,7 +37,7 @@ describe('wrappedCards', () => {
     expect(by('workouts').num).toBe(S.workouts.length)
     expect(by('volume').unit).toBe('t')
     expect(by('volume').lines[0]).toMatch(/^That is /)
-    expect(by('top').big).toMatch(/bench press/i)
+    expect(by('top').big).toMatch(/chest stretch/i)
     expect(by('top').map).toBeTruthy()
     expect(by('rhythm').lines[0]).toMatch(/evening/)
     expect(by('body').title).toBe('Down since your first weigh-in of the year')

@@ -3,6 +3,19 @@ import { readFileSync } from 'node:fs'
 import { activeKcal, bodyKgFor, FALLBACK_KG, MAX_HOURS, MET, workoutKcal } from './active-energy.js'
 import { kcalSoFar } from './live-tiles.js'
 import { healthRecords } from './health-connect.js'
+import { registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: the cardio fixtures are not in the filtered catalogue (no
+// cardio body part survives); custom stand-ins under their original ids keep the
+// names and body parts the session type reads. 3666 and 0685 are also covered by
+// health-connect's hardcoded CARDIO_TYPES, but the stand-ins keep the set
+// complete and the bench press stand-in keeps the strength type.
+registerCustom([
+  { id: '2258', n: 'walking', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '3666', n: 'walking on incline treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '0685', n: 'run', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', eq: 'barbell', custom: true },
+])
 
 // #724, D#917: a workout logged on the phone reached Apple Health and Health Connect with no
 // active energy at all. It now carries an estimate: (MET - 1) × kg × hours.

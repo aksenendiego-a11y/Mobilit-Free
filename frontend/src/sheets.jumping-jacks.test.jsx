@@ -2,10 +2,15 @@
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { EXIDX } from './lib/exercises.js'
+import { EXIDX, registerCustom } from './lib/exercises.js'
 import { exConfigSheet } from './sheets.jsx'
 import { useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
+
+// Mobilit-Free fork: the jumping jack (3094) is not in the filtered catalogue;
+// a custom stand-in under its original id keeps its shape (body weight, not
+// cardio), so the settings sheet opens at sets and reps.
+registerCustom([{ id: '3094', n: 'jumping jack', bp: 'full body', eq: 'body weight', custom: true }])
 
 const mounted = []
 function open(existing) {

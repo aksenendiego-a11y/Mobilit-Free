@@ -3,6 +3,19 @@ import { describe, expect, it } from 'vitest'
 import { recoveryHint, lastWorked, HINT_NEGLECT_DAYS, hintText, hintDay } from './recovery-hint.js'
 import { fatigueOf } from './recovery.js'
 import { activityStimuli } from './activities.js'
+import { registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: the squat, bench, row, deadlift, press and curl are not in
+// the filtered catalogue; custom stand-ins under their original ids keep the
+// muscle shapes the regions and groups read (legs, upper, back, arms).
+registerCustom([
+  { id: '0043', n: 'barbell squat', bp: 'upper legs', tg: 'quadriceps', mg: 'glutes', sm: ['glutes', 'hamstrings'], eq: 'barbell', custom: true },
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', mg: 'front delts', sm: ['front delts', 'triceps'], eq: 'barbell', custom: true },
+  { id: '0027', n: 'barbell bent over row', bp: 'back', tg: 'lats', mg: 'lower back', sm: ['lower back', 'biceps'], eq: 'barbell', custom: true },
+  { id: '0085', n: 'barbell romanian deadlift', bp: 'upper legs', tg: 'hamstrings', mg: 'glutes', sm: ['glutes', 'lower back'], eq: 'barbell', custom: true },
+  { id: '0091', n: 'barbell overhead press', bp: 'shoulders', tg: 'front delts', mg: 'triceps', sm: ['triceps', 'upper chest'], eq: 'barbell', custom: true },
+  { id: '0294', n: 'dumbbell biceps curl', bp: 'upper arms', tg: 'biceps', mg: 'forearms', sm: ['forearms'], eq: 'dumbbell', custom: true },
+])
 
 const SQUAT = '0043', BENCH = '0025', ROW = '0027', RDL = '0085', OHP = '0091'
 // Wednesday 28 Oct 2026, 09:00.

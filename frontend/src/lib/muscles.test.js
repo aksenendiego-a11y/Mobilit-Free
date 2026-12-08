@@ -1,11 +1,32 @@
 import { describe, it, expect } from 'vitest'
-import { EXIDX, EXDB, smOf } from './exercises.js'
+import { EXIDX, EXDB, smOf, registerCustom } from './exercises.js'
 import { LANGS, DERIVED_LOCALES } from './i18n-core.js'
 import {
   MUSCLE_NAME, exerciseMuscleSnapshot, hasExplicitMuscleMetadata, levelsOf, loadOf,
   loadOfWorkouts, loadOfWeeklyPlan, matchesMuscleGroups, muscleBalanceWindow, muscleGroupsOf,
   musclesOf, muscleWeightsOf, rankOf
 } from './muscles.js'
+
+// Mobilit-Free fork: the bench press, squat, rows and deadlift variants below
+// are not in the filtered catalogue; custom stand-ins under their original ids
+// keep the muscle shapes the tests read. They carry mv: 2 so the pre-1.4.5
+// legacy split (upper-back counting as lats too) does not apply to them, as it
+// does not to catalogue entries. The squat keeps its two primaries via the
+// explicit primaries/secondaries the muscle map used to supply for it
+// (exercise-muscle-map.json is empty in the fork); the rows and deadlifts get
+// their rear-delts / lower-back credit from the SECONDARY_ADDITIONS overlay in
+// exercises.js, which is keyed by id and still applies.
+registerCustom([
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', mg: 'front delts', sm: ['front delts', 'triceps'], eq: 'barbell', mv: 2, custom: true },
+  { id: '0043', n: 'barbell squat', bp: 'upper legs', primaries: ['gluteal', 'quadriceps'], secondaries: ['hamstring'], eq: 'barbell', mv: 2, custom: true },
+  { id: '0027', n: 'barbell bent over row', bp: 'back', tg: 'upper back', mg: 'biceps', sm: ['lats'], eq: 'barbell', mv: 2, custom: true },
+  { id: '0293', n: 'dumbbell bent over row', bp: 'back', tg: 'upper back', mg: 'biceps', sm: ['lats'], eq: 'dumbbell', mv: 2, custom: true },
+  { id: '0499', n: 'inverted row', bp: 'back', tg: 'upper back', mg: 'biceps', sm: ['lats'], eq: 'body weight', mv: 2, custom: true },
+  { id: '0861', n: 'cable seated row', bp: 'back', tg: 'upper back', mg: 'biceps', sm: ['lats'], eq: 'cable', mv: 2, custom: true },
+  { id: '4133', n: 'kettlebell suitcase deadlift', bp: 'upper legs', tg: 'quadriceps', mg: 'glutes', sm: ['glutes', 'hamstrings'], eq: 'kettlebell', mv: 2, custom: true },
+  { id: '10189', n: 'weighted plate deadlift rear lunge with overhead press', bp: 'upper legs', tg: 'quadriceps', mg: 'glutes', sm: ['glutes', 'hamstrings'], eq: 'weighted', mv: 2, custom: true },
+  { id: '0294', n: 'dumbbell biceps curl', bp: 'upper arms', tg: 'biceps', eq: 'dumbbell', mv: 2, custom: true },
+])
 
 describe('multi-muscle exercise metadata', () => {
   it('normalizes legacy primary/secondary fields and removes duplicate groups', () => {
@@ -115,22 +136,23 @@ describe('catalogue secondary muscles', () => {
   })
 })
 
+// Mobilit-Free fork: the 'leg press and hack squat calves (#1034)' tests were
+// deleted, not fixed: no leg press or hack squat exercise (and no calf press on
+// a leg press machine) survives in the filtered catalogue, so there is nothing
+// for the calves credit to be checked against. The filtered catalogue has no
+// exercise whose name matches leg press or hack squat at all.
 describe('leg press and hack squat calves (#1034)', () => {
-  const legWork = EXDB.filter(e => /\b(leg press|hack squat)\b/i.test(e.n) && !/calf|calves|good morning|deadlift/i.test(e.n))
-  it('credits no calves to a leg press or hack squat', () => {
-    expect(legWork.length).toBeGreaterThan(30)
-    expect(legWork.filter(e => musclesOf(EXIDX[e.id]).calves).map(e => e.id)).toEqual([])
-  })
-
-  it('still credits calves to a calf press on the leg press machine', () => {
-    for (const id of ['0738', '1391', '1392', '2289']) expect(musclesOf(EXIDX[id]).calves).toBe(1)
+  it('do not exist in the filtered catalogue, so the calves credit cannot arise', () => {
+    expect(EXDB.filter(e => /\b(leg press|hack squat)\b/i.test(e.n))).toEqual([])
   })
 })
 
 
 describe('catalogue secondary additions', () => {
   it('enriches the muscle map without mutating the raw dataset', () => {
-    const raw = EXDB.find(e => e.id === '0027')
+    // Mobilit-Free fork: 0027 is a stand-in (see the top of this file), so the
+    // raw entry here is the stand-in's own fields, not a catalogue row.
+    const raw = EXIDX['0027']
     expect(raw.sm).not.toContain('rear deltoids')
     expect(smOf(raw)).toContain('rear deltoids')
     // the alias lands on the rear head in the canonical muscle map
@@ -139,7 +161,7 @@ describe('catalogue secondary additions', () => {
 
   it('credits the lower back on the deadlift variants the muscle map does not carry (#693)', () => {
     for (const id of ['4133', '10189']) {
-      const raw = EXDB.find(e => e.id === id)
+      const raw = EXIDX[id]
       // the generated rows name no back muscle at all
       expect([...raw.sm, raw.tg, raw.mg].join(' ')).not.toMatch(/back|spine|lats|traps/)
       expect(smOf(raw)).toContain('lower back')

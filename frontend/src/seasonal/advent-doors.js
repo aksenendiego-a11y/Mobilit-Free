@@ -18,30 +18,33 @@
 // places each year, so next December does not open on the same thing; within a year, a day
 // always opens to the same thing.
 
+// Mobilit-Free fork: every exercise behind a door was a removed strength or cardio
+// exercise; each is remapped to a retained one with the same character (see the
+// test file's note) so no door opens on "Unknown exercise".
 export const DOOR_LIST = [
-  { kind: 'finisher', name: 'Jingle burner', moves: [['3094', 4, 30], ['3948', 4, 30]], rest: 15, text: 'Shivering is your muscles doing tiny, very fast reps to keep you warm.' },
-  { kind: 'count', id: '1197', goal: 50, step: 10, text: 'Rudolph never skips leg day. Have you seen how far those legs pull a sleigh?' },
+  { kind: 'finisher', name: 'Jingle burner', moves: [['5978', 4, 30], ['2993', 4, 30]], rest: 15, text: 'Shivering is your muscles doing tiny, very fast reps to keep you warm.' },
+  { kind: 'count', id: '10551', goal: 50, step: 10, text: 'Rudolph never skips leg day. Have you seen how far those legs pull a sleigh?' },
   { kind: 'stat', stat: 'best' },
-  { kind: 'exercise', id: '0549', sets: 3, reps: 15, text: 'Cold outside? Warm up a little longer. Your joints like to be asked nicely.' },
-  { kind: 'count', id: '0662', goal: 30, step: 5, text: 'Knees on the floor count just the same.' },
-  { kind: 'finisher', name: 'Sleigh pull', moves: [['0630', 3, 40], ['3360', 3, 30]], rest: 20, text: 'Santa only does one cardio session a year. To be fair, it is a very long one.' },
+  { kind: 'exercise', id: '11286', sets: 3, reps: 15, text: 'Cold outside? Warm up a little longer. Your joints like to be asked nicely.' },
+  { kind: 'count', id: '4500', goal: 30, step: 5, text: 'Knees on the floor count just the same.' },
+  { kind: 'finisher', name: 'Sleigh pull', moves: [['10759', 3, 40], ['3502', 3, 30]], rest: 20, text: 'Santa only does one cardio session a year. To be fair, it is a very long one.' },
   { kind: 'stat', stat: 'volume' },
   { kind: 'stretch' },
-  { kind: 'count', id: '3094', goal: 100, step: 20, text: 'Walking in snow takes more energy than walking on a dry path. Every trip to the shops is a bonus workout.' },
-  { kind: 'exercise', id: '1760', sets: 3, reps: 10, text: 'Big festive dinner? Brilliant fuel. Plan a heavy day after it and enjoy every bite.' },
-  { kind: 'finisher', name: 'Snow day plank', moves: [['0463', 3, 40], ['3930', 3, 30]], rest: 20, text: 'Almost every snowflake has six arms, because of the way water lines up as it freezes.' },
+  { kind: 'count', id: '5978', goal: 100, step: 20, text: 'Walking in snow takes more energy than walking on a dry path. Every trip to the shops is a bonus workout.' },
+  { kind: 'exercise', id: '2993', sets: 3, reps: 10, text: 'Big festive dinner? Brilliant fuel. Plan a heavy day after it and enjoy every bite.' },
+  { kind: 'finisher', name: 'Snow day plank', moves: [['4500', 3, 40], ['6103', 3, 30]], rest: 20, text: 'Almost every snowflake has six arms, because of the way water lines up as it freezes.' },
   { kind: 'stat', stat: 'muscle' },
-  { kind: 'count', id: '0612', goal: 40, step: 10, text: 'Travelling for the holidays? Push-ups, squats and lunges fit in any suitcase.' },
-  { kind: 'exercise', id: '2290', sets: 3, reps: 8, text: 'Why did the gingerbread person skip the gym? They were feeling a bit crumbly.' },
-  { kind: 'finisher', name: 'Chimney climb', moves: [['1160', 4, 20], ['0514', 4, 20]], rest: 20, text: 'What is a snowman’s favourite exercise? Snow angels. Three sets, lots of giggling.' },
+  { kind: 'count', id: '11088', goal: 40, step: 10, text: 'Travelling for the holidays? Push-ups, squats and lunges fit in any suitcase.' },
+  { kind: 'exercise', id: '10906', sets: 3, reps: 8, text: 'Why did the gingerbread person skip the gym? They were feeling a bit crumbly.' },
+  { kind: 'finisher', name: 'Chimney climb', moves: [['11571', 4, 20], ['10551', 4, 20]], rest: 20, text: 'What is a snowman’s favourite exercise? Snow angels. Three sets, lots of giggling.' },
   { kind: 'stat', stat: 'streak' },
-  { kind: 'count', id: '1160', goal: 20, step: 5, text: 'The elves asked for a deload week. It is called January.' },
-  { kind: 'exercise', id: '1060', sets: 3, reps: 10, text: 'Muscles get stronger while you rest, not while you lift. A nap is basically part of the plan.' },
-  { kind: 'finisher', name: 'Elf on the floor', moves: [['0612', 3, 40], ['3109', 3, 30]], rest: 15, text: 'Reindeer can see ultraviolet light. Handy for spotting lichen in the snow, and probably your chalk marks.' },
+  { kind: 'count', id: '9653', goal: 20, step: 5, text: 'The elves asked for a deload week. It is called January.' },
+  { kind: 'exercise', id: '0560', sets: 3, reps: 10, text: 'Muscles get stronger while you rest, not while you lift. A nap is basically part of the plan.' },
+  { kind: 'finisher', name: 'Elf on the floor', moves: [['1899', 3, 40], ['4630', 3, 30]], rest: 15, text: 'Reindeer can see ultraviolet light. Handy for spotting lichen in the snow, and probably your chalk marks.' },
   { kind: 'stat', stat: 'year' },
-  { kind: 'count', id: '0630', goal: 60, step: 10, text: 'Busy week? Two short sessions beat zero long ones. Twenty minutes counts.' },
-  { kind: 'exercise', id: '2133', sets: 3, sec: 40, text: 'Carry the shopping like it owes you money. Tall chest, slow steps.' },
-  { kind: 'finisher', name: 'Last-minute dash', moves: [['1471', 3, 40], ['3094', 3, 30]], rest: 15, text: 'Sleep is the best supplement there is, and it is free. Early night tonight?' },
+  { kind: 'count', id: '5977', goal: 60, step: 10, text: 'Busy week? Two short sessions beat zero long ones. Twenty minutes counts.' },
+  { kind: 'exercise', id: '10294', sets: 3, sec: 40, text: 'Carry the shopping like it owes you money. Tall chest, slow steps.' },
+  { kind: 'finisher', name: 'Last-minute dash', moves: [['10590', 3, 40], ['3588', 3, 30]], rest: 15, text: 'Sleep is the best supplement there is, and it is free. Early night tonight?' },
 ]
 
 export const SPECIAL = { kind: 'special' }

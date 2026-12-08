@@ -36,7 +36,7 @@ describe('Play asset packs', () => {
     const parts = splitParts(files, 1000)
     expect(parts.map(p => p.length)).toEqual([2, 2, 2, 2, 2])
     expect(parts.flat()).toEqual(files)
-    const plan = planPacks({ qualities: [1080], srcFor, sizeOf: () => 400 * 1024, max: 1024 * 1024 * 1024 })
+    const plan = planPacks({ qualities: [1080], srcFor, sizeOf: () => 2 * 1024 * 1024, max: 1024 * 1024 * 1024 })   // Mobilit-Free fork: 400 KB per file no longer exceeds 1 GB with 1009 exercises; 2 MB does
     const male = plan.find(p => p.id === 'anim-1080-male')
     expect(male.parts.length).toBeGreaterThan(1)
     expect(male.parts.map(x => x.module)).toEqual(male.parts.map((_, i) => `anim_1080_male_p${i + 1}`))
@@ -45,13 +45,13 @@ describe('Play asset packs', () => {
   })
 
   it('refuse a pack with a drawing missing', () => {
-    expect(() => planPacks({ qualities: [480], srcFor, sizeOf: f => (f.endsWith('/0001.webp') ? null : 1) })).toThrow(/missing 480 px drawing 0001/)
+    expect(() => planPacks({ qualities: [480], srcFor, sizeOf: f => (f.endsWith('/1168.webp') ? null : 1) })).toThrow(/missing 480 px drawing 1168/)   // Mobilit-Free fork: was 0001, removed from the filtered catalogue
   })
 
   it('a test set keeps the drawing the app probes a pack by', () => {
     const plan = planPacks({ qualities: [240], srcFor, sizeOf, limit: 2 })
     for (const p of plan) {
-      const probe = packDrawingId(EXDB.find(e => e.id === '0001'), p.figure)
+      const probe = packDrawingId(EXDB.find(e => e.id === '1168'), p.figure)   // Mobilit-Free fork: the probe exercise was 0001, removed; 1168 is the app's probe now (see anim-packs.js)
       expect(p.parts[0].files.map(f => f.id)).toContain(probe)
     }
   })

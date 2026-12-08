@@ -8,7 +8,7 @@ const BANDS = [
   { id: 'r', name: 'Red', color: '#eb5757', kg: 10 },
   { id: 'g', name: 'Green', color: '#27ae60', kg: 15 },
 ]
-const BAND_EX = '0005' // band alternate biceps curl
+const BAND_EX = '0984' // band lying hip internal rotation
 const LIFT = '0025'
 const cfg = (extra = {}) => ({ id: BAND_EX, sets: 2, reps: 12, weight: 0, mode: 'reps', ...extra })
 const after = sets => ({ bands: BANDS, workouts: [{ id: 'w1', d: '2026-11-01', entries: [{ id: BAND_EX, sets }] }] })

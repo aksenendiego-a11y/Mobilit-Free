@@ -12,7 +12,20 @@ import { exerciseHistory, bestSetFor } from './exercise-history.js'
 import { buildPlannedEntry } from './session-start.js'
 import { mergeStates, stampChange } from './sync-merge.js'
 import { buildPlanBundle, parsePlan } from './plan-share.js'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: 0289 (dumbbell bench press), 0292 (dumbbell one-arm row),
+// 0294 (dumbbell curl), 0517 (kettlebell) and 0043 (barbell squat) are not in the
+// filtered catalogue, so they are custom stand-ins under their original ids — the
+// dumbbell-meaning logic only reads equipment and the exercise name, which these
+// keep exactly (two bells, one-arm row, kettlebell, plain barbell).
+registerCustom([
+  { id: '0289', n: 'Dumbbell Bench Press', bp: 'chest', tg: 'pectorals', eq: 'dumbbell', custom: true },
+  { id: '0292', n: 'dumbbell one arm bent-over row', bp: 'back', tg: 'lats', eq: 'dumbbell', custom: true },
+  { id: '0294', n: 'Dumbbell Biceps Curl', bp: 'upper arms', tg: 'biceps', eq: 'dumbbell', custom: true },
+  { id: '0517', n: 'Kettlebell Goblet Squat', bp: 'upper legs', tg: 'quadriceps', eq: 'kettlebell', custom: true },
+  { id: '0043', n: 'Barbell Squat', bp: 'upper legs', tg: 'quadriceps', eq: 'barbell', custom: true },
+])
 
 const BENCH = '0289'     // dumbbell bench press: two bells
 const ROW = '0292'       // dumbbell one arm bent-over row: one bell

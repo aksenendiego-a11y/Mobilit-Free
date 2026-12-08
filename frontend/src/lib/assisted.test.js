@@ -6,6 +6,18 @@ import { isAssisted, betterWeight, beatsWeight, EXIDX } from './exercises.js'
 import { bestWeightFor, bestWeightForEntry } from './history.js'
 import { readSession, nextPrescription } from './progression.js'
 import { bestSetOf, e1rmSeries, is1RMRecord } from './onerm.js'
+import { registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: 0017 (assisted pull-up), 0025 (barbell bench press) and 3235
+// (cable nordic curl, catalogue-marked assisted) are not in the filtered catalogue,
+// so they are custom stand-ins under their original ids — the assisted mechanism
+// itself is generic, and these keep the exact shapes it reads (leverage machine
+// + 'assisted' name, cable + assisted: true, plain barbell).
+registerCustom([
+  { id: '0017', n: 'Assisted Pull-Up', bp: 'back', tg: 'lats', eq: 'leverage machine', custom: true },
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', eq: 'barbell', custom: true },
+  { id: '3235', n: 'Assisted Nordic Curl', bp: 'upper legs', tg: 'hamstrings', eq: 'cable', assisted: true, custom: true },
+])
 
 const ASSISTED = '0017'          // assisted pull-up, leverage machine
 const PLAIN = '0025'             // barbell bench press

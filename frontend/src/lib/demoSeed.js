@@ -29,10 +29,10 @@ const weekTarget = wk =>
       : 2.6 - (wk - DELOAD_WEEK - 1) * 0.26
 // Leg day is trained further from failure than the upper body — deliberate, so the muscle
 // map's "hard sets" mode shows a different picture from its all-sets mode.
-const EASY = new Set(['0043', '0085', '0739', '0585', '0586'])
+const EASY = new Set(['1368', '10551', '1604', '1422', '1563'])   // Lower mobility (was Leg day)
 // One exercise nobody ever rates: partial coverage is the normal case (rating is optional and
 // off by default), and it shows the per-exercise Effort toggle correctly staying away.
-const NEVER_RATED = '0605'
+const NEVER_RATED = '1604'   // world greatest stretch, in the Lower mobility plan (was 0605)
 const UNRATED = 0.1                    // …plus this share of the remaining sets, at random
 // The first weeks are logged in RPE, as if they came out of another app before the profile
 // switched to RIR. A set is never rewritten (see history.js), so the stats have to average a

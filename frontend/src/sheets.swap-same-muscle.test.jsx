@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
 import { DEF, useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
-import { EXDB } from './lib/exercises.js'
+import { EXDB, registerCustom } from './lib/exercises.js'
 import { exercisePicker, swapActiveWorkoutExercise } from './sheets.jsx'
 import { bindUI } from './components/ui.jsx'
 import { sameMuscleFirst } from './lib/similar-exercises.js'
@@ -29,8 +29,11 @@ const sameChip = host => chips(host).find(b => b.textContent.trim().startsWith('
 const isOn = el => el.className.split(/\s+/).includes('on')
 const rows = host => [...host.querySelectorAll('.list .item:not(.ex-new)')].map(r => r.querySelector('.ss').textContent)
 
-// A cable triceps exercise: the catalogue has plenty of other triceps work, on cables and off.
-const CABLE_TRI = EXDB.find(e => e.tg === 'triceps' && e.eq === 'cable')
+// Mobilit-Free fork: the catalogue keeps no cable (or dumbbell) triceps exercise — the only
+// retained triceps work is body-weight stretches plus one resistance-band one — so the
+// subject is a body-weight triceps stretch, with plenty of other triceps work on body
+// weight and off it. The "same equipment first" ordering is checked on body weight.
+const BW_TRI = EXDB.find(e => e.id === '0643')   // overhead triceps stretch
 
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -61,11 +64,11 @@ describe('sameMuscleFirst', () => {
 
 describe('swap picker opens on the same muscle', () => {
   it('mid-workout: Swap exercise starts on the target muscle, same equipment first, All goes back', () => {
-    expect(CABLE_TRI).toBeTruthy()
+    expect(BW_TRI).toBeTruthy()
     const S = structuredClone(DEF)
     S.active = {
       id: 'w', d: '2026-10-08', start: Date.now(), routineId: null, name: 'Push', bw: null, cur: 0,
-      entries: [{ id: CABLE_TRI.id, target: { mode: 'reps', sets: 3, reps: 10, weight: 20 }, sets: [{ w: 20, r: 10, done: false }] }]
+      entries: [{ id: BW_TRI.id, target: { mode: 'reps', sets: 3, reps: 10, weight: 20 }, sets: [{ w: 20, r: 10, done: false }] }]
     }
     useStore.setState({ S, user: null })
     swapActiveWorkoutExercise(0)
@@ -79,12 +82,12 @@ describe('swap picker opens on the same muscle', () => {
     const listed = rows(host)
     expect(listed.length).toBeGreaterThan(1)
     expect(listed.every(s => s.startsWith('Triceps'))).toBe(true)
-    // Cable first: once something else shows up, no cable exercise follows it.
-    const firstOther = listed.findIndex(s => !s.endsWith('cable'))
-    expect(listed[0].endsWith('cable')).toBe(true)
-    if (firstOther > 0) expect(listed.slice(firstOther).some(s => s.endsWith('cable'))).toBe(false)
+    // Body weight first: once something else shows up, no body-weight exercise follows it.
+    const firstOther = listed.findIndex(s => !s.endsWith('body weight'))
+    expect(listed[0].endsWith('body weight')).toBe(true)
+    if (firstOther > 0) expect(listed.slice(firstOther).some(s => s.endsWith('body weight'))).toBe(false)
     // The exercise being swapped away is not offered as its own replacement.
-    expect([...host.querySelectorAll('.list .item .tt')].map(x => x.textContent)).not.toContain(CABLE_TRI.n)
+    expect([...host.querySelectorAll('.list .item .tt')].map(x => x.textContent)).not.toContain(BW_TRI.n)
 
     act(() => chipByText(host, 'All').click())
     expect(isOn(chipByText(host, 'All'))).toBe(true)
@@ -97,7 +100,7 @@ describe('swap picker opens on the same muscle', () => {
   // The routine editor hands its slot's exercise in (views/RoutineEdit.replace.test.jsx).
   it('routine editor: a picker told what it replaces opens on that muscle', () => {
     const pick = vi.fn()
-    exercisePicker(pick, { title: 'Replace exercise', like: CABLE_TRI.id })
+    exercisePicker(pick, { title: 'Replace exercise', like: BW_TRI.id })
     const host = renderTop()
     expect(isOn(sameChip(host))).toBe(true)
     expect(rows(host).every(s => s.startsWith('Triceps'))).toBe(true)
@@ -141,8 +144,22 @@ it('shows a labelled suggestions section for Dead Hang Stretch with a gym profil
 })
 
 describe('gym selection in a swap', () => {
+  // Mobilit-Free fork: the flat-press family (bench, dumbbell bench, push-up, band bench)
+  // was removed with strength, so the four presses are custom exercises under their original
+  // ids — the picker only reads their name, equipment and target muscle, and the gym filter
+  // only reads their equipment. All four share cat 'strength' so the picker's same-type
+  // substitutes group them the way the old family did (the old push-up was calisthenics
+  // and reached the list through the family instead).
+  const PRESSES = [
+    { id: '0025', n: 'barbell bench press', bp: 'chest', eq: 'barbell', tg: 'pectorals', cat: 'strength', custom: true },
+    { id: '0289', n: 'dumbbell bench press', bp: 'chest', eq: 'dumbbell', tg: 'pectorals', cat: 'strength', custom: true },
+    { id: '0662', n: 'push-up', bp: 'chest', eq: 'body weight', tg: 'pectorals', cat: 'strength', custom: true },
+    { id: '1254', n: 'band bench press', bp: 'chest', eq: 'band', tg: 'pectorals', cat: 'strength', custom: true },
+  ]
   function openSwap() {
     const S = structuredClone(DEF)
+    S.customEx = PRESSES
+    registerCustom(PRESSES)
     S.equipProfiles = [
       { id: 'home', name: 'Home gym', equipment: ['dumbbell', 'bench'], accV: 1 },
       { id: 'travel', name: 'Travel', equipment: [], accV: 1 },
@@ -188,9 +205,13 @@ describe('gym selection in a swap', () => {
   it('searches the entire available library, not just suggested movements', () => {
     const host = openSwap()
     const input = host.querySelector('.search input')
+    // Mobilit-Free fork: 'dumbbell curl' matches nothing with a Biceps row in this catalogue
+    // (the only dumbbell curls target the spine), so the search is for a retained Biceps
+    // stretch instead; the point — the search covers the whole available library, not just
+    // the suggested movements — is unchanged.
     act(() => {
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
-      setter.call(input, 'dumbbell curl')
+      setter.call(input, 'biceps stretch')
       input.dispatchEvent(new Event('input', { bubbles: true }))
     })
     expect(suggestedNames(host)).toEqual([])

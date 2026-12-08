@@ -22,7 +22,7 @@ function install () {
   const st = clone(DEF)
   st.sound = false
   st.weighIn = false
-  st.routines = [{ id: 'r1', name: 'Push', ex: [{ id: '0025', sets: 2, reps: 8, weight: 60 }] }]
+  st.routines = [{ id: 'r1', name: 'Push', ex: [{ id: '10857', sets: 2, reps: 8, weight: 60 }] }]
   st.workouts = []
   useStore.setState({ S: st, user: null })
 }
@@ -73,8 +73,8 @@ describe('a workout from the watch, merged later', () => {
   it('ends when Finish was tapped on the watch, also when the phone hears a few minutes later', () => {
     const events = [
       ev('start', T0, { routineIds: ['r1'] }),
-      ev('setDone', T0 + 2 * MIN, { exId: '0025', entryIdx: 0, setIdx: 0, w: 60, r: 8 }),
-      ev('setDone', T0 + 5 * MIN, { exId: '0025', entryIdx: 0, setIdx: 1, w: 60, r: 7 }),
+      ev('setDone', T0 + 2 * MIN, { exId: '10857', entryIdx: 0, setIdx: 0, w: 60, r: 8 }),
+      ev('setDone', T0 + 5 * MIN, { exId: '10857', entryIdx: 0, setIdx: 1, w: 60, r: 7 }),
       ev('finish', T0 + 9 * MIN),
     ]
     // heard of 12 minutes after the finish: inside the "still the same session" gap of a late Finish
@@ -91,7 +91,7 @@ describe('a workout from the watch, merged later', () => {
   it('a watch left running for hours after its last set still ends at the last set, as a late Finish on the phone does', () => {
     const events = [
       ev('start', T0, { routineIds: ['r1'] }),
-      ev('setDone', T0 + 2 * MIN, { exId: '0025', entryIdx: 0, setIdx: 0, w: 60, r: 8 }),
+      ev('setDone', T0 + 2 * MIN, { exId: '10857', entryIdx: 0, setIdx: 0, w: 60, r: 8 }),
       ev('finish', T0 + 180 * MIN),
     ]
     vi.setSystemTime(T0 + 181 * MIN)
@@ -102,10 +102,10 @@ describe('a workout from the watch, merged later', () => {
   it('keeps a set for a row and for an exercise the phone\'s routine no longer has', () => {
     const events = [
       ev('start', T0, { routineIds: ['r1'] }),
-      ev('setDone', T0 + 2 * MIN, { exId: '0025', entryIdx: 0, setIdx: 0, w: 60, r: 8 }),
+      ev('setDone', T0 + 2 * MIN, { exId: '10857', entryIdx: 0, setIdx: 0, w: 60, r: 8 }),
       // the watch's copy of the routine had a third set, and a second exercise
-      ev('setDone', T0 + 5 * MIN, { exId: '0025', entryIdx: 0, setIdx: 2, w: 62.5, r: 6 }),
-      ev('setDone', T0 + 8 * MIN, { exId: '0001', entryIdx: 1, setIdx: 0, w: 20, r: 12 }),
+      ev('setDone', T0 + 5 * MIN, { exId: '10857', entryIdx: 0, setIdx: 2, w: 62.5, r: 6 }),
+      ev('setDone', T0 + 8 * MIN, { exId: '3244', entryIdx: 1, setIdx: 0, w: 20, r: 12 }),
       ev('finish', T0 + 10 * MIN),
     ]
     vi.setSystemTime(T0 + 3 * 3600_000)
@@ -114,11 +114,11 @@ describe('a workout from the watch, merged later', () => {
     expect(done).toHaveLength(5)
     const w = S().workouts.at(-1)
     expect(w.end).toBe(T0 + 10 * MIN)
-    const bench = w.entries.find(e => e.id === '0025')
-    expect(bench.sets[0]).toMatchObject({ w: 60, r: 8, done: true })
-    expect(bench.sets[1].done).toBe(false)
-    expect(bench.sets[2]).toMatchObject({ w: 62.5, r: 6, done: true, at: T0 + 5 * MIN })
-    const other = w.entries.find(e => e.id === '0001')
+    const curl = w.entries.find(e => e.id === '10857')
+    expect(curl.sets[0]).toMatchObject({ w: 60, r: 8, done: true })
+    expect(curl.sets[1].done).toBe(false)
+    expect(curl.sets[2]).toMatchObject({ w: 62.5, r: 6, done: true, at: T0 + 5 * MIN })
+    const other = w.entries.find(e => e.id === '3244')
     expect(other.sets[0]).toMatchObject({ w: 20, r: 12, done: true })
   })
 
@@ -126,8 +126,8 @@ describe('a workout from the watch, merged later', () => {
     useStore.getState().update(s => { s.routines = [] })
     const events = [
       ev('start', T0, { routineIds: ['r1'] }),
-      ev('setDone', T0 + 2 * MIN, { exId: '0025', entryIdx: 0, setIdx: 0, w: 60, r: 8 }),
-      ev('setDone', T0 + 5 * MIN, { exId: '0025', entryIdx: 0, setIdx: 1, w: 60, r: 7 }),
+      ev('setDone', T0 + 2 * MIN, { exId: '10857', entryIdx: 0, setIdx: 0, w: 60, r: 8 }),
+      ev('setDone', T0 + 5 * MIN, { exId: '10857', entryIdx: 0, setIdx: 1, w: 60, r: 7 }),
       ev('finish', T0 + 9 * MIN),
     ]
     vi.setSystemTime(T0 + 3600_000)
@@ -142,7 +142,7 @@ describe('a workout from the watch, merged later', () => {
     const events = [
       ev('start', T0, { routineIds: ['r1'] }),
       ev('setDone', T0 + 2 * MIN, { exId: 'no-such-exercise', entryIdx: 3, setIdx: 0, w: 1, r: 1 }),
-      ev('setDone', T0 + 5 * MIN, { exId: '0025', entryIdx: 0, setIdx: 0, w: 60, r: 7 }),
+      ev('setDone', T0 + 5 * MIN, { exId: '10857', entryIdx: 0, setIdx: 0, w: 60, r: 7 }),
       ev('finish', T0 + 9 * MIN),
     ]
     vi.setSystemTime(T0 + 3600_000)
@@ -150,6 +150,6 @@ describe('a workout from the watch, merged later', () => {
     act(() => { done = applyEvents(events, () => useStore.getState()) })
     expect(done).toHaveLength(4)
     const w = S().workouts.at(-1)
-    expect(w.entries.map(e => e.id)).toEqual(['0025'])
+    expect(w.entries.map(e => e.id)).toEqual(['10857'])
   })
 })

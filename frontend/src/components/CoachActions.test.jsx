@@ -48,7 +48,7 @@ describe('what the Coach offers to do', () => {
     expect(sheets.startFlow).toHaveBeenCalledWith(['r1'])
     runAction({ type: 'exercise', name: 'Towel row', bp: 'back', mode: 'reps' })
     expect(sheets.customExSheet.mock.calls[0][2]).toBe('Towel row')
-    runAction({ type: 'show', exId: '0043' })
+    runAction({ type: 'show', exId: '10857' })   // Mobilit-Free fork: 0043 (barbell squat) was removed; the retained barbell exercise
     expect(sheets.exerciseDetailSheet).toHaveBeenCalled()
   })
 

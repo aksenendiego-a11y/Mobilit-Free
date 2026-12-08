@@ -7,10 +7,18 @@ import { createRoot } from 'react-dom/client'
 import { useStore, DEF } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { barWeightSheet } from './sheets.jsx'
+import { registerCustom } from './lib/exercises.js'
 
-const FLY = '0596'      // lever seated fly
-const SQUAT = '0043'    // barbell
-const DIP = '0009'      // assisted chest dip
+// Mobilit-Free fork: 0596 (lever seated fly) was removed; the stand-in is a retained
+// leverage-machine exercise (pilates machine lying knee extension), which still gets a
+// weight stack. 0043 (barbell squat) → the retained barbell exercise. 0009 (assisted
+// chest dip) was removed and no retained exercise is an assistance machine, so the dip
+// is a custom exercise with the same shape (eq 'leverage machine', 'assisted' in the name).
+const FLY = '10655'
+const SQUAT = '10857'
+const DIP = '0009'
+const ASSISTED_DIP = { id: '0009', n: 'assisted chest dip (kneeling)', bp: 'chest', eq: 'leverage machine', tg: 'pectorals', custom: true }
+registerCustom([ASSISTED_DIP])
 
 const mounted = []
 function mountTopSheet() {
@@ -35,7 +43,7 @@ describe('weight stack editor', () => {
   beforeEach(() => {
     globalThis.IS_REACT_ACT_ENVIRONMENT = true
     useUI.setState({ sheets: [], toasts: [] })
-    useStore.setState({ S: { ...JSON.parse(JSON.stringify(DEF)), unit: 'kg' }, user: null })
+    useStore.setState({ S: { ...JSON.parse(JSON.stringify(DEF)), unit: 'kg', customEx: [ASSISTED_DIP] }, user: null })
     document.body.innerHTML = ''
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(root => root.unmount()) }) })

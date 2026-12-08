@@ -373,7 +373,7 @@ describe('balanceOverrides keep the choice made last', () => {
 // change made last survives a conflict either way round. A plain key union let the copy that was
 // newer as a whole undo a choice made on the other device, and brought a reset list back.
 describe('plate loading keeps the choice made last', () => {
-  const SQUAT = '0043'   // barbell: per side unless you say otherwise
+  const SQUAT = '10857'  // barbell jefferson curl (Mobilit-Free fork: 0043 removed): per side unless you say otherwise
 
   it('a load kind picked on the older copy survives the newer copy\'s earlier pick', () => {
     const phone = base({ _ts: 100, loadKind: withLoadKind({}, SQUAT, 'none', 90) })

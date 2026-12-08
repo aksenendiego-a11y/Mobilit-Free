@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { weeklyMuscleSets, targetOf, statusOf, mostRoom, withTarget, DEFAULT_TARGETS } from './muscle-targets.js'
 
-const BENCH = '0025', SQUAT = '0043'
+// Mobilit-Free fork: 0025/0043 removed; 1167 (chest 1, triceps 0.4) and 2993 (quadriceps 1).
+const BENCH = '1167', SQUAT = '2993'
 const TODAY = '2026-10-28'   // a Wednesday
 const wk = (d, id, n, extra = {}) => ({ id: d + id, d, start: 1, entries: [{ id, sets: Array.from({ length: n }, () => ({ w: 60, r: 8, done: true })), ...extra }] })
 

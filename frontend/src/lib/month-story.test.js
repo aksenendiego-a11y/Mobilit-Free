@@ -2,7 +2,9 @@
 import { describe, it, expect } from 'vitest'
 import { monthStats, monthCards, storyMonths, offeredMonth, prevMonth, funLine } from './month-story.js'
 
-const BENCH = '0025', SQUAT = '0043', CURL = '0294'
+// Mobilit-Free fork: 0025/0043/0294 removed; 1167 (chest), 2993 (quadriceps),
+// 7329 (dumbbell jefferson curl) keep the same muscle shape.
+const BENCH = '1167', SQUAT = '2993', CURL = '7329'
 const w = (id, d, entries, extra = {}) => ({
   id, d, start: new Date(d + 'T18:00:00').getTime(), end: new Date(d + 'T19:00:00').getTime(),
   entries: entries.map(([ex, kg, reps = 5]) => ({ id: ex, sets: [{ w: kg, r: reps, done: true }, { w: kg, r: reps, done: true }] })),

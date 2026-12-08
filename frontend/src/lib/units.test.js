@@ -25,10 +25,10 @@ describe('convertWeight', () => {
 describe('convertStateUnit', () => {
   const S = {
     unit: 'kg', targetW: 80, bodyweight: [{ d: '2026-01-01', w: 82.4, t: 1 }],
-    exWeights: { '0025': { w: 80, d: '2026-01-01' }, legacy: 100 }, barWeights: { '0025': 15 },
-    routines: [{ id: 'r', ex: [{ id: '0025', sets: 3, reps: 5, weight: 80, inc: 2.5, warmup: [{ weight: 40, reps: 8 }] }, { id: 'plank', mode: 'time', sec: 30, inc: 5 }] }],
-    workouts: [{ id: 'w', entries: [{ id: '0025', topW: 80, target: { weight: 80 }, planned: { sets: 3, reps: 5, weight: 80 }, sets: [{ w: 80, r: 5, done: true, drops: [{ w: 60, r: 5 }] }] }] }],
-    active: { id: 'a', entries: [{ id: '0025', sets: [{ w: 82.5, r: 5, done: false }] }] },
+    exWeights: { '10857': { w: 80, d: '2026-01-01' }, legacy: 100 }, barWeights: { '10857': 15 },
+    routines: [{ id: 'r', ex: [{ id: '10857', sets: 3, reps: 5, weight: 80, inc: 2.5, warmup: [{ weight: 40, reps: 8 }] }, { id: 'plank', mode: 'time', sec: 30, inc: 5 }] }],
+    workouts: [{ id: 'w', entries: [{ id: '10857', topW: 80, target: { weight: 80 }, planned: { sets: 3, reps: 5, weight: 80 }, sets: [{ w: 80, r: 5, done: true, drops: [{ w: 60, r: 5 }] }] }] }],
+    active: { id: 'a', entries: [{ id: '10857', sets: [{ w: 82.5, r: 5, done: false }] }] },
     workoutView: 'list',
   }
   it('converts every stored weight and keeps everything else', () => {
@@ -36,9 +36,9 @@ describe('convertStateUnit', () => {
     expect(out.unit).toBe('lb')
     expect(out.targetW).toBe(176.4)                 // body weight keeps its 0.1, see below
     expect(out.bodyweight[0]).toEqual({ d: '2026-01-01', w: 181.7, t: 1 })
-    expect(out.exWeights['0025'].w).toBe(176.5)
+    expect(out.exWeights['10857'].w).toBe(176.5)
     expect(out.exWeights.legacy).toBe(220.5)
-    expect(out.barWeights['0025']).toBe(33)     // a custom 15 kg bar is the 33 lb bar
+    expect(out.barWeights['10857']).toBe(33)     // a custom 15 kg bar is the 33 lb bar
     expect(out.routines[0].ex[0]).toMatchObject({ weight: 176.5, inc: 5, warmup: [{ weight: 88, reps: 8 }] })
     expect(out.routines[0].ex[1]).toEqual({ id: 'plank', mode: 'time', sec: 30, inc: 5 })   // seconds stay seconds
     expect(out.workouts[0].entries[0]).toMatchObject({ topW: 176.5, target: { weight: 176.5 }, planned: { sets: 3, reps: 5, weight: 176.5 } })
@@ -52,14 +52,14 @@ describe('convertStateUnit', () => {
     expect(convertStateUnit(S, 'kg')).toBe(S)
   })
   it('converts a pyramid’s weight per set, leaving a set at 0 at 0 (#445)', () => {
-    const state = { ...S, routines: [{ id: 'r', ex: [{ id: '0025', sets: 3, reps: 12, weight: 0, pyramid: [12, 10, 8], pyramidWeight: [60, 0, 80] }] }] }
+    const state = { ...S, routines: [{ id: 'r', ex: [{ id: '10857', sets: 3, reps: 12, weight: 0, pyramid: [12, 10, 8], pyramidWeight: [60, 0, 80] }] }] }
     expect(convertStateUnit(state, 'lb').routines[0].ex[0].pyramidWeight).toEqual([132.5, 0, 176.5])
   })
   // History rows, the detail header, the month calendar and the heatmap tooltips read the
   // cached `vol` and `bw` off the saved workout rather than summing sets, so a conversion that
   // skips them shows kg totals under an lb label (QA C11).
   it('converts each workout\'s cached volume and session body weight, and the active session\'s (QA C11)', () => {
-    const drop = { id: '0025', sets: [{ w: 80, r: 5, done: true, type: 'dropset', drops: [{ w: 60, r: 5 }] }, { w: 40, r: 8, done: true, phase: 'warmup' }] }
+    const drop = { id: '10857', sets: [{ w: 80, r: 5, done: true, type: 'dropset', drops: [{ w: 60, r: 5 }] }, { w: 40, r: 8, done: true, phase: 'warmup' }] }
     const state = { ...S,
       workouts: [{ id: 'w', vol: 700, bw: 82.4, entries: [drop] }, { id: 'x', entries: [] }],
       active: { ...S.active, bw: 82.4 } }
@@ -90,31 +90,32 @@ describe('convertStateUnit', () => {
 })
 
 describe('convertStateUnit: bar weights', () => {
-  // 0025 barbell bench press (barbell), 1344 an EZ-bar exercise, 1383 a sled (not a bar).
+  // Mobilit-Free fork: 0025/1820/1777 removed; 10857 (barbell), 1820 (ez barbell),
+  // 1777 (body weight, not a bar) are the retained stand-ins.
   const conv = (barWeights, from, to) => convertStateUnit({ unit: from, barWeights }, to).barWeights
 
   it('an override equal to the old default drops out, so the new default applies (45 lb IS the 20 kg bar)', () => {
-    expect(conv({ '0025': 45 }, 'lb', 'kg')).toEqual({})
-    expect(conv({ '0025': 20 }, 'kg', 'lb')).toEqual({})
-    expect(conv({ 1344: 25 }, 'lb', 'kg')).toEqual({})        // EZ bar 25 lb ↔ 10 kg
-    expect(conv({ 1344: 10 }, 'kg', 'lb')).toEqual({})
+    expect(conv({ '10857': 45 }, 'lb', 'kg')).toEqual({})
+    expect(conv({ '10857': 20 }, 'kg', 'lb')).toEqual({})
+    expect(conv({ 1820: 25 }, 'lb', 'kg')).toEqual({})        // EZ bar 25 lb ↔ 10 kg
+    expect(conv({ 1820: 10 }, 'kg', 'lb')).toEqual({})
   })
 
   it('an explicit 0 ("no bar") stays 0', () => {
-    expect(conv({ '0025': 0 }, 'lb', 'kg')).toEqual({ '0025': 0 })
-    expect(conv({ '0025': 0 }, 'kg', 'lb')).toEqual({ '0025': 0 })
+    expect(conv({ '10857': 0 }, 'lb', 'kg')).toEqual({ '10857': 0 })
+    expect(conv({ '10857': 0 }, 'kg', 'lb')).toEqual({ '10857': 0 })
   })
 
   it('a custom bar converts like any weight, and drops out when it lands on the new default', () => {
-    expect(conv({ '0025': 33 }, 'lb', 'kg')).toEqual({ '0025': 15 })      // women's bar
-    expect(conv({ '0025': 15 }, 'kg', 'lb')).toEqual({ '0025': 33 })
-    expect(conv({ '0025': 44 }, 'lb', 'kg')).toEqual({})                  // 44 lb → 20 kg = the kg default
-    expect(conv({ 1383: 100 }, 'lb', 'kg')).toEqual({ 1383: 45.25 })      // a sled's own weight is not a bar
+    expect(conv({ '10857': 33 }, 'lb', 'kg')).toEqual({ '10857': 15 })      // women's bar
+    expect(conv({ '10857': 15 }, 'kg', 'lb')).toEqual({ '10857': 33 })
+    expect(conv({ '10857': 44 }, 'lb', 'kg')).toEqual({})                  // 44 lb → 20 kg = the kg default
+    expect(conv({ 1777: 100 }, 'lb', 'kg')).toEqual({ 1777: 45.25 })      // a sled's own weight is not a bar
     expect(conv({ 'no-such-id': 45 }, 'lb', 'kg')).toEqual({ 'no-such-id': 20.5 })
   })
 
   it('junk in the map is dropped', () => {
-    expect(conv({ '0025': '45', 1344: -1, 1383: null }, 'lb', 'kg')).toEqual({})
+    expect(conv({ '10857': '45', 1820: -1, 1777: null }, 'lb', 'kg')).toEqual({})
   })
 })
 
@@ -122,14 +123,14 @@ describe('convertStateUnit: plate inventories', () => {
   // Plates are kept per unit (lib/plates.js): the switch hands the rows the new unit's list and
   // leaves the old one for the way back, rather than turning 45 lb plates into 20.5 kg ones.
   const home = { 45: 1, 35: 1, 25: 1, 10: 2, _ts: 50 }
-  const S = { unit: 'lb', plates: { lb: home }, loadKind: { '0025': { kind: 'none', _ts: 40 } }, barWeights: { 1383: 100 } }
+  const S = { unit: 'lb', plates: { lb: home }, loadKind: { '10857': { kind: 'none', _ts: 40 } }, barWeights: { 1777: 100 } }
 
   it('each unit keeps its own list; the kg side starts from the standard kg set', () => {
     const kg = convertStateUnit(S, 'kg')
     expect(kg.plates).toEqual({ lb: home })
     expect(kg.loadKind).toEqual(S.loadKind)
     expect(inventoryFor(kg)).toEqual(inventoryFor({ unit: 'kg' }))
-    expect(kg.barWeights).toEqual({ 1383: 45.25 })   // a sled's own weight is a weight and converts
+    expect(kg.barWeights).toEqual({ 1777: 45.25 })   // a sled's own weight is a weight and converts
     const back = convertStateUnit(kg, 'lb')
     expect(back.plates).toEqual({ lb: home })
     expect(inventoryFor(back)).toEqual([{ w: 45, n: 1 }, { w: 35, n: 1 }, { w: 25, n: 1 }, { w: 10, n: 2 }])

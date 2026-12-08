@@ -1,0 +1,92 @@
+{
+  "author": {
+    "name": "Mobilit-Free"
+  },
+  "license": "CC-BY-4.0",
+  "added": "2026-12-08",
+  "language": "en",
+  "title": "Morning mobility",
+  "goal": "general",
+  "level": "beginner",
+  "split": "full-body",
+  "duration": 15,
+  "tags": [
+    "home",
+    "mobility",
+    "morning"
+  ],
+  "description": "A gentle morning routine: neck, shoulders, spine, hips and ankles before the day starts.",
+  "sessions": [
+    {
+      "name": "Morning",
+      "exercises": [
+        {
+          "id": "0462",
+          "sets": 2,
+          "sec": 30,
+          "rest": 15
+        },
+        {
+          "id": "0256",
+          "sets": 2,
+          "reps": 10,
+          "rest": 15
+        },
+        {
+          "id": "4580",
+          "sets": 2,
+          "reps": 10,
+          "rest": 20
+        },
+        {
+          "id": "10551",
+          "sets": 2,
+          "reps": 8,
+          "rest": 30
+        },
+        {
+          "id": "1368",
+          "sets": 2,
+          "reps": 10,
+          "rest": 15
+        },
+        {
+          "id": "1511",
+          "sets": 2,
+          "sec": 30,
+          "rest": 20
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ]
+}

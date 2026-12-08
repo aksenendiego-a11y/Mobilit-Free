@@ -1,0 +1,20 @@
+{
+  "author": {
+    "name": "Mobilit-Free"
+  },
+  "license": "CC-BY-4.0",
+  "added": "2026-12-08",
+  "language": "en",
+  "title": "Yoga and Pilates",
+  "goal": "general",
+  "level": "beginner",
+  "split": "full-body",
+  "duration": 25,
+  "tags": [
+    "home",
+    "yoga",
+    "pilates"
+  ],
+  "description": "A yoga flow and a Pilates core session, alternating three days a week.",
+  "builtin": "yoga-pilates"
+}

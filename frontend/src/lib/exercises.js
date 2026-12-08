@@ -67,7 +67,7 @@ export function equipmentOf(list) {
 
 // Kinds of exercise (catalogue "category") present in a list, in a fixed order that reads from
 // lifting to everything around it. Custom exercises carry none and only show under "Any type".
-export const CATEGORIES = ['strength', 'calisthenics', 'olympic', 'plyometrics', 'isometric', 'cardio', 'stretching', 'mobility', 'yoga', 'pilates', 'combat', 'rehab']
+export const CATEGORIES = ['mobility', 'stretching', 'yoga', 'pilates'] // Mobilit-Free fork: only these four categories exist in the catalogue
 export function categoriesOf(list) {
   const have = new Set(list.map(e => e.cat).filter(Boolean))
   return CATEGORIES.filter(c => have.has(c))

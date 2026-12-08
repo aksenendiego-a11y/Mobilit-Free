@@ -1,3 +1,13 @@
+# Mobilit-Free
+
+Mobility, stretching, yoga and Pilates only — a fork of [openGym](https://github.com/DuarteSantos8/openGym) (v1.4.6, AGPL-3.0). Same app, same functions, but the exercise catalogue is filtered to 1,009 exercises in four categories (mobility, stretching, yoga, Pilates), the strength starter plans were replaced by mobility plans, and the plate-math / strength-levels modules are off by default.
+
+> **Exercise media removed:** the stills and animations from openGym are licensed from Gym Visual for openGym only and are NOT included in this fork. The app ships without exercise demos until media is licensed from gymvisual.com or created originally. See `catalogue/media/NOTICE.md`.
+
+> **Origin:** the previous Mobilit-Free (Expo) code is preserved in the local branch `archive/expo-original`.
+
+---
+
 <div align="center">
 
 <p>

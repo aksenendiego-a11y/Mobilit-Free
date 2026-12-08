@@ -1,0 +1,19 @@
+{
+  "author": {
+    "name": "Mobilit-Free"
+  },
+  "license": "CC-BY-4.0",
+  "added": "2026-12-08",
+  "language": "en",
+  "title": "Stretching",
+  "goal": "general",
+  "level": "beginner",
+  "split": "full-body",
+  "duration": 20,
+  "tags": [
+    "home",
+    "stretching"
+  ],
+  "description": "Upper, lower and full-body stretches, three days a week. Holds of 30 seconds.",
+  "builtin": "stretching"
+}

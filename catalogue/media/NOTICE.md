@@ -7,3 +7,10 @@ and are **not** covered by openGym's AGPL.
 
 They are 180×180 px at most. Don't copy them out of openGym, hotlink them or feed them to any AI
 system. See [NOTICE.md](../../NOTICE.md) for the full picture.
+
+## Mobilit-Free fork
+
+The stills (`still/`) and animations (`clip/`) were REMOVED from this fork: they are licensed
+from Gym Visual for openGym only and may not be reused in an independent app. This fork ships
+without exercise media until the maintainer licenses media from gymvisual.com or creates their
+own images/videos. The app therefore shows exercises without animated demos for now.

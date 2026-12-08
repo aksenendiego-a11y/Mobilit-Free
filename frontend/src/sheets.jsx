@@ -267,14 +267,9 @@ export function confirmSheet(opts) {
 // string literals written inside a t() call, so copy parked in the catalog and passed in as a
 // variable is invisible to it — it would quietly stay English in every language.
 const PLAN_COPY = {
-  ppl: () => ({ name: t('Push / Pull / Legs'), about: t('Push, pull and legs each get their own day.') }),
-  'upper-lower': () => ({ name: t('Upper / Lower'), about: t('Upper body twice, lower body twice.') }),
-  'full-body': () => ({ name: t('Full Body'), about: t('Three sessions, the whole body each time.') }),
-  '5x5': () => ({ name: t('5×5'), about: t('Five sets of five on the main barbell lifts.') }),
-  'home-bw': () => ({ name: t('No equipment'), about: t('Your body and the floor. A table for rows, that’s it.') }),
-  dumbbells: () => ({ name: t('Dumbbells only'), about: t('One pair of dumbbells, no bench needed.') }),
-  bands: () => ({ name: t('Resistance bands'), about: t('A set of bands and a door to anchor them.') }),
-  hotel: () => ({ name: t('Hotel room'), about: t('Twenty-five minutes between the bed and the desk chair.') })
+  mobility: () => ({ name: t('Mobility'), about: t('Upper, lower and full-body mobility, three days a week.') }),
+  stretching: () => ({ name: t('Stretching'), about: t('Upper, lower and full-body stretches, three days a week.') }),
+  'yoga-pilates': () => ({ name: t('Yoga and Pilates'), about: t('A yoga flow and a Pilates core session, alternating.') })
 }
 
 // Adds the plan's routines (reusing one you already have under the same name) and puts them on

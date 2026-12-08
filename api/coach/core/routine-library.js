@@ -11,7 +11,7 @@ import { STARTER_PLANS } from './starter-plans.js';
 
 export const FORMAT = 'opengym-routines';
 export const FORMAT_VERSION = 1;
-export const DEFAULT_INDEX_URL = 'https://opengym.ch/routines/index.json';
+export const DEFAULT_INDEX_URL = ''; // Mobilit-Free fork: no community index yet; openGym's index would suggest strength routines whose exercises are not in this catalogue
 export const MAX_ENTRIES = 500;
 export const MAX_SESSIONS = 7;
 export const MAX_EXERCISES = 20;
@@ -109,7 +109,7 @@ export function builtinIndex() {
   builtin = Object.entries(STARTER_PLANS).map(([key, plan]) => {
     const keys = plan.routines.map(r => r[0]);
     return cleanEntry({
-      id: 'starter/' + key, author: 'openGym', language: 'en',
+      id: 'starter/' + key, author: 'Mobilit-Free', language: 'en',
       ...STARTER_META[key],
       days: plan.schedule.length,
       duration: 45,

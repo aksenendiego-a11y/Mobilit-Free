@@ -9,7 +9,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Workout from './Workout.jsx'
 import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
-import { EXIDX } from '../lib/exercises.js'
+import { EXIDX, registerCustom } from '../lib/exercises.js'
+
+// Mobilit-Free fork: 0289 (dumbbell bench press) and 0294 (dumbbell biceps curl) were removed;
+// the dumbbell jefferson curl (7329) stands in for both. No retained dumbbell exercise is a
+// one-arm row, so 0292 is a custom under its original id — the column header reads only the
+// equipment and the "one arm" in the name. It rides in S.customEx (see mount) because the
+// store re-registers customs from there on every setState.
+const ROW_CUSTOM = { id: '0292', n: 'dumbbell one arm row', bp: 'back', eq: 'dumbbell', tg: 'lats', custom: true }
+registerCustom([ROW_CUSTOM])
 
 vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn(), beep: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn(), restOver: vi.fn() }))
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})) }))
@@ -17,8 +25,8 @@ vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})) }))
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const clone = value => JSON.parse(JSON.stringify(value))
 
-const BENCH = '0289'   // dumbbell bench press
-const ROW = '0292'     // dumbbell one arm bent-over row
+const BENCH = '7329'   // Mobilit-Free fork: dumbbell jefferson curl (0289 was removed)
+const ROW = '0292'     // custom one-arm row, see above
 
 const work = w => ({ w, r: 8, done: false })
 const entry = (id, sets, target = {}) => ({ id, target: { sets: sets.length, reps: 8, mode: 'reps', ...target }, sets })
@@ -34,6 +42,7 @@ afterEach(() => {
 function mount(entries, patch = {}) {
   const S = clone(DEF)
   S.unit = 'kg'
+  S.customEx = [ROW_CUSTOM]
   S.workoutView = 'list'
   Object.assign(S, patch)
   S.active = { id: 'db-test', d: '2026-10-09', start: Date.now(), routineId: null, name: 'Dumbbells', bw: null, cur: 0, entries, workoutView: S.workoutView }
@@ -68,7 +77,7 @@ describe('stepper over owned dumbbells', () => {
   const tap = label => act(() => container.querySelector('.stp [aria-label*=": ' + label + '"]').click())
 
   it('walks the bells you own', () => {
-    mount([entry('0294', [work(9)], { inc: 2 })], { dumbbells: { kg: { weights: RACK, _ts: 1 } } })
+    mount([entry('7329', [work(9)], { inc: 2 })], { dumbbells: { kg: { weights: RACK, _ts: 1 } } })
     tap('Increase')
     expect(useStore.getState().S.active.entries[0].sets[0].w).toBe(11)
     tap('Increase')
@@ -81,7 +90,7 @@ describe('stepper over owned dumbbells', () => {
   })
 
   it('keeps the increment without a list', () => {
-    mount([entry('0294', [work(9)], { inc: 2 })], {})
+    mount([entry('7329', [work(9)], { inc: 2 })], {})
     tap('Increase')
     expect(useStore.getState().S.active.entries[0].sets[0].w).toBe(11)
     tap('Increase')

@@ -8,6 +8,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Workout from './Workout.jsx'
 import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
+import { registerCustom } from '../lib/exercises.js'
+
+// Mobilit-Free fork: 0025 (barbell bench press) was removed; the trend label reads the
+// exercise's name, so the bench is a custom under its original id, title-cased as the label
+// says it. It rides in S.customEx (see mount) because the store re-registers customs from
+// there on every setState.
+const BENCH_CUSTOM = { id: '0025', n: 'Barbell Bench Press', bp: 'chest', eq: 'barbell', tg: 'pectorals', custom: true }
+registerCustom([BENCH_CUSTOM])
 
 vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn(), beep: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn(), restOver: vi.fn() }))
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})) }))
@@ -21,6 +29,7 @@ afterEach(() => { if (root) act(() => root.unmount()); container?.remove(); root
 
 function mount(patch = {}) {
   const S = clone(DEF)
+  S.customEx = [BENCH_CUSTOM]
   Object.assign(S, { unit: 'kg', workoutView: 'list' }, patch)
   S.workouts = [{ id: 'old', d: '2026-10-01', start: new Date('2026-10-01T17:00:00').getTime(), name: 'Push', entries: [
     { id: BENCH, target: { mode: 'reps', sets: 3, reps: 8 }, sets: [{ w: 77.5, r: 8, done: true }, { w: 80, r: 8, done: true }, { w: 80, r: 8, done: true }] },

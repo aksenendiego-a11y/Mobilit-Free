@@ -11,9 +11,9 @@ import { matchExercise } from './lib/import-csv.js'
 // Import writes only that, remembering the pick.
 const HEAD = 'Date,Workout Name,Exercise Name,Set Order,Weight,Reps,Seconds,Notes,Workout Notes,RPE'
 const CSV = [HEAD,
-  '2026-01-02 10:00:00,Push,Bench Press (Barbell),1,60,5,0,,good day,8',
+  '2026-01-02 10:00:00,Push,Barbell Jefferson Curl,1,60,5,0,,good day,8',
   '2026-01-02 10:00:00,Push,Grip Crusher Thing,1,20,10,0,,good day,',
-  '2026-01-09 10:00:00,Legs,Squat (Barbell),1,100,5,0,,,',
+  '2026-01-09 10:00:00,Legs,Squat Mobility,1,100,5,0,,,',
 ].join('\n')
 let root, host
 
@@ -49,13 +49,13 @@ describe('the import summary’s choices', () => {
     act(() => btn('Import').click())
     const S = useStore.getState().S
     expect(S.customEx).toEqual([])
-    expect(S.workouts.flatMap(w => w.entries.map(e => e.id))).toEqual([matchExercise('Bench Press (Barbell)'), matchExercise('Squat (Barbell)')])
+    expect(S.workouts.flatMap(w => w.entries.map(e => e.id))).toEqual([matchExercise('Barbell Jefferson Curl'), matchExercise('Squat Mobility')])
   })
 
   it('keeps a matched name as your own, from the menu', async () => {
     await open(CSV)
     act(() => host.querySelector('.imp-choices-h').click())
-    act(() => btn('Squat (Barbell): change what it becomes').click())
+    act(() => btn('Squat Mobility: change what it becomes').click())
     const menu = useUI.getState().sheets.at(-1)
     const mh = document.createElement('div'); document.body.appendChild(mh)
     const mr = createRoot(mh)

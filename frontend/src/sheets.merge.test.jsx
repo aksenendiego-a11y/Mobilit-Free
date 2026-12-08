@@ -12,7 +12,7 @@ import { bindUI } from './components/ui.jsx'
 import { exerciseDetailSheet } from './sheets.jsx'
 
 bindUI(useUI)
-const BENCH = '0025'
+const BENCH = '10857'   // was 0025 barbell bench press, removed
 const mounted = []
 const S = () => useStore.getState().S
 const renderTop = () => {
@@ -25,7 +25,10 @@ const renderTop = () => {
   return host
 }
 const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent.trim() === text)
-const custom = { id: 'cfn', n: 'Bench Press (Barbell)', bp: 'chest', eq: 'barbell', custom: true }
+// Named the way the user typed it — equipment after the movement, so the picker's row for
+// the catalogue lift ("Barbell Jefferson Curl") is the one the search below finds, as the
+// "Bench Press (Barbell)" custom was for the barbell bench press.
+const custom = { id: 'cfn', n: 'Jefferson Curl (Barbell)', bp: 'back', eq: 'barbell', custom: true }
 const workout = { id: 'w1', d: '2026-09-01', start: 1, name: 'Push', prs: [], entries: [{ id: 'cfn', target: { mode: 'reps' }, sets: [{ w: 70, r: 8, done: true }] }] }
 
 beforeEach(() => {
@@ -47,14 +50,14 @@ describe('Merge into… (#656)', () => {
     const picker = renderTop()
     const input = picker.querySelector('input')
     act(() => {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'barbell bench press')
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'barbell jefferson curl')
       input.dispatchEvent(new Event('input', { bubbles: true }))
     })
     const row = [...picker.querySelectorAll('.item')].find(el => el.textContent.toLowerCase().includes(EXIDX[BENCH].n.toLowerCase()))
     act(() => row.querySelector('.tap-main').click())
     const confirm = renderTop()
     expect(confirm.textContent).toContain('1 workout, 1 routine move to')
-    expect(confirm.textContent).toContain('Then “Bench Press (Barbell)” is deleted.')
+    expect(confirm.textContent).toContain('Then “Jefferson Curl (Barbell)” is deleted.')
     act(() => button(confirm, 'Merge').click())
     expect(S().workouts[0].entries[0].id).toBe(BENCH)
     expect(S().routines[0].ex[0].id).toBe(BENCH)
@@ -67,7 +70,7 @@ describe('Merge into… (#656)', () => {
   })
 
   it('is not offered for a catalogue exercise you never used', () => {
-    exerciseDetailSheet(EXIDX['0043'])
+    exerciseDetailSheet(EXIDX['2988'])
     expect(button(renderTop(), 'Merge into…')).toBeUndefined()
   })
 

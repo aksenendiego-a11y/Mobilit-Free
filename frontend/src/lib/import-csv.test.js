@@ -78,7 +78,7 @@ describe('imported volume', () => {
 const hevyDay = (title, day, name, w, r) =>
   `"${title}","${day} Mar 2025, 18:00","${day} Mar 2025, 19:00","","${name}",,"",0,normal,${w},${r},,,`
 const HEVY_HEAD = HEVY_WARMUPS.split('\n')[0]
-const EXPORT_A = [HEVY_HEAD, hevyDay('Day A', '02', 'Zorb Roller', 49, 8), hevyDay('Day A', '02', 'Bench Press (Barbell)', 80, 5)].join('\n')
+const EXPORT_A = [HEVY_HEAD, hevyDay('Day A', '02', 'Zorb Roller', 49, 8), hevyDay('Day A', '02', 'Barbell Jefferson Curl', 80, 5)].join('\n')
 const EXPORT_B = [HEVY_HEAD, hevyDay('Day A', '02', 'Zorb Roller', 49, 8), hevyDay('Day B', '09', 'Zorb Roller', 30, 15)].join('\n')
 
 // Hevy's CSV writes a line break inside a note as the two characters `\n`, and a weight read
@@ -127,7 +127,7 @@ describe('mergeImport and custom exercises', () => {
     S.customEx.push({ id: 'mine', n: 'Zorb  Roller ', bp: 'waist', custom: true })
     mergeImport(S, parseWorkoutCSV(EXPORT_A, { unit: 'kg' }))
     expect(S.customEx).toHaveLength(1)
-    expect(S.workouts[0].entries.map(e => e.id)).toEqual(['mine', '0025'])
+    expect(S.workouts[0].entries.map(e => e.id)).toEqual(['mine', '10857'])
   })
 })
 

@@ -31,7 +31,7 @@ const clone = v => JSON.parse(JSON.stringify(v))
 // An id no catalogue of this build knows: v1.3.11 shipped this test with '4321', which v1.4.0 made a
 // real exercise, so it has to be one past every id the pack can have.
 const UNK = '99999'
-const SQUAT = '0043'   // barbell full squat, one this build does know
+const SQUAT = '2988'   // squat mobility, one this build does know (was 0043 barbell squat, removed)
 const DAY = 86400000
 
 const done = (w, r) => ({ w, r, done: true })
@@ -153,7 +153,7 @@ describe('exercise ids this build does not know', () => {
     const host = render(<Stats />)
     // Exercise progress opens on the known lift: an id with no name to show is left out of
     // the picker (Stats.jsx exHist), not charted as a bare number.
-    expect(host.textContent).toContain('Barbell Full Squat · 100 kg')
+    expect(host.textContent).toContain('Squat Mobility · 100 kg')
     expectKept(useStore.getState().S)
   })
 

@@ -7,13 +7,13 @@ import { parseHevyWorkouts, parseHevyRoutines, parseHevyBodyweight, mergeHevyRou
 
 const BODY_PARTS = new Set(['chest', 'back', 'shoulders', 'upper arms', 'lower arms', 'upper legs', 'lower legs', 'waist', 'cardio', 'neck'])
 const kg = { unit: 'kg' }
-// 4E5257DE is in HEVY_ID_MAP (a lat pulldown); ZZZ1 / DEADBEEF are not, so they become customs.
-const T_LAT = { id: '4E5257DE', title: 'Lat Pulldown - Close Grip (Cable)', type: 'weight_reps', primary_muscle_group: 'lats' }
+// 7DA843A3 is in HEVY_ID_MAP (downward facing dog); ZZZ1 / DEADBEEF are not, so they become customs.
+const T_DOG = { id: '7DA843A3', title: 'Downward Facing Dog', type: 'weight_reps', primary_muscle_group: 'hamstrings' }
 const T_MINE = { id: 'DEADBEEF', title: 'My Invented Landmine Twist', type: 'weight_reps', primary_muscle_group: 'abdominals' }
 const set = (o = {}) => ({ type: 'normal', weight_kg: 50, reps: 5, distance_meters: null, duration_seconds: null, rpe: null, ...o })
-const lat = (...sets) => ({ exercise_template_id: '4E5257DE', title: 'Latzug', sets: sets.length ? sets : [set()] })
-const workout = (o = {}) => ({ id: 'w1', title: 'Push', start_time: '2024-03-07T12:00:00Z', end_time: '2024-03-07T13:00:00Z', exercises: [lat()], ...o })
-const routines = (r = {}, templates = [T_LAT, T_MINE]) => parseHevyRoutines([{ id: 'r1', title: 'Push', exercises: [lat()], ...r }], templates, kg)
+const dog = (...sets) => ({ exercise_template_id: '7DA843A3', title: 'Downward Facing Dog', sets: sets.length ? sets : [set()] })
+const workout = (o = {}) => ({ id: 'w1', title: 'Push', start_time: '2024-03-07T12:00:00Z', end_time: '2024-03-07T13:00:00Z', exercises: [dog()], ...o })
+const routines = (r = {}, templates = [T_DOG, T_MINE]) => parseHevyRoutines([{ id: 'r1', title: 'Push', exercises: [dog()], ...r }], templates, kg)
 const reply = body => ({ ok: true, status: 200, headers: { get: () => null }, json: async () => body })
 
 describe('a template whose muscle group spells a prototype property', () => {
@@ -33,14 +33,14 @@ describe('a template whose muscle group spells a prototype property', () => {
 describe('a workout title that is not text', () => {
   it('never reaches the stored name — WorkoutRow renders it as a React child', () => {
     for (const title of [{}, ['a', { b: 1 }], 12345, true, null, undefined]) {
-      const p = parseHevyWorkouts([workout({ title })], [T_LAT], kg)
+      const p = parseHevyWorkouts([workout({ title })], [T_DOG], kg)
       expect(p.workouts).toHaveLength(1)
       expect(typeof p.workouts[0].name, `title ${JSON.stringify(title)}`).toBe('string')
     }
   })
 
   it('a later session on the same day lends its title only if it is text', () => {
-    const p = parseHevyWorkouts([workout({ title: '' }), workout({ id: 'w2', title: {}, start_time: '2024-03-07T18:00:00Z' })], [T_LAT], kg)
+    const p = parseHevyWorkouts([workout({ title: '' }), workout({ id: 'w2', title: {}, start_time: '2024-03-07T18:00:00Z' })], [T_DOG], kg)
     expect(p.workouts[0].name).toBe('Imported')
   })
 })
@@ -83,16 +83,16 @@ describe('paging through whatever the server sends', () => {
 })
 
 describe('workout fields of the wrong type', () => {
-  const one = (...sets) => parseHevyWorkouts([workout({ exercises: [lat(...sets)] })], [T_LAT], kg)
+  const one = (...sets) => parseHevyWorkouts([workout({ exercises: [dog(...sets)] })], [T_DOG], kg)
 
   it('a null workout throws (the sheet toasts); a string list of exercises or sets imports nothing', () => {
-    expect(() => parseHevyWorkouts([null], [T_LAT], kg)).toThrow(TypeError)
-    expect(parseHevyWorkouts([workout({ exercises: 'abc' })], [T_LAT], kg).workouts).toEqual([])
-    expect(parseHevyWorkouts([workout({ exercises: [{ exercise_template_id: '4E5257DE', sets: 'abc' }] })], [T_LAT], kg).workouts).toEqual([])
+    expect(() => parseHevyWorkouts([null], [T_DOG], kg)).toThrow(TypeError)
+    expect(parseHevyWorkouts([workout({ exercises: 'abc' })], [T_DOG], kg).workouts).toEqual([])
+    expect(parseHevyWorkouts([workout({ exercises: [{ exercise_template_id: '7DA843A3', sets: 'abc' }] })], [T_DOG], kg).workouts).toEqual([])
   })
 
   it('an exercise whose sets all have nothing measured leaves no empty entry behind, and is not counted as matched', () => {
-    const p = parseHevyWorkouts([workout({ exercises: [lat(set({ weight_kg: null, reps: null })), { exercise_template_id: 'DEADBEEF', sets: [set()] }] })], [T_LAT, T_MINE], kg)
+    const p = parseHevyWorkouts([workout({ exercises: [dog(set({ weight_kg: null, reps: null })), { exercise_template_id: 'DEADBEEF', sets: [set()] }] })], [T_DOG, T_MINE], kg)
     expect(p.workouts).toHaveLength(1)
     expect(p.workouts[0].entries).toHaveLength(1)
     expect(p.workouts.flatMap(w => w.entries).filter(e => !e.sets.length)).toEqual([])
@@ -102,14 +102,14 @@ describe('workout fields of the wrong type', () => {
 
   it('an unmatched exercise that never landed a set is not invented, counted or listed', () => {
     const none = { exercise_template_id: 'ZZZ1', sets: [set({ weight_kg: null, reps: null })] }
-    const tpl = [T_LAT, { id: 'ZZZ1', title: 'Zorb', primary_muscle_group: 'abs' }]
-    const p = parseHevyWorkouts([workout({ exercises: [lat(), none] })], tpl, kg)
+    const tpl = [T_DOG, { id: 'ZZZ1', title: 'Zorb', primary_muscle_group: 'abs' }]
+    const p = parseHevyWorkouts([workout({ exercises: [dog(), none] })], tpl, kg)
     expect([p.customEx, p.created, p.unmatchedNames, p.matched]).toEqual([[], 0, [], 1])
-    const r = parseHevyRoutines([{ id: 'r1', title: 'Push', exercises: [lat(), { exercise_template_id: 'ZZZ1', sets: [] }] }], tpl, kg)
+    const r = parseHevyRoutines([{ id: 'r1', title: 'Push', exercises: [dog(), { exercise_template_id: 'ZZZ1', sets: [] }] }], tpl, kg)
     expect([r.customEx, r.created, r.unmatchedNames, r.matched]).toEqual([[], 0, [], 1])
     expect(r.routines[0].ex).toHaveLength(1)
     // Same exercise with a set: invented once, counted once, listed once.
-    const q = parseHevyWorkouts([workout({ exercises: [lat(), { ...none, sets: [set()] }] })], tpl, kg)
+    const q = parseHevyWorkouts([workout({ exercises: [dog(), { ...none, sets: [set()] }] })], tpl, kg)
     expect([q.customEx.length, q.created, q.unmatchedNames]).toEqual([1, 1, ['Zorb']])
   })
 
@@ -132,7 +132,7 @@ describe('workout fields of the wrong type', () => {
 
   it('a start that is not a timestamp skips the session — null included, which Date would read as 1970', () => {
     for (const start_time of ['garbage', {}, [], null, 0, false, undefined, '', NaN]) {
-      const p = parseHevyWorkouts([workout({ start_time })], [T_LAT], kg)
+      const p = parseHevyWorkouts([workout({ start_time })], [T_DOG], kg)
       expect(p.workouts, `start ${JSON.stringify(start_time)}`).toEqual([])
       expect(p.skipped).toBe(1)
     }
@@ -152,7 +152,7 @@ describe('workout fields of the wrong type', () => {
 
   it('an end that is not a timestamp falls back to the start', () => {
     for (const end_time of ['garbage', null, {}, undefined]) {
-      const p = parseHevyWorkouts([workout({ end_time })], [T_LAT], kg)
+      const p = parseHevyWorkouts([workout({ end_time })], [T_DOG], kg)
       expect(p.workouts[0].end, `end ${JSON.stringify(end_time)}`).toBe(p.workouts[0].start)
     }
   })
@@ -162,16 +162,16 @@ describe('routine fields of the wrong type', () => {
   it('a routine with no usable exercise is dropped, never saved with an empty list', () => {
     expect(routines({ exercises: 'abc' }).routines).toEqual([])
     expect(routines({ exercises: [] }).routines).toEqual([])
-    expect(routines({ exercises: [{ exercise_template_id: '4E5257DE', sets: [] }] }).routines).toEqual([])
-    expect(routines({ exercises: [{ exercise_template_id: '4E5257DE' }] }).routines).toEqual([])
+    expect(routines({ exercises: [{ exercise_template_id: '7DA843A3', sets: [] }] }).routines).toEqual([])
+    expect(routines({ exercises: [{ exercise_template_id: '7DA843A3' }] }).routines).toEqual([])
     expect(routines({ exercises: [{ sets: [set()] }] }).routines).toEqual([])       // no id, no title: nothing to resolve
   })
 
   it('a superset partner that never arrives is not a superset', () => {
     const r = routines({ exercises: [
-      { exercise_template_id: '4E5257DE', superset_id: 0, sets: [set()] },
+      { exercise_template_id: '7DA843A3', superset_id: 0, sets: [set()] },
       { exercise_template_id: 'DEADBEEF', sets: [set()] },
-      { exercise_template_id: '4E5257DE', superset_id: 0, sets: [set()] },      // same group, not adjacent
+      { exercise_template_id: '7DA843A3', superset_id: 0, sets: [set()] },      // same group, not adjacent
       { exercise_template_id: 'DEADBEEF', superset_id: 'x', sets: [set()] },
       { exercise_template_id: 'DEADBEEF', superset_id: 'x', sets: [set()] },
       { exercise_template_id: 'DEADBEEF', superset_id: 'ghost', sets: [set()] },
@@ -207,8 +207,8 @@ describe('mergeHevyRoutines adds and only replaces its own', () => {
     }
     const parsed = parseHevyRoutines([
       { id: 'r1', title: 'Push', exercises: [{ exercise_template_id: 'ZZZ1', sets: [set()] }] },
-      { id: 'r2', title: 'Pull', exercises: [lat()] },
-    ], [T_LAT, { id: 'ZZZ1', title: 'Zorb', primary_muscle_group: 'abs' }], kg)
+      { id: 'r2', title: 'Pull', exercises: [dog()] },
+    ], [T_DOG, { id: 'ZZZ1', title: 'Zorb', primary_muscle_group: 'abs' }], kg)
     expect(mergeHevyRoutines(S, parsed)).toEqual({ added: 1, updated: 1 })
     expect(S.routines.map(r => r.name)).toEqual(['Mine', 'Push', 'Pull'])
     expect(S.routines[0]).toEqual({ id: 'mine', name: 'Mine', ex: [{ id: '0025', sets: 3 }] })

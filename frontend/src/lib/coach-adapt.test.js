@@ -7,7 +7,7 @@ import { applyChangeSet, markStale, revertLast, changeMeaning, changeValues, cha
 import { isWarmupRow } from './workout-model.js'
 import { programmeById, programmesOf } from './programmes.js'
 
-const BENCH = '0025', CURL = '0294', SQUAT = '0043', DBPRESS = '0289', ROW = '0027'
+const BENCH = '10200', CURL = '7329', SQUAT = '2993', DBPRESS = '2939', ROW = '10742'
 const row = (w, r, done = false, extra = {}) => ({ w, r, done, ...extra })
 const warm = (w, r, done = false) => ({ w, r, done, phase: 'warmup', warmup: true })
 const session = () => ({

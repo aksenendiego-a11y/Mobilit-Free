@@ -6,7 +6,7 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
-import { EXDB } from './lib/exercises.js'
+import { EXIDX } from './lib/exercises.js'
 import { useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { exConfigSheet } from './sheets.jsx'
@@ -16,8 +16,8 @@ import { buildCompletedWorkout } from './lib/finish-workout.js'
 import { freestyleConfig, pickedExerciseConfig } from './lib/history.js'
 import { isWarmupRow } from './lib/workout-model.js'
 
-const BENCH = '0025'
-const ex = EXDB.find(e => e.id === BENCH)
+const BENCH = '10857'
+const ex = EXIDX['10857']
 const mounted = []
 function render(sheet) {
   const host = document.createElement('div')

@@ -17,9 +17,10 @@ import { todayISO } from '../lib/format.js'
 import { registerCustom } from '../lib/exercises.js'
 
 // Mobilit-Free fork: 0685 (jogging in place) was removed with cardio; the run is a custom
-// exercise with bp 'cardio', the way the app itself represents a user's own cardio exercise —
-// the card reads only its body part (isCardio) and its name (kind 'run' from 'jogging').
-registerCustom([{ id: '0685', n: 'jogging in place', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true }])
+// exercise with bp 'cardio', the way the app itself represents a user's own cardio exercise.
+// The name is just 'jogging': 'in place' would make kindOfName treat it as a drill of no kind
+// (lib/cardio-kind.js), so its distance would never count toward the run goal.
+registerCustom([{ id: '0685', n: 'jogging', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true }])
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 let root, host

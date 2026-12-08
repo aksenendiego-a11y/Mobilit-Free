@@ -5,8 +5,22 @@ import { liveReramp, rerampWarmups } from './history.js'
 import { buildPlannedEntry, buildSessionEntries, buildSessionEntry } from './session-start.js'
 import { isWarmupRow } from './workout-model.js'
 import { dropGrid } from './plates.js'
+import { registerCustom } from './exercises.js'
 
-const SQUAT = '0043', BENCH = '0025', CURL = '0294', RAISE = '0334', PULLUP = '0652', WPULL = '0841', LEGEXT = '0585', ASSISTED = '0017', LUNGE = '0336'
+// Every retained category (mobility, stretching, yoga, pilates) is a "soft"
+// category for isCompoundEx, so no catalogue exercise can ever be a compound
+// lift: the compound fixtures ride as the user's own exercises, the way the
+// app represents them. Equipment is what the ramp reads (bar, bells, body).
+registerCustom([
+  { id: 'c-squat', n: 'barbell squat', bp: 'upper legs', eq: 'barbell', tg: 'quads', custom: true },
+  { id: 'c-bench', n: 'barbell bench press', bp: 'chest', eq: 'barbell', tg: 'pectorals', custom: true },
+  { id: 'c-pullup', n: 'pull-up', bp: 'back', eq: 'body weight', tg: 'lats', custom: true },
+  { id: 'c-wpull', n: 'weighted pull-up', bp: 'back', eq: 'body weight', tg: 'lats', custom: true },
+  { id: 'c-assisted', n: 'assisted pull-up', bp: 'upper arms', eq: 'leverage machine', tg: 'biceps', assisted: true, custom: true },
+  { id: 'c-lunge', n: 'dumbbell lunge', bp: 'upper legs', eq: 'dumbbell', tg: 'quads', custom: true },
+])
+
+const SQUAT = 'c-squat', BENCH = 'c-bench', CURL = '7329', RAISE = '10657', PULLUP = 'c-pullup', WPULL = 'c-wpull', LEGEXT = '10200', ASSISTED = 'c-assisted', LUNGE = 'c-lunge'
 const warm = rows => rows.filter(isWarmupRow)
 const pairs = rows => warm(rows).map(r => [r.w, r.r])
 const state = extra => ({ unit: 'kg', exWeights: {}, routines: [], workouts: [], week: {}, dayPlan: {}, ...extra })

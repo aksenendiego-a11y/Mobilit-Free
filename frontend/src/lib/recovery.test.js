@@ -25,7 +25,7 @@ import {
   rirWeightFor,
   strengthOf,
 } from './recovery.js'
-import { EXDB, registerCustom } from './exercises.js'
+import { EXDB, EXIDX, registerCustom } from './exercises.js'
 import { MUSCLES, exerciseMuscleSnapshot, musclesOf } from './muscles.js'
 import { fatigueStateOf } from './recovery-view.js'
 import { estimate1RM } from './onerm.js'
@@ -33,6 +33,17 @@ import { estimate1RM } from './onerm.js'
 const HOUR = 60 * 60 * 1000
 const DAY = 24 * HOUR
 const NOW = Date.UTC(2026, 0, 1, 12)
+
+// Mobilit-Free fork: the run (0685) and the chest lift the reproduction tests
+// use (1254) are not in the filtered catalogue; custom stand-ins under their
+// original ids keep the muscle shapes the fatigue math reads (quadriceps for
+// the run, chest for the lift). The custom-exercise tests near the end of this
+// file replace the custom set with their own and clear it, but no test after
+// them uses these ids.
+registerCustom([
+  { id: '0685', n: 'run', bp: 'cardio', tg: 'quadriceps', mg: 'calves', sm: ['calves', 'hamstrings'], eq: 'body weight', custom: true },
+  { id: '1254', n: 'dumbbell bench press', bp: 'chest', tg: 'pectorals', mg: 'front delts', sm: ['front delts', 'triceps'], eq: 'dumbbell', custom: true },
+])
 
 // Keep fixtures tied to the shipped catalogue while making the expected stimulus explicit.
 // Drawable only: a cardio drill's primary is the "cardiovascular system" pseudo-muscle, which
@@ -155,7 +166,7 @@ describe('fatigueOf and strengthOf', () => {
       start: NOW,
       entries: [{ id: '0685', target: { mode: 'cardio' }, sets: [{ min, speed: 10, done: true }] }],
     })
-    const muscles = musclesOf(EXDB.find(ex => ex.id === '0685'))
+    const muscles = musclesOf(EXIDX['0685'])
     const halfHour = fatigueOf([run(30)], NOW)
     const hour = fatigueOf([run(60)], NOW)
     const legacy = fatigueOf([run(undefined)], NOW)

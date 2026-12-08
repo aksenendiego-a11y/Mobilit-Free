@@ -8,23 +8,24 @@ import es from '../exercise-names/es.js'
 // plain text, with no element to carry the CSS title-casing. They have to come out cased the way
 // the same name reads in the list next to them.
 describe('exerciseNameText', () => {
-  const bench = { id: '0025', n: 'barbell bench press' }
+  // Mobilit-Free fork: 0025 barbell bench press is removed; the barbell jefferson curl stands in.
+  const bench = { id: '10857', n: 'barbell jefferson curl' }
   const custom = { id: 'custom-1', n: 'my own press' }
   afterEach(() => _setLangState('en', {}, null, null))
 
   it('title-cases an English name and a custom one', () => {
-    expect(exerciseNameText(bench)).toBe('Barbell Bench Press')
+    expect(exerciseNameText(bench)).toBe('Barbell Jefferson Curl')
     expect(exerciseNameText(custom)).toBe('My Own Press')
   })
 
   it('title-cases a name from a lower-case pack, the English one in parentheses included', () => {
     _setLangState('es', {}, null, es)
-    expect(exerciseNameText(bench)).toBe('Press De Banca Con Barra (Barbell Bench Press)')
+    expect(exerciseNameText(bench)).toBe('Curl Jefferson Con Barra (Barbell Jefferson Curl)')
   })
 
   it('leaves German as the pack writes it', () => {
     _setLangState('de', {}, null, de, false)
-    expect(exerciseNameText(bench)).toBe('Bankdrücken mit Langhantel')
+    expect(exerciseNameText(bench)).toBe('Jefferson-Curl mit Langhantel')
   })
 })
 

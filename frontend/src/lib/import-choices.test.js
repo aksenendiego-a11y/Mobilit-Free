@@ -9,21 +9,21 @@ import { EXIDX } from './exercises.js'
 // comes along: exercises, dates, notes, effort). Every parser reads the same options.
 const HEAD = 'Date,Workout Name,Exercise Name,Set Order,Weight,Reps,Seconds,Notes,Workout Notes,RPE'
 const CSV = [HEAD,
-  '2026-01-02 10:00:00,Push,Bench Press (Barbell),1,60,5,0,felt heavy,good day,8',
-  '2026-01-02 10:00:00,Push,Bench Press (Barbell),2,60,5,0,,good day,8.5',
+  '2026-01-02 10:00:00,Push,Barbell Jefferson Curl,1,60,5,0,felt heavy,good day,8',
+  '2026-01-02 10:00:00,Push,Barbell Jefferson Curl,2,60,5,0,,good day,8.5',
   '2026-01-02 10:00:00,Push,Grip Crusher Thing,1,20,10,0,,good day,',
-  '2026-01-09 10:00:00,Push,Bench Press (Barbell),1,62.5,5,0,,,',
-  '2026-01-16 10:00:00,Legs,Squat (Barbell),1,100,5,0,,,',
+  '2026-01-09 10:00:00,Push,Barbell Jefferson Curl,1,62.5,5,0,,,',
+  '2026-01-16 10:00:00,Legs,Squat Mobility,1,100,5,0,,,',
 ].join('\n')
-const bench = matchExercise('Bench Press (Barbell)')
-const squat = matchExercise('Squat (Barbell)')
+const bench = matchExercise('Barbell Jefferson Curl')
+const squat = matchExercise('Squat Mobility')
 const S0 = () => ({ unit: 'kg', workouts: [], customEx: [], exWeights: {}, exAliases: {} })
 
 describe('the names a parse reports', () => {
   it('lists every exercise once with its sets, workouts and match', () => {
     const p = parseWorkoutCSV(CSV, { unit: 'kg' })
     const by = Object.fromEntries(p.names.map(n => [n.key, n]))
-    expect(by['bench press (barbell)']).toMatchObject({ id: bench, auto: bench, sets: 3, workouts: 2 })
+    expect(by['barbell jefferson curl']).toMatchObject({ id: bench, auto: bench, sets: 3, workouts: 2 })
     expect(by['grip crusher thing'].id).toMatch(/^im/)
     expect(p.excluded).toBe(0)
     expect(p.notesSeen).toBeGreaterThan(0)
@@ -40,19 +40,19 @@ describe('the names a parse reports', () => {
 
 describe('picking a match (#931)', () => {
   it('puts a name on the exercise you picked, ahead of the automatic match', () => {
-    const p = parseWorkoutCSV(CSV, { unit: 'kg', matches: new Map([['bench press (barbell)', squat]]) })
+    const p = parseWorkoutCSV(CSV, { unit: 'kg', matches: new Map([['barbell jefferson curl', squat]]) })
     expect(p.workouts[0].entries.map(e => e.id)).toContain(squat)
     expect(p.workouts.flatMap(w => w.entries.map(e => e.id))).not.toContain(bench)
-    const n = p.names.find(x => x.key === 'bench press (barbell)')
+    const n = p.names.find(x => x.key === 'barbell jefferson curl')
     expect(n).toMatchObject({ id: squat, auto: bench })
   })
 
   it('keeps a matched name as your own exercise when asked', () => {
-    const p = parseWorkoutCSV(CSV, { unit: 'kg', matches: new Map([['squat (barbell)', null]]) })
+    const p = parseWorkoutCSV(CSV, { unit: 'kg', matches: new Map([['squat mobility', null]]) })
     const id = p.workouts.at(-1).entries[0].id
     expect(id).toMatch(/^im/)
     expect(p.customEx.map(c => c.id)).toContain(id)
-    expect(p.unmatchedNames).toContain('Squat (Barbell)')
+    expect(p.unmatchedNames).toContain('Squat Mobility')
   })
 
   it('ignores a pick of an exercise that no longer exists', () => {
@@ -63,23 +63,23 @@ describe('picking a match (#931)', () => {
 
   it('remembers a pick as another name, and the next import follows it', () => {
     const S = S0()
-    rememberPicks(S, new Map([['bench press (barbell)', { name: 'Bench Press (Barbell)', id: squat }]]))
-    expect(S.exAliases[squat]).toEqual(['Bench Press (Barbell)'])
-    expect(aliasMatches(S).get('bench press (barbell)')).toBe(squat)
+    rememberPicks(S, new Map([['barbell jefferson curl', { name: 'Barbell Jefferson Curl', id: squat }]]))
+    expect(S.exAliases[squat]).toEqual(['Barbell Jefferson Curl'])
+    expect(aliasMatches(S).get('barbell jefferson curl')).toBe(squat)
     const again = parseWorkoutCSV(CSV, choiceOpts(S, {}))
     expect(again.workouts[0].entries[0].id).toBe(squat)
   })
 
   it('takes the name back off on "keep as your own" or "automatic"', () => {
     const S = S0()
-    S.exAliases = { [squat]: ['Bench Press (Barbell)', 'Back squat'] }
-    S.customEx = [{ id: 'c1', n: 'grip', aliases: ['Bench Press (Barbell)'] }]
-    rememberPicks(S, new Map([['bench press (barbell)', { name: 'Bench Press (Barbell)', id: 'auto' }]]))
+    S.exAliases = { [squat]: ['Barbell Jefferson Curl', 'Back squat'] }
+    S.customEx = [{ id: 'c1', n: 'grip', aliases: ['Barbell Jefferson Curl'] }]
+    rememberPicks(S, new Map([['barbell jefferson curl', { name: 'Barbell Jefferson Curl', id: 'auto' }]]))
     expect(S.exAliases[squat]).toEqual(['Back squat'])
     expect(S.customEx[0].aliases).toEqual([])
     // and "automatic" overrides a remembered pick for this parse already
-    S.exAliases = { [squat]: ['Bench Press (Barbell)'] }
-    const p = parseWorkoutCSV(CSV, choiceOpts(S, { picks: new Map([['bench press (barbell)', { name: 'x', id: 'auto' }]]) }))
+    S.exAliases = { [squat]: ['Barbell Jefferson Curl'] }
+    const p = parseWorkoutCSV(CSV, choiceOpts(S, { picks: new Map([['barbell jefferson curl', { name: 'x', id: 'auto' }]]) }))
     expect(p.workouts[0].entries[0].id).toBe(bench)
   })
 
@@ -104,7 +104,7 @@ describe('choosing what comes along (#849)', () => {
   })
 
   it('drops a workout left with nothing, and the matched count follows', () => {
-    const p = parseWorkoutCSV(CSV, { unit: 'kg', skip: new Set(['squat (barbell)']) })
+    const p = parseWorkoutCSV(CSV, { unit: 'kg', skip: new Set(['squat mobility']) })
     expect(p.workouts).toHaveLength(2)
     expect(p.matchedIds).not.toContain(squat)
     expect(p.to).toBe('2026-01-09')
@@ -199,9 +199,13 @@ describe('the Hevy API import (#815)', () => {
 
 // Found on the way: Strong's "Lat Pulldown (Cable)" missed the 'lat pulldown' alias (the bag has
 // "cable" in it) and fell to five near ties, so the most common pulldown became a custom exercise.
-describe('Strong’s bracketed pulldowns', () => {
-  it('match the lat pulldown', () => {
-    expect(matchExercise('Lat Pulldown (Cable)')).toBe('2330')
-    expect(EXIDX[matchExercise('Lat Pulldown (Machine)')].n).toMatch(/pulldown/)
+// No pulldown survives in this catalogue, so the same bracketed-equipment rule is pinned on the
+// jefferson curls: the equipment in parentheses must not break the match, and the two
+// equipments must still land on their own exercise.
+describe('Strong’s bracketed curls', () => {
+  it('match the jefferson curl of each equipment', () => {
+    expect(matchExercise('Jefferson Curl (Barbell)')).toBe('10857')
+    expect(EXIDX[matchExercise('Jefferson Curl (Dumbbell)')].n).toMatch(/jefferson curl/)
+    expect(matchExercise('Jefferson Curl (Dumbbell)')).toBe('7329')
   })
 })

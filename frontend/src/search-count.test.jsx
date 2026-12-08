@@ -58,13 +58,13 @@ describe('exercise search result count', () => {
       const input = host.querySelector('.search input')
       const update = fn => act(() => useStore.getState().update(fn))
       update(s => {
-        s.exAliases = { '1162': ['Zentara lift'] }
+        s.exAliases = { '10857': ['Zentara lift'] }
         s.customEx = [{ id: 'calias', n: 'Custom shoulder press', bp: 'shoulders', eq: 'barbell', custom: true, aliases: ['Harbour lift'] }]
       })
       for (const query of ['Zentara lift', 'ZENTARA LIFT', 'zentara', 'lift zentara', 'zentara barbell']) {
         act(() => type(input, query))
         expect(count(host).textContent).toBe('1')
-        expect(host.textContent.toLowerCase()).toContain('barbell standing military press')
+        expect(host.textContent.toLowerCase()).toContain('barbell jefferson curl')
       }
       act(() => type(input, 'Harbour lift'))
       expect(count(host).textContent).toBe('1')
@@ -74,13 +74,13 @@ describe('exercise search result count', () => {
       expect(count(host).textContent).toBe('0')
       act(() => allParts(host).click())
       expect(count(host).textContent).toBe('1')
-      update(s => { s.exAliases['1162'] = ['Summit lift'] })
+      update(s => { s.exAliases['10857'] = ['Summit lift'] })
       expect(count(host).textContent).toBe('0')
       act(() => type(input, 'Summit lift'))
       expect(count(host).textContent).toBe('1')
-      update(s => { s.exAliases['1162'] = [] })
+      update(s => { s.exAliases['10857'] = [] })
       expect(count(host).textContent).toBe('0')
-      act(() => type(input, 'barbell standing military press'))
+      act(() => type(input, 'barbell jefferson curl'))
       expect(Number(count(host).textContent)).toBeGreaterThan(0)
     })
 
@@ -90,15 +90,15 @@ describe('exercise search result count', () => {
       expect(count(host)).toBeNull()
       expect(host.querySelector('.search').classList.contains('has-count')).toBe(false)
 
-      act(() => type(input, 'bench press'))
-      const n = matches('bench press')
+      act(() => type(input, 'squat'))
+      const n = matches('squat')
       expect(n).toBeGreaterThan(1)
       expect(count(host).textContent).toBe(String(n))
       expect(count(host).getAttribute('aria-label')).toBe(`${n} exercises`)
       expect(host.querySelector('.search').classList.contains('has-count')).toBe(true)
 
-      act(() => type(input, 'bench press dumbbell incline'))
-      expect(Number(count(host).textContent)).toBe(matches('bench press dumbbell incline'))
+      act(() => type(input, 'squat mobility'))
+      expect(Number(count(host).textContent)).toBe(matches('squat mobility'))
 
       act(() => type(input, ''))
       expect(count(host)).toBeNull()

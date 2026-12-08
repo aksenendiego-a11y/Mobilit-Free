@@ -216,14 +216,14 @@ describe('mergeImport adds and never overwrites', () => {
   })
 
   it('a custom exercise from a file can never shadow a built-in', () => {
-    const p = parseImport(csv(row({ date: '2024-03-08', ex: 'Zorb Twirl', w: 50, u: 'kg', r: 5 }), row({ date: '2024-03-08', ex: 'Barbell Bench Press', w: 50, u: 'kg', r: 5 })), kg)
+    const p = parseImport(csv(row({ date: '2024-03-08', ex: 'Zorb Twirl', w: 50, u: 'kg', r: 5 }), row({ date: '2024-03-08', ex: 'Barbell Jefferson Curl', w: 50, u: 'kg', r: 5 })), kg)
     expect(p.matched).toBe(1)
     expect(p.customEx).toHaveLength(1)
     expect(p.customEx.every(c => c.id.startsWith('im') && !EXIDX[c.id])).toBe(true)
     const S = state()
     mergeImport(S, p)
     expect(S.customEx.map(c => c.n)).toEqual(['grip trainer', 'zorb twirl'])
-    expect(EXIDX['0025'].custom).toBeFalsy()
+    expect(EXIDX['10857'].custom).toBeFalsy()
   })
 
   it('the merged shape is what the rest of the app reads', () => {

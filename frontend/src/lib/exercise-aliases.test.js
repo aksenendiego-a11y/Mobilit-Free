@@ -13,7 +13,7 @@ it('normalizes bounded text without accepting malformed imported values', () => 
   expect(normalizeAliases(Array.from({ length: 30 }, (_, i) => String(i)))).toHaveLength(20)
 })
 it('updates cached built-in search immediately, clears aliases and isolates profiles', () => {
-  const ex = CATALOGUE.find(e => e.id === '1162')
+  const ex = CATALOGUE.find(e => e.id === '10857')   // was 1162 barbell standing military press, removed
   const original = structuredClone(ex)
   expect(searchExercises([ex], 'my special lift')).toEqual([])
   registerExerciseAliases({ [ex.id]: ['my special lift'] })

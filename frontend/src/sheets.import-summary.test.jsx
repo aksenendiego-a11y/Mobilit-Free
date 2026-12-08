@@ -91,9 +91,9 @@ describe('the import summary with routines', () => {
   const liftosaur = JSON.stringify({
     version: '1', settings: {}, stats: {},
     history: [{ vtype: 'history_record', id: 1, date: '2026-04-02T16:00:00.000Z', startTime: Date.parse('2026-04-02T16:00:00.000Z'), programId: 'p', programName: 'Basic', day: 1, dayName: 'A',
-      entries: [{ vtype: 'history_entry', id: 'e', index: 0, exercise: { id: 'squat' }, warmupSets: [], sets: [{ vtype: 'set', index: 0, id: 's', completedReps: 5, completedWeight: { value: 100, unit: 'kg' }, isCompleted: true }] }] }],
+      entries: [{ vtype: 'history_entry', id: 'e', index: 0, exercise: { id: 'superman' }, warmupSets: [], sets: [{ vtype: 'set', index: 0, id: 's', completedReps: 5, completedWeight: { value: 100, unit: 'kg' }, isCompleted: true }] }] }],
     programs: [{ vtype: 'program', id: 'p', name: 'Basic', planner: { vtype: 'planner', name: 'Basic', weeks: [{ name: 'Week 1', days: [
-      { name: 'A', exerciseText: 'Squat / 3x5 / 100kg / progress: lp(2.5kg)' }, { name: 'B', exerciseText: 'Deadlift / 1x5 / 140kg' }] }] } }],
+      { name: 'A', exerciseText: 'Squat Mobility / 3x5 / 100kg / progress: lp(2.5kg)' }, { name: 'B', exerciseText: 'Jefferson Curl, Barbell / 1x5 / 140kg' }] }] } }],
   })
 
   it('shows the routines, says the script stays a note, and imports both', async () => {
@@ -112,7 +112,7 @@ describe('the import summary with routines', () => {
     expect(useUI.getState().toastMsg).toBe('1 workout imported · 2 routines imported')
     const S = useStore.getState().S
     expect(S.routines.map(r => r.name)).toEqual(['Basic · A', 'Basic · B'])
-    expect(S.routines[0].ex[0]).toMatchObject({ id: '0043', sets: 3, reps: 5, weight: 100, note: 'progress: lp(2.5kg)' })
+    expect(S.routines[0].ex[0]).toMatchObject({ id: '2988', sets: 3, reps: 5, weight: 100, note: 'progress: lp(2.5kg)' })
   })
 
   it('says so when a file looks like an app’s export and does not read as one', async () => {

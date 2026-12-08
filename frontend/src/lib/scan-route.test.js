@@ -10,9 +10,13 @@ describe('routing a scanned code', () => {
   })
 
   it('sends a library page to the library', () => {
-    expect(routeScannedText('https://opengym.ch/routines/bar-and-floor/#copy')).toMatchObject({ kind: 'library', link: { kind: 'routine', slug: 'bar-and-floor' } })
-    expect(routeScannedText('www.opengym.ch/routines/ppl-six-days/')).toMatchObject({ kind: 'library', link: { slug: 'ppl-six-days' } })
-    expect(routeScannedText('https://opengym.ch/routines/submit/')).toMatchObject({ kind: 'library', link: { kind: 'page' } })
+    // Mobilit-Free fork: DEFAULT_INDEX_URL is '' (no community index yet), so a scanned link
+    // only routes to the library when the instance points at one — the index is passed in,
+    // as the last line already did.
+    const at = { indexAddress: 'https://opengym.ch/routines/index.json' }
+    expect(routeScannedText('https://opengym.ch/routines/bar-and-floor/#copy', at)).toMatchObject({ kind: 'library', link: { kind: 'routine', slug: 'bar-and-floor' } })
+    expect(routeScannedText('www.opengym.ch/routines/ppl-six-days/', at)).toMatchObject({ kind: 'library', link: { slug: 'ppl-six-days' } })
+    expect(routeScannedText('https://opengym.ch/routines/submit/', at)).toMatchObject({ kind: 'library', link: { kind: 'page' } })
     expect(routeScannedText('https://lib.example/routines/a/', { indexAddress: 'https://lib.example/routines/index.json' })).toMatchObject({ kind: 'library', link: { slug: 'a' } })
   })
 

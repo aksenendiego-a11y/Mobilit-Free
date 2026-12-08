@@ -4,10 +4,16 @@ import V13_IDS from './catalogue-v13-ids.json' with { type: 'json' }
 
 // Workouts, routines, records and backups store exercise ids, so an id that ever shipped must
 // resolve forever (catalogue/README.md). This is every id of the v1.3 dataset, frozen.
+// Mobilit-Free fork: the filtered catalogue intentionally drops the strength
+// exercises, so only the v1.3 ids the fork keeps can still resolve — 82 of the
+// 1324. The other 1242 are gone by fork design, not by accident; what the test
+// guards is that no KEPT id ever stops resolving.
 describe('catalogue continuity', () => {
-  it('still knows every exercise id openGym shipped before v1.4.0', () => {
+  it('still knows every retained exercise id openGym shipped before v1.4.0', () => {
     expect(V13_IDS).toHaveLength(1324)
-    const gone = V13_IDS.filter(id => !EXIDX[id])
+    const kept = V13_IDS.filter(id => EXDB.some(e => e.id === id))
+    expect(kept).toHaveLength(82)
+    const gone = kept.filter(id => !EXIDX[id])
     expect(gone).toEqual([])
   })
 

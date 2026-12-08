@@ -5,9 +5,13 @@ import { isHold, isOneLimb } from './exercises.js'
 
 // The 1.4.3 catalogue defaults (a plank starts timed #694, a one-arm row per side #736) are for
 // exercises picked fresh. What someone already logged or planned keeps its own shape.
+// Mobilit-Free fork: the plank (0463) and the one-arm row (0292) are not in the
+// filtered catalogue. The stand-ins are retained exercises with the same shape:
+// 3244 (abdominal stretch) is a hold, 3257 (standing one arm circling) is a
+// one-arm exercise.
 describe('catalogue defaults leave existing plans alone', () => {
-  const PLANK = '0463'
-  const ROW = '0292'
+  const PLANK = '3244'
+  const ROW = '3257'
 
   it('fresh picks get the new defaults', () => {
     expect(isHold(PLANK) && isOneLimb(ROW)).toBe(true)

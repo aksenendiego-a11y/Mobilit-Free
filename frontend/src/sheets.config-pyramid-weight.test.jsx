@@ -2,14 +2,14 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
-import { EXDB } from './lib/exercises.js'
+import { EXIDX } from './lib/exercises.js'
 import { useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { exConfigSheet } from './sheets.jsx'
 
 // #445: with Pyramid sets on, the exercise settings had no weight field at all. Each set now has
 // its own, next to its reps and rest.
-const ex = EXDB.find(e => e.id === '0009')   // a weighted machine exercise
+const ex = EXIDX['10857']   // barbell jefferson curl: a loaded exercise
 const mounted = []
 
 function renderConfig(cfg, exercise = ex) {

@@ -20,7 +20,7 @@ function mount(patch = {}) {
   const S = clone(DEF)
   Object.assign(S, { unit: 'kg', sex: 'male' }, patch)
   const wo = (d, id, w, r) => ({ id: d + id, d, start: new Date(d + 'T17:00:00').getTime(), entries: [{ id, target: { mode: 'reps', sets: 1, reps: r }, sets: [{ w, r, done: true }] }] })
-  S.workouts = [wo('2026-10-01', '0043', 140, 5), wo('2026-10-02', '0025', 100, 5), wo('2026-10-03', '0032', 180, 5), wo('2026-10-04', '0025', 100, 3)]
+  S.workouts = [wo('2026-10-01', '2993', 140, 5), wo('2026-10-02', '1972', 100, 5), wo('2026-10-03', '10857', 180, 5), wo('2026-10-04', '1972', 100, 3)] // Mobilit-Free fork: 0043/0025/0032 were removed; the squat, bench-named and hinge stand-ins of Tools.jsx TOTAL_LIFTS
   S.bodyweight = [{ d: '2026-10-04', w: 90 }]
   useStore.setState({ S, user: null })
   container = document.createElement('div')

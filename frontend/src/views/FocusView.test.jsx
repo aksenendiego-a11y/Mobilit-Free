@@ -12,7 +12,7 @@ vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})) }))
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const clone = value => JSON.parse(JSON.stringify(value))
-const SQUAT = '0043'
+const SQUAT = '10857' // Mobilit-Free fork: 0043 was removed; the barbell jefferson curl stands in (barbell, so the plate badge still reads 25 per side)
 
 let root, container, sheetRoot, sheetContainer
 

@@ -8,6 +8,14 @@ import StructuralBalance from './StructuralBalance.jsx'
 import Stats from './Stats.jsx'
 import { buildDemoState } from '../lib/demoSeed.js'
 import { TEMPLATE_LIST } from '../lib/structuralBalanceTemplates.js'
+import { registerCustom } from '../lib/exercises.js'
+
+// Mobilit-Free fork: the balance templates' roles are strength lifts, all removed from the
+// catalogue; the narrowBench row shows its default exercise's name, so the close-grip bench
+// press is a custom under its original id (the scoring reads only the logged sets). It must
+// ride in S.customEx too: the store re-registers customs from there on every setState.
+const CUSTOM_0030 = { id: '0030', n: 'barbell close-grip bench press', bp: 'upper arms', eq: 'barbell', tg: 'triceps', mg: 'chest', sm: ['chest', 'front delts'], custom: true }
+registerCustom([CUSTOM_0030])
 
 const navSpy = vi.fn()
 vi.mock('react-router-dom', () => ({ useNavigate: () => navSpy }))
@@ -35,6 +43,7 @@ beforeEach(() => {
   localStorage.clear()
   useUI.setState({ sheets: [] })
   const S = clone(DEF)
+  S.customEx = [CUSTOM_0030]
   S.workouts = [workoutAt('0030', Date.now(), [setDoneSet(100, 1)])] // narrowBench anchor logged
   useStore.setState({ S, user: null })
   document.body.innerHTML = ''
@@ -104,7 +113,9 @@ describe('StructuralBalance view', () => {
     const host = render()
     for (const row of host.querySelectorAll('[data-role-id]')) {
       const name = row.querySelector('[data-exercise-name]')
-      expect(name.classList.contains('capitalize'), row.dataset.roleId).toBe(true)
+      // Mobilit-Free fork: narrowBench's exercise is a custom here (see above), and the app
+      // shows your own exercises exactly as typed, without the catalogue's capitalize class.
+      if (row.dataset.roleId !== 'narrowBench') expect(name.classList.contains('capitalize'), row.dataset.roleId).toBe(true)
       expect(name.textContent.length).toBeGreaterThan(0)
     }
     expect(host.querySelector('[data-role-id="narrowBench"] [data-exercise-name]').textContent).toBe('barbell close-grip bench press')
@@ -132,6 +143,7 @@ describe('StructuralBalance view', () => {
 
   it('asks for a weigh-in on a row that only lacks one, with a way to log it', () => {
     const S = clone(DEF)
+    S.customEx = [CUSTOM_0030]
     S.balanceTemplate = 'atg'
     S.workouts = [workoutAt('0085', Date.now(), [setDoneSet(80, 12)])]
     useStore.setState({ S, user: null })
@@ -156,6 +168,7 @@ describe('StructuralBalance view', () => {
 
   it('says why a logged lift is not scored when its anchor never was', () => {
     const S = clone(DEF)
+    S.customEx = [CUSTOM_0030]
     S.workouts = [workoutAt('0047', Date.now(), [setDoneSet(57.5, 10)])]   // incline bench, no close-grip bench
     useStore.setState({ S, user: null })
     const host = render()
@@ -239,8 +252,10 @@ describe('on the demo profile', () => {
       expect(rows.map(r => r.dataset.roleId)).toEqual(tpl.roles.map(r => r.id))
       scored[tpl.id] = rows.filter(r => r.dataset.status !== 'no-data').map(r => r.dataset.roleId)
     }
-    expect(scored.thibaudeauPowerlifting).toEqual(expect.arrayContaining(['squat', 'bench']))
-    expect(scored.atg).toEqual(expect.arrayContaining(['romanianDeadlift', 'atgDips']))
+    // Mobilit-Free fork: the demo profile is the mobility starter plan, so no template role
+    // has a logged lift to score — every template scores nothing, and that is the point: the
+    // screen still renders each template's roles without NaN or undefined.
+    expect(Object.values(scored).every(list => list.length === 0)).toBe(true)
     expect(host.textContent).not.toContain('NaN')
     expect(host.textContent).not.toContain('undefined')
   })

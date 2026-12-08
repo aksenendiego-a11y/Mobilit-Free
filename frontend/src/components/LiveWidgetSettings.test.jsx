@@ -70,7 +70,7 @@ describe('Live widget settings', () => {
     expect(host.querySelector('.gl-lock.gl-done')).toBeTruthy()
   })
   it('“Your workout” leads and is picked while a workout runs', async () => {
-    mocks.S.active = { id: 'w1', name: 'Push', start: Date.now() - 60e3, cur: 0, entries: [{ id: '0025', target: { mode: 'reps' }, sets: [{ w: 70, r: 5 }] }] }
+    mocks.S.active = { id: 'w1', name: 'Push', start: Date.now() - 60e3, cur: 0, entries: [{ id: '10857', target: { mode: 'reps' }, sets: [{ w: 70, r: 5 }] }] }
     await render(<LiveWidgetSettings />)
     expect([...host.querySelectorAll('.gl-moments button')].map(b => b.textContent)).toEqual(['Your workout', 'Strength set', 'Resting', 'All done'])
     expect(moment('Your workout').getAttribute('aria-pressed')).toBe('true')
@@ -97,7 +97,7 @@ describe('Live widget settings', () => {
     expect([...host.querySelectorAll('.gl-surface button')].map(b => b.textContent)).toEqual(['Lock Screen', 'Dynamic Island', 'Notification'])
     expect(tab('Lock Screen').getAttribute('aria-pressed')).toBe('true')
     // The strength moment always has an exercise after it: never "Nothing to add".
-    expect(host.querySelector('.gl-strip-demo .gl-strip-name').textContent).toBe('Barbell Bent Over Row')
+    expect(host.querySelector('.gl-strip-demo .gl-strip-name').textContent).toBe('Dumbbell Jefferson Curl')
     expect(host.querySelector('.gl-strip-empty')).toBeNull()
   })
   it('back to the defaults, with an undo', async () => {
@@ -311,7 +311,7 @@ describe('TestFlight 67 and after: the page itself', () => {
     await render(<LiveWidgetSettings />)
     const stage = host.querySelector('.gl-stage')
     expect(stage.getAttribute('role')).toBe('img')
-    expect(said()).toMatch(/^Lock Screen, Strength set: Barbell Bench Press, 80 kg × 8, Set 3 of 4/)
+    expect(said()).toMatch(/^Lock Screen, Strength set: Ez Bar Preacher Arms Stretch, 80 kg × 8, Set 3 of 4/)
     expect(said()).toMatch(/Buttons: Next exercise, Log set\.$/)
     expect(said()).not.toMatch(/\d:\d\d/)
     // The two controls are named by what they pick.

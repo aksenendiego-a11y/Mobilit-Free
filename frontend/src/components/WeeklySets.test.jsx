@@ -9,7 +9,9 @@ import { useUI } from '../store/useUI.js'
 import { todayISO } from '../lib/format.js'
 import { WeeklySetsHomeLine, muscleTargetsSheet } from './WeeklySets.jsx'
 
-const BENCH = '0025'
+// Mobilit-Free fork: 0025 (barbell bench press) was removed; the stand-in is a retained chest
+// exercise (above head chest stretch), whose sets still count toward the chest.
+const BENCH = '1777'
 const mounted = []
 const render = el => {
   const host = document.createElement('div')

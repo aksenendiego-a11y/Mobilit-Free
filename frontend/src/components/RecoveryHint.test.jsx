@@ -11,8 +11,8 @@ const clone = v => JSON.parse(JSON.stringify(v))
 let root, host
 const ago = n => { const x = new Date(); x.setDate(x.getDate() - n); x.setHours(18, 0, 0, 0); return { d: isoOf(x), start: x.getTime(), end: x.getTime() + 3600e3 } }
 const sets = () => Array.from({ length: 5 }, () => ({ w: 60, r: 8, done: true }))
-const legs = n => ({ id: 'l' + n, ...ago(n), entries: [{ id: '0043', sets: sets() }, { id: '0085', sets: sets() }] })
-const upper = n => ({ id: 'u' + n, ...ago(n), entries: [{ id: '0025', sets: sets() }, { id: '0027', sets: sets() }] })
+const legs = n => ({ id: 'l' + n, ...ago(n), entries: [{ id: '2993', sets: sets() }, { id: '1952', sets: sets() }] })
+const upper = n => ({ id: 'u' + n, ...ago(n), entries: [{ id: '1777', sets: sets() }, { id: '1801', sets: sets() }] })
 
 function render() {
   act(() => root.render(<Card />))

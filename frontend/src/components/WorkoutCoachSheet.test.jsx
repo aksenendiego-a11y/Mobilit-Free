@@ -33,6 +33,15 @@ vi.mock('../coach.css', () => ({}))
 
 const api = await import('../lib/coach-api.js')
 const { default: WorkoutCoachSheet, AdaptProposal } = await import('./WorkoutCoachSheet.jsx')
+import { registerCustom } from '../lib/exercises.js'
+
+// Mobilit-Free fork: 0025 (barbell bench press) and 0294 (dumbbell biceps curl) were removed;
+// the two exercises here are customs under their original ids — the sheet only reads their
+// names, and the proposal applies by entry index.
+registerCustom([
+  { id: '0025', n: 'barbell bench press', bp: 'chest', eq: 'barbell', tg: 'pectorals', custom: true },
+  { id: '0294', n: 'dumbbell biceps curl', bp: 'upper arms', eq: 'dumbbell', tg: 'biceps', custom: true },
+])
 
 const BENCH = '0025', CURL = '0294'
 const state = () => ({

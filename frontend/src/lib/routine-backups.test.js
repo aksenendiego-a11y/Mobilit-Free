@@ -50,8 +50,8 @@ describe('plan files', () => {
   const S = ex => ({ unit: 'kg', week: {}, customEx: [{ id: 'cu1', n: 'mine', bp: 'back', custom: true }], routines: [{ id: 'r', name: 'R', ex: [ex] }] })
   const roundTrip = ex => parsePlan(JSON.stringify(buildPlanBundle(S(ex), 'Plan'))).routines[0].ex[0]
   it('carry the catalogue backups, not someone\'s own exercises, and nothing when there are none', () => {
-    expect(roundTrip({ id: '0025', sets: 3, reps: 8, subs: ['0047', 'cu1', 'nope', '0025'] }).subs).toEqual(['0047'])
-    expect('subs' in roundTrip({ id: '0025', sets: 3, reps: 8 })).toBe(false)
+    expect(roundTrip({ id: '10857', sets: 3, reps: 8, subs: ['7329', 'cu1', 'nope', '10857'] }).subs).toEqual(['7329'])
+    expect('subs' in roundTrip({ id: '10857', sets: 3, reps: 8 })).toBe(false)
   })
 })
 
@@ -90,9 +90,9 @@ describe('a backup with its own plan (#978)', () => {
     expect('subCfg' in out).toBe(false)
   })
   it('plan files do not take a backup plan from someone else\'s file', () => {
-    const S = { unit: 'kg', week: {}, customEx: [], routines: [{ id: 'r', name: 'R', ex: [{ id: '0025', sets: 3, reps: 8, subs: ['0047'], subCfg: { '0047': { sets: 3, reps: 8 } } }] }] }
+    const S = { unit: 'kg', week: {}, customEx: [], routines: [{ id: 'r', name: 'R', ex: [{ id: '10857', sets: 3, reps: 8, subs: ['7329'], subCfg: { '7329': { sets: 3, reps: 8 } } }] }] }
     const bundle = buildPlanBundle(S, 'Plan')
-    bundle.routines[0].ex[0].subCfg = { '0047': { sets: 99, reps: 1 } }
+    bundle.routines[0].ex[0].subCfg = { '7329': { sets: 99, reps: 1 } }
     expect('subCfg' in parsePlan(JSON.stringify(bundle)).routines[0].ex[0]).toBe(false)
   })
 })

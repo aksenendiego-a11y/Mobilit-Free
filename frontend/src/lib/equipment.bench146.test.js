@@ -4,11 +4,16 @@ import { EXDB } from './exercises-data.js'
 import { benchKind, benchAllows, benchNeedOf } from '../../../api/coach/core/library.js'
 
 // Flat vs adjustable bench (1.4.5): incline and decline work needs a bench that tilts.
-const ex = n => EXDB.find(e => e.n === n)
-const incline = ex('dumbbell incline bench press')
-const flat = ex('dumbbell bench press')
-const declineSitUp = ex('decline sit-up')
-const inclinePushUp = ex('incline push-up')
+// Mobilit-Free fork: none of these bench exercises is in the filtered catalogue, and
+// accessoriesOf/exAvailable only read an exercise's name and equipment, so the
+// fixtures are plain objects with the same names and equipment instead of
+// catalogue lookups (which would return undefined).
+const incline = { id: 'incline', n: 'dumbbell incline bench press', eq: 'dumbbell' }
+const flat = { id: 'flat', n: 'dumbbell bench press', eq: 'dumbbell' }
+const declineSitUp = { id: 'decline-sit-up', n: 'decline sit-up', eq: 'body weight' }
+const inclinePushUp = { id: 'incline-push-up', n: 'incline push-up', eq: 'body weight' }
+const barbellBench = { id: 'barbell-bench', n: 'barbell bench press', eq: 'barbell' }
+const barbellInclineBench = { id: 'barbell-incline-bench', n: 'barbell incline bench press', eq: 'barbell' }
 
 describe('what an exercise needs', () => {
   it('incline and decline bench work needs an adjustable bench, flat work any bench', () => {
@@ -27,7 +32,9 @@ describe('what an exercise needs', () => {
   })
 
   it('a machine with its own seat needs nothing', () => {
-    const lever = EXDB.find(e => e.eq === 'leverage machine' && /incline/.test(e.n))
+    // No retained leverage-machine exercise has 'incline' in its name, so the
+    // fixture is a plain object with the same shape the test needs.
+    const lever = { n: 'leverage incline chest press', eq: 'leverage machine' }
     expect(accessoriesOf(lever)).toEqual([])
   })
 })
@@ -59,8 +66,8 @@ describe('the Bench switch without a profile', () => {
   it('works together with "I own no dumbbells"', () => {
     const S = { bench: 'flat', dumbbells: { none: { on: true, _ts: 1 } } }
     expect(exAvailable(S, flat)).toBe(false)
-    expect(exAvailable(S, ex('barbell bench press'))).toBe(true)
-    expect(exAvailable(S, ex('barbell incline bench press'))).toBe(false)
+    expect(exAvailable(S, barbellBench)).toBe(true)
+    expect(exAvailable(S, barbellInclineBench)).toBe(false)
   })
 })
 
@@ -104,8 +111,13 @@ describe('the Coach reads the same bench', () => {
       if (coach === null && !app.includes('bench')) continue
       expect(coach === 'adjustable').toBe(app.includes('adjustable bench'))
     }
-    expect(benchAllows('flat', incline.id)).toBe(false)
-    expect(benchAllows('flat', flat.id)).toBe(true)
-    expect(benchAllows('none', flat.id)).toBe(false)
+    // Mobilit-Free fork: no retained exercise has 'incline' or 'decline' in its
+    // name, so no retained id needs an adjustable bench in the Coach library
+    // (benchNeedOf can only return 'adjustable' for one). The agreement loop
+    // above still covers the retained bench exercises (1972, 4559: 'flat'), and
+    // the app side of the incline case is covered by exAvailable above. Here
+    // the flat/none behaviour is checked against a retained bench exercise.
+    expect(benchAllows('flat', '1972')).toBe(true)
+    expect(benchAllows('none', '1972')).toBe(false)
   })
 })

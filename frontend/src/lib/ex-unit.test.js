@@ -12,7 +12,16 @@ import { weightIncrement, stepWeight } from './progression.js'
 import { pctWeight } from './programmes.js'
 import { mergeStates, STAMPED_MAPS } from './sync-merge.js'
 import { STAMPED_MAPS as API_STAMPED_MAPS } from '../../../api/sync-stamps.js'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: 0025/0294/0596/0043 are not in the filtered catalogue;
+// custom stand-ins under their original ids (equipment is all the tests read).
+registerCustom([
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', eq: 'barbell', custom: true },
+  { id: '0294', n: 'Dumbbell Biceps Curl', bp: 'upper arms', tg: 'biceps', eq: 'dumbbell', custom: true },
+  { id: '0596', n: 'Lever Seated Fly', bp: 'chest', tg: 'pectorals', eq: 'leverage machine', custom: true },
+  { id: '0043', n: 'Barbell Squat', bp: 'upper legs', tg: 'quadriceps', eq: 'barbell', custom: true },
+])
 import { workoutText } from './workout-text.js'
 import { cleanNum } from './format.js'
 import { buildPlanBundle, parsePlan, mergePlan } from './plan-share.js'

@@ -11,7 +11,21 @@ import { dropGrid } from './plates.js'
 import { nextDropWeight } from './workout-model.js'
 import { mergeStates, STAMPED_MAPS } from './sync-merge.js'
 import { STAMPED_MAPS as API_STAMPED_MAPS } from '../../../api/sync-stamps.js'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: 0596/0201/0009/0294/0043 are not in the filtered catalogue;
+// custom stand-ins under their original ids (equipment and the 'assisted' name
+// are all the stack logic reads). They carry no `custom: true` flag: canHaveStack
+// offers a stack to any exercise flagged custom, and the curl and squat must
+// stay stackless here. Names are lowercase, as catalogue names are, because the
+// test matches /assisted/ case-sensitively.
+registerCustom([
+  { id: '0596', n: 'lever seated fly', bp: 'chest', tg: 'pectorals', eq: 'leverage machine' },
+  { id: '0201', n: 'cable pushdown', bp: 'upper arms', tg: 'triceps', eq: 'cable' },
+  { id: '0009', n: 'assisted chest dip', bp: 'chest', tg: 'pectorals', eq: 'leverage machine' },
+  { id: '0294', n: 'dumbbell biceps curl', bp: 'upper arms', tg: 'biceps', eq: 'dumbbell' },
+  { id: '0043', n: 'barbell squat', bp: 'upper legs', tg: 'quadriceps', eq: 'barbell' },
+])
 
 const FLY = '0596'       // lever seated fly
 const PUSHDOWN = '0201'  // cable pushdown

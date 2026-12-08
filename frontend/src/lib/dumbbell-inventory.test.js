@@ -10,7 +10,17 @@ import { buildPlannedEntry } from './session-start.js'
 import { dropGrid } from './plates.js'
 import { nextDropWeight } from './workout-model.js'
 import { mergeStates } from './sync-merge.js'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: 0289/0292/0294/0517/0043 are not in the filtered catalogue;
+// custom stand-ins under their original ids (same shapes as in dumbbells.test.js).
+registerCustom([
+  { id: '0289', n: 'Dumbbell Bench Press', bp: 'chest', tg: 'pectorals', eq: 'dumbbell', custom: true },
+  { id: '0292', n: 'dumbbell one arm bent-over row', bp: 'back', tg: 'lats', eq: 'dumbbell', custom: true },
+  { id: '0294', n: 'Dumbbell Biceps Curl', bp: 'upper arms', tg: 'biceps', eq: 'dumbbell', custom: true },
+  { id: '0517', n: 'Kettlebell Goblet Squat', bp: 'upper legs', tg: 'quadriceps', eq: 'kettlebell', custom: true },
+  { id: '0043', n: 'Barbell Squat', bp: 'upper legs', tg: 'quadriceps', eq: 'barbell', custom: true },
+])
 
 const CURL = '0294'      // dumbbell biceps curl
 const BENCH = '0289'     // dumbbell bench press

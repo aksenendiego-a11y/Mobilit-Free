@@ -55,7 +55,9 @@ describe('log_workout writes through the server', () => {
     const r = await call(CURLS)
     expect(r.logged).toBe(true)
     expect(r.date).toBe(today())
-    expect(r.exercises[0]).toMatchObject({ id: '0294', you_said: 'dumbbell curl' })
+    // 'dumbbell curl' resolves to the retained dumbbell jefferson curl (7329): the biceps
+    // curl (0294) is not in the fork's catalogue.
+    expect(r.exercises[0]).toMatchObject({ id: '7329', you_said: 'dumbbell curl' })
     expect(r.exercises[0].sets).toHaveLength(3)
     expect(r.exercises[0].sets.map(x => x.label)).toEqual(['12×12', '12×12', '12×10 F'])
     expect(r.exercises[0].sets[2]).toMatchObject({ weight: 12, reps: 10, failure: true })
@@ -66,7 +68,7 @@ describe('log_workout writes through the server', () => {
     // nothing the server did not send: no defaults (lang, theme…) for it to stamp as edits
     const { workouts, _ts, ...rest } = put.state
     const { workouts: w0, _ts: t0, ...rest0 } = DOC()
-    expect(rest).toEqual({ ...rest0, exWeights: { '0294': { w: 12, d: today() } } })
+    expect(rest).toEqual({ ...rest0, exWeights: { '7329': { w: 12, d: today() } } })
     expect(workouts).toHaveLength(1)
     expect(_ts).toBeGreaterThan(t0)
     expect(r.revision).toBe(8)
@@ -74,14 +76,16 @@ describe('log_workout writes through the server', () => {
 
   test('dry_run shows the PR badge the save gives, and the save gives it (#942)', async () => {
     const dry = await call({ ...CURLS, dry_run: true })
-    expect(dry.would_log.prs).toEqual(['dumbbell biceps curl'])
+    expect(dry.would_log.prs).toEqual(['dumbbell jefferson curl'])
     const real = await call(CURLS)
     expect(real.prs).toEqual(dry.would_log.prs)
     expect(api.puts).toHaveLength(1)
   })
 
   test('cardio: minutes at a speed in the unit given, read back with its distance (#942)', async () => {
-    const r = await call({ speed_unit: 'mph', exercises: [{ exercise: 'treadmill', sets: [{ minutes: 20, speed: 3.5, incline: 7 }] }] })
+    // No treadmill in the retained catalogue: the treadmill is the user's own exercise,
+    // created on the call (body_part 'cardio' is what makes the minutes/speed sets cardio).
+    const r = await call({ speed_unit: 'mph', exercises: [{ exercise: 'treadmill', create_custom: true, body_part: 'cardio', sets: [{ minutes: 20, speed: 3.5, incline: 7 }] }] })
     expect(r.logged).toBe(true)
     expect(r.exercises[0].sets[0]).toMatchObject({ minutes: 20, speed: 3.5, speed_unit: 'mph', distance_mi: 1.17, incline: 7 })
     expect(r.exercises[0].sets[0].label).toMatch(/3\.5 mph/)
@@ -167,7 +171,7 @@ describe('found in review', () => {
       s.rev = 8
       send(409, { error: 'conflict', rev: s.rev, state: s.doc })
     }]
-    const r = await call({ exercises: [{ exercise: '0025', sets: [{ reps: 5, weight: 100 }] }] })
+    const r = await call({ exercises: [{ exercise: '10857', sets: [{ reps: 5, weight: 100 }] }] })
     expect(r.logged).toBe(true)
     const [first, second] = api.puts.map(p => p.state.workouts[0])
     expect(first.entries[0].sets[0].w).toBe(100)
@@ -192,18 +196,18 @@ describe('found in review', () => {
   })
 
   test("a 409 after another device switched a dumbbell default keeps the meaning first read", async () => {
-    api.doc = { ...DOC(), dbLoad: { '0289': { mode: 'each', _ts: 1 } } }
+    api.doc = { ...DOC(), dbLoad: { '7329': { mode: 'each', _ts: 1 } } }
     api.script.put = [(send, s) => {
-      s.doc = { ...s.doc, dbLoad: { '0289': { mode: 'total', _ts: 2 } }, _wid: 'w-total' }
+      s.doc = { ...s.doc, dbLoad: { '7329': { mode: 'total', _ts: 2 } }, _wid: 'w-total' }
       s.rev = 8
       send(409, { error: 'conflict', rev: s.rev, state: s.doc })
     }]
-    const r = await call({ exercises: [{ exercise: '0289', sets: [{ reps: 10, weight: 20 }] }] })
+    const r = await call({ exercises: [{ exercise: '7329', sets: [{ reps: 10, weight: 20 }] }] })
     expect(r.logged).toBe(true)
     const [first, second] = api.puts.map(p => p.state.workouts[0])
     expect(second.entries[0].target.dbLoad).toBe('each')
     expect(second.vol).toBe(first.vol)
-    expect(api.doc.dbLoad['0289'].mode).toBe('total')   // the device's new default itself is kept
+    expect(api.doc.dbLoad['7329'].mode).toBe('total')   // the device's new default itself is kept
   })
 
   test('an /api/me that does not say whose token it is stops the write', async () => {

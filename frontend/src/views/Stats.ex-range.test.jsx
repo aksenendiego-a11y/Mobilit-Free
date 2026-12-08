@@ -20,7 +20,7 @@ vi.mock('../components/Heatmap.jsx', () => ({ default: () => null }))
 vi.mock('../components/BodyMap.jsx', () => ({ default: () => null, BodyMapLegend: () => null }))
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
-const BENCH = '0025'
+const BENCH = '1777' // Mobilit-Free fork: 0025 (barbell bench press) was removed; the above head chest stretch stands in — the progress charts read only the sets' weights
 const DAY = 86400000
 // A bench session `ago` days back, two working sets at weight w.
 const session = (ago, w) => {

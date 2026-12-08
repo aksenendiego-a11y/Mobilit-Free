@@ -51,7 +51,7 @@ describe('workoutCardModel', () => {
   })
 
   it('carries the session\'s muscle map, shaded against its own hardest-worked muscle', () => {
-    const bench = { ...w, entries: [{ id: '0025', target: { mode: 'reps' }, sets: [
+    const bench = { ...w, entries: [{ id: '1167', target: { mode: 'reps' }, sets: [
       { w: 40, r: 8, done: true, phase: 'warmup' }, { w: 60, r: 8, done: true }, { w: 60, r: 8, done: false },
     ] }] }
     const { levels } = workoutCardModel(bench, { unit: 'kg', nameOf })

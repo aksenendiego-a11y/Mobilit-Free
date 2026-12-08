@@ -39,7 +39,7 @@ let host, root
 beforeEach(() => {
   mocks.S = {
     unit: 'kg', weekStart: 1, workouts: [], exWeights: {}, dayPlan: {}, programmes: {}, programme: null,
-    week: { 1: ['r1'] }, routines: [{ id: 'r1', name: 'Push', ex: [{ id: '0025', sets: 3, reps: 5, weight: 60 }] }],
+    week: { 1: ['r1'] }, routines: [{ id: 'r1', name: 'Push', ex: [{ id: '1820', sets: 3, reps: 5, weight: 60 }] }], // Mobilit-Free fork: 0025 was removed; the ez-bar arms stretch stands in
   }
   mocks.sheets = []; mocks.navs = []; mocks.confirm = null; mocks.toasts = []; mocks.params = {}
   host = document.createElement('div')
@@ -53,16 +53,16 @@ const button = text => [...host.querySelectorAll('button')].find(b => b.textCont
 const click = el => act(() => el.click())
 
 describe('the programme list', () => {
-  it('adds a starter programme with its own routines and opens it', () => {
+  // Mobilit-Free fork: starter programmes were removed (lib/starter.js PROGRAMMES is an
+  // empty map — the originals were built on strength plans not in this catalogue), so the
+  // chooser offers none instead of programmes whose exercises do not exist.
+  it('offers no starter programme', () => {
     render(<Programmes />)
     expect(host.textContent).toContain('No programmes yet.')
-    click(button('Strength block, 4 weeks'))
-    const [p] = Object.values(mocks.S.programmes)
-    expect(p).toMatchObject({ src: 'strength-4', name: 'Strength block, 4 weeks' })
-    expect(p.weeks).toHaveLength(4)
-    expect(mocks.S.routines).toHaveLength(4)
-    expect(mocks.S.week).toEqual({ 1: ['r1'] })
-    expect(mocks.navs.at(-1)).toBe('/plan/prog/' + p.id)
+    expect(host.textContent).toContain('Starter programmes')
+    expect(button('Strength block, 4 weeks')).toBeUndefined()
+    expect(Object.values(mocks.S.programmes)).toHaveLength(0)
+    expect(mocks.navs).toHaveLength(0)
   })
 
   it('makes a new one from the plan you have', () => {

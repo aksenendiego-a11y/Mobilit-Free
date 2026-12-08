@@ -21,7 +21,7 @@ import { EXIDX } from '../lib/exercises.js'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const clone = value => JSON.parse(JSON.stringify(value))
-const BENCH = '0025', DB_BENCH = '0289', ROW = '0027'
+const BENCH = '10857', DB_BENCH = '7329', ROW = '1777' // Mobilit-Free fork: 0025/0289/0027 were removed; barbell/dumbbell jefferson curls and the chest stretch stand in
 const benchSlot = { id: BENCH, sg: 'g1', sets: 4, mode: 'reps', reps: 6, weight: 80, prog: 'double', repsMin: 4, note: 'touch and go', restSec: 180 }
 const rowSlot = { id: ROW, sg: 'g1', sets: 3, mode: 'reps', reps: 10, weight: 50 }
 let root, host, picker
@@ -69,7 +69,7 @@ describe('RoutineEdit — Replace exercise', () => {
     act(() => onPick(EXIDX[DB_BENCH], true))
     expect(slots()).toEqual([{ ...benchSlot, id: DB_BENCH }, rowSlot])
     expect(picker.close).toHaveBeenCalledOnce()
-    expect(useUI.getState().toastMsg).toBe('Replaced with “Dumbbell Bench Press”')
+    expect(useUI.getState().toastMsg).toBe('Replaced with “Dumbbell Jefferson Curl”')
   })
 
   it('a tapped picker row opens the new exercise\'s settings at the slot\'s numbers first', () => {

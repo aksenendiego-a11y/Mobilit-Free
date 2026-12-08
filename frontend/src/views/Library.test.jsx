@@ -182,7 +182,7 @@ describe('Library similar exercises', () => {
 
   it('lists similar ones under a short result list, without repeating a result', () => {
     const host = render()
-    search(host, 'face pull')
+    search(host, 'jefferson curl') // Mobilit-Free fork: 'face pull' has no retained exercise, so nothing matches at all; the jefferson curls are a short exact list
     expect(label(host)).toBe('Similar exercises')
     const all = names(host)
     expect(new Set(all).size).toBe(all.length)
@@ -205,7 +205,7 @@ describe('Library gym filter while searching', () => {
   it('says how many matches the gym hid, and shows them all on a tap', () => {
     homeOnlyDumbbells()
     const host = render()
-    search(host, 'bench press')
+    search(host, 'curl') // Mobilit-Free fork: 'bench press' matches nothing retained; 'curl' matches a dumbbell (kept) and body-weight/barbell ones (hidden)
     const kept = names(host).length
     expect(line(host).textContent).toMatch(/^Not in "Home": \d+ more$/)
     expect(Number(line(host).textContent.match(/(\d+) more/)[1])).toBeGreaterThan(0)

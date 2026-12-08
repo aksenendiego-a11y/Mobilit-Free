@@ -11,7 +11,10 @@ import { exerciseNameText } from './lib/format.js'
 
 /* Planned substitutes (Discord "Substitutions for a routine"): picked in the routine editor's
    exercise sheet, offered first by the swap picker, kept by every sheet that saves the slot. */
-const ex = EXDB.find(e => e.id === '0025')
+// Mobilit-Free fork: 0025 (barbell bench press) was removed; the stand-in is the retained
+// barbell exercise (barbell jefferson curl), with retained backups 3244 (abdominal stretch)
+// for 0047 and 7329 (dumbbell jefferson curl) for 0289.
+const ex = EXDB.find(e => e.id === '10857')
 const mounted = []
 function render(sheet) {
   const host = document.createElement('div')
@@ -35,12 +38,12 @@ afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root
 describe('the routine editor\'s exercise sheet', () => {
   it('shows the backups and keeps them on save; without any, no field', () => {
     const onSave = vi.fn()
-    exConfigSheet(ex, { sets: 3, reps: 8, weight: 60, mode: 'reps', subs: ['0047', '0289'] }, onSave, null, null, null, null, undefined, { backups: true })
+    exConfigSheet(ex, { sets: 3, reps: 8, weight: 60, mode: 'reps', subs: ['3244', '7329'] }, onSave, null, null, null, null, undefined, { backups: true })
     const host = render(useUI.getState().sheets.at(-1))
     expect(row(host, 'Backups').querySelector('.lrow-v').textContent).toBe('2')
-    expect(row(host, 'Backups').textContent).toContain(exerciseNameFor(EXIDX['0047']))
+    expect(row(host, 'Backups').textContent).toContain(exerciseNameFor(EXIDX['3244']))
     act(() => save(host))
-    expect(onSave.mock.calls[0][0].subs).toEqual(['0047', '0289'])
+    expect(onSave.mock.calls[0][0].subs).toEqual(['3244', '7329'])
 
     const none = vi.fn()
     exConfigSheet(ex, { sets: 3, reps: 8, weight: 60, mode: 'reps' }, none, null, null, null, null, undefined, { backups: true })
@@ -51,16 +54,16 @@ describe('the routine editor\'s exercise sheet', () => {
 
   it('adds one from the library and removes one', () => {
     const onSave = vi.fn()
-    exConfigSheet(ex, { sets: 3, reps: 8, weight: 60, mode: 'reps', subs: ['0047'] }, onSave, null, null, null, null, undefined, { backups: true })
+    exConfigSheet(ex, { sets: 3, reps: 8, weight: 60, mode: 'reps', subs: ['3244'] }, onSave, null, null, null, null, undefined, { backups: true })
     const host = render(useUI.getState().sheets.at(-1))
     act(() => row(host, 'Backups').click())
     const sheet = render(useUI.getState().sheets.at(-1))
     // The name in a sentence is title-cased like everywhere else it is shown (QA v1.4.2).
     expect(sheet.querySelector('h3').textContent).toBe('Backups for ' + exerciseNameText(ex))
-    expect(sheet.querySelector('h3').textContent).toBe('Backups for Barbell Bench Press')
+    expect(sheet.querySelector('h3').textContent).toBe('Backups for Barbell Jefferson Curl')
     act(() => [...sheet.querySelectorAll('button')].find(b => b.textContent === 'Add a backup').click())
     const picker = render(useUI.getState().sheets.at(-1))
-    const name = exerciseNameFor(EXIDX['0289'])
+    const name = exerciseNameFor(EXIDX['7329'])
     act(() => [...picker.querySelectorAll('.chip')].find(c => c.textContent === 'All').click())
     const input = picker.querySelector('input.input')
     act(() => {
@@ -69,9 +72,9 @@ describe('the routine editor\'s exercise sheet', () => {
     })
     const pick = [...picker.querySelectorAll('.item')].find(el => el.querySelector('.tt')?.textContent === name)
     act(() => pick.querySelector('.tap-main').click())
-    act(() => [...sheet.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === 'Remove “' + exerciseNameText(EXIDX['0047']) + '”').click())
+    act(() => [...sheet.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === 'Remove “' + exerciseNameText(EXIDX['3244']) + '”').click())
     act(() => save(host))
-    expect(onSave.mock.calls[0][0].subs).toEqual(['0289'])
+    expect(onSave.mock.calls[0][0].subs).toEqual(['7329'])
   })
 
   it('suggests a few backups to add in one tap, no Coach needed (#1003)', () => {
@@ -89,12 +92,12 @@ describe('the routine editor\'s exercise sheet', () => {
     expect([...sheet.querySelectorAll('button')].some(b => b.getAttribute('aria-label') === 'Add “' + first + '” as a backup')).toBe(false)
     act(() => save(host))
     expect(onSave.mock.calls[0][0].subs).toHaveLength(1)
-    expect(onSave.mock.calls[0][0].subs[0]).not.toBe('0025')
+    expect(onSave.mock.calls[0][0].subs[0]).not.toBe('10857')
   })
 
   it('a tap on a backup sets its own plan, saved with the slot (#978)', () => {
     const onSave = vi.fn()
-    exConfigSheet(ex, { sets: 3, reps: 8, weight: 60, mode: 'reps', subs: ['0047'] }, onSave, null, null, null, null, undefined, { backups: true })
+    exConfigSheet(ex, { sets: 3, reps: 8, weight: 60, mode: 'reps', subs: ['3244'] }, onSave, null, null, null, null, undefined, { backups: true })
     const host = render(useUI.getState().sheets.at(-1))
     act(() => row(host, 'Backups').click())
     const sheet = render(useUI.getState().sheets.at(-1))
@@ -103,73 +106,73 @@ describe('the routine editor\'s exercise sheet', () => {
     act(() => open.click())
     // The backup's own settings, opened on the slot's plan carried over: a real form, not a read view.
     const cfg = render(useUI.getState().sheets.at(-1))
-    expect(cfg.textContent.toLowerCase()).toContain(exerciseNameText(EXIDX['0047']).toLowerCase())
+    expect(cfg.textContent.toLowerCase()).toContain(exerciseNameText(EXIDX['3244']).toLowerCase())
     const plus = [...cfg.querySelectorAll('button')].find(b => /increase|more|\+/i.test(b.getAttribute('aria-label') || b.textContent))
     expect(plus).toBeTruthy()
     act(() => save(cfg))
     expect(sheet.querySelector('.backup-open').textContent).not.toContain('Same plan as this exercise')
     act(() => save(host))
     const saved = onSave.mock.calls[0][0]
-    expect(saved.subs).toEqual(['0047'])
-    expect(saved.subCfg['0047']).toMatchObject({ sets: 3, reps: 8 })
-    expect(saved.subCfg['0047'].id).toBeUndefined()
+    expect(saved.subs).toEqual(['3244'])
+    expect(saved.subCfg['3244']).toMatchObject({ sets: 3, reps: 8 })
+    expect(saved.subCfg['3244'].id).toBeUndefined()
   })
 
   it('elsewhere (a workout\'s own sheet) the row is not offered, and the backups still survive a save', () => {
     const onSave = vi.fn()
-    exConfigSheet(ex, { sets: 3, reps: 8, weight: 60, mode: 'reps', subs: ['0047'] }, onSave)
+    exConfigSheet(ex, { sets: 3, reps: 8, weight: 60, mode: 'reps', subs: ['3244'] }, onSave)
     const host = render(useUI.getState().sheets.at(-1))
     expect(row(host, 'Backups')).toBeUndefined()
     act(() => save(host))
-    expect(onSave.mock.calls[0][0].subs).toEqual(['0047'])
+    expect(onSave.mock.calls[0][0].subs).toEqual(['3244'])
   })
 })
 
 describe('the swap picker', () => {
   it('lists the slot\'s backups first, and leaves them out while searching', () => {
-    exercisePicker(() => {}, { title: 'Swap exercise', like: '0025', backups: ['0289', 'gone'] })
+    exercisePicker(() => {}, { title: 'Swap exercise', like: '10857', backups: ['7329', 'gone'] })
     const host = render(useUI.getState().sheets.at(-1))
     const heads = [...host.querySelectorAll('h4.sec')].map(h => h.textContent)
     // then the suggested substitutes (#674), which leave out what is already a backup
     expect(heads.slice(0, 2)).toEqual(['Your backups', 'Suggested substitutes'])
     const first = host.querySelector('h4.sec').nextElementSibling
-    expect(first.textContent).toContain(exerciseNameFor(EXIDX['0289']))
+    expect(first.textContent).toContain(exerciseNameFor(EXIDX['7329']))
     const suggested = host.querySelector('section[aria-label="Suggested substitutes"]')
-    expect(suggested.textContent).not.toContain(exerciseNameFor(EXIDX['0289']))
+    expect(suggested.textContent).not.toContain(exerciseNameFor(EXIDX['7329']))
   })
   it('no backups, no section', () => {
-    exercisePicker(() => {}, { title: 'Swap exercise', like: '0025' })
+    exercisePicker(() => {}, { title: 'Swap exercise', like: '10857' })
     const host = render(useUI.getState().sheets.at(-1))
     expect([...host.querySelectorAll('h4.sec')].map(h => h.textContent)).not.toContain('Your backups')
   })
 })
 
 describe('one tap from the exercise menu (#649)', () => {
-  const slot = { id: '0025', mode: 'reps', sets: 4, reps: 6, weight: 80, restSec: 150, subs: ['0047', '0289'] }
+  const slot = { id: '10857', mode: 'reps', sets: 4, reps: 6, weight: 80, restSec: 150, subs: ['3244', '7329'] }
   const install = (done = false) => useStore.setState(s => ({ S: { ...s.S, workouts: [], routines: [{ id: 'r', name: 'Push', ex: [slot] }],
     active: { id: 'a', d: '2026-10-24', start: Date.now(), routineId: 'r', name: 'Push', cur: 0,
-      entries: [{ id: '0025', rid: 'r', target: { ...slot }, plan: null, sets: [{ w: 80, r: 6, done }] }] } } }))
+      entries: [{ id: '10857', rid: 'r', target: { ...slot }, plan: null, sets: [{ w: 80, r: 6, done }] }] } } }))
 
   it('puts the backup in the slot with the slot\'s plan, and swapping back is one tap too', () => {
     install()
-    swapActiveWorkoutToBackup(0, '0047')
+    swapActiveWorkoutToBackup(0, '3244')
     let entry = useStore.getState().S.active.entries[0]
-    expect(entry.id).toBe('0047')
+    expect(entry.id).toBe('3244')
     expect(entry.rid).toBe('r')
-    expect(entry.target).toMatchObject({ sets: 4, reps: 6, restSec: 150, subs: ['0025', '0289'] })
+    expect(entry.target).toMatchObject({ sets: 4, reps: 6, restSec: 150, subs: ['10857', '7329'] })
     expect(entry.sets.filter(x => !x.warm)).toHaveLength(4)
-    swapActiveWorkoutToBackup(0, '0025')
+    swapActiveWorkoutToBackup(0, '10857')
     entry = useStore.getState().S.active.entries[0]
-    expect(entry.id).toBe('0025')
-    expect(entry.target.subs).toEqual(['0047', '0289'])
+    expect(entry.id).toBe('10857')
+    expect(entry.target.subs).toEqual(['3244', '7329'])
     // The routine itself is untouched: the swap is today's.
     expect(useStore.getState().S.routines[0].ex[0]).toEqual(slot)
   })
 
   it('asks first when sets are logged, the same as any swap', () => {
     install(true)
-    swapActiveWorkoutToBackup(0, '0047')
-    expect(useStore.getState().S.active.entries[0].id).toBe('0025')
+    swapActiveWorkoutToBackup(0, '3244')
+    expect(useStore.getState().S.active.entries[0].id).toBe('10857')
     expect(useUI.getState().sheets.length).toBe(1)
   })
 })

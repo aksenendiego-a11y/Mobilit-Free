@@ -3,7 +3,11 @@ import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Window } from 'happy-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { EXIDX } from '../lib/exercises.js'
+import { EXIDX, registerCustom } from '../lib/exercises.js'
+
+// Mobilit-Free fork: 0017 (assisted pull-up) was removed and no retained exercise is
+// assisted, so the assisted-aggregation test uses a custom under that id.
+registerCustom([{ id: '0017', n: 'assisted pull-up', bp: 'back', eq: 'leverage machine', tg: 'lats', mg: 'biceps', sm: ['biceps', 'forearms'], assisted: true, custom: true }])
 import { MUSCLES, levelsOf } from '../lib/muscles.js'
 import { FATIGUE_STATES, STRENGTH_FLOOR, fatigueHalfLifeOf, FATIGUE_SETS_PER_UNIT, resolveSetRir } from '../lib/recovery.js'
 import { fatigueStateOf } from '../lib/recovery-view.js'
@@ -102,18 +106,20 @@ function lifecycleWorkouts(now = BASE_NOW) {
   const balanceEdge = now - (30 * DAY - 30000)
   const strengthEdge = now - (14 * DAY - 30000)
   return [
-    workout('fatigue-edge', fatigueEdge, [entry('1254', Array.from({ length: 6 }, () => set(true, { rir: 0 })))]),
-    workout('balance-edge', balanceEdge, [entry('1254', [set(true, { rir: 2 })])]),
-    workout('strength-edge', strengthEdge, [entry('1001', [set(true, { rir: 2 })])]),
-    workout('abs-completed', now - 20 * DAY, [entry('1002', [set(true, { rir: 2 })])]),
-    workout('abs-undone', now - DAY, [entry('1002', [set(false, { rir: 0 })])]),
+    workout('fatigue-edge', fatigueEdge, [entry('1777', Array.from({ length: 6 }, () => set(true, { rir: 0 })))]),
+    workout('balance-edge', balanceEdge, [entry('1777', [set(true, { rir: 2 })])]),
+    workout('strength-edge', strengthEdge, [entry('2993', [set(true, { rir: 2 })])]),
+    workout('abs-completed', now - 20 * DAY, [entry('2846', [set(true, { rir: 2 })])]),
+    workout('abs-undone', now - DAY, [entry('2846', [set(false, { rir: 0 })])]),
   ]
 }
 
 function allFatiguedWorkout(now = BASE_NOW, wid = 'all-fatigued') {
+  // Mobilit-Free fork: the original list was removed strength exercises; these retained
+  // ones cover the same 21 muscles (each with weight >= 0.4, 12 sets each, twice).
   const ids = [
-    '1018', '1012', '1167', '1013', '3011', '1413', '1399', '1016', '1005',
-    '1010', '1003', '1001', '1511', '1494', '1002', '1000', '1396',
+    '3150', '1980', '3905', '1777', '10438', '5027', '1480', '5915', '2098',
+    '3244', '2123', '4365', '10565', '1512', '5887', '1906', '1368', '2761',
   ]
   return workout(
     wid,
@@ -123,13 +129,13 @@ function allFatiguedWorkout(now = BASE_NOW, wid = 'all-fatigued') {
 }
 
 function allSubfullWorkout(now = BASE_NOW) {
-  return workout('all-subfull', now - 15 * DAY, [entry('1254', [set(true)])])
+  return workout('all-subfull', now - 15 * DAY, [entry('1777', [set(true)])])
 }
 
 function exercisePickerWorkouts(now = BASE_NOW) {
   return [
-    workout('bench', now, [entry('0025', [set(true, { w: 80 })])]),
-    workout('squat', now - DAY, [entry('0043', [set(true, { w: 60 })])]),
+    workout('bench', now, [entry('1777', [set(true, { w: 80 })])]),
+    workout('squat', now - DAY, [entry('10857', [set(true, { w: 60 })])]),
     workout('legacy', now - 2 * DAY, [
       {
         id: LEGACY_SNAPSHOT_ID,
@@ -329,7 +335,7 @@ describe('Stats muscle recovery view runtime', () => {
 
   it('derives a pound-profile bodyweight in kg and passes it into the rendered Fatigue map', async () => {
     const bodyweightWorkout = workout('bodyweight', BASE_NOW, [
-      entry('0001', [{ done: true, w: 0, r: 10 }]),
+      entry('2846', [{ done: true, w: 0, r: 10 }]),
     ])
     resetFixture([bodyweightWorkout])
     mocks.S.unit = 'lb'
@@ -395,7 +401,7 @@ describe('Stats estimated effort', () => {
 
   it('badges estimated numbers on unrated import history', async () => {
     resetFixture([workout('unrated', BASE_NOW, [
-      entry('0025', Array.from({ length: 6 }, () => set(true, { w: 80, r: 8 }))),
+      entry('1777', Array.from({ length: 6 }, () => set(true, { w: 80, r: 8 }))),
     ])])
     await mountStats()
     const head = effortHead()
@@ -408,7 +414,7 @@ describe('Stats estimated effort', () => {
   // The summary, the weekly curve and the histogram share one reading per set.
   it('reads each set once for the whole card', async () => {
     resetFixture([workout('unrated', BASE_NOW, [
-      entry('0025', Array.from({ length: 6 }, () => set(true, { w: 80, r: 8 }))),
+      entry('1777', Array.from({ length: 6 }, () => set(true, { w: 80, r: 8 }))),
     ])])
     resolveSetRir.mockClear()
     await mountStats()
@@ -420,7 +426,7 @@ describe('Stats estimated effort', () => {
 
   it('keeps the logged view badge-free on rated history', async () => {
     resetFixture([workout('rated', BASE_NOW, [
-      entry('0025', Array.from({ length: 6 }, () => set(true, { w: 80, r: 8, rir: 2 }))),
+      entry('1777', Array.from({ length: 6 }, () => set(true, { w: 80, r: 8, rir: 2 }))),
     ])])
     await mountStats()
     const head = effortHead()
@@ -432,7 +438,7 @@ describe('Stats estimated effort', () => {
     // The v1.4.0 import case: six sets taken to failure across six sessions, every
     // other set unrated. Averaging rated sets only would read 0 RIR / 100% hard.
     const day = (ago, w, fw) => workout(`import-${ago}`, BASE_NOW - ago * DAY, [
-      entry('0025', [
+      entry('1777', [
         set(true, { w, r: 8 }), set(true, { w, r: 8 }),
         set(true, { w: 40, r: 5 }),
         set(true, { w: fw, r: 9, failure: true }),
@@ -480,12 +486,12 @@ describe('Stats strength exercise rows', () => {
     expect(muscleCard().textContent).toContain('Exercises · Chest')
     const row = [...muscleCard().querySelectorAll('.sbar-row[role="button"]')].find(el => el.textContent.includes('Est. 1RM'))
     expect(row, 'expected a tappable exercise row for the chest').toBeTruthy()
-    expect(row.textContent).toContain('barbell bench press')
+    expect(row.textContent).toContain('above head chest stretch')
 
     await click(row)
     expect(thrown).toEqual([])
     expect(mocks.exerciseHistorySheet).toHaveBeenCalledTimes(1)
-    expect(mocks.exerciseHistorySheet).toHaveBeenCalledWith('0025')
+    expect(mocks.exerciseHistorySheet).toHaveBeenCalledWith('1777')
 
     // The keyboard path of tappable() must land in the same place.
     await act(async () => { row.dispatchEvent(new dom.KeyboardEvent('keydown', { key: 'Enter', bubbles: true })) })
@@ -496,7 +502,7 @@ describe('Stats strength exercise rows', () => {
   // The retained-strength bar used a 'to right' gradient, which fills from the left in Arabic too.
   // A width fills from the inline start, the way the detrained rows' bars already did.
   it('fills the retained-strength bar by width, so it follows the text direction', async () => {
-    resetFixture([workout('bench-old', BASE_NOW - 20 * DAY, [entry('0025', [set(true, { w: 80 })])])])
+    resetFixture([workout('bench-old', BASE_NOW - 20 * DAY, [entry('1777', [set(true, { w: 80 })])])])
     await mountStats()
     await click(viewButton('Strength'))
     await click(muscleCard().querySelector('[data-muscle="chest"]'))
@@ -513,7 +519,7 @@ describe('Stats strength exercise rows', () => {
 describe('Stats exercise progress picker', () => {
   it('keeps a legacy reps record whose load is stored only in topW', async () => {
     resetFixture([workout('legacy-topw', BASE_NOW, [
-      { id: '0025', target: { mode: 'reps' }, topW: 70, sets: [] },
+      { id: '1777', target: { mode: 'reps' }, topW: 70, sets: [] },
     ])])
     await mountStats()
 
@@ -526,8 +532,8 @@ describe('Stats exercise progress picker', () => {
 
   it('keeps the strongest topW across repeated legacy records', async () => {
     resetFixture([workout('legacy-topw-duplicates', BASE_NOW, [
-      { id: '0025', target: { mode: 'reps' }, topW: 70, sets: [] },
-      { id: '0025', target: { mode: 'reps' }, topW: 60, sets: [] },
+      { id: '1777', target: { mode: 'reps' }, topW: 70, sets: [] },
+      { id: '1777', target: { mode: 'reps' }, topW: 60, sets: [] },
     ])])
     await mountStats()
 
@@ -540,8 +546,8 @@ describe('Stats exercise progress picker', () => {
 
   it('keeps a legacy topW when a modern occurrence shares the workout', async () => {
     resetFixture([workout('modern-and-legacy', BASE_NOW, [
-      entry('0025', [set(true, { w: 50, r: 5 })]),
-      { id: '0025', target: { mode: 'reps' }, topW: 70, sets: [] },
+      entry('1777', [set(true, { w: 50, r: 5 })]),
+      { id: '1777', target: { mode: 'reps' }, topW: 70, sets: [] },
     ])])
     await mountStats()
 
@@ -554,8 +560,8 @@ describe('Stats exercise progress picker', () => {
 
   it('aggregates duplicate exercise occurrences into one progress point', async () => {
     resetFixture([workout('duplicate', BASE_NOW, [
-      entry('0025', [set(true, { w: 60, r: 5 })]),
-      entry('0025', [set(true, { w: 80, r: 5 })]),
+      entry('1272', [set(true, { w: 60, r: 5 })]),
+      entry('1272', [set(true, { w: 80, r: 5 })]),
     ])])
     await mountStats()
 
@@ -626,7 +632,7 @@ describe('Stats exercise progress picker', () => {
     input.focus()
     expect(sheet.style.getPropertyValue('--picker-visual-height')).toBe('300px')
     expect(sheet.style.getPropertyValue('--picker-keyboard-bottom')).toBe(`${Math.max(0, window.innerHeight - 300)}px`)
-    await setSearch('bench')
+    await setSearch('chest')
     await tick(100)
     expect(sheet.scrollTop).toBeGreaterThan(0)
 
@@ -644,17 +650,17 @@ describe('Stats exercise progress picker', () => {
     expect(optionButtons()[0].textContent).toContain('Legacy shoulder press')
 
     await click(modal.querySelector('button[aria-label="Clear"]'))
-    await setSearch('squat full bárbell')
+    await setSearch('jefferson bárbell')
 
     // A catalogue name is title-cased like it is in every list (exerciseNameText); the legacy
     // snapshot above keeps the name as it was typed.
-    expect(modal.textContent).toContain('Barbell Full Squat')
-    expect(modal.textContent).not.toContain('Barbell Bench Press')
+    expect(modal.textContent).toContain('Barbell Jefferson Curl')
+    expect(modal.textContent).not.toContain('Above Head Chest Stretch')
 
-    const matching = [...modal.querySelectorAll('button')].find(button => button.textContent.includes('Barbell Full Squat'))
+    const matching = [...modal.querySelectorAll('button')].find(button => button.textContent.includes('Barbell Jefferson Curl'))
     await click(matching)
 
     expect(useUI.getState().sheets).toHaveLength(0)
-    expect(card.querySelector('.lrow-v').textContent).toContain('Barbell Full Squat')
+    expect(card.querySelector('.lrow-v').textContent).toContain('Barbell Jefferson Curl')
   })
 })

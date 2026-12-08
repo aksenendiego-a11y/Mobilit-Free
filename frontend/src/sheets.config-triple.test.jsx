@@ -10,7 +10,9 @@ import { bindUI } from './components/ui.jsx'
 
 // Triple progression (issue #179) on the exercise's settings: picked like any rule, with the set
 // ceiling next to the rep range.
-const ex = EXDB.find(e => e.id === '0009')
+// Mobilit-Free fork: 0009 (assisted chest dip) was removed; the stand-in is a retained
+// weighted exercise in this catalogue (ez bar preacher arms stretch).
+const ex = EXDB.find(e => e.id === '1820')
 const mounted = []
 
 function render(sheet) {

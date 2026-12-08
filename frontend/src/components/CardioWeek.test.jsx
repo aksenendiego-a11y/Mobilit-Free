@@ -14,6 +14,13 @@ vi.mock('../store/useUI.js', () => ({ useUI: { getState: () => ({ openSheet: () 
 import CardioWeekCard, { GoalSheet } from './CardioWeek.jsx'
 import { cardioGoalsOf } from '../lib/cardio-goals.js'
 import { todayISO } from '../lib/format.js'
+import { registerCustom } from '../lib/exercises.js'
+
+// Mobilit-Free fork: 0685 (jogging in place) was removed with cardio; the run is a custom
+// exercise with bp 'cardio', the way the app itself represents a user's own cardio exercise.
+// The name is just 'jogging': 'in place' would make kindOfName treat it as a drill of no kind
+// (lib/cardio-kind.js), so its distance would never count toward the run goal.
+registerCustom([{ id: '0685', n: 'jogging', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true }])
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 let root, host

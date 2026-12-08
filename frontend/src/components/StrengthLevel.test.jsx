@@ -7,6 +7,13 @@ import { createRoot } from 'react-dom/client'
 import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { StrengthLevelBlock, StrengthLevelsCard, aboutYouSheet } from './StrengthLevel.jsx'
+import { registerCustom } from '../lib/exercises.js'
+
+// Mobilit-Free fork: the bench standard is keyed by 0025 (barbell bench press), removed with
+// strength; the bench here is a custom exercise under that id, so the standard still applies
+// and the card still names it. The lift-with-no-standard subject (0001) stays an unknown id.
+const BENCH_EX = { id: '0025', n: 'Barbell Bench Press', bp: 'chest', eq: 'barbell', tg: 'pectorals', custom: true }
+registerCustom([BENCH_EX])
 
 const BENCH = '0025'
 const mounted = []
@@ -18,7 +25,7 @@ const render = el => {
   act(() => root.render(el))
   return host
 }
-const seed = extra => useStore.setState({ S: { ...structuredClone(DEF), bodyweight: [{ d: '2026-10-01', w: 80 }], workouts: [{ id: 'w', d: '2026-10-02', start: 1, entries: [{ id: BENCH, target: { mode: 'reps' }, sets: [{ w: 100, r: 1, done: true }] }] }], ...extra }, user: null })
+const seed = extra => useStore.setState({ S: { ...structuredClone(DEF), customEx: [BENCH_EX], bodyweight: [{ d: '2026-10-01', w: 80 }], workouts: [{ id: 'w', d: '2026-10-02', start: 1, entries: [{ id: BENCH, target: { mode: 'reps' }, sets: [{ w: 100, r: 1, done: true }] }] }], ...extra }, user: null })
 beforeEach(() => { globalThis.IS_REACT_ACT_ENVIRONMENT = true; useUI.setState({ sheets: [] }); seed() })
 afterEach(() => { act(() => { mounted.splice(0).forEach(r => r.unmount()) }) })
 

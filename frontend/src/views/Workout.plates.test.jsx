@@ -18,11 +18,11 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const unfold = c => { const m = c.querySelector('.menu-more'); if (m) act(() => m.click()); return c }
 const clone = value => JSON.parse(JSON.stringify(value))
 
-const SQUAT = '0043'      // barbell full squat
-const DB_BENCH = '0289'   // dumbbell bench press
-const COCOONS = '0260'    // body weight, done here with +25
-const LUNGE = '0054'      // barbell lunge — the coach runs it per side
-const BAND_PULL = '0993'  // band pull-apart (band)
+const SQUAT = '10857'     // Mobilit-Free fork: 0043 (barbell full squat) was removed; the barbell jefferson curl stands in — the plate lines read only the barbell equipment
+const DB_BENCH = '7329'   // Mobilit-Free fork: 0289 (dumbbell bench press) was removed; the dumbbell jefferson curl stands in
+const COCOONS = '3244'    // Mobilit-Free fork: 0260 (cocoons) was removed; the abdominal stretch stands in — body weight, done here with +25
+const LUNGE = '10857'     // Mobilit-Free fork: 0054 (barbell lunge) was removed; the barbell jefferson curl stands in — the coach runs it per side
+const BAND_PULL = '0984'  // Mobilit-Free fork: 0993 (band pull-apart) was removed; the band lying hip internal rotation stands in (band)
 // One pair of each — the home gym the coach plans for.
 const HOME = { 45: 1, 35: 1, 25: 1, 15: 1, 10: 1, 5: 1, 2.5: 1 }
 

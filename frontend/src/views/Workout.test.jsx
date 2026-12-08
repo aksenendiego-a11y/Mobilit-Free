@@ -674,7 +674,7 @@ describe('Workout add exercise flow', () => {
 // An exercise added to the block of a routine kept out of progression (a rehab or deload
 // routine) belongs to that block: its routine's own numbers, and no count toward progression.
 describe('adding an exercise to a block kept out of progression', () => {
-  const BENCH = '0025'
+  const BENCH = '1820' // Mobilit-Free fork: ez bar preacher arms stretch (0025 was removed)
   const history = [{
     d: '2026-08-27', routineIds: ['main'],
     entries: [{ id: BENCH, rid: 'main', target: { sets: 1, reps: 5, weight: 100 }, sets: [{ w: 100, r: 5, done: true }] }],
@@ -1304,8 +1304,8 @@ describe('progression settings rebuild the rows like a session start', () => {
 // progression's raised session, or a bodyweight climb, as the plan: "Plan changed", the raise
 // undone within the session, the climb started again at the next one (#275).
 describe('saving progression settings unchanged', () => {
-  const BENCH = '0025'    // barbell bench press
-  const PUSHUP = '0662'   // push-up
+  const BENCH = '1820'    // Mobilit-Free fork: ez bar preacher arms stretch (0025 was removed)
+  const PUSHUP = '4500'   // Mobilit-Free fork: front plank to downward dog (0662 was removed) — body weight, as the climb needs
   const rows = entry => entry.sets.filter(s => !isWarmupRow(s)).map(s => [s.w, s.r])
   // Start the routine for real, tick every row and log it the way finishing a workout does.
   let day = 1
@@ -2053,12 +2053,12 @@ describe('workout focus view', () => {
 
   it('shows one superset member and follows round-major completion order', async () => {
     await mount([
-      exercise('0968', [false, false], { sg: 'arms' }),
-      exercise('1254', [false, false], { sg: 'arms' }),
+      exercise('0984', [false, false], { sg: 'arms' }),
+      exercise('1777', [false, false], { sg: 'arms' }),
       exercise('squat', [false]),
     ], 0, { active: { workoutView: 'focus' } })
 
-    expect(container.textContent).toContain('band alternating biceps curl + band bench press')
+    expect(container.textContent).toContain('band lying hip internal rotation + above head chest stretch') // Mobilit-Free fork: 0968/1254 were removed
     expect(container.textContent).toContain('Round 1')
     expect(container.textContent).toContain('Exercise 1 of 2')
 
@@ -2082,8 +2082,8 @@ describe('workout focus view', () => {
 
   it('uses the superset chevrons and dots for inspection without completing work', async () => {
     await mount([
-      exercise('0968', [false, false], { sg: 'arms' }),
-      exercise('1254', [false, false], { sg: 'arms' }),
+      exercise('0984', [false, false], { sg: 'arms' }),
+      exercise('1777', [false, false], { sg: 'arms' }),
     ], 0, { active: { workoutView: 'focus' } })
 
     await click(buttonNamed('Next superset set'))
@@ -2095,8 +2095,8 @@ describe('workout focus view', () => {
 
   it('clears inspected set pointers when superset completion auto-advances', async () => {
     await mount([
-      exercise('0968', [false, false], { sg: 'arms' }),
-      exercise('1254', [false, false], { sg: 'arms' }),
+      exercise('0984', [false, false], { sg: 'arms' }),
+      exercise('1777', [false, false], { sg: 'arms' }),
     ], 0, { active: { workoutView: 'focus' } })
 
     await click(buttonNamed('Next superset set'))
@@ -2114,8 +2114,8 @@ describe('workout focus view', () => {
 
   it('clears a manually selected set when an uneven superset auto-selects the same entry', async () => {
     await mount([
-      exercise('0968', [false, false], { sg: 'arms' }),
-      exercise('1254', [true], { sg: 'arms' }),
+      exercise('0984', [false, false], { sg: 'arms' }),
+      exercise('1777', [true], { sg: 'arms' }),
     ], 0, { active: { workoutView: 'focus' } })
 
     await click(buttonNamed('Set 1'))
@@ -2129,8 +2129,8 @@ describe('workout focus view', () => {
 
   it('omits missing member sets from the superset sequence', async () => {
     await mount([
-      exercise('0968', [false, false], { sg: 'arms' }),
-      exercise('1254', [false], { sg: 'arms' }),
+      exercise('0984', [false, false], { sg: 'arms' }),
+      exercise('1777', [false], { sg: 'arms' }),
     ], 0, { active: { workoutView: 'focus' } })
 
     await click(buttonNamed('Next superset set'))
@@ -2494,7 +2494,7 @@ describe('the plan line', () => {
   })
 
   it('leads the same row as the muscle and equipment pills', async () => {
-    await mount([{ ...planned(), id: '0025' }])   // a real exercise, so it has muscle and equipment pills
+    await mount([{ ...planned(), id: '1777' }])   // Mobilit-Free fork: a real exercise, so it has muscle and equipment pills (0025 was removed)
     const row = container.querySelector('.planline').parentElement
     expect(row.firstElementChild).toBe(container.querySelector('.planline'))
     expect(row.querySelectorAll('.tag').length).toBeGreaterThan(0)
@@ -2967,7 +2967,7 @@ describe('workout controls: the more menu and the set menu', () => {
   })
 
   it('adds an in-session warm-up at the bar, never under it', async () => {
-    const bench = exercise('0025', [false], { target: { mode: 'reps', reps: 10, weight: 55 }, sets: [{ w: 55, r: 10, done: false }] })
+    const bench = exercise('10857', [false], { target: { mode: 'reps', reps: 10, weight: 55 }, sets: [{ w: 55, r: 10, done: false }] }) // Mobilit-Free fork: barbell jefferson curl (0025 was removed) — barbell, so the bar is 45 lb
     await mount([bench], 0, { unit: 'lb' })
     await act(async () => { container.querySelector('button[aria-label="More"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
     await act(async () => { item('Add warm-up set').onClick() })
@@ -3425,17 +3425,30 @@ describe('Workout exercise tags', () => {
   it('keeps the cardio target translated (burpee, de)', async () => {
     const { _setLangState } = await import('../lib/i18n-core.js')
     const { default: de } = await import('../locales/de.js')
+    const { registerCustom } = await import('../lib/exercises.js')
+    // Mobilit-Free fork: 1160 (burpee) was removed with cardio; the tag reads only the
+    // target, so the burpee is a custom under its original id.
+    registerCustom([{ id: '1160', n: 'burpee', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true }])
     _setLangState('de', de, null, null)
     try {
       await mount([exercise('1160', [false])])
       const tags = [...container.querySelectorAll('.tag')].map(tag => tag.textContent.trim())
       expect(tags).toContain('Herz-Kreislauf')
       expect(tags).not.toContain('Cardiovascular system')
-    } finally { _setLangState('en', null, null, null) }
+    } finally { _setLangState('en', null, null, null); registerCustom([]) }
   })
 })
 
 describe('set-row column header', () => {
+  // Mobilit-Free fork: 0025/0027 were removed; the labels assert their title-cased names, so
+  // the bench and the row are customs under their original ids.
+  beforeEach(async () => {
+    const { registerCustom } = await import('../lib/exercises.js')
+    registerCustom([
+      { id: '0025', n: 'Barbell Bench Press', bp: 'chest', eq: 'barbell', tg: 'pectorals', custom: true },
+      { id: '0027', n: 'Barbell Bent Over Row', bp: 'back', eq: 'barbell', tg: 'lats', custom: true },
+    ])
+  })
   // A screen reader lands on the number fields and the +/- buttons without seeing the column
   // header above them: each field carries the header's name, and its stepper is a named group.
   it('names every weight and reps field after its column', async () => {
@@ -3910,14 +3923,14 @@ describe('the workout screen chrome (v1.3.11)', () => {
   it('offers each planned backup of the slot in one tap, and only the ones that exist (#649)', async () => {
     const { EXIDX } = await import('../lib/exercises.js')
     const { exerciseNameText } = await import('../lib/format.js')
-    await mount([exercise('0025', [false], { target: { mode: 'reps', sets: 3, reps: 5, weight: 60, subs: ['0047', 'gone', '0025'] } })])
+    await mount([exercise('10857', [false], { target: { mode: 'reps', sets: 3, reps: 5, weight: 60, subs: ['7329', 'gone', '10857'] } })]) // Mobilit-Free fork: 0025/0047 were removed
     await openMore()
     const today = lastMenu().sections[0].items.filter(Boolean)
-    const name = exerciseNameText(EXIDX['0047'])
+    const name = exerciseNameText(EXIDX['7329'])
     expect(today.map(it => it.label)).toEqual(['Add note', 'Swap exercise', 'Swap to ' + name, 'Add warm-up set', 'Rest timer', 'History'])
     expect(item('Swap to ' + name).sub).toBe('Planned backup, same sets and reps')
     item('Swap to ' + name).onClick()
-    expect(mocks.swapActiveWorkoutToBackup).toHaveBeenCalledWith(0, '0047')
+    expect(mocks.swapActiveWorkoutToBackup).toHaveBeenCalledWith(0, '7329')
   })
 
   it('sets an exercise’s own rest: the default, no timer, or a time on a wheel that opens on the rest that applies (#735)', async () => {

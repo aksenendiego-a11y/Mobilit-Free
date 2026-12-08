@@ -7,18 +7,28 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Workout from './Workout.jsx'
 import { DEF, useStore } from '../store/useStore.js'
+import { registerCustom } from '../lib/exercises.js'
+
+// Mobilit-Free fork: 2259 (walking on treadmill) was removed; the high knee walk (10759)
+// stands in — its name says "walk", which is what offers the incline column. No retained
+// exercise is a bike, so 2138 is a custom under its original id; its name says "bike", which
+// is what gives it the resistance level instead. It rides in S.customEx (see mount) because
+// the store re-registers customs from there on every setState.
+const BIKE_CUSTOM = { id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', tg: 'cardiovascular system', custom: true }
+registerCustom([BIKE_CUSTOM])
 
 vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn(), beep: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn() }))
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})) }))
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
-const TREADMILL = '2259'   // walking on treadmill
-const BIKE = '2138'        // stationary bike, cardio
+const TREADMILL = '10759'  // Mobilit-Free fork: high knee walk (2259 was removed)
+const BIKE = '2138'        // custom stationary bike, see above
 let root, container
 
 function mount(id, sets, more = {}) {
   if (root) unmount()
   const S = JSON.parse(JSON.stringify(DEF))
+  S.customEx = [BIKE_CUSTOM]
   S.active = {
     id: 'incline-test', d: '2026-10-09', start: Date.now(), routineId: null, name: 'Cardio', bw: null, cur: 0, ...more,
     entries: [{ id, target: { sets: 1, min: 20, speed: 5 }, sets }],

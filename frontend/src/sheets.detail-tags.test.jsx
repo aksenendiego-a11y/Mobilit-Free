@@ -10,15 +10,20 @@ describe('the exercise detail tags', () => {
   const labels = id => tagsOf(id).map(x => x.label.toLowerCase())
 
   it('lead with the equipment, then say Chest once as the body part (acc)', () => {
-    const tags = tagsOf('0025')
-    expect(tags[0]).toMatchObject({ icon: 'kettlebell', label: 'barbell' })
+    // Mobilit-Free fork: 0025 (barbell bench press) was removed; the stand-in is a retained
+    // chest exercise (above head chest stretch), whose body-part tag folds the same
+    // percentage in (chest 71% here, chest 56% on the bench).
+    const tags = tagsOf('1777')
+    expect(tags[0]).toMatchObject({ icon: 'kettlebell', label: 'body weight' })
     expect(tags[1]).toMatchObject({ acc: true })
-    expect(labels('0025').filter(x => x === 'chest 56%')).toHaveLength(1)
-    expect(new Set(labels('0025')).size).toBe(tags.length)
+    expect(labels('1777').filter(x => x === 'chest 71%')).toHaveLength(1)
+    expect(new Set(labels('1777')).size).toBe(tags.length)
   })
 
   it('never repeat a word across the whole catalogue, and keep at most three helpers', () => {
-    for (const id of ['0025', '0030', '1254', '0001', '0043', '0032']) {
+    // Mobilit-Free fork: the six subjects were removed strength exercises; the stand-ins
+    // are retained exercises across equipment and body parts.
+    for (const id of ['10857', '7329', '3244', '1777', '2993', '1952']) {
       const tags = detailTags(exOr(id))
       const l = tags.map(x => x.label.toLowerCase())
       expect(new Set(l).size, id).toBe(l.length)

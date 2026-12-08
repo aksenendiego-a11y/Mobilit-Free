@@ -9,6 +9,14 @@ import Workout from './Workout.jsx'
 import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { withExUnit, shownWeight } from '../lib/ex-unit.js'
+import { registerCustom } from '../lib/exercises.js'
+
+// Mobilit-Free fork: 0025 (barbell bench press) was removed, and both retained barbell
+// exercises sit on heavy body parts (10 lb step), so the bench is a custom under its original
+// id: barbell equipment for the plate line, chest body part for the 5 lb step. It rides in
+// S.customEx (see mount) because the store re-registers customs from there on every setState.
+const BENCH_CUSTOM = { id: '0025', n: 'barbell bench press', bp: 'chest', eq: 'barbell', tg: 'pectorals', custom: true }
+registerCustom([BENCH_CUSTOM])
 
 vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn(), beep: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn(), restOver: vi.fn() }))
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})) }))
@@ -17,8 +25,8 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const clone = value => JSON.parse(JSON.stringify(value))
 
 const BENCH = '0025'   // barbell bench press
-const SQUAT = '0043'   // barbell squat
-const CURL = '0294'    // dumbbell curl
+const SQUAT = '2992'   // Mobilit-Free fork: calf self massage with barbell (0043 was removed) — the other retained barbell
+const CURL = '7329'    // Mobilit-Free fork: dumbbell jefferson curl (0294 was removed)
 
 const work = w => ({ w, r: 5, done: false })
 const entry = (id, sets, target = {}) => ({ id, target: { sets: sets.length, reps: 5, mode: 'reps', ...target }, sets })
@@ -34,6 +42,7 @@ afterEach(() => {
 function mount(entries, patch = {}) {
   const S = clone(DEF)
   S.unit = 'kg'
+  S.customEx = [BENCH_CUSTOM]
   S.workoutView = 'list'
   Object.assign(S, patch)
   S.active = { id: 'u-test', d: '2026-10-09', start: Date.now(), routineId: null, name: 'Units', bw: null, cur: 0, entries, workoutView: S.workoutView }

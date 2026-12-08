@@ -42,40 +42,52 @@ const done = (x, at, hr) => ({ ...x, done: true, at, ...(hr ? { hr: { avg: hr, m
 
 function workout (id, now) {
   const start = now - 26 * MIN
-  const bench = (n) => ({ id: '0025', target: { mode: 'reps', reps: 8, weight: 80 }, sets: [
+  // Mobilit-Free fork: the sample exercises were removed strength/cardio ones (bench press
+  // 0025, bent over row 0027, front plank 0463, treadmill 2259, farmers walk 2133, band pull
+  // apart 1503, pull-up 0652). The stand-ins are retained exercises with the same shape. The
+  // main lift is the ez-bar arms stretch (1820): a bar exercise whose body part (upper arms)
+  // keeps the 2.5 kg weight step the Lock Screen's −/+ ladder walks, and which is not body
+  // weight, so the weight buttons exist at all. The next exercise is the dumbbell jefferson
+  // curl (7329): a second lift whose sets read "60 kg × 10" exactly as the row's did — the
+  // rowing boat yoga pose (4392) would have matched the switch moment's "Row" title, but it
+  // is body weight, so its big line reads "+60 kg × 10". The kinds come from the targets'
+  // modes, not the exercises, so every moment keeps its kind; only the names and stills
+  // change. Without this the preview showed the bare id ("0025") as the exercise name
+  // and no picture.
+  const lift = (n) => ({ id: '1820', target: { mode: 'reps', reps: 8, weight: 80 }, sets: [
     done({ w: 60, r: 8, phase: 'warmup' }, now - 14 * MIN),
     ...Array.from({ length: 4 }, (_, i) => (i < n ? done({ w: 80, r: 8, rir: 2 }, now - (10 - i * 3) * MIN, 126 + i * 4) : { w: 80, r: 8 })),
   ] })
-  const row = { id: '0027', target: { mode: 'reps', reps: 10, weight: 60 }, sets: [{ w: 60, r: 10 }, { w: 60, r: 10 }, { w: 60, r: 10 }] }
-  const w = workoutOf(id, now, bench, row)
+  const next = { id: '7329', target: { mode: 'reps', reps: 10, weight: 60 }, sets: [{ w: 60, r: 10 }, { w: 60, r: 10 }, { w: 60, r: 10 }] }
+  const w = workoutOf(id, now, lift, next)
   // Every sample has an exercise after its own (so Next exercise shows when it is on) and a note
   // on each exercise (so the Notes detail shows when it is picked).
-  if (w.entries.length === 1) w.entries.push(row)
+  if (w.entries.length === 1) w.entries.push(next)
   w.entries = w.entries.map(e => ({ ...e, note: t('Your note for this exercise') }))
   return w
 }
 
-function workoutOf (id, now, bench, row) {
+function workoutOf (id, now, lift, next) {
   switch (id) {
-    case 'strength': return { entries: [bench(2), row], cur: 0 }
-    case 'rest': return { entries: [bench(2), row], cur: 0, timer: { endsAt: now + 75e3, left: 75, total: 120, kind: 'rest' } }
-    case 'switch': return { entries: [bench(4), row], cur: 1, timer: { endsAt: now + 100e3, left: 100, total: 150, kind: 'rest' } }
+    case 'strength': return { entries: [lift(2), next], cur: 0 }
+    case 'rest': return { entries: [lift(2), next], cur: 0, timer: { endsAt: now + 75e3, left: 75, total: 120, kind: 'rest' } }
+    case 'switch': return { entries: [lift(4), next], cur: 1, timer: { endsAt: now + 100e3, left: 100, total: 150, kind: 'rest' } }
     case 'hold': return {
-      entries: [{ id: '0463', target: { mode: 'time', sec: 45, bodyweight: true }, sets: [done({ sec: 45 }, now - 3 * MIN, 118), { sec: 45 }, { sec: 45 }] }],
+      entries: [{ id: '4500', target: { mode: 'time', sec: 45, bodyweight: true }, sets: [done({ sec: 45 }, now - 3 * MIN, 118), { sec: 45 }, { sec: 45 }] }],
       cur: 0, hold: { work: { endsAt: now + 32e3, left: 32, total: 45 } },
     }
-    case 'cardio': return { entries: [{ id: '2259', target: { mode: 'cardio', min: 20, speed: 8 }, sets: [{ min: 20, speed: 8, incline: 2 }] }], cur: 0, hr: 142 }
-    case 'carry': return { entries: [{ id: '2133', target: { mode: 'distance', m: 40, weight: 24 }, sets: [done({ m: 40, w: 24 }, now - 2 * MIN, 131), { m: 40, w: 24 }, { m: 40, w: 24 }] }], cur: 0 }
-    case 'band': return { entries: [{ id: '1503', target: { mode: 'reps', reps: 15 }, sets: [done({ r: 15, bands: ['b-red'] }, now - 2 * MIN, 112), { r: 15, bands: ['b-red'] }, { r: 15, bands: ['b-red'] }] }], cur: 0, band: true }
+    case 'cardio': return { entries: [{ id: '10759', target: { mode: 'cardio', min: 20, speed: 8 }, sets: [{ min: 20, speed: 8, incline: 2 }] }], cur: 0, hr: 142 }
+    case 'carry': return { entries: [{ id: '5970', target: { mode: 'distance', m: 40, weight: 24 }, sets: [done({ m: 40, w: 24 }, now - 2 * MIN, 131), { m: 40, w: 24 }, { m: 40, w: 24 }] }], cur: 0 }
+    case 'band': return { entries: [{ id: '4516', target: { mode: 'reps', reps: 15 }, sets: [done({ r: 15, bands: ['b-red'] }, now - 2 * MIN, 112), { r: 15, bands: ['b-red'] }, { r: 15, bands: ['b-red'] }] }], cur: 0, band: true }
     case 'superset': return {
       entries: [
-        { ...bench(1), sg: 'a', sets: bench(1).sets.slice(1) },
-        { id: '0652', sg: 'a', target: { mode: 'reps', reps: 8, bodyweight: true }, sets: [done({ w: 0, r: 8 }, now - 6 * MIN, 134), { w: 0, r: 8 }, { w: 0, r: 8 }, { w: 0, r: 8 }] },
+        { ...lift(1), sg: 'a', sets: lift(1).sets.slice(1) },
+        { id: '10752', sg: 'a', target: { mode: 'reps', reps: 8, bodyweight: true }, sets: [done({ w: 0, r: 8 }, now - 6 * MIN, 134), { w: 0, r: 8 }, { w: 0, r: 8 }, { w: 0, r: 8 }] },
       ],
       cur: 0,
     }
-    case 'done': return { entries: [{ ...bench(4) }, { ...row, sets: row.sets.map((x, i) => done(x, now - (6 - i) * MIN)) }], cur: 1 }
-    default: return { entries: [bench(2), row], cur: 0 }
+    case 'done': return { entries: [{ ...lift(4) }, { ...next, sets: next.sets.map((x, i) => done(x, now - (6 - i) * MIN)) }], cur: 1 }
+    default: return { entries: [lift(2), next], cur: 0 }
   }
 }
 

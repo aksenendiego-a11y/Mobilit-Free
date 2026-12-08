@@ -34,7 +34,7 @@ afterEach(() => {
 describe('Replace exercise', () => {
   it('sits on the settings sheet of a routine exercise and closes it before handing over', () => {
     const onReplace = vi.fn()
-    exConfigSheet(EXIDX['0025'], { sets: 3, mode: 'reps', reps: 10, weight: 60 }, vi.fn(), vi.fn(), null, null, onReplace)
+    exConfigSheet(EXIDX['10857'], { sets: 3, mode: 'reps', reps: 10, weight: 60 }, vi.fn(), vi.fn(), null, null, onReplace)
     const host = renderTop()
     const replace = button(host, 'Replace exercise')
     expect(replace).toBeTruthy()
@@ -44,16 +44,16 @@ describe('Replace exercise', () => {
   })
 
   it('names its save button after what saving does, when the caller says', () => {
-    exConfigSheet(EXIDX['0289'], { sets: 3, mode: 'reps', reps: 10, weight: 30 }, vi.fn(), null, null, null, null, 'Replace')
+    exConfigSheet(EXIDX['7329'], { sets: 3, mode: 'reps', reps: 10, weight: 30 }, vi.fn(), null, null, null, null, 'Replace')
     const host = renderTop()
     expect(button(host, 'Replace')).toBeTruthy()
     expect(button(host, 'Save')).toBeUndefined()
-    exConfigSheet(EXIDX['0289'], { sets: 3, mode: 'reps', reps: 10, weight: 30 }, vi.fn(), null, null)
+    exConfigSheet(EXIDX['7329'], { sets: 3, mode: 'reps', reps: 10, weight: 30 }, vi.fn(), null, null)
     expect(button(renderTop(), 'Save')).toBeTruthy()
   })
 
   it('is not offered where there is no slot to replace', () => {
-    exConfigSheet(EXIDX['0025'], null, vi.fn(), null, null)
+    exConfigSheet(EXIDX['10857'], null, vi.fn(), null, null)
     expect(button(renderTop(), 'Replace exercise')).toBeUndefined()
   })
 
@@ -65,7 +65,7 @@ describe('Replace exercise', () => {
   })
 
   it('renders the swap icon when replacing and the plus icon when adding (#561)', () => {
-    exercisePicker(vi.fn(), { title: 'Replace exercise', like: '0025' })
+    exercisePicker(vi.fn(), { title: 'Replace exercise', like: '10857' })
     const hostReplace = renderTop()
     const replaceIcon = hostReplace.querySelector('.list .item .iconbtn.chev svg')
     expect(replaceIcon?.getAttribute('data-icon')).toBe('swap')

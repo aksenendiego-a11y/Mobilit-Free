@@ -2,15 +2,23 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
-import { EXDB } from './lib/exercises.js'
+import { EXDB, registerCustom } from './lib/exercises.js'
 import { useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { exConfigSheet } from './sheets.jsx'
 import { exLine } from './lib/history.js'
 
 // Back-off sets (lib/backoff.js): a switch under the progression Step, saved as `backoff: true`.
-const ex = EXDB.find(e => e.id === '0025')          // barbell bench press
-const assisted = EXDB.find(e => e.id === '0009')    // assisted chest dip: less load is harder
+// Mobilit-Free fork: 0025 (barbell bench press) was removed; the stand-in is the retained
+// barbell exercise in this catalogue (barbell jefferson curl).
+const ex = EXDB.find(e => e.id === '10857')
+// Mobilit-Free fork: 0009 (assisted chest dip) was removed, and no retained exercise is an
+// assistance machine (assisted = eq 'leverage machine' + 'assist(ed)' in the name), so the
+// subject is a custom exercise with the same shape — the way the app itself represents a
+// user's own assisted exercise. It is registered here and kept in S.customEx.
+const ASSISTED_DIP = { id: '0009', n: 'assisted chest dip (kneeling)', bp: 'chest', eq: 'leverage machine', tg: 'pectorals', custom: true }
+registerCustom([ASSISTED_DIP])
+const assisted = ASSISTED_DIP
 const mounted = []
 
 function render(sheet) {
@@ -33,7 +41,7 @@ describe('exercise settings: back-off sets', () => {
   beforeEach(() => {
     globalThis.IS_REACT_ACT_ENVIRONMENT = true
     useUI.setState({ sheets: [] })
-    useStore.setState(s => ({ S: { ...s.S, unit: 'kg' } }))
+    useStore.setState(s => ({ S: { ...s.S, unit: 'kg', customEx: [ASSISTED_DIP] } }))
     document.body.innerHTML = ''
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root.unmount(); host.remove() }) }) })

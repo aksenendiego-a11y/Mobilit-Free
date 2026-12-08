@@ -2,7 +2,7 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
-import { EXDB, EXIDX } from './lib/exercises.js'
+import { EXDB, EXIDX, registerCustom } from './lib/exercises.js'
 import { useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { exConfigSheet } from './sheets.jsx'
@@ -10,7 +10,14 @@ import { exConfigSheet } from './sheets.jsx'
 // An exercise's own rest: the default, "No timer" (Discord lajawi; a 0:00 used to mean the
 // default, so there was no way to say none) or a time of its own, as for the warm-ups. The wheel
 // opens on the rest that applies (#735), not on 0:00.
-const ex = EXDB.find(e => e.id === '0009')
+// Mobilit-Free fork: 0009 (assisted chest dip) was removed; the stand-in is a retained
+// weighted exercise in this catalogue (ez bar preacher arms stretch).
+const ex = EXDB.find(e => e.id === '1820')
+// Mobilit-Free fork: 2138 (stationary bike) was removed with cardio; the bike is a custom
+// exercise with bp 'cardio', the way the app itself represents a user's own cardio exercise.
+// It is registered here and kept in S.customEx so the store never drops it.
+const BIKE = { id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', tg: 'cardiovascular system', custom: true }
+registerCustom([BIKE])
 const mounted = []
 
 function render(sheet) {
@@ -30,7 +37,7 @@ describe('exercise settings: rest for this exercise', () => {
   beforeEach(() => {
     globalThis.IS_REACT_ACT_ENVIRONMENT = true
     useUI.setState({ sheets: [] })
-    useStore.setState(s => ({ S: { ...s.S, unit: 'kg', restSec: 120 } }))
+    useStore.setState(s => ({ S: { ...s.S, unit: 'kg', restSec: 120, customEx: [BIKE] } }))
     document.body.innerHTML = ''
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root.unmount(); host.remove() }) }) })

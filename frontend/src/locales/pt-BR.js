@@ -2687,6 +2687,7 @@ export const PT_BR_OVERRIDES = {
   'Boo! Found it. The spiders owe you a rep.': 'Bu! Achou. As aranhas te devem uma repetição.',
   'The pumpkin is napping. Come back tomorrow.': 'A abóbora está tirando uma soneca. Volte amanhã.',
   // --- Christmas theme and advent calendar (seasonal/christmas.jsx, seasonal/advent-doors.js) ---
+  'Advent calendar': 'Calendário do Advento',
   'That one is unwrapped. A new present turns up tomorrow.': 'Essa já está aberta. Amanhã aparece um presente novo.',
   'Festive icon on. Very fetching.': 'Ícone festivo ligado. Ficou um charme.',
   'Fancy a festive icon?': 'Quer um ícone festivo?',

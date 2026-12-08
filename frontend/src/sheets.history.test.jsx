@@ -9,7 +9,14 @@ import { createRoot } from 'react-dom/client'
 import { useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { exerciseHistorySheet, exerciseDetailSheet } from './sheets.jsx'
-import { EXIDX } from './lib/exercises.js'
+import { EXIDX, registerCustom } from './lib/exercises.js'
+
+// Mobilit-Free fork: 1431 (assisted standing chin-up) was removed, and no retained exercise
+// is an assistance machine, so the subject is a custom exercise with the original shape and
+// assisted: true — the way the app itself marks a user's own assisted exercise. It is
+// registered here and kept in S.customEx so the store never drops it.
+const AS_EX = { id: '1431', n: 'assisted standing chin-up', bp: 'back', eq: 'leverage machine', tg: 'lats', mg: 'biceps', sm: ['biceps', 'forearms'], assisted: true, custom: true }
+registerCustom([AS_EX])
 
 const mounted = []
 
@@ -35,7 +42,7 @@ const session = (i, rows) => ({
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
   useUI.setState({ sheets: [], toastMsg: '' })
-  useStore.setState(s => ({ S: { ...s.S, unit: 'kg', liveRecords: true, workouts: [], active: null } }))
+  useStore.setState(s => ({ S: { ...s.S, unit: 'kg', liveRecords: true, workouts: [], active: null, customEx: [AS_EX] } }))
   document.body.innerHTML = ''
 })
 

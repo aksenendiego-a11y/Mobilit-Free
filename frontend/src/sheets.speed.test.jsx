@@ -4,14 +4,20 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
-import { EXIDX } from './lib/exercises.js'
+import { EXIDX, registerCustom } from './lib/exercises.js'
 import { DEF, useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { exConfigSheet } from './sheets.jsx'
 
+// Mobilit-Free fork: 2138 (stationary bike) was removed with cardio; the bike is a custom
+// exercise with bp 'cardio', the way the app itself represents a user's own cardio exercise.
+// It is registered here and kept in S.customEx so the store never drops it.
+const BIKE = { id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', tg: 'cardiovascular system', custom: true }
+registerCustom([BIKE])
+
 const mounted = []
 function open(settings, existing) {
-  useStore.setState({ S: { ...structuredClone(DEF), ...settings }, user: null })
+  useStore.setState({ S: { ...structuredClone(DEF), ...settings, customEx: [BIKE] }, user: null })
   const onSave = vi.fn()
   exConfigSheet(EXIDX['2138'], existing, onSave, null, null)
   const sheet = useUI.getState().sheets.at(-1)

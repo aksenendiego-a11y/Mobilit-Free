@@ -34,7 +34,7 @@ import { shareRoutineSheet, openRoutinePayload, incomingLink, _resetRoutineLinks
 import { routinePayloadFromUrl, decodePayload, encodePayload, routineLinkBundle } from '../lib/routine-link.js'
 import { EXIDX } from '../lib/exercises.js'
 
-const BENCH = '0025'
+const BENCH = '10857' // Mobilit-Free fork: 0025 was removed; the barbell jefferson curl stands in
 let host, root
 const flush = () => act(async () => { for (let i = 0; i < 6; i++) await new Promise(r => setTimeout(r, 0)) })
 const render = async el => { await act(async () => { root.render(el) }); await flush() }
@@ -131,7 +131,7 @@ describe('an incoming routine link', () => {
     expect(await openRoutinePayload(payload)).toBe(true)
     await openSheet()
     const names = [...host.querySelectorAll('.item .tt')]
-    expect(names.map(n => n.textContent)).toEqual(['am Turm', 'Barbell Bench Press'])
+    expect(names.map(n => n.textContent)).toEqual(['am Turm', 'Barbell Jefferson Curl'])
     // no CSS on top that would title-case it again
     expect(names.every(n => !n.classList.contains('capitalize'))).toBe(true)
   })
@@ -145,10 +145,13 @@ describe('an incoming routine link', () => {
 })
 
 describe('links that open the app', () => {
+  // Mobilit-Free fork: there is no default community index (DEFAULT_INDEX_URL is ''), so
+  // a library link is only read against an explicit index address — the instance's own
+  // library — and not against opengym.ch's by default.
   it('tells a friend’s routine from a whole library routine', () => {
     expect(incomingLink('https://opengym.ch/r#1.j.e30')).toEqual({ payload: '1.j.e30' })
-    expect(incomingLink('https://opengym.ch/routines/bar-and-floor/')).toMatchObject({ link: { kind: 'routine', slug: 'bar-and-floor' } })
-    expect(incomingLink('https://opengym.ch/routines/submit/')).toMatchObject({ link: { kind: 'page', browserUrl: 'https://opengym.ch/routines/submit/index.html' } })
+    expect(incomingLink('https://opengym.ch/routines/bar-and-floor/', 'https://opengym.ch/routines/index.json')).toMatchObject({ link: { kind: 'routine', slug: 'bar-and-floor' } })
+    expect(incomingLink('https://opengym.ch/routines/submit/', 'https://opengym.ch/routines/index.json')).toMatchObject({ link: { kind: 'page', browserUrl: 'https://opengym.ch/routines/submit/index.html' } })
     expect(incomingLink('https://lib.example/routines/a/')).toBe(null)
     expect(incomingLink('https://lib.example/routines/a/', 'https://lib.example/routines/index.json')).toMatchObject({ link: { slug: 'a' } })
     expect(incomingLink('https://opengym.ch/nfc?do=start')).toBe(null)

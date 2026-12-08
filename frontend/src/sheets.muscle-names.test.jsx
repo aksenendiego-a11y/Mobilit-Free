@@ -49,6 +49,16 @@ function seed(ex) {
   useStore.setState(s => ({ S: { ...s.S, customEx: [ex] } }))
   registerCustom([ex])
 }
+// Mobilit-Free fork: 0648 (power clean) and 4420 (marching on the spot) were removed with
+// strength and cardio. Both subjects are custom exercises carrying the original entries'
+// shape — the way the app itself represents a user's own exercise — so the tags the sheets
+// derive from them are unchanged.
+const POWER_CLEAN = { id: '0648', n: 'power clean', bp: 'full body', eq: 'barbell', tg: 'hamstrings', mg: 'glutes', sm: ['glutes', 'quadriceps', 'calves'], primaries: ['quadriceps', 'gluteal', 'hamstring', 'trapezius'], secondaries: ['calves', 'forearm', 'front-delts', 'lower-back', 'abs', 'obliques'], custom: true }
+const MARCHING = { id: '4420', n: 'marching on spot', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', mg: 'hip flexors', sm: ['hip flexors', 'quadriceps', 'calves', 'core'], custom: true }
+function seedAll(list) {
+  useStore.setState(s => ({ S: { ...s.S, customEx: list } }))
+  registerCustom(list)
+}
 
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -75,7 +85,7 @@ describe('muscle names in the rows and tags (QA C9)', () => {
   })
 
   it('config sheet tags read like the detail sheet, for a custom exercise and for power clean', () => {
-    seed(custom())
+    seedAll([custom(), POWER_CLEAN])
     exConfigSheet(EXIDX.cqa1, null, vi.fn())
     const tags = h => [...h.querySelectorAll('.tag')].map(e => e.textContent.trim())
     expect(tags(renderTop())).toEqual(['barbell', 'upper legs', 'Glutes 56%', 'Forearms 22%', 'Hip flexors 22%'])
@@ -86,7 +96,7 @@ describe('muscle names in the rows and tags (QA C9)', () => {
 
   it('translates them in German too — "forearm" was staying English', () => {
     _setLangState('de', de, null, null)
-    seed(custom())
+    seedAll([custom(), POWER_CLEAN])
     exConfigSheet(EXIDX['0648'], null, vi.fn())
     const tags = [...renderTop().querySelectorAll('.tag')].map(e => e.textContent.trim())
     expect(tags).toEqual(['Langhantel', 'Ganzkörper', 'Quadrizeps 16%', 'Gesäß 16%', 'Sonstiges 69%'])
@@ -102,6 +112,7 @@ describe('muscle names in the rows and tags (QA C9)', () => {
   // (Marching on the spot, since burpees count reps now, #717.)
   it('keeps the cardio target translated (marching on the spot, de)', () => {
     _setLangState('de', de, null, null)
+    seedAll([MARCHING])
     exercisePicker(vi.fn())
     const host = renderTop()
     act(() => type(host.querySelector('input.input'), 'marching on spot'))

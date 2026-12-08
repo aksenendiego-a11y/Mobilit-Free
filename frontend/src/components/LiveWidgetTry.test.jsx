@@ -259,7 +259,7 @@ describe('Try it', () => {
     const attrs = JSON.parse(up[1].attributes)
     expect(attrs.pv).toBe(true)
     expect(attrs.wid).toMatch(/^preview-/)
-    expect(JSON.parse(up[1].state).cur.exName).toBe('Barbell Bench Press')
+    expect(JSON.parse(up[1].state).cur.exName).toBe('Ez Bar Preacher Arms Stretch')
     expect(title()).toBe('Stop')
     expect(hint()).toBe('Lock your phone to see it on the Lock Screen. Ends by itself after 2 minutes.')
     await click(row())
@@ -293,7 +293,7 @@ describe('Try it', () => {
     expect(JSON.parse(last[1].state).restEndsAt).toBeGreaterThan(Date.now())
   })
   it('never over a running workout: the same title, not tappable, with the reason', async () => {
-    mocks.S.active = { id: 'w1', start: Date.now(), cur: 0, entries: [{ id: '0025', sets: [{ w: 80, r: 8 }] }] }
+    mocks.S.active = { id: 'w1', start: Date.now(), cur: 0, entries: [{ id: '10857', sets: [{ w: 80, r: 8 }] }] }
     await render(<LiveWidgetSettings />)
     await settle()
     expect(row().tagName).toBe('DIV')

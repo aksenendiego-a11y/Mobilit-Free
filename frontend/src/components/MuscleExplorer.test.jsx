@@ -49,22 +49,24 @@ beforeEach(() => {
 afterEach(() => { act(() => { mounted.splice(0).forEach(root => root.unmount()) }) })
 
 describe('MuscleExplorer body-part chips keep the equipment filter', () => {
-  // Biceps has dumbbell exercises under both "lower arms" and "upper arms" in the catalog, the
-  // same shape as issue #71's original repro (lower arms/upper arms + dumbbell).
-  it('keeps the dumbbell filter when switching from lower arms to upper arms', () => {
+  // Mobilit-Free fork: Biceps has no dumbbell exercise left in this catalogue (the only
+  // dumbbells are a spine curl and a side-delts rotation), so the shape of issue #71's
+  // original repro is kept with Abs instead: both dumbbell exercises train Abs, one under
+  // "back" and one under "shoulders".
+  it('keeps the dumbbell filter when switching from back to shoulders', () => {
     const host = render()
-    act(() => { muscleChip(host, 'Biceps').click() })
+    act(() => { muscleChip(host, 'Abs').click() })
 
-    act(() => { chipByText(host, 'lower arms').click() })
+    act(() => { chipByText(host, 'back').click() })
     const dumbbell = chipByText(host, 'dumbbell')
-    expect(dumbbell, 'dumbbell chip should be offered under lower arms').toBeTruthy()
+    expect(dumbbell, 'dumbbell chip should be offered under back').toBeTruthy()
     act(() => { dumbbell.click() })
     expect(isOn(chipByText(host, 'dumbbell'))).toBe(true)
 
-    act(() => { chipByText(host, 'upper arms').click() })
-    expect(isOn(chipByText(host, 'upper arms'))).toBe(true)
+    act(() => { chipByText(host, 'shoulders').click() })
+    expect(isOn(chipByText(host, 'shoulders'))).toBe(true)
     const dumbbellAfter = chipByText(host, 'dumbbell')
-    expect(dumbbellAfter, 'dumbbell chip should still be present under upper arms').toBeTruthy()
+    expect(dumbbellAfter, 'dumbbell chip should still be present under shoulders').toBeTruthy()
     expect(isOn(dumbbellAfter)).toBe(true)
     expect(isOn(chipByText(host, 'Any equipment'))).toBe(false)
   })
@@ -73,8 +75,8 @@ describe('MuscleExplorer body-part chips keep the equipment filter', () => {
   // body part, so there is no "still valid here" question to answer.
   it('"All" body parts still clears the equipment filter', () => {
     const host = render()
-    act(() => { muscleChip(host, 'Biceps').click() })
-    act(() => { chipByText(host, 'lower arms').click() })
+    act(() => { muscleChip(host, 'Abs').click() })
+    act(() => { chipByText(host, 'back').click() })
     act(() => { chipByText(host, 'dumbbell').click() })
     expect(isOn(chipByText(host, 'dumbbell'))).toBe(true)
 
@@ -97,7 +99,7 @@ describe('MuscleExplorer search: the × and live count the Library has (#338)', 
     const rows = () => host.querySelectorAll('.list .item').length
     expect(count()).toBeNull()
     expect(clear()).toBeNull()
-    act(() => type(input, 'curl'))
+    act(() => type(input, 'stretch'))   // Mobilit-Free fork: no retained Biceps exercise is a curl; stretches are
     expect(clear().getAttribute('aria-label')).toBe('Clear')
     expect(Number(count().textContent)).toBeGreaterThan(0)
     expect(rows()).toBe(Math.min(40, Number(count().textContent)))

@@ -42,31 +42,37 @@ afterEach(() => {
 describe('exercise picker equipment filter', () => {
   // The exact reproduction from issue #71: "lower arms" + "dumbbell", then switch to "upper arms".
   // Both body parts have dumbbell exercises, so the filter must stay selected across the switch.
-  it('keeps the dumbbell filter when switching from lower arms to upper arms', () => {
+  // Mobilit-Free fork: this catalogue keeps dumbbell exercises only under shoulders and back,
+  // so the switch is shoulders → back instead of lower arms → upper arms; the point — the
+  // equipment filter survives a body-part switch while the new body part still has
+  // exercises under it — is unchanged.
+  it('keeps the dumbbell filter when switching from shoulders to back', () => {
     exercisePicker(vi.fn())
     const host = renderTop()
 
-    // lower arms → dumbbell
-    act(() => chipByText(host, 'lower arms').click())
+    // shoulders → dumbbell
+    act(() => chipByText(host, 'shoulders').click())
     const eqChip = chipByText(host, 'dumbbell')
-    expect(eqChip, 'dumbbell chip should be offered under lower arms').toBeTruthy()
+    expect(eqChip, 'dumbbell chip should be offered under shoulders').toBeTruthy()
     act(() => eqChip.click())
     expect(isOn(chipByText(host, 'dumbbell'))).toBe(true)
 
-    // switch to upper arms — dumbbell is still valid there, so it must remain selected
-    act(() => chipByText(host, 'upper arms').click())
-    expect(isOn(chipByText(host, 'upper arms'))).toBe(true)
+    // switch to back — dumbbell is still valid there, so it must remain selected
+    act(() => chipByText(host, 'back').click())
+    expect(isOn(chipByText(host, 'back'))).toBe(true)
     const eqAfter = chipByText(host, 'dumbbell')
-    expect(eqAfter, 'dumbbell chip should still be present under upper arms').toBeTruthy()
+    expect(eqAfter, 'dumbbell chip should still be present under back').toBeTruthy()
     expect(isOn(eqAfter)).toBe(true)
     expect(isOn(chipByText(host, 'Any equipment'))).toBe(false)
   })
 
   // Discord "Pick more than one equipment and type": cables or dumbbells, both at once.
+  // Mobilit-Free fork: this catalogue keeps dumbbell and cable exercises together only under
+  // back, so the multi-pick is tried there instead of under upper arms.
   it('takes more than one equipment, lists any of them, and a second tap takes one off', () => {
     exercisePicker(vi.fn())
     const host = renderTop()
-    act(() => chipByText(host, 'upper arms').click())
+    act(() => chipByText(host, 'back').click())
     const count = () => Number(host.querySelector('.search-count').textContent.replace(/\D/g, ''))
     act(() => chipByText(host, 'dumbbell').click())
     const dumbbells = count()
@@ -92,7 +98,9 @@ describe('exercise picker equipment filter', () => {
 describe('exercise picker: search by machine brand', () => {
   it('lists the exercise kept per gym under its brand', async () => {
     const { CATALOGUE } = await import('./lib/exercises.js')
-    const ext = CATALOGUE.find(e => /^lever leg extension$/i.test(e.n))
+    // Mobilit-Free fork: 0585 (lever leg extension) was removed; the stand-in is a retained
+    // exercise, branded the same way.
+    const ext = CATALOGUE.find(e => e.id === '10857')
     useStore.setState(s => ({ S: { ...s.S, exGym: { [ext.id]: { split: true, brands: { g1: 'Technogym' } } } } }))
     exercisePicker(vi.fn())
     const host = renderTop()
@@ -102,6 +110,6 @@ describe('exercise picker: search by machine brand', () => {
       input.dispatchEvent(new Event('input', { bubbles: true }))
     })
     const names = [...host.querySelectorAll('.item .tt')].map(x => x.textContent.toLowerCase()).filter(n => n !== 'create your own exercise')
-    expect(names[0]).toContain('lever leg extension')
+    expect(names[0]).toContain('barbell jefferson curl')
   })
 })

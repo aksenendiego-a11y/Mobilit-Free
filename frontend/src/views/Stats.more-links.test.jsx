@@ -20,10 +20,11 @@ vi.mock('../components/BodyMap.jsx', () => ({ default: () => null, BodyMapLegend
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const start = Date.now() - 2 * 86400000
+// Mobilit-Free fork: 0025 (barbell bench press) was removed; the chest stretch stands in.
 const workout = { id: 'w1', d: new Date(start).toISOString().slice(0, 10), start, end: start + 3600000,
-  entries: [{ id: '0025', sets: [{ w: 60, r: 5, done: true }] }] }
+  entries: [{ id: '1777', sets: [{ w: 60, r: 5, done: true }] }] }
 // An old record with only its day, as some imports and early versions saved them.
-const old = { id: 'w0', d: '2025-06-01', entries: [{ id: '0025', sets: [{ w: 50, r: 5, done: true }] }] }
+const old = { id: 'w0', d: '2025-06-01', entries: [{ id: '1777', sets: [{ w: 50, r: 5, done: true }] }] }
 let root, host
 afterEach(() => { act(() => root.unmount()); host.remove() })
 function mount(extra = {}) {

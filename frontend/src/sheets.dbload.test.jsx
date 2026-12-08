@@ -11,8 +11,8 @@ import { useUI } from './store/useUI.js'
 import { exConfigSheet, exerciseDetailSheet } from './sheets.jsx'
 import { withDbLoad } from './lib/dumbbells.js'
 
-const BENCH = EXIDX['0289']   // dumbbell bench press
-const SQUAT = EXIDX['0043']   // barbell
+const BENCH = EXIDX['7329']   // dumbbell jefferson curl (retained dumbbell exercise)
+const SQUAT = EXIDX['10857']   // barbell jefferson curl (retained barbell exercise)
 const mounted = []
 function render(sheet) {
   const host = document.createElement('div')

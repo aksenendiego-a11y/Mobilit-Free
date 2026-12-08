@@ -27,7 +27,10 @@ import {
 // Stats → More → Tools.
 
 // The big three for a powerlifting total, by catalogue id (as lib/strength-level.js grades them).
-const TOTAL_LIFTS = { squat: ['0043', '3593'], bench: ['0025'], deadlift: ['0032', '0117'] }
+// Mobilit-Free fork: the original ids (0043/3593/0025/0032/0117) were all removed with
+// the strength catalogue, so the total was always null here. The retained stand-ins keep the
+// same three roles — a squat, a bench-named lift, a barbell hip hinge — from this catalogue.
+const TOTAL_LIFTS = { squat: ['2993'], bench: ['1972'], deadlift: ['10857'] }
 const MI_KM = 1.609344
 
 const BMI_LABEL = { under: 'Underweight', normal: 'Healthy range', over: 'Overweight', obese: 'Obese' }

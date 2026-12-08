@@ -19,9 +19,9 @@ vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})), appBase
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const clone = value => JSON.parse(JSON.stringify(value))
-const BENCH = '0025'
-const ROW = '0027'
-const SQUAT = '0043'
+const BENCH = '1820' // Mobilit-Free fork: ez bar preacher arms stretch (0025 was removed)
+const ROW = '10857' // Mobilit-Free fork: barbell jefferson curl (0027 was removed)
+const SQUAT = '2993' // Mobilit-Free fork: goblet squat mobility (0043 was removed)
 const routines = [
   { id: 'main', name: 'Main', ex: [{ id: BENCH, sets: 1, reps: 5, weight: 100 }, { id: ROW, sets: 1, reps: 8, weight: 60 }] },
   { id: 'legs', name: 'Legs', ex: [{ id: SQUAT, sets: 1, reps: 5, weight: 80 }] },

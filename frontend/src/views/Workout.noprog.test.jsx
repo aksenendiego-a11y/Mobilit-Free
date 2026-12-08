@@ -21,8 +21,8 @@ vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})), appBase
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const clone = value => JSON.parse(JSON.stringify(value))
-const BENCH = '0025'
-const ROW = '0027'
+const BENCH = '1820' // Mobilit-Free fork: ez bar preacher arms stretch (0025 was removed) — non-heavy, not body weight, so the prescription still steps 2.5
+const ROW = '10857' // Mobilit-Free fork: barbell jefferson curl (0027 was removed) — back, so the row still steps 5
 const routines = [
   { id: 'main', name: 'Main', ex: [{ id: BENCH, sets: 1, reps: 5, weight: 100 }] },
   { id: 'deload', name: 'Deload', excludeFromProgression: true, ex: [{ id: ROW, sets: 1, reps: 8, weight: 40 }] },

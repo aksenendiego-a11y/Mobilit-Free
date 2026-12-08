@@ -1,19 +1,34 @@
 // Replace an exercise in a routine (#110): the slot keeps what was set up for it, only the
 // exercise changes — and the new exercise does not inherit the old one's progress.
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { replaceSlotExercise } from './routines.js'
+import { registerCustom } from './exercises.js'
 import { buildCombinedEntries } from './session-merge.js'
 import { buildCompletedWorkout } from './finish-workout.js'
 import { lastEntryFor } from './history.js'
 import { isWarmupRow } from './workout-model.js'
 
-const BENCH = '0025'      // barbell bench press
-const DB_BENCH = '0289'   // dumbbell bench press
-const PUSH_UP = '0662'    // push-up, body weight
-const PULL_UP = '0652'    // pull-up, body weight
-const BIKE = '2138'       // stationary bike, cardio
-const ASSISTED_PULL_UP = '0015' // assisted pull-up, a leverage machine: the weight is help
-const PULLDOWN = '0150'   // lat pulldown, cable
+const BENCH = '10200'     // dumbbell kneeling around head rotation (dumbbell, shoulders: 2.5 kg step, not a hold)
+const DB_BENCH = '2939'    // kettlebell around head rotation (kettlebell, shoulders: 2.5 kg step, not a hold)
+const PUSH_UP = '3244'    // abdominal stretch, body weight
+const PULL_UP = '4500'    // front plank to downward dog, body weight
+const BIKE = '2138'       // stationary bike, cardio (custom: no cardio in the retained catalogue)
+const ASSISTED_PULL_UP = '0015' // assisted pull-up (custom: no retained exercise is assisted; weight is help)
+const PULLDOWN = '1800'   // cable suspension back stretch, cable
+
+// Cardio lives only as the user's own exercises in this fork: register the removed
+// cardio entries under their old ids so the swap tests keep their subjects.
+const CARDIO_CUSTOMS = [
+  // No retained exercise is assisted (assistedShape needs eq 'leverage machine' +
+  // 'assist' in the name, or an explicit flag): the old assisted pull-up rides as a
+  // custom with assisted: true.
+  { id: '0015', n: 'assisted pull-up', bp: 'upper arms', eq: 'leverage machine', tg: 'biceps', assisted: true, custom: true },
+  { id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', tg: 'cardiovascular system', custom: true },
+  { id: '2259', n: 'walking on treadmill', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+  { id: '3666', n: 'walking, treadmill', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+]
+beforeEach(() => registerCustom(CARDIO_CUSTOMS))
+afterEach(() => registerCustom([]))
 
 describe('replaceSlotExercise', () => {
   it('keeps the slot\'s sets, reps, weight, rule, rest, warm-ups, note and superset', () => {
@@ -177,7 +192,7 @@ describe('history after a replace', () => {
 
   it('keeps the slot\'s weight for a replacement that has never been logged', () => {
     const st = twoRoutines(10)
-    st.routines[0].ex[0] = replaceSlotExercise(st.routines[0].ex[0], '0047', st, 'A')
+    st.routines[0].ex[0] = replaceSlotExercise(st.routines[0].ex[0], '6077', st, 'A')
     expect(st.routines[0].ex[0].weight).toBe(80)
   })
 })

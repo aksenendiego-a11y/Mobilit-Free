@@ -7,6 +7,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 vi.mock('./mobile.js', () => ({ MOBILE: true, nativePlatform: async () => 'ios' }))
 vi.mock('@capacitor/core', () => ({ registerPlugin: () => ({}) }))
 
+// Same customs as live-glance.test.js: the notes are read off the real view of the live
+// samples, whose lifts are removed exercises.
+import { registerCustom } from './exercises.js'
+registerCustom([
+  { id: '0025', n: 'Bench press', bp: 'chest', eq: 'barbell', tg: 'pectorals', img: '0025.webp', custom: true },
+  { id: '0027', n: 'Barbell Row', bp: 'back', eq: 'barbell', tg: 'lats', img: '0027.webp', custom: true },
+  { id: '0652', n: 'Pull-up', bp: 'back', eq: 'body weight', tg: 'lats', img: '0652.webp', custom: true },
+])
+
 const N = await import('./live-notes.js')
 const G = await import('./live-glance.js')
 const LA = await import('./live-activity.js')

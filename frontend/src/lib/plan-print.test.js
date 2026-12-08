@@ -13,11 +13,11 @@ const S = {
   week: { 1: ['push'], 3: ['pull'] },
   routines: [
     { id: 'push', name: 'Push day', ex: [
-      { id: '0025', sets: 3, mode: 'reps', reps: 5, weight: 80, note: 'pause on the chest' },
-      { id: '0289', sets: 3, mode: 'reps', reps: 10, weight: 24, sg: 'g' },
-      { id: '0662', sets: 3, mode: 'reps', reps: 12, weight: 0, sg: 'g' },
+      { id: '1259', sets: 3, mode: 'reps', reps: 5, weight: 80, note: 'pause on the chest' },
+      { id: '7329', sets: 3, mode: 'reps', reps: 10, weight: 24, sg: 'g' },
+      { id: '3244', sets: 3, mode: 'reps', reps: 12, weight: 0, sg: 'g' },
     ] },
-    { id: 'pull', name: 'Pull day', ex: [{ id: '0027', sets: 4, mode: 'reps', reps: 8, weight: 60 }] },
+    { id: 'pull', name: 'Pull day', ex: [{ id: '2993', sets: 4, mode: 'reps', reps: 8, weight: 60 }] },
   ],
 }
 const text = html => html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
@@ -44,7 +44,7 @@ describe('planPrintHTML', () => {
     expect(html).toContain('class="logo-mark"')
     expect(html).toMatch(/<div class="mast-meta"><b>Ana<\/b><br>/)
     expect(html).toMatch(/<div class="facts">3 exercises<\/div>/)
-    expect(body).toContain('barbell bench press')
+    expect(body).toContain('behind head chest stretch')
     expect(body).toContain('3 × 5 · 80 kg')
     expect(body).toContain('pause on the chest')
     expect(body).toContain('3 × 10 · 24 kg')
@@ -84,8 +84,8 @@ describe('planPrintHTML prints the exercise as it is prescribed', () => {
   const S2 = {
     unit: 'kg', week: {},
     routines: [{ id: 'r', name: 'Legs', ex: [
-      { id: '0025', sets: 3, mode: 'reps', reps: 12, repsMin: 8, weight: 60, intensifier: { type: 'dropset', count: 2, pct: 20 } },
-      { id: '0027', sets: 1, mode: 'reps', reps: 8, weight: 40, intensifier: { type: 'restpause', totalReps: 20, restSec: 15 } },
+      { id: '1259', sets: 3, mode: 'reps', reps: 12, repsMin: 8, weight: 60, intensifier: { type: 'dropset', count: 2, pct: 20 } },
+      { id: '2993', sets: 1, mode: 'reps', reps: 8, weight: 40, intensifier: { type: 'restpause', totalReps: 20, restSec: 15 } },
     ] }],
   }
   afterEach(() => _setLangState('en', {}, null, null))
@@ -106,7 +106,7 @@ describe('planPrintHTML prints the exercise as it is prescribed', () => {
 
 // The redesign (v1.4.3): what keeps a printout readable across pages.
 describe('planPrintHTML page breaks', () => {
-  const many = { unit: 'kg', week: { 1: ['r'] }, routines: [{ id: 'r', name: 'Long day', ex: Array.from({ length: 6 }, (_, i) => ({ id: '0025', sets: 3, mode: 'reps', reps: 5, weight: 60 + i, ...(i === 2 || i === 3 ? { sg: 's' } : {}) })) }] }
+  const many = { unit: 'kg', week: { 1: ['r'] }, routines: [{ id: 'r', name: 'Long day', ex: Array.from({ length: 6 }, (_, i) => ({ id: '1259', sets: 3, mode: 'reps', reps: 5, weight: 60 + i, ...(i === 2 || i === 3 ? { sg: 's' } : {}) })) }] }
 
   it('keeps every exercise and superset in a block of its own, and the routine heading with the first one', () => {
     const html = planPrintHTML(many, '')
@@ -126,11 +126,11 @@ describe('planPrintHTML page breaks', () => {
   })
 
   it('puts the English title of a translated name on its own line instead of in parentheses', () => {
-    _setLangState('de', {}, null, { '0025': 'Bankdrücken mit Langhantel' })
+    _setLangState('de', {}, null, { '1259': 'Brustdehnung hinter dem Kopf' })
     try {
       const html = planPrintHTML(many, '', { routineId: 'r' })
-      expect(html).toContain('>Bankdrücken mit Langhantel <span class="part">')
-      expect(html).toContain('<div class="ex-en">barbell bench press</div>')
+      expect(html).toContain('>Brustdehnung hinter dem Kopf <span class="part">')
+      expect(html).toContain('<div class="ex-en">behind head chest stretch</div>')
     } finally { _setLangState('en', {}, null, null) }
   })
 
@@ -151,18 +151,18 @@ describe('planPrintHTML with pictures', () => {
   const S3 = {
     unit: 'kg', week: { 1: ['r'] },
     routines: [{ id: 'r', name: 'Mixed', ex: [
-      { id: '0025', sets: 3, mode: 'reps', reps: 5, weight: 80, restSec: 90, note: 'pause on the chest' },
-      { id: '0289', sets: 3, mode: 'reps', reps: 10, weight: 24, sg: 'g' },
-      { id: '0662', sets: 3, mode: 'reps', reps: 12, weight: 0, sg: 'g' },
-      { id: '0027', sets: 4, mode: 'reps', reps: 8, weight: 60, side: true },
-      { id: '0027', sets: 1, mode: 'reps', reps: 8, weight: 60 },
+      { id: '1259', sets: 3, mode: 'reps', reps: 5, weight: 80, restSec: 90, note: 'pause on the chest' },
+      { id: '7329', sets: 3, mode: 'reps', reps: 10, weight: 24, sg: 'g' },
+      { id: '3244', sets: 3, mode: 'reps', reps: 12, weight: 0, sg: 'g' },
+      { id: '2993', sets: 4, mode: 'reps', reps: 8, weight: 60, side: true },
+      { id: '2993', sets: 1, mode: 'reps', reps: 8, weight: 60 },
     ] }],
   }
-  const cardioId = Object.keys(EXIDX).find(k => EXIDX[k].bp === 'cardio')
+  const cardioId = '10857' // no cardio body part remains in the retained catalogue; mode is explicit
   const cells = html => html.match(/<div class="gc">/g) || []
 
   it('without pictures is the plain list, with no credit line', () => {
-    for (const pictures of [undefined, null, {}, { '0025': 'exercise-media/still/x.webp' }]) {
+    for (const pictures of [undefined, null, {}, { '1259': 'exercise-media/still/x.webp' }]) {
       const html = planPrintHTML(S3, '', { routineId: 'r', pictures })
       expect(html).toContain('<div class="ex">')
       expect(html).not.toContain('class="g-row"')
@@ -172,7 +172,7 @@ describe('planPrintHTML with pictures', () => {
   })
 
   it('lays the exercises out two to a row, each row a block that stays whole, the heading in the first', () => {
-    const pictures = { '0025': P, '0289': P, '0662': P, '0027': P }
+    const pictures = { '1259': P, '7329': P, '3244': P, '2993': P }
     const html = planPrintHTML(S3, '', { pictures })
     expect(cells(html)).toHaveLength(5)
     expect(html.match(/<img src="data:image\/svg\+xml;base64,[^"]+" alt="" width="180" height="180">/g)).toHaveLength(5)
@@ -186,7 +186,7 @@ describe('planPrintHTML with pictures', () => {
   })
 
   it('keeps the sets, the rest, the note, the per-side split and the tick boxes in each cell', () => {
-    const html = planPrintHTML(S3, '', { routineId: 'r', pictures: { '0025': P } })
+    const html = planPrintHTML(S3, '', { routineId: 'r', pictures: { '1259': P } })
     const body = text(html)
     expect(body).toContain('3 × 5 · 80 kg')
     expect(body).toContain('Rest 1:30')
@@ -196,7 +196,7 @@ describe('planPrintHTML with pictures', () => {
   })
 
   it('a missing picture is a text-only cell', () => {
-    const html = planPrintHTML(S3, '', { routineId: 'r', pictures: { '0025': P } })
+    const html = planPrintHTML(S3, '', { routineId: 'r', pictures: { '1259': P } })
     expect(cells(html)).toHaveLength(5)
     expect(html.match(/<img /g)).toHaveLength(1)
     expect(html.match(/<div class="gc-in no-pic">/g)).toHaveLength(4)
@@ -210,7 +210,7 @@ describe('planPrintHTML with pictures', () => {
   })
 
   it('prints the media credit only when a catalogue picture is on the page', () => {
-    const html = planPrintHTML(S3, '', { pictures: { '0025': P } })
+    const html = planPrintHTML(S3, '', { pictures: { '1259': P } })
     expect(text(html)).toContain(MEDIA_CREDIT)
     expect(MEDIA_CREDIT).toContain('© Aliaksandr Makatserchyk, Gym visual, gymvisual.com')
     // A picture for an exercise that is not on the page does not count.
@@ -220,18 +220,18 @@ describe('planPrintHTML with pictures', () => {
   it('a custom exercise\'s own photo prints without the catalogue credit', () => {
     registerCustom([{ id: 'c_mine', n: 'my move', custom: true, bp: 'chest' }])
     try {
-      const S5 = { unit: 'kg', week: {}, routines: [{ id: 'm', name: 'Mine', ex: [{ id: 'c_mine', sets: 3, reps: 8 }, { id: '0025', sets: 3, reps: 5 }] }] }
+      const S5 = { unit: 'kg', week: {}, routines: [{ id: 'm', name: 'Mine', ex: [{ id: 'c_mine', sets: 3, reps: 8 }, { id: '1259', sets: 3, reps: 5 }] }] }
       const html = planPrintHTML(S5, '', { routineId: 'm', pictures: { c_mine: 'data:image/jpeg;base64,AAAA' } })
       expect(html).toContain('<img src="data:image/jpeg;base64,AAAA"')
       expect(html).not.toContain('Makatserchyk')
-      expect(planPrintHTML(S5, '', { routineId: 'm', pictures: { c_mine: P, '0025': P } })).toContain('Makatserchyk')
+      expect(planPrintHTML(S5, '', { routineId: 'm', pictures: { c_mine: P, '1259': P } })).toContain('Makatserchyk')
     } finally { registerCustom([]) }
   })
 
   it('reads right to left in Arabic, and never inverts a picture on paper', () => {
     _setLangState('ar', {}, null, null)
     try {
-      const html = planPrintHTML(S3, '', { pictures: { '0025': P } })
+      const html = planPrintHTML(S3, '', { pictures: { '1259': P } })
       expect(html).toContain('dir="rtl"')
       expect(html).toContain('padding-inline-start')
       expect(html).toContain('filter: none !important')
@@ -240,7 +240,7 @@ describe('planPrintHTML with pictures', () => {
   })
 
   it('carries probe marks on every row for the layout check', () => {
-    const html = planPrintHTML(S3, '', { pictures: { '0025': P }, probe: true })
+    const html = planPrintHTML(S3, '', { pictures: { '1259': P }, probe: true })
     expect(html.match(/~s:r0-\d~/g)).toHaveLength(3)
     expect(html.match(/~e:r0-\d~/g)).toHaveLength(3)
     expect(html).toContain('~h:r0-0~')
@@ -249,7 +249,7 @@ describe('planPrintHTML with pictures', () => {
 
 describe('printPlan', () => {
   it('loads the pictures for the routine only when asked, then prints', async () => {
-    const loadPictures = vi.fn(async () => ({ '0025': PLACEHOLDER_PICTURE }))
+    const loadPictures = vi.fn(async () => ({ '1259': PLACEHOLDER_PICTURE }))
     const beforePrint = vi.fn(() => true)
     printDocument.mockClear()
     await printPlan(S, 'Ana', { routineId: 'push', withPictures: true, loadPictures, beforePrint })

@@ -17,6 +17,19 @@ const mobile = vi.hoisted(() => ({ platform: 'android', status: null }))
 vi.mock('@capacitor/core', () => ({ registerPlugin: () => ({ status: (...a) => mobile.status(...a) }) }))
 vi.mock('./mobile.js', async (orig) => ({ ...(await orig()), MOBILE: true, nativePlatform: async () => mobile.platform }))
 
+// Mobilit-Free fork: 0025 (barbell bench press) and 0001 (3/4 sit-up) were removed,
+// but the snapshot fixture this test guards is the contract with the Kotlin watch
+// app, so the two exercises are custom stand-ins under their original ids — the
+// way the app represents a user's own exercise — carrying the display names
+// (a user's own exercise is shown exactly as typed, so the stand-in names are
+// already title-cased, as the fixture stores them),
+// body parts, equipment and muscle weights, so the fixture stays byte-identical.
+import { registerCustom } from './exercises.js'
+registerCustom([
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', eq: 'barbell', primaries: ['chest'], secondaries: ['triceps', 'front-delts'], custom: true },
+  { id: '0001', n: '3/4 Sit-Up', bp: 'waist', tg: 'abs', eq: 'body weight', primaries: ['abs'], secondaries: ['hip-flexors', 'lower-back'], custom: true },
+])
+
 const ws = await import('./watch-sync.js')
 const { buildSnapshot, applyEvents, bindWatchActions, bindWatchAppActions, streakFor, watchStatus, _setWatchPluginForTest, _resetWatchSync } = ws
 

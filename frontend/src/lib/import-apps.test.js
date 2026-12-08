@@ -18,14 +18,14 @@ const LIFTOSAUR_HEAD = 'Workout DateTime,Program,Day Name,Exercise,Is Warmup Set
 const lrow = (when, ex, { warm = 0, reps = 5, done = reps, rpe = '', w = 100, u = 'kg', at = when, note = '', secs = '', day = 'Day 1' } = {}) =>
   [when, 'GZCLP', day, ex.includes(',') ? `"${ex}"` : ex, warm, reps, done, 0, '', rpe, 0, w, u, done === '' ? '' : w, done === '' ? '' : u, 0, at, '"Quadriceps"', '""', note, '', secs ? 60 : '', 0, secs, ''].join(',')
 const LIFTOSAUR_CSV = [LIFTOSAUR_HEAD,
-  lrow('2026-03-10T17:00:00.000Z', 'Squat', { warm: 1, w: 60, at: '2026-03-10T17:05:00.000Z' }),
-  lrow('2026-03-10T17:00:00.000Z', 'Squat', { w: 100, rpe: 8, at: '2026-03-10T17:10:00.000Z', note: 'felt fast' }),
-  lrow('2026-03-10T17:00:00.000Z', 'Squat', { w: 100, done: '', at: '' }),                 // planned, never done
-  lrow('2026-03-10T17:00:00.000Z', 'Bench Press, Dumbbell', { w: 30, at: '2026-03-10T17:20:00.000Z' }),
-  lrow('2026-03-10T17:00:00.000Z', 'Front Raise', { w: 10, at: '2026-03-10T17:30:00.000Z' }),
-  lrow('2026-03-10T17:00:00.000Z', 'Plank', { reps: 1, done: 1, w: 0, secs: 45, at: '2026-03-10T17:40:00.000Z' }),
+  lrow('2026-03-10T17:00:00.000Z', 'Squat Mobility', { warm: 1, w: 60, at: '2026-03-10T17:05:00.000Z' }),
+  lrow('2026-03-10T17:00:00.000Z', 'Squat Mobility', { w: 100, rpe: 8, at: '2026-03-10T17:10:00.000Z', note: 'felt fast' }),
+  lrow('2026-03-10T17:00:00.000Z', 'Squat Mobility', { w: 100, done: '', at: '' }),         // planned, never done
+  lrow('2026-03-10T17:00:00.000Z', 'Jefferson Curl, Dumbbell', { w: 30, at: '2026-03-10T17:20:00.000Z' }),
+  lrow('2026-03-10T17:00:00.000Z', 'Downward Facing Dog', { w: 10, at: '2026-03-10T17:30:00.000Z' }),
+  lrow('2026-03-10T17:00:00.000Z', 'Front Plank to Downward Dog', { reps: 1, done: 1, w: 0, secs: 45, at: '2026-03-10T17:40:00.000Z' }),
   lrow('2026-03-10T17:00:00.000Z', 'Zottman Shuffle', { w: 12, at: '2026-03-10T17:50:00.000Z' }),
-  lrow('2026-03-12T17:00:00.000Z', 'Deadlift', { w: 225, u: 'lb', at: '2026-03-12T17:15:00.000Z', day: 'Day 2' }),
+  lrow('2026-03-12T17:00:00.000Z', 'Jefferson Curl, Barbell', { w: 225, u: 'lb', at: '2026-03-12T17:15:00.000Z', day: 'Day 2' }),
 ].join('\n')
 
 describe('Liftosaur CSV', () => {
@@ -35,18 +35,18 @@ describe('Liftosaur CSV', () => {
     expect(p.workouts).toHaveLength(2)
     const [a, b] = p.workouts
     expect(a.name).toBe('GZCLP · Day 1')
-    const squat = entry(a, '0043')
+    const squat = entry(a, '2988')
     expect(squat.sets).toHaveLength(2)
     expect(squat.sets[0].phase).toBe('warmup')
     expect(squat.sets[1]).toMatchObject({ w: 100, r: 5, rpe: 8 })
     expect(squat.note).toBe('felt fast')
-    // The default equipment decides: a Liftosaur "Front Raise" is a dumbbell one.
-    expect(entry(a, '0289').sets[0]).toMatchObject({ w: 30, r: 5 })
-    expect(entry(a, '0310')).toBeTruthy()
-    expect(entry(a, '0463').sets[0]).toMatchObject({ sec: 45 })
+    // The dumbbell jefferson curl lands on its own exercise, and the downward dog on its.
+    expect(entry(a, '7329').sets[0]).toMatchObject({ w: 30, r: 5 })
+    expect(entry(a, '3469')).toBeTruthy()
+    expect(entry(a, '4500').sets[0]).toMatchObject({ sec: 45 })
     expect(p.unmatchedNames).toEqual(['Zottman Shuffle'])
-    // Per-row units: the lb deadlift lands in kg on a kg profile.
-    expect(entry(b, '0032').sets[0].w).toBeCloseTo(102.06, 2)
+    // Per-row units: the lb jefferson curl lands in kg on a kg profile.
+    expect(entry(b, '10857').sets[0].w).toBeCloseTo(102.06, 2)
     expect(p.mixedUnits).toBe(true)
     expect(p.warmups).toBe(1)
     expect(p.rpeSets).toBe(1)
@@ -91,15 +91,15 @@ describe('Liftosaur names', () => {
   })
 
   it('maps the names checked by hand, and keeps the near misses the user’s own', () => {
-    expect(matchExercise('Bench Dip')).toBe('0129')
-    expect(matchExercise('dumbbell Shoulder Press')).toBe('0405')
-    expect(matchExercise(liftosaurMatchName('Crunch'))).toBe('0274')
-    expect(matchExercise(liftosaurMatchName('Hip Abductor'))).toBe('0597')
+    expect(matchExercise('Triceps Dip')).toBe('1492')
+    expect(matchExercise('dumbbell Jefferson Curl')).toBe('7329')
+    expect(matchExercise(liftosaurMatchName('Superman'))).toBe('4825')
+    expect(matchExercise(liftosaurMatchName('Shoulder Pass Through'))).toBe('8365')
     expect(matchExercise('barbell Bench Press Wide Grip')).toBeNull()
     expect(matchExercise(liftosaurMatchName('Reverse Lunge'))).toBeNull()
     // The alias table still answers the established names the same way.
-    expect(matchExercise('Bench Press (Barbell)')).toBe('0025')
-    expect(matchExercise('Squat')).toBe('0043')
+    expect(matchExercise('Barbell Jefferson Curl')).toBe('10857')
+    expect(matchExercise('Squat Mobility')).toBe('2988')
   })
 })
 
@@ -116,9 +116,9 @@ const LIFTOSAUR_JSON = JSON.stringify({
       vtype: 'history_record', id: 1, date: '2026-04-02T16:00:00.000Z', startTime: at('2026-04-02T16:00:00.000Z'), endTime: at('2026-04-02T17:05:00.000Z'),
       programId: 'p1', programName: 'Basic', day: 1, dayName: 'Workout A',
       entries: [
-        { vtype: 'history_entry', id: 'e1', index: 0, exercise: { id: 'benchPress', equipment: 'barbell' }, notes: 'paused',
+        { vtype: 'history_entry', id: 'e1', index: 0, exercise: { id: 'tricepsDip', equipment: 'bodyweight' }, notes: 'paused',
           warmupSets: [set(5, 40)], sets: [set(5, 80, 'kg', { completedRpe: 9 }), set(5, 80, 'kg', { isCompleted: false, completedReps: undefined })] },
-        { vtype: 'history_entry', id: 'e2', index: 1, exercise: { id: 'bicepCurl', equipment: 'cable' }, warmupSets: [], sets: [set(12, 50, 'lb')] },
+        { vtype: 'history_entry', id: 'e2', index: 1, exercise: { id: 'shoulderPassThrough', equipment: 'band' }, warmupSets: [], sets: [set(12, 50, 'lb')] },
         { vtype: 'history_entry', id: 'e3', index: 2, exercise: { id: 'abc123' }, warmupSets: [], sets: [set(1, 0, 'kg', { completedSetTimer: 30 })] },
       ],
     },
@@ -130,18 +130,18 @@ const LIFTOSAUR_JSON = JSON.stringify({
         { name: 'Workout A', exerciseText: [
           '// pause on the chest',
           't1 / used: none / 3x5 / 60kg / progress: lp(2.5kg)',
-          'Squat / ...t1',
-          'Bench Press, Dumbbell / 3x8-12 / 20kg / warmup: none / superset: A',
-          'Lateral Raise / 3x15 / superset: A',
-          'Plank / 3x1 60s|30s',
-          'Deadlift / 1x5, 1x3, 1x1 / 75% / progress: custom() {~',
+          'Squat Mobility / ...t1',
+          'Jefferson Curl, Dumbbell / 3x8-12 / 20kg / warmup: none / superset: A',
+          'Downward Facing Dog / 3x15 / superset: A',
+          'Front Plank to Downward Dog / 3x1 60s|30s',
+          'Jefferson Curl, Barbell / 1x5, 1x3, 1x1 / 75% / progress: custom() {~',
           '  if (completedReps >= reps) { rm1 += 5lb }',
           '~}',
           'this line is not liftoscript',
         ].join('\n') },
-        { name: 'Workout B', exerciseText: 'Overhead Press / 5x5 / 100lb' },
+        { name: 'Workout B', exerciseText: 'Jefferson Curl, Barbell / 5x5 / 100lb' },
       ] },
-      { name: 'Week 2', days: [{ name: 'Workout A', exerciseText: 'Squat / 5x3 / 70kg' }] },
+      { name: 'Week 2', days: [{ name: 'Workout A', exerciseText: 'Squat Mobility / 5x3 / 70kg' }] },
     ] } },
     { vtype: 'program', id: 'old', name: 'Before the planner', days: [] },
   ],
@@ -156,14 +156,14 @@ describe('Liftosaur JSON', () => {
     expect(w).toMatchObject({ d: '2026-04-02', name: 'Basic · Workout A' })
     expect(hhmm(w.start)).toBe('18:00')
     expect(hhmm(w.end)).toBe('19:05')
-    const bench = entry(w, '0025')
+    const bench = entry(w, '1492')
     expect(bench.sets.map(s => s.phase || s.w)).toEqual(['warmup', 80])
     expect(bench.sets[1].rpe).toBe(9)
     expect(bench.note).toBe('paused')
-    // Not the default equipment: "Bicep Curl, Cable", 50 lb in kg.
-    const curl = w.entries.find(e => e.id !== '0025' && e.sets[0].w)
+    // Not the default equipment: "Shoulder Pass Through, Band", 50 lb in kg.
+    const curl = w.entries.find(e => e.id !== '1492' && e.sets[0].w)
     expect(curl.sets[0].w).toBeCloseTo(22.68, 2)
-    expect(matchExercise(liftosaurMatchName('Bicep Curl, Cable'))).toBe(curl.id)
+    expect(matchExercise(liftosaurMatchName('Shoulder Pass Through, Band'))).toBe(curl.id)
     expect(p.unmatchedNames).toEqual(['Grip Wizardry'])
     expect(w.entries.find(e => e.sets[0].sec).sets[0].sec).toBe(30)
   })
@@ -173,20 +173,20 @@ describe('Liftosaur JSON', () => {
     const r = p.routines
     expect(r.routines.map(x => x.name)).toEqual(['Basic · Workout A', 'Basic · Workout B'])
     const [a, b] = r.routines
-    const squat = a.ex.find(e => e.id === '0043')
+    const squat = a.ex.find(e => e.id === '2988')
     expect(squat).toMatchObject({ sets: 3, reps: 5, weight: 60, mode: 'reps', note: 'progress: lp(2.5kg)' })
-    const db = a.ex.find(e => e.id === '0289')
+    const db = a.ex.find(e => e.id === '7329')
     expect(db).toMatchObject({ sets: 3, reps: 8, weight: 20, warmupSets: 0, note: '3x8-12' })
     expect(db.sg).toBeTruthy()
-    expect(a.ex.find(e => e.id === '0334').sg).toBe(db.sg)
-    expect(a.ex.find(e => e.id === '0463')).toMatchObject({ sets: 3, sec: 60, mode: 'time' })
-    const dl = a.ex.find(e => e.id === '0032')
+    expect(a.ex.find(e => e.id === '3469').sg).toBe(db.sg)
+    expect(a.ex.find(e => e.id === '4500')).toMatchObject({ sets: 3, sec: 60, mode: 'time' })
+    const dl = a.ex.find(e => e.id === '10857')
     expect(dl).toMatchObject({ sets: 3, pyramid: [5, 3, 1], weight: 0 })
     expect(dl.note).toBe('1x5, 1x3, 1x1 / progress: custom() {…}')
     expect(r.skippedLines).toBe(2)          // the line that is not Liftoscript, the program without a planner
-    expect(b.ex[0]).toMatchObject({ id: '0091', sets: 5, reps: 5, weight: 45.36 })
+    expect(b.ex[0]).toMatchObject({ id: '10857', sets: 5, reps: 5, weight: 45.36 })
     // A profile in lb gets the numbers in lb.
-    const lb = parseImportFile(LIFTOSAUR_JSON, { unit: 'lb' }).routines.routines[0].ex.find(e => e.id === '0043')
+    const lb = parseImportFile(LIFTOSAUR_JSON, { unit: 'lb' }).routines.routines[0].ex.find(e => e.id === '2988')
     expect(lb.weight).toBeCloseTo(132.28, 2)
   })
 
@@ -244,12 +244,12 @@ describe('Liftoff (liftoff-export-cli JSON)', () => {
   it('reads routines (presets) from `routines list --format json`', () => {
     const presets = JSON.stringify({ folders: [{ id: 'f', name: 'Push', presetsOrder: [], presets: [
       { id: 'r1', name: 'Push A', exerciseData: [
-        { exerciseName: 'Dumbbell Bench Press', exerciseTypes: 'WR', superset: null, exerciseNotes: 'slow', setsData: [
+        { exerciseName: 'Dumbbell Jefferson Curl', exerciseTypes: 'WR', superset: null, exerciseNotes: 'slow', setsData: [
           { setType: 'warmup', inputOne: 10, inputTwo: 10 }, { setType: 'normal', inputOne: 30, inputTwo: 8 }, { setType: 'normal', inputOne: 30, inputTwo: 8 }] },
       ] }] }], presetsWithoutFolder: [] })
     const p = parseImportFile(presets, { unit: 'kg' })
     expect(p.workouts).toEqual([])
-    expect(p.routines.routines[0]).toMatchObject({ name: 'Push A', ex: [{ id: '0289', sets: 2, reps: 8, weight: 30, warmupSets: 1, note: 'slow' }] })
+    expect(p.routines.routines[0]).toMatchObject({ name: 'Push A', ex: [{ id: '7329', sets: 2, reps: 8, weight: 30, warmupSets: 1, note: 'slow' }] })
   })
 })
 
@@ -257,8 +257,8 @@ describe('Liftoff (liftoff-export-cli JSON)', () => {
 // Header as in the StrongLifts exports LiftLog tests against (tests/csv-import-test-files).
 const SL_HEAD = 'Date (yyyy/mm/dd),Workout,Workout Name,Program Name,Body Weight (KG),Exercise,Sets×Reps,Sets×Time,Top Set (Reps×KG),e1RM (KG),Reps,Volume (KG),Workout Volume (KG),Duration (hours),Start Time (h:mm),End Time (h:mm),Notes,Set 1 (Reps),Set 1 (KG),Set 2 (Reps),Set 2 (KG),Set 3 (Reps),Set 3 (KG)'
 const STRONGLIFTS = [SL_HEAD,
-  '2026/02/03,1,"Workout A","Stronglifts 5×5",80,"Squat",5/5/-,,5×60,70,10,600,900,0.5,6:10 AM,6:40 AM,"",5,60,5,60,0,60',
-  '2026/02/03,1,"Workout A","Stronglifts 5×5",80,"Bench Press",5/5/5,,5×40,46,15,600,900,0.5,6:10 AM,6:40 AM,"grip",5,40,5,40,5,40',
+  '2026/02/03,1,"Workout A","Stronglifts 5×5",80,"Squat Mobility",5/5/-,,5×60,70,10,600,900,0.5,6:10 AM,6:40 AM,"",5,60,5,60,0,60',
+  '2026/02/03,1,"Workout A","Stronglifts 5×5",80,"Barbell Jefferson Curl",5/5/5,,5×40,46,15,600,900,0.5,6:10 AM,6:40 AM,"grip",5,40,5,40,5,40',
   '2026/02/03,2,"Workout B","Stronglifts 5×5",80,"Overhead Press",5/5/5,,5×30,35,15,450,450,0.3,11:50 PM,11:58 PM,"",5,30,5,30,5,30',
 ].join('\n')
 
@@ -271,8 +271,8 @@ describe('StrongLifts 5×5 CSV', () => {
     expect(a).toMatchObject({ d: '2026-02-03', name: 'Workout A' })
     expect(hhmm(a.start)).toBe('06:10')
     expect(hhmm(a.end)).toBe('06:40')
-    expect(entry(a, '0043').sets).toHaveLength(2)
-    expect(entry(a, '0025').note).toBe('grip')
+    expect(entry(a, '2988').sets).toHaveLength(2)
+    expect(entry(a, '10857').note).toBe('grip')
     expect(b.d).toBe('2026-02-03')
     expect(hhmm(b.start)).toBe('23:50')
     expect(p.fileUnit).toBe('kg')
@@ -282,7 +282,7 @@ describe('StrongLifts 5×5 CSV', () => {
     const lb = STRONGLIFTS.replace(/Set (\d) \(KG\)/g, 'Set $1 (LB)')
     const p = parseImportFile(lb, { unit: 'kg' })
     expect(p.fileUnit).toBe('lb')
-    expect(entry(p.workouts[0], '0043').sets[0].w).toBeCloseTo(27.22, 2)
+    expect(entry(p.workouts[0], '2988').sets[0].w).toBeCloseTo(27.22, 2)
   })
 
   it('fails clearly without set columns', () => {
@@ -292,11 +292,11 @@ describe('StrongLifts 5×5 CSV', () => {
 
 /* ------------------------------------------------------------------------ Fitbod */
 const FITBOD = ['Date,Exercise,Reps,Weight(kg),Duration(s),Distance(m),Incline,Resistance,isWarmup,Note,multiplier',
-  '2026-01-05 23:30:00 -0800,Barbell Bench Press, 10,40.0,0.0,0.0,0.0,0.0,true,, 1.0',
-  '2026-01-05 23:30:00 -0800,Barbell Bench Press, 5,80.0,0.0,0.0,0.0,0.0,false,"felt heavy, stop at 8", 1.0',
+  '2026-01-05 23:30:00 -0800,Barbell Jefferson Curl, 10,40.0,0.0,0.0,0.0,0.0,true,, 1.0',
+  '2026-01-05 23:30:00 -0800,Barbell Jefferson Curl, 5,80.0,0.0,0.0,0.0,0.0,false,"felt heavy, stop at 8", 1.0',
   '2026-01-05 23:30:00 -0800,Elliptical, 0,0.0,600.0,1500.0,0.0,0.0,false,, 0.0',
-  '2026-01-05 23:30:00 -0800,Plank, 0,0.0,60.0,0.0,0.0,0.0,false,, 0.0',
-  '2026-01-07 07:00:00 -0800,Machine Leg Press, 12,140.0,0.0,0.0,0.0,0.0,false,, 1.0',
+  '2026-01-05 23:30:00 -0800,Front Plank to Downward Dog, 0,0.0,60.0,0.0,0.0,0.0,false,, 0.0',
+  '2026-01-07 07:00:00 -0800,Squat Mobility, 12,140.0,0.0,0.0,0.0,0.0,false,, 1.0',
 ].join('\n')
 
 describe('Fitbod CSV', () => {
@@ -309,11 +309,11 @@ describe('Fitbod CSV', () => {
     }
     const p = parseImportFile(FITBOD, { unit: 'kg' })
     const w = p.workouts[0]
-    expect(entry(w, '0025').sets.map(s => s.phase || s.w)).toEqual(['warmup', 80])
-    expect(entry(w, '0025').note).toBe('felt heavy, stop at 8')
+    expect(entry(w, '10857').sets.map(s => s.phase || s.w)).toEqual(['warmup', 80])
+    expect(entry(w, '10857').note).toBe('felt heavy, stop at 8')
     expect(w.entries.find(e => e.sets[0].min).sets[0]).toMatchObject({ min: 10, speed: 9 })
-    expect(entry(w, '0463').sets[0]).toMatchObject({ sec: 60 })
-    expect(entry(p.workouts[1], '0739')).toBeTruthy()
+    expect(entry(w, '4500').sets[0]).toMatchObject({ sec: 60 })
+    expect(entry(p.workouts[1], '2988')).toBeTruthy()
     expect(p.fileUnit).toBe('kg')
   })
 
@@ -332,9 +332,9 @@ const JEFIT = [
   '',
   '### EXERCISE LOGS ###',
   '_id,belongsession,eid,ename,mydate,logs',
-  '1,7,1,"Barbell Bench Press",2026-06-01,"60x10,70x8,x12"',
-  '2,7,2,"Machine Leg Curl",2026-06-01,"40x12,junk"',
-  '3,,3,"Dip",2026-06-03,"0x10"',
+  '1,7,1,"Barbell Jefferson Curl",2026-06-01,"60x10,70x8,x12"',
+  '2,7,2,"Assisted One Leg Extension",2026-06-01,"40x12,junk"',
+  '3,,3,"Triceps Dip Stretch",2026-06-03,"0x10"',
 ].join('\n')
 
 describe('JEFIT CSV', () => {
@@ -346,10 +346,10 @@ describe('JEFIT CSV', () => {
     expect(a.d).toBe('2026-06-01')
     expect(hhmm(a.start)).toBe('19:00')
     expect(a.end - a.start).toBe(3600000)
-    expect(entry(a, '0025').sets.map(s => [s.w, s.r])).toEqual([[60, 10], [70, 8], [0, 12]])
-    expect(entry(a, '0586').sets).toHaveLength(1)
+    expect(entry(a, '10857').sets.map(s => [s.w, s.r])).toEqual([[60, 10], [70, 8], [0, 12]])
+    expect(entry(a, '1952').sets).toHaveLength(1)
     expect(p.skipped).toBe(1)
-    expect(entry(b, '0814').sets[0]).toMatchObject({ w: 0, r: 10 })
+    expect(entry(b, '1492').sets[0]).toMatchObject({ w: 0, r: 10 })
     expect(p.fileUnit).toBe('')
   })
 
@@ -367,7 +367,7 @@ describe('JEFIT CSV', () => {
       '',
       '#### EXERCISE LOGS #############################',
       '_id,belongsession,eid,ename,mydate,logs',
-      '1,7,1,"Barbell Bench Press",2026-06-01,"60x10,70x8"',
+      '1,7,1,"Barbell Jefferson Curl",2026-06-01,"60x10,70x8"',
       '################################################',
       '### SOMETHING ELSE ####',
       'a,b',
@@ -377,7 +377,7 @@ describe('JEFIT CSV', () => {
     expect(p.source).toBe('JEFIT')
     expect(p.workouts).toHaveLength(1)
     expect(hhmm(p.workouts[0].start)).toBe('19:00')
-    expect(entry(p.workouts[0], '0025').sets.map(s => [s.w, s.r])).toEqual([[60, 10], [70, 8]])
+    expect(entry(p.workouts[0], '10857').sets.map(s => [s.w, s.r])).toEqual([[60, 10], [70, 8]])
     expect(p.skipped).toBe(0)
   })
 
@@ -403,7 +403,7 @@ describe('telling files apart', () => {
   })
 
   it('points every alias at an exercise that exists', () => {
-    for (const n of ['Machine Hip Abductor', 'Dumbbell Alternating Hammer Curl', 'Cable Rope Tricep Pushdown', 'Machine Assisted Pull-Up', 'Air Squats']) {
+    for (const n of ['Band Shoulder Pass Through', 'Goblet Squat', 'Dumbbell Jefferson Curl', 'Downward Facing Dog', 'Squat Mobility']) {
       const id = matchExercise(n)
       expect(id, n).toBeTruthy()
       expect(EXIDX[id]).toBeTruthy()

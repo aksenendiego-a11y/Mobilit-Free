@@ -6,22 +6,21 @@ import {
 import { EXIDX } from './exercises.js'
 import { mergeImport } from './import-csv.js'
 
+// Mobilit-Free fork: the map was pruned to the four templates whose target survives in
+// this catalogue (downward dog, dead hang, yoga, kettlebell halo); the elliptical, the lat
+// pulldown and the ab wheel are strength/cardio and import as customs now.
 const TEMPLATES = [
   {
-    id: '3303376C', title: 'Elliptical Trainer', type: 'distance_duration',
-    primary_muscle_group: 'cardio', secondary_muscle_groups: [], equipment: 'machine', is_custom: false,
+    id: '7DA843A3', title: 'Downward Facing Dog', type: 'weight_reps',
+    primary_muscle_group: 'hamstrings', secondary_muscle_groups: [], equipment: 'bodyweight', is_custom: false,
   },
   {
-    id: '4E5257DE', title: 'Lat Pulldown - Close Grip (Cable)', type: 'weight_reps',
-    primary_muscle_group: 'lats', secondary_muscle_groups: [], equipment: 'machine', is_custom: false,
+    id: 'B9380898', title: 'Dead Hang', type: 'duration',
+    primary_muscle_group: 'lats', secondary_muscle_groups: [], equipment: 'bodyweight', is_custom: false,
   },
   {
     id: 'DEADBEEF', title: 'My Invented Landmine Twist', type: 'weight_reps',
     primary_muscle_group: 'abdominals', secondary_muscle_groups: [], equipment: 'other', is_custom: true,
-  },
-  {
-    id: '99D5F10E', title: 'Ab Wheel', type: 'reps_only',
-    primary_muscle_group: 'abdominals', secondary_muscle_groups: [], equipment: 'other', is_custom: false,
   },
 ]
 
@@ -33,22 +32,22 @@ const WORKOUT = {
   exercises: [
     {
       index: 0,
-      title: 'Crosstrainer', // localized — must NOT drive the match
-      exercise_template_id: '3303376C',
-      sets: [{
-        index: 0, type: 'normal', weight_kg: null, reps: null,
-        distance_meters: 480, duration_seconds: 180, rpe: null,
-      }],
-    },
-    {
-      index: 1,
-      title: 'Latzug - Enger Griff (Kabel)',
-      exercise_template_id: '4E5257DE',
+      title: 'Herabschauender Hund', // localized — must NOT drive the match
+      exercise_template_id: '7DA843A3',
       sets: [
         { index: 0, type: 'warmup', weight_kg: 25, reps: 15, distance_meters: null, duration_seconds: null, rpe: null },
         { index: 1, type: 'normal', weight_kg: 52, reps: 15, distance_meters: null, duration_seconds: null, rpe: 8 },
         { index: 2, type: 'normal', weight_kg: 52, reps: 10, distance_meters: null, duration_seconds: null, rpe: null },
       ],
+    },
+    {
+      index: 1,
+      title: 'Toter Hang',
+      exercise_template_id: 'B9380898',
+      sets: [{
+        index: 0, type: 'normal', weight_kg: null, reps: null,
+        distance_meters: null, duration_seconds: 180, rpe: null,
+      }],
     },
     {
       index: 2,
@@ -68,23 +67,14 @@ describe('HEVY_ID_MAP', () => {
     }
   })
 
-  // Real import leftovers: same lifts under Hevy's naming. Map lookup is the
-  // only resolution path — titles are never guessed at runtime.
+  // The four mappings the pruned map keeps: every other template of the old map pointed
+  // at a strength or cardio exercise this catalogue no longer ships, and resolves to null.
+  // Map lookup is the only resolution path — titles are never guessed at runtime.
   const PINNED = {
-    B5D3A742: '0410', // Bulgarian Split Squat (Dumbbell)
-    '914F3A96': '0327', // Chest Supported Incline Row (Dumbbell)
-    '98237BA2': '0826', // Knee Raise Parallel Bars
-    '4E5257DE': '6392', // Lat Pulldown - Close Grip (Cable)
-    C315DC2A: '0225', // Rear Delt Reverse Fly (Cable): its artwork is 0225, 0602's a lever machine
-    '3D1CDC75': '2950', // Belt Squat (Machine): its artwork, an exercise added to the catalogue after the map
-    E3EDA509: '0715', // Side Plank: its artwork, not the hip adduction its title matched
-    CC35A01F: '1875', // Squat (Machine): a plate-loaded lever squat, as its artwork, not the barbell squat
-    FFDA283B: '0381', // Reverse Lunge (Dumbbell)
-    '8BAB2735': '0318', // Seated Incline Curl (Dumbbell)
-    '9237BAD1': '1454', // Seated Shoulder Press (Machine): its artwork is 1454, 0603's a landmine press
-    B05C2C29: '0605', // Single Leg Standing Calf Raise (Machine)
-    '3303376C': '2141', // Elliptical Trainer
-    '99D5F10E': '0857', // Ab Wheel
+    '7DA843A3': '3469', // Downward Facing Dog
+    B9380898: '5055', // Dead Hang
+    '8C9D2928': '4867', // Yoga
+    '4288G454': '2939', // Kettlebell Halo
   }
   for (const [hid, want] of Object.entries(PINNED)) {
     it(`maps ${hid} → ${want} (${EXIDX[want]?.n})`, () => {
@@ -103,7 +93,7 @@ describe('HEVY_ID_MAP', () => {
 
 describe('matchHevyTemplate', () => {
   it('is map-only — title never overrides the id', () => {
-    expect(matchHevyTemplate({ id: '3303376C', title: 'Totally Wrong Name' })).toBe('2141')
+    expect(matchHevyTemplate({ id: '7DA843A3', title: 'Totally Wrong Name' })).toBe('3469')
     expect(matchHevyTemplate({ id: 'DEADBEEF', title: 'Bench Press' })).toBeNull()
   })
 })
@@ -116,15 +106,15 @@ describe('parseHevyWorkouts', () => {
     expect(parsed.workouts).toHaveLength(1)
 
     const entries = parsed.workouts[0].entries
-    const elliptical = entries.find(e => e.id === '2141')
-    expect(elliptical).toBeTruthy()
-    expect(elliptical.sets[0]).toMatchObject({ min: 3, done: true })
+    const dog = entries.find(e => e.id === '3469')
+    expect(dog).toBeTruthy()
+    expect(dog.sets[0]).toMatchObject({ w: 25, r: 15, phase: 'warmup' })
+    expect(dog.sets[1]).toMatchObject({ w: 52, r: 15, rpe: 8 })
+    expect(dog.topW).toBe(52)
 
-    const pulldown = entries.find(e => e.id === '6392')
-    expect(pulldown).toBeTruthy()
-    expect(pulldown.sets[0]).toMatchObject({ w: 25, r: 15, phase: 'warmup' })
-    expect(pulldown.sets[1]).toMatchObject({ w: 52, r: 15, rpe: 8 })
-    expect(pulldown.topW).toBe(52)
+    const hang = entries.find(e => e.id === '5055')
+    expect(hang).toBeTruthy()
+    expect(hang.sets[0]).toMatchObject({ min: 3, done: true })
     expect(parsed.warmups).toBe(1)
     expect(parsed.rpeSets).toBe(1)
     // The stored volume leaves the warm-up out, like a workout finished in the app (QA C14):
@@ -139,15 +129,15 @@ describe('parseHevyWorkouts', () => {
   })
 
   it('keeps a weight to the hundredth: 20.41 kg is 45 lb', () => {
-    const w = { ...WORKOUT, exercises: [{ ...WORKOUT.exercises[1], sets: [{ ...WORKOUT.exercises[1].sets[1], weight_kg: 20.41 }] }] }
+    const w = { ...WORKOUT, exercises: [{ ...WORKOUT.exercises[0], sets: [{ ...WORKOUT.exercises[0].sets[1], weight_kg: 20.41 }] }] }
     expect(parseHevyWorkouts([w], TEMPLATES, { unit: 'kg' }).workouts[0].entries[0].sets[0].w).toBe(20.41)
     expect(parseHevyWorkouts([w], TEMPLATES, { unit: 'lb' }).workouts[0].entries[0].sets[0].w).toBe(45)
   })
 
   it('converts kg weights into a lb profile', () => {
     const parsed = parseHevyWorkouts([WORKOUT], TEMPLATES, { unit: 'lb' })
-    const pulldown = parsed.workouts[0].entries.find(e => e.id === '6392')
-    expect(pulldown.sets.find(s => s.r === 15 && !s.phase).w).toBeCloseTo(114.6, 0)
+    const dog = parsed.workouts[0].entries.find(e => e.id === '3469')
+    expect(dog.sets.find(s => s.r === 15 && !s.phase).w).toBeCloseTo(114.6, 0)
     expect(parsed.converted).toBe(true)
   })
 
@@ -250,14 +240,14 @@ describe('parseHevyRoutines', () => {
     title: 'Oberkörper 2',
     exercises: [
       {
-        title: 'Crosstrainer',
-        exercise_template_id: '3303376C',
+        title: 'Toter Hang',
+        exercise_template_id: 'B9380898',
         superset_id: null,
-        sets: [{ type: 'normal', weight_kg: null, reps: null, distance_meters: 480, duration_seconds: 180 }],
+        sets: [{ type: 'normal', weight_kg: null, reps: null, distance_meters: null, duration_seconds: 180 }],
       },
       {
-        title: 'Latzug',
-        exercise_template_id: '4E5257DE',
+        title: 'Herabschauender Hund',
+        exercise_template_id: '7DA843A3',
         superset_id: 1,
         sets: [
           { type: 'warmup', weight_kg: 25, reps: 15 },
@@ -267,8 +257,8 @@ describe('parseHevyRoutines', () => {
         ],
       },
       {
-        title: 'Row partner',
-        exercise_template_id: '914F3A96', // chest supported incline row → 0327
+        title: 'Yoga partner',
+        exercise_template_id: '8C9D2928', // yoga → 4867
         superset_id: 1,
         sets: [
           { type: 'normal', weight_kg: 20, reps: 12 },
@@ -285,11 +275,12 @@ describe('parseHevyRoutines', () => {
     expect(parsed.exerciseCount).toBe(3)
 
     const [cardio, pull, row] = parsed.routines[0].ex
-    expect(cardio.id).toBe('2141')
-    expect(cardio).toMatchObject({ sets: 1, min: 3 })
-    expect(pull.id).toBe('6392')
+    expect(cardio.id).toBe('5055')
+    // A duration routine set lands as seconds, not minutes (the workout path converts to min).
+    expect(cardio).toMatchObject({ sets: 1, sec: 180 })
+    expect(pull.id).toBe('3469')
     expect(pull).toMatchObject({ sets: 3, reps: 15, weight: 52, warmupSets: 1 })
-    expect(row.id).toBe('0327')
+    expect(row.id).toBe('4867')
     expect(pull.sg).toBeTruthy()
     expect(pull.sg).toBe(row.sg)
   })
@@ -328,8 +319,8 @@ describe('parseHevyRoutines', () => {
 describe('buildHevyExerciseMap', () => {
   it('indexes every template id from the static map', () => {
     const map = buildHevyExerciseMap(TEMPLATES)
-    expect(map.get('3303376C')).toBe('2141')
-    expect(map.get('4E5257DE')).toBe('6392')
+    expect(map.get('7DA843A3')).toBe('3469')
+    expect(map.get('B9380898')).toBe('5055')
     expect(map.get('DEADBEEF')).toBeNull()
     expect(map.size).toBe(TEMPLATES.length)
   })
@@ -348,7 +339,7 @@ describe('parseHevyWorkouts past midnight', () => {
 describe('hevySummaryCounts', () => {
   // One library exercise and one custom one, in both a workout and a routine.
   const exercises = [
-    { title: 'Lat Pulldown - Close Grip (Cable)', exercise_template_id: '4E5257DE', superset_id: null, sets: [{ type: 'normal', weight_kg: 50, reps: 10 }] },
+    { title: 'Downward Facing Dog', exercise_template_id: '7DA843A3', superset_id: null, sets: [{ type: 'normal', weight_kg: 50, reps: 10 }] },
     { title: 'Lying Neck Rotation', exercise_template_id: 'my-own-template', superset_id: null, sets: [{ type: 'normal', weight_kg: 2, reps: 15 }] },
   ]
   const workout = { id: 'w1', title: 'Neck', start_time: '2026-01-12T10:00:00Z', end_time: '2026-01-12T11:00:00Z', exercises }

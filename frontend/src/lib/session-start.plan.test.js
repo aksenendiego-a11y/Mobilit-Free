@@ -9,7 +9,7 @@ import { buildCompletedWorkout } from './finish-workout.js'
 import { POLICIES } from './progression.js'
 import { isWarmupRow } from './workout-model.js'
 
-const BENCH = '0025'   // barbell bench press — loaded, 2.5 kg step
+const BENCH = '10200'   // dumbbell kneeling around head rotation — loaded, 2.5 kg step
 const work = e => e.sets.filter(s => !isWarmupRow(s))
 const reps = e => work(e).map(s => s.r)
 const clone = v => JSON.parse(JSON.stringify(v))

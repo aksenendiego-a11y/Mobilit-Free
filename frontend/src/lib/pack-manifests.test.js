@@ -29,8 +29,8 @@ describe('the packs', () => {
       if (!ex.fv && !ex.mv) { once++; expect(male.has(ex.id) && female.has(ex.id), ex.id).toBe(true) }
       if (ex.fv) { twins++; expect(female.has(ex.fv)).toBe(true); expect(male.has(ex.fv), ex.fv + ' is a female drawing').toBe(false) }
     }
-    expect(once).toBeGreaterThan(4000)
-    expect(twins).toBeGreaterThan(900)
+    expect(once).toBeGreaterThan(800)   // Mobilit-Free fork: 883 of the 1009 retained exercises are drawn once (was >4000 of the full catalogue)
+    expect(twins).toBeGreaterThan(100)   // Mobilit-Free fork: 126 retained exercises have a female twin (was >900)
     expect(summary.sharedPerQuality).toBe([...male].filter(id => female.has(id)).length)
   })
   it('the app’s path into an installed pack is the manifest’s destination for that drawing', () => {

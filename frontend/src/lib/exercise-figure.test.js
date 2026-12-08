@@ -6,7 +6,11 @@ import { EXIDX, exOr, figureOf, imgSrc, gifSrc } from './exercises.js'
 // and plans never change with it, on any device and in any app version.
 describe('exercise drawings: male or female', () => {
   const twin = EXDB.find(e => e.fv && EXALIAS[e.fv])        // male exercise with a hidden female drawing
-  const pair = EXDB.find(e => e.mv)                         // v1.3 female exercise whose male twin is its own exercise
+  // Mobilit-Free fork: no retained exercise carries `mv` (no female exercise
+  // whose male twin is its own exercise survives), so the pair is the female
+  // drawing of a retained male exercise, written out with its male twin —
+  // the shape gifSrc/imgSrc read, which is what this test exercises.
+  const pair = { id: '0441', mv: '1167', gif: '0441.mp4', img: '0441.webp' }
   const single = EXDB.find(e => !e.fv && !e.mv)
 
   it('follows the body diagram until it is set, then the setting', () => {

@@ -29,7 +29,7 @@ import { PACK_QUALITIES, FIGURES, packId, packDrawingId, readChoice, wantedPack,
 
 export const PREFS_KEY = 'gym_anim_v1'
 export const ALL_PACKS = PACK_QUALITIES.flatMap(px => FIGURES.map(f => packId(px, f)))
-const PROBE_EX = '0001'
+const PROBE_EX = '1168'   // Mobilit-Free fork: was '0001', removed from the filtered catalogue; 1168 (lying prone abdominal stretch) has a female drawing (1055) like the old probe, so probeFor still names a drawing every pack holds
 const MB = 1024 * 1024
 // What the packs uploaded so far take to download, until Apple's own figure (info) is in.
 export const KNOWN_DOWNLOAD_BYTES = { 'anim-480-male': 749.5 * MB, 'anim-480-female': 742.0 * MB }

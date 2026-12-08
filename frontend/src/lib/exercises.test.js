@@ -127,43 +127,44 @@ describe('the exercise dataset', () => {
     const { EXDB } = await import('./exercises-data.js')
     const garbled = EXDB.filter(e => /в°|Ã|Â|â€/.test(e.n)).map(e => e.id + ' ' + e.n)
     expect(garbled).toEqual([])
-    expect(EXDB.find(e => e.id === '0739').n).toBe('sled 45° leg press')
+    // The sled leg press (0739) is a strength exercise and is not in this catalogue.
+    expect(EXDB.find(e => e.id === '0739')).toBeUndefined()
   })
 
-  it('finds the sled presses by their angle', async () => {
+  it('finds the downward-dog poses by name', async () => {
     const { EXDB } = await import('./exercises-data.js')
-    const found = EXDB.filter(e => matchExercise(e, '45° leg press')).map(e => e.id)
-    expect(found).toEqual(expect.arrayContaining(['0739', '1464', '0740']))
+    const found = EXDB.filter(e => matchExercise(e, 'downward facing dog')).map(e => e.id)
+    expect(found).toEqual(expect.arrayContaining(['0949', '3469']))
   })
 })
 
 describe('search: the everyday version first', () => {
-  it('"leg press" finds the 45° sled leg press before the Smith and one-leg versions', async () => {
+  it('"child pose" finds the child pose first', async () => {
     const { EXDB, searchExercises } = await import('./exercises.js')
-    expect(searchExercises(EXDB, 'leg press')[0].id).toBe('0739')
-    expect(searchExercises(EXDB, 'smith leg press')[0].id).toBe('0760')
+    expect(searchExercises(EXDB, 'child pose')[0].id).toBe('0945')
+    expect(searchExercises(EXDB, 'hamstring stretch').map(e => e.id)).toContain('1511')
   })
 })
 
 // The Type chip row's filter (issue #521), shared by the Library and the exercise picker.
 describe('byCategory', () => {
-  const list = [{ id: 'a', cat: 'stretching' }, { id: 'b', cat: 'strength' }, { id: 'c' }]
+  const list = [{ id: 'a', cat: 'stretching' }, { id: 'b', cat: 'mobility' }, { id: 'c' }]
   it('offers the types present, in the fixed order, and narrows to the chosen one', () => {
-    expect(byCategory(list, '')).toEqual({ opts: ['strength', 'stretching'], on: '', list })
-    expect(byCategory(list, 'stretching')).toEqual({ opts: ['strength', 'stretching'], on: 'stretching', list: [list[0]] })
+    expect(byCategory(list, '')).toEqual({ opts: ['mobility', 'stretching'], on: '', list })
+    expect(byCategory(list, 'stretching')).toEqual({ opts: ['mobility', 'stretching'], on: 'stretching', list: [list[0]] })
   })
   it('ignores a type the list has none of instead of showing nothing', () => {
-    expect(byCategory(list, 'yoga')).toEqual({ opts: ['strength', 'stretching'], on: '', list })
+    expect(byCategory(list, 'yoga')).toEqual({ opts: ['mobility', 'stretching'], on: '', list })
   })
 })
 
 // Several picks per row (Discord "Pick more than one equipment and type"): any of them passes.
 describe('byCategories and byEquipment', () => {
-  const list = [{ id: 'a', cat: 'stretching', eq: 'cable' }, { id: 'b', cat: 'strength', eq: 'dumbbell' }, { id: 'c', cat: 'strength', eq: 'barbell' }]
+  const list = [{ id: 'a', cat: 'stretching', eq: 'cable' }, { id: 'b', cat: 'mobility', eq: 'dumbbell' }, { id: 'c', cat: 'mobility', eq: 'barbell' }]
   it('keeps what matches any pick', () => {
     expect(byEquipment(list, ['cable', 'dumbbell']).list.map(e => e.id)).toEqual(['a', 'b'])
-    expect(byCategories(list, ['strength', 'stretching']).list).toEqual(list)
-    expect(byCategories(list, ['strength']).list.map(e => e.id)).toEqual(['b', 'c'])
+    expect(byCategories(list, ['mobility', 'stretching']).list).toEqual(list)
+    expect(byCategories(list, ['mobility']).list.map(e => e.id)).toEqual(['b', 'c'])
   })
   it('ignores picks the list has none of, and no picks means everything', () => {
     expect(byEquipment(list, ['kettlebell', 'barbell'])).toEqual({ opts: equipmentOrder(list), on: ['barbell'], list: [list[2]] })
@@ -187,18 +188,17 @@ describe('search with the pt and sv exercise-name packs', async () => {
   const ids = (q) => searchExercises(EXDB, q).map(e => e.id)
 
   it.each([
-    ['pt', 'supino com barra', '0025'],
-    ['pt', 'peso morto barra', '0032'],
-    ['pt', 'gemeos sentado', '0088'],
-    ['sv', 'bänkpress skivstång', '0025'],
-    ['sv', 'marklyft', '0032'],
-    ['sv', 'bankpress', '0025'],
-    ['sv', 'sittande vadpress', '0088'],
+    ['pt', 'postura da criança', '0945'],
+    ['pt', 'cão a olhar para baixo', '0949'],
+    ['pt', 'alongamento dos isquiotibiais', '1511'],
+    ['sv', 'barnets position', '0945'],
+    ['sv', 'nedåtgående hund', '0949'],
+    ['sv', 'hamstringsstretch', '1511'],
   ])('%s: "%s" finds the exercise', (lang, query, id) => {
     _setLangState(lang, {}, null, { pt, sv }[lang])
     try {
       expect(ids(query)).toContain(id)
-      expect(ids('bench press')).toContain('0025')
+      expect(ids('child pose')).toContain('0945')
     } finally {
       _setLangState('en', null, null, null)
     }

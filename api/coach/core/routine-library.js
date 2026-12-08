@@ -93,6 +93,10 @@ function equipmentOf(sessions) {
 /* The starter plans as index entries. Titles are the chooser's English names; the app shows its
    own translated ones, the model only needs to know what they are. */
 const STARTER_META = {
+  // Mobilit-Free fork: the strength plans were replaced by mobility plans.
+  mobility: { title: 'Mobility', goal: 'general', level: 'beginner', split: 'full-body' },
+  stretching: { title: 'Stretching', goal: 'general', level: 'beginner', split: 'full-body' },
+  'yoga-pilates': { title: 'Yoga and Pilates', goal: 'general', level: 'beginner', split: 'full-body' },
   ppl: { title: 'Push, pull, legs', goal: 'muscle', level: 'intermediate', split: 'ppl' },
   'upper-lower': { title: 'Upper / lower', goal: 'muscle', level: 'intermediate', split: 'upper-lower' },
   'full-body': { title: 'Full body', goal: 'general', level: 'beginner', split: 'full-body' },

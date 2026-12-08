@@ -23,14 +23,15 @@ const STRETCHING = [
 
 const YOGA_PILATES = [
   ['yoga-flow', 'Yoga flow', 'figureYoga', [['0942', 2, 10], ['4580', 2, 10], ['0949', 2, 30, 'time'], ['0961', 2, 30, 'time'], ['1943', 2, 10], ['4511', 2, 30, 'time']]],
-  ['pilates-core', 'Pilates core', 'figurePilates', [['2846', 2, 10], ['2843', 2, 10], ['2863', 2, 10], ['2861', 2, 10], ['2870', 2, 10], ['2873', 2, 10]]]
+  ['pilates-core', 'Pilates core', 'figurePilates', [['2846', 2, 10], ['2843', 2, 10], ['2863', 2, 10], ['2861', 2, 10], ['2870', 2, 10], ['2873', 2, 10]]],
+  ['yoga-restore', 'Yoga restore', 'figureYoga', [['1494', 2, 10], ['0951', 2, 10], ['1491', 2, 30, 'time'], ['1362', 2, 30, 'time'], ['1482', 2, 10], ['0956', 2, 30, 'time']]]
 ]
 
 // [weekday, routineKey] — weekday is a DAYN index, so 1 is Monday.
 export const STARTER_PLANS = {
   mobility: { routines: MOBILITY, schedule: [[1, 'upper-mob'], [3, 'lower-mob'], [5, 'full-mob']] },
   stretching: { routines: STRETCHING, schedule: [[2, 'stretch-upper'], [4, 'stretch-lower'], [6, 'stretch-full']] },
-  'yoga-pilates': { routines: YOGA_PILATES, schedule: [[1, 'yoga-flow'], [3, 'pilates-core'], [5, 'yoga-flow']] }
+  'yoga-pilates': { routines: YOGA_PILATES, schedule: [[1, 'yoga-flow'], [3, 'pilates-core'], [5, 'yoga-restore']] }
 }
 // No "away from the gym" group in this fork: every plan is equipment-free already.
 export const AWAY_PLANS = []

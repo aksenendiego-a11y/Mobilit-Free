@@ -16,7 +16,7 @@ export { AWAY_PLANS }
 // The plans themselves live with the Coach's core (api/coach/core/starter-plans.js), which reads
 // them for its routines library; this module builds them into routines.
 const PLANS = STARTER_PLANS
-const PPL = PLANS.ppl.routines
+const MOBILITY = PLANS.mobility.routines
 
 // One catalogue line as a routine entry: reps by default, seconds when the line says 'time'.
 export function starterEntry([id, sets, amount, mode]) {
@@ -27,9 +27,10 @@ export function starterEntry([id, sets, amount, mode]) {
 const build = routines =>
   routines.map(([, name, emoji, list]) => ({ id: uid(), name, emoji, ex: list.map(starterEntry) }))
 
-// Fresh routine objects (new ids) — [push, pull, legs]. The demo build seeds a history on
-// top of exactly these three, so this entry point keeps its shape.
-export const starterRoutines = () => build(PPL)
+// Fresh routine objects (new ids) — [upper, lower, full-body mobility]. The demo build seeds a
+// history on top of exactly these three, so this entry point keeps its shape.
+// (Mobilit-Free fork: was [push, pull, legs] on the old ppl plan.)
+export const starterRoutines = () => build(MOBILITY)
 
 // [{ id, days }] for the chooser. The day count is read off the schedule rather than stored
 // beside it, so the two can never disagree.

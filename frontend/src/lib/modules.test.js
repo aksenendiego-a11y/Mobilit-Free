@@ -51,7 +51,10 @@ describe('modules', () => {
     const s = {}
     applyPreset(s, 'training')
     expect(isOn(s, 'effort')).toBe(true)
-    expect(isOn(s, 'plates')).toBe(true)
+    expect(isOn(s, 'watch')).toBe(true)
+    // Mobilit-Free fork: plate math is off by default in 'Just training'.
+    expect(isOn(s, 'plates')).toBe(false)
+    expect(isOn(s, 'strength')).toBe(false)
     for (const id of ['body', 'health', 'motivation', 'coach', 'seasonal', 'checkin']) expect(isOn(s, id)).toBe(false)
   })
 
@@ -67,7 +70,7 @@ describe('modules', () => {
   })
 
   it('names what a change switches off', () => {
-    expect(turnedOff({}, presetModules('training')).sort()).toEqual(['body', 'checkin', 'coach', 'community', 'health', 'integrations', 'motivation', 'seasonal', 'strength', 'videos'])
+    expect(turnedOff({}, presetModules('training')).sort()).toEqual(['body', 'checkin', 'coach', 'community', 'health', 'integrations', 'motivation', 'plates', 'seasonal', 'strength', 'videos'])
     expect(turnedOff({ modules: { body: false } }, { body: false, coach: false })).toEqual(['coach'])
   })
 })

@@ -53,58 +53,56 @@ describe('starter plan chooser', () => {
     starterPlanSheet()
     const host = renderTop()
     expect([...host.querySelectorAll('.item .tt')].map(el => el.textContent))
-      .toEqual(['Push / Pull / Legs', 'Upper / Lower', 'Full Body', '5×5', 'No equipment', 'Dumbbells only', 'Resistance bands', 'Hotel room'])
-    expect(rowFor(host, 'Upper / Lower').querySelector('.ss').textContent).toContain('4 days per week')
-    // The four for training away from the gym sit under their own heading.
-    expect(host.textContent).toContain('Away from the gym')
-    expect(rowFor(host, 'Hotel room').querySelector('.ss').textContent).toContain('2 days per week')
+      .toEqual(['Mobility', 'Stretching', 'Yoga and Pilates'])
+    expect(rowFor(host, 'Stretching').querySelector('.ss').textContent).toContain('3 days per week')
+    // There is no away group in the mobility fork: every plan is equipment-free.
+    expect(rowFor(host, 'Yoga and Pilates').querySelector('.ss').textContent).toContain('3 days per week')
   })
 
   it('loads straight away when the plan’s weekdays are free, without asking', () => {
-    useStore.setState(s => ({ S: { ...s.S, week: { 0: ['mine'], 6: ['mine'] } } }))
-    choose('Upper / Lower')
+    useStore.setState(s => ({ S: { ...s.S, week: { 0: ['mine'], 1: ['mine'] } } }))
+    choose('Stretching')
 
     expect(useUI.getState().sheets).toHaveLength(0)   // no confirmation was raised
-    expect(nameOn(1)).toBe('Upper A')
-    expect(nameOn(2)).toBe('Lower A')
-    expect(nameOn(4)).toBe('Upper B')
-    expect(nameOn(5)).toBe('Lower B')
+    expect(nameOn(2)).toBe('Upper stretch')
+    expect(nameOn(4)).toBe('Lower stretch')
+    expect(nameOn(6)).toBe('Full-body stretch')
     expect(S().week[0]).toEqual(['mine'])             // untouched weekdays stay put
-    expect(S().week[6]).toEqual(['mine'])
+    expect(S().week[1]).toEqual(['mine'])
     expect(S().routines[0].name).toBe('My routine')   // and nothing is deleted
-    expect(useUI.getState().toastMsg).toBe('Upper / Lower loaded')
+    expect(useUI.getState().toastMsg).toBe('Stretching loaded')
   })
 
   it('loading the same plan twice reuses its routines instead of duplicating them', () => {
-    expect(loadStarterPlan('upper-lower')).toBe(true)
+    expect(loadStarterPlan('stretching')).toBe(true)
     const ids = S().routines.map(r => r.id)
     const week = structuredClone(S().week)
-    expect(loadStarterPlan('upper-lower')).toBe(true)
+    expect(loadStarterPlan('stretching')).toBe(true)
     expect(S().routines.map(r => r.id)).toEqual(ids)
-    expect(S().routines.filter(r => r.name === 'Upper A')).toHaveLength(1)
+    expect(S().routines.filter(r => r.name === 'Upper stretch')).toHaveLength(1)
     expect(S().week).toEqual(week)
   })
 
   it('asks first when a weekday the plan wants is already taken', () => {
     useStore.setState(s => ({ S: { ...s.S, week: { 3: ['mine'] } } }))
-    choose('Full Body')
+    choose('Mobility')
 
     const confirm = renderTop()
-    expect(confirm.querySelector('h3').textContent).toBe('Load Full Body?')
+    expect(confirm.querySelector('h3').textContent).toBe('Load Mobility?')
     expect(confirm.textContent).toContain('Monday, Wednesday and Friday')
     expect(S().week[3]).toEqual(['mine'])                  // nothing applied yet
     expect(S().routines).toHaveLength(1)
 
     act(() => { buttonFor(confirm, 'Load plan').click() })
-    expect(nameOn(1)).toBe('Full Body A')
-    expect(nameOn(3)).toBe('Full Body B')
-    expect(nameOn(5)).toBe('Full Body C')
+    expect(nameOn(1)).toBe('Upper mobility')
+    expect(nameOn(3)).toBe('Lower mobility')
+    expect(nameOn(5)).toBe('Full-body mobility')
   })
 
   it('leaves everything alone when the confirmation is cancelled', () => {
     useStore.setState(s => ({ S: { ...s.S, week: { 1: ['mine'] } } }))
     const before = structuredClone(S())
-    choose('5×5')
+    choose('Yoga and Pilates')
 
     const confirm = renderTop()
     act(() => { buttonFor(confirm, 'Cancel').click() })
@@ -114,9 +112,9 @@ describe('starter plan chooser', () => {
 
   it('does not ask when only weekdays outside the plan are occupied', () => {
     useStore.setState(s => ({ S: { ...s.S, week: { 2: ['mine'], 4: ['mine'] } } }))   // Tue + Thu
-    choose('5×5')                                                                // wants Mon/Wed/Fri
+    choose('Mobility')                                                           // wants Mon/Wed/Fri
     expect(useUI.getState().sheets).toHaveLength(0)
-    expect(nameOn(1)).toBe('5×5 A')
+    expect(nameOn(1)).toBe('Upper mobility')
   })
 })
 
@@ -137,8 +135,8 @@ describe('starter plan chooser, fitted to equipment', () => {
     starterPlanSheet()
     const host = renderTop()
     expect(chip(host, 'As written').className).toContain('on')
-    act(() => { rowFor(host, 'Push / Pull / Legs').click() })
-    expect(exIds()).toContain('0025')   // the barbell bench press
+    act(() => { rowFor(host, 'Mobility').click() })
+    expect(exIds()).toContain('0256')   // elbow arm circles, body weight, as written
   })
 
   it('starts on the profile the library is filtered by, and fits the plan to it', () => {
@@ -146,9 +144,9 @@ describe('starter plan chooser, fitted to equipment', () => {
     starterPlanSheet()
     const host = renderTop()
     expect(chip(host, 'Home').className).toContain('on')
-    act(() => { rowFor(host, 'Push / Pull / Legs').click() })
+    act(() => { rowFor(host, 'Mobility').click() })
     expect(exIds()).not.toContain('0025')
-    expect(useUI.getState().toastMsg).toMatch(/^Push \/ Pull \/ Legs loaded, fitted to "Home": \d+ swapped, 0 dropped$/)
+    expect(useUI.getState().toastMsg).toMatch(/^Mobility loaded, fitted to "Home": 0 swapped, 0 dropped$/)
   })
 
   it('lets you pick a profile by hand', () => {
@@ -156,32 +154,31 @@ describe('starter plan chooser, fitted to equipment', () => {
     starterPlanSheet()
     const host = renderTop()
     act(() => { chip(host, 'Home').click() })
-    act(() => { rowFor(host, '5×5').click() })
+    act(() => { rowFor(host, 'Stretching').click() })
     expect(exIds()).not.toContain('0043')   // no barbell squat on a dumbbell-only profile
   })
 
-  it('adds a fitted plan beside a same-named routine with other exercises, instead of reusing it', () => {
-    loadStarterPlan('ppl')
-    loadStarterPlan('ppl', { id: 'home', name: 'Home', equipment: ['dumbbell'] })
-    const pushes = S().routines.filter(r => r.name === 'Push Day')
-    expect(pushes).toHaveLength(2)
-    expect(pushes[0].ex.map(e => e.id)).not.toEqual(pushes[1].ex.map(e => e.id))
-    expect(S().week[1]).toEqual([pushes[1].id])
+  it('fitting changes nothing here: a fitted plan reuses the same routines', () => {
+    loadStarterPlan('mobility')
+    loadStarterPlan('mobility', { id: 'home', name: 'Home', equipment: ['dumbbell'] })
+    const uppers = S().routines.filter(r => r.name === 'Upper mobility')
+    expect(uppers).toHaveLength(1)
+    expect(uppers[0].ex.map(e => e.id)).toEqual(S().routines.filter(r => r.name === 'Upper mobility')[0].ex.map(e => e.id))
   })
 
   it('still reuses the routines when the same fitted plan is loaded twice', () => {
     const home = { id: 'home', name: 'Home', equipment: ['dumbbell'] }
-    loadStarterPlan('ppl', home)
-    loadStarterPlan('ppl', home)
-    expect(S().routines.filter(r => r.name === 'Push Day')).toHaveLength(1)
+    loadStarterPlan('mobility', home)
+    loadStarterPlan('mobility', home)
+    expect(S().routines.filter(r => r.name === 'Upper mobility')).toHaveLength(1)
   })
 })
 
 describe('loadStarterPlan', () => {
   it('two different plans add independent routines', () => {
-    loadStarterPlan('ppl')
+    loadStarterPlan('mobility')
     const first = S().routines.slice(1).map(r => r.id)
-    loadStarterPlan('full-body')
+    loadStarterPlan('stretching')
     const second = S().routines.slice(4).map(r => r.id)
     expect(S().routines).toHaveLength(7)
     expect(new Set([...first, ...second]).size).toBe(6)

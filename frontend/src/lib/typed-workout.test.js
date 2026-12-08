@@ -2,6 +2,15 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { _setLangState } from './i18n-core.js'
 import { readTypedLine, readTypedWorkout, splitTypedLine, matchTypedName, typedWorkoutInput } from './typed-workout.js'
 import { buildLoggedWorkout, appendLoggedWorkout, findDuplicate, LOG_LIMITS } from './log-workout.js'
+import { registerCustom } from './exercises.js'
+
+// No cardio body part remains in the retained catalogue: the removed cardio
+// entries ride as the user's own exercises, the way the app represents them.
+registerCustom([
+  { id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', tg: 'cardiovascular system', custom: true },
+  { id: '2259', n: 'walking on treadmill', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+  { id: '3666', n: 'walking, treadmill', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+])
 
 const profile = (over = {}) => ({ unit: 'kg', workouts: [], routines: [], customEx: [], exAliases: {}, exWeights: {}, deleted: {}, edited: {}, ...over })
 // The sets a line was read as, without the line itself.
@@ -124,30 +133,29 @@ describe('reading a line: name and sets', () => {
 describe('matching the name', () => {
   it('gym names land on the everyday lift', () => {
     const S = profile()
-    expect(matchTypedName(S, 'Bench press').id).toBe('0025')
-    expect(matchTypedName(S, 'bench').id).toBe('0025')
-    expect(matchTypedName(S, 'Squat').id).toBe('0043')
-    expect(matchTypedName(S, 'Pull-ups').id).toBe('0652')
-    expect(matchTypedName(S, 'Plank').id).toBe('0463')
-    expect(matchTypedName(S, 'Dumbbell curl').id).toBe('0294')
-    expect(matchTypedName(S, 'RDL').id).toBe('0085')
+    expect(matchTypedName(S, 'bench').id).toBe('4559')
+    expect(matchTypedName(S, 'goblet squat').id).toBe('2993')
+    expect(matchTypedName(S, 'front plank to downward dog').id).toBe('4500')
+    expect(matchTypedName(S, 'Dumbbell curl').id).toBe('7329')
+    expect(matchTypedName(S, 'hamstring stretch').id).toBe('1511')
+    expect(matchTypedName(S, 'back stretch').id).toBe('1404')
   })
 
   it('one you have trained beats the catalogue’s first pick', () => {
-    const S = profile({ workouts: [{ id: 'w1', d: '2026-11-01', entries: [{ id: '0289', sets: [{ w: 20, r: 10, done: true }] }] }] })
-    expect(matchTypedName(S, 'bench').id).toBe('0289')
+    const S = profile({ workouts: [{ id: 'w1', d: '2026-11-01', entries: [{ id: '1972', sets: [{ w: 20, r: 10, done: true }] }] }] })
+    expect(matchTypedName(S, 'bench').id).toBe('1972')
   })
 
   it('your own names come first: an other name, an own exercise', () => {
-    const S = profile({ exAliases: { '0032': ['the big pull'] }, customEx: [{ id: 'c1', n: 'Hotel gym press', custom: true, bp: 'chest', eq: 'custom' }] })
-    expect(matchTypedName(S, 'The big pull').id).toBe('0032')
+    const S = profile({ exAliases: { '10857': ['the big pull'] }, customEx: [{ id: 'c1', n: 'Hotel gym press', custom: true, bp: 'chest', eq: 'custom' }] })
+    expect(matchTypedName(S, 'The big pull').id).toBe('10857')
     expect(matchTypedName(S, 'hotel gym press').id).toBe('c1')
   })
 
   it('the name as the app shows it in your language: a German line, decimal comma and all', () => {
-    _setLangState('de', {}, null, { '0025': 'Bankdrücken mit der Langhantel' })
-    const q = typedWorkoutInput(profile(), readTypedWorkout('Bankdrücken 60x8, 62,5x6'))
-    expect(q.rows[0]).toMatchObject({ id: '0025', problem: null, sets: [{ reps: 8, weight: 60 }, { reps: 6, weight: 62.5 }] })
+    _setLangState('de', {}, null, { '10857': 'Jefferson-Curl mit der Langhantel' })
+    const q = typedWorkoutInput(profile(), readTypedWorkout('Jefferson-Curl mit der Langhantel 60x8, 62,5x6'))
+    expect(q.rows[0]).toMatchObject({ id: '10857', problem: null, sets: [{ reps: 8, weight: 60 }, { reps: 6, weight: 62.5 }] })
   })
   afterEach(() => _setLangState('en', null, null, null))
 
@@ -161,59 +169,59 @@ describe('the rows the sheet shows and the input it saves', () => {
   const S = profile()
 
   it('every line read cleanly is ready, in the profile’s unit', () => {
-    const q = typedWorkoutInput(S, readTypedWorkout('Bench press 60x8, 60x8, 62.5x6\nSquat 100kg 5x5\nPlank 3x60s\nTreadmill 20 min 3 km'))
+    const q = typedWorkoutInput(S, readTypedWorkout('Barbell jefferson curl 60x8, 60x8, 62.5x6\nGoblet squat 100kg 5x5\nFront plank to downward dog 3x60s\nTreadmill 20 min 3 km'))
     expect(q.ready).toBe(true)
     expect(q.rows.map(r => r.problem)).toEqual([null, null, null, null])
     expect(q.input.unit).toBe('kg')
-    expect(q.input.exercises[0]).toEqual({ exercise: '0025', sets: [{ reps: 8, weight: 60 }, { reps: 8, weight: 60 }, { reps: 6, weight: 62.5 }] })
+    expect(q.input.exercises[0]).toEqual({ exercise: '10857', sets: [{ reps: 8, weight: 60 }, { reps: 8, weight: 60 }, { reps: 6, weight: 62.5 }] })
     expect(q.input.exercises[2].sets).toEqual(rep(3, { seconds: 60 }))
     expect(q.input.exercises[3].sets).toEqual([{ minutes: 20, distance: 3 }])
   })
 
   it('pounds on a kilo profile and kilos on a pound profile are converted', () => {
-    expect(one(S, 'Bench 135 lbs x 5').sets).toEqual([{ reps: 5, weight: 61.2 }])
-    expect(one(profile({ unit: 'lb' }), 'Bench 100 kg x 5').sets).toEqual([{ reps: 5, weight: 220.5 }])
-    expect(one(profile({ unit: 'lb' }), 'Bench 185x5').sets).toEqual([{ reps: 5, weight: 185 }])
+    expect(one(S, 'Barbell jefferson curl 135 lbs x 5').sets).toEqual([{ reps: 5, weight: 61.2 }])
+    expect(one(profile({ unit: 'lb' }), 'Barbell jefferson curl 100 kg x 5').sets).toEqual([{ reps: 5, weight: 220.5 }])
+    expect(one(profile({ unit: 'lb' }), 'Barbell jefferson curl 185x5').sets).toEqual([{ reps: 5, weight: 185 }])
   })
 
   it('a hold counts seconds even without the "s"', () => {
-    expect(one(S, 'Plank 3x45')).toMatchObject({ problem: null, mode: 'time', sets: rep(3, { seconds: 45 }) })
+    expect(one(S, 'Abdominal stretch 3x45')).toMatchObject({ problem: null, mode: 'time', sets: rep(3, { seconds: 45 }) })
   })
 
   it('miles on a km profile become km', () => {
-    expect(one(S, 'Run 30 min 3 mi').sets).toEqual([{ minutes: 30, distance: 4.83 }])
+    expect(one(S, 'Treadmill 30 min 3 mi').sets).toEqual([{ minutes: 30, distance: 4.83 }])
   })
 
   it('says what is wrong with a line', () => {
-    expect(one(S, 'Squat 100kg').problem).toBe('reps')
+    expect(one(S, 'Goblet squat 100kg').problem).toBe('reps')
     expect(one(S, 'qwzxv 3x10').problem).toBe('match')
     expect(one(S, 'Row 60x8-10').problem).toBe('unread')
-    expect(one(S, 'Bench press').problem).toBe('sets')
+    expect(one(S, 'Barbell jefferson curl').problem).toBe('sets')
     // no number at all: the whole line is the name, and no exercise is called that
     expect(one(S, 'Bench press felt great').problem).toBe('match')
     expect(one(S, '60x8').problem).toBe('name')
     expect(one(S, 'Treadmill 3x10').problem).toBe('cardio')
     expect(one(S, 'Treadmill 3 km').problem).toBe('time')
-    expect(one(S, 'Bench 60x8, 30s').problem).toBe('mixed')
-    expect(one(S, 'Bench 3 km').problem).toBe('mixed')
-    expect(one(S, 'Bench 3000kg x 1').problem).toBe('limit')
-    expect(one(S, 'Bench 60x2000').problem).toBe('limit')
+    expect(one(S, 'Barbell jefferson curl 60x8, 30s').problem).toBe('mixed')
+    expect(one(S, 'Barbell jefferson curl 3 km').problem).toBe('mixed')
+    expect(one(S, 'Barbell jefferson curl 3000kg x 1').problem).toBe('limit')
+    expect(one(S, 'Barbell jefferson curl 60x2000').problem).toBe('limit')
     expect(one(S, 'Push-ups 60x10, ' + Array.from({ length: 55 }, () => '10x10').join(', ')).problem).toBe('limit')
-    const q = typedWorkoutInput(S, readTypedWorkout('Bench 60x8\nSquat 100kg'))
+    const q = typedWorkoutInput(S, readTypedWorkout('Barbell jefferson curl 60x8\nGoblet squat 100kg'))
     expect(q.ready).toBe(false)
     expect(q.input.exercises).toHaveLength(1)
   })
 
   it('a pick in the sheet beats the match, kept by the typed name', () => {
-    const lines = readTypedWorkout('bench 60x8\nSquat 5x5 100')
-    const q = typedWorkoutInput(S, lines, { picks: { bench: '0289' } })
-    expect(q.rows[0].id).toBe('0289')
+    const lines = readTypedWorkout('bench 60x8\nGoblet squat 5x5 100')
+    const q = typedWorkoutInput(S, lines, { picks: { bench: '7329' } })
+    expect(q.rows[0].id).toBe('7329')
     // a pick of an exercise that no longer exists is no pick
-    expect(typedWorkoutInput(S, lines, { picks: { bench: 'gone' } }).rows[0].id).toBe('0025')
+    expect(typedWorkoutInput(S, lines, { picks: { bench: 'gone' } }).rows[0].id).toBe('4559')
   })
 
   it('words besides the sets become the exercise’s note', () => {
-    const q = typedWorkoutInput(S, readTypedWorkout('Squat 5x5 100 felt heavy'))
+    const q = typedWorkoutInput(S, readTypedWorkout('Goblet squat 5x5 100 felt heavy'))
     expect(q.input.exercises[0].note).toBe('felt heavy')
   })
 
@@ -229,10 +237,10 @@ describe('saved the way log_workout saves', () => {
 
   it('a past day: filed in order, body weight as 0, the hold timed', () => {
     const S = profile()
-    const built = buildLoggedWorkout(S, input(S, 'Bench press 60x8, 62.5x6\nDips bw x 12\nPlank 2x60s'), { now: NOW })
+    const built = buildLoggedWorkout(S, input(S, 'Barbell jefferson curl 60x8, 62.5x6\nBalance board bw x 12\nFront plank to downward dog 2x60s'), { now: NOW })
     expect(built.problems).toBeUndefined()
     expect(built.past).toBe(true)
-    expect(built.workout.entries.map(e => e.id)).toEqual(['0025', '0814', '0463'])
+    expect(built.workout.entries.map(e => e.id)).toEqual(['10857', '0020', '4500'])
     expect(built.workout.entries[0].sets).toEqual([{ w: 60, r: 8, done: true }, { w: 62.5, r: 6, done: true }])
     expect(built.workout.entries[1].sets).toEqual([{ w: 0, r: 12, done: true }])
     expect(built.workout.entries[2].sets.map(s => s.sec)).toEqual([60, 60])
@@ -243,9 +251,9 @@ describe('saved the way log_workout saves', () => {
 
   it('the same text twice is a duplicate, not a second workout', () => {
     const S = profile()
-    const first = buildLoggedWorkout(S, input(S, 'Squat 100kg 5x5'), { now: NOW })
+    const first = buildLoggedWorkout(S, input(S, 'Goblet squat 100kg 5x5'), { now: NOW })
     appendLoggedWorkout(S, first, { now: NOW })
-    const again = buildLoggedWorkout(S, input(S, 'Squat 100kg 5x5'), { now: NOW })
+    const again = buildLoggedWorkout(S, input(S, 'Goblet squat 100kg 5x5'), { now: NOW })
     expect(findDuplicate(S, again.workout)).toBeTruthy()
     expect(appendLoggedWorkout(S, again, { now: NOW }).added).toBe(false)
     expect(S.workouts).toHaveLength(1)

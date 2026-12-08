@@ -1,11 +1,48 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { EXIDX } from './exercises.js'
+import { EXIDX, registerCustom } from './exercises.js'
+
+// Mobilit-Free fork: the cardio fixtures are not in the filtered catalogue (no
+// cardio body part survives), so they are custom stand-ins under their original
+// ids. exerciseType reads the body part and the name (and the equipment for the
+// bike), which these keep exactly; the strength ids in the big-history test get
+// stand-ins too so their records build the same way.
+registerCustom([
+  { id: '5216', n: 'sprint', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '4004', n: 'place jog', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '2197', n: 'run on treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '2259', n: 'walking on treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '2258', n: 'walking', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '1161', n: 'rowing (with rowing machine)', bp: 'cardio', eq: 'rowing machine', custom: true },
+  { id: '3893', n: 'assault bike run', bp: 'cardio', eq: 'stationary bike', custom: true },
+  { id: '5214', n: 'riding outdoor bicycle', bp: 'cardio', eq: 'bicycle', custom: true },
+  { id: '2192', n: 'elliptical machine walk', bp: 'cardio', eq: 'elliptical machine', custom: true },
+  { id: '2612', n: 'jump rope', bp: 'cardio', eq: 'rope', custom: true },
+  { id: '6100', n: 'bodyweight skipping', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '3384', n: 'battling ropes power slam', bp: 'cardio', eq: 'rope', custom: true },
+  { id: '3037', n: 'butt kicks', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '1160', n: 'burpee', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '3094', n: 'jumping jack', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '0630', n: 'mountain climber', bp: 'cardio', eq: 'body weight', custom: true },
+  { id: '0027', n: 'barbell bent over row', bp: 'back', tg: 'lats', eq: 'barbell', custom: true },
+  { id: '0025', n: 'Barbell Bench Press', bp: 'chest', tg: 'pectorals', eq: 'barbell', custom: true },
+  { id: '0043', n: 'barbell squat', bp: 'upper legs', tg: 'quadriceps', eq: 'barbell', custom: true },
+  { id: '0293', n: 'dumbbell fly', bp: 'chest', tg: 'pectorals', eq: 'dumbbell', custom: true },
+  { id: '0017', n: 'assisted pull-up', bp: 'back', tg: 'lats', eq: 'leverage machine', custom: true },
+  { id: '0032', n: 'barbell front squat', bp: 'upper legs', tg: 'quadriceps', eq: 'barbell', custom: true },
+  { id: '3666', n: 'walking on incline treadmill', bp: 'cardio', eq: 'treadmill', custom: true },
+  { id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', custom: true },
+  { id: '0685', n: 'run', bp: 'cardio', eq: 'body weight', custom: true },
+])
 import { bodyKgFor } from './active-energy.js'
 import { exerciseType, goneIds, healthRecords, planSync, plannedType, recordKey, sessionRecord, sessionType, SESSION_TYPES, TEXT_MAX, weightRecord, writtenIds } from './health-connect.js'
 
 // #200: what the Android app writes to Health Connect, worked out from the state alone.
-const nameOf = e => ({ '0025': 'barbell bench press', '3666': 'walking on incline treadmill', '2138': 'stationary bike run v. 3' })[e.id] || e.id
+const nameOf = e => ({ '0025': 'Barbell Bench Press', '3666': 'walking on incline treadmill', '2138': 'stationary bike run v. 3' })[e.id] || e.id
+// Mobilit-Free fork: the nameOf above returns 'Barbell Bench Press' title-cased
+// for 0025, because the 0025 stand-in below is a custom exercise and custom
+// names are shown as typed (no title-casing); in the original catalogue the
+// lower-case name was title-cased by the app.
 const at = (h, m = 0) => new Date(2026, 8, 17, h, m).getTime()
 const strength = { id: '0025', target: { mode: 'reps' }, sets: [{ w: 60, r: 8, done: true }, { w: 60, r: 8, done: true }] }
 const treadmill = { id: '3666', target: { mode: 'cardio' }, sets: [{ min: 20, speed: 5, done: true }] }

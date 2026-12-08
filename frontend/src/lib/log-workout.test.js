@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { buildLoggedWorkout, appendLoggedWorkout, resolveExercise, findDuplicate } from './log-workout.js'
+import { registerCustom } from './exercises.js'
+
+// No cardio body part remains in the retained catalogue, and no retained
+// exercise is assisted: the removed entries ride as the user's own exercises.
+registerCustom([
+  { id: '2138', n: 'stationary bike run v. 3', bp: 'cardio', eq: 'stationary bike', tg: 'cardiovascular system', custom: true },
+  { id: '2259', n: 'walking on treadmill', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+  { id: '3666', n: 'walking, treadmill', bp: 'cardio', eq: 'body weight', tg: 'cardiovascular system', custom: true },
+  { id: '1432', n: 'assisted dip', bp: 'upper arms', eq: 'leverage machine', tg: 'triceps', assisted: true, custom: true },
+])
 import { setLabel, workoutVolume, setsDone } from './history.js'
 import { best1RM } from './onerm.js'
 import { mergeStates, stampChange } from './sync-merge.js'
@@ -18,7 +28,7 @@ const build = (S, input, now = NOW) => buildLoggedWorkout(S, input, { now })
 const bench = (d, w, prs = []) => ({
   id: 'w' + d, d, start: new Date(d + 'T18:00:00').getTime(), end: new Date(d + 'T19:00:00').getTime(),
   routineIds: [], routineId: null, name: 'Bench', prs,
-  entries: [{ id: '0025', sets: [{ w, r: 5, done: true }], topW: w, target: null }],
+  entries: [{ id: '10857', sets: [{ w, r: 5, done: true }], topW: w, target: null }],
 })
 
 describe('what the user said becomes the workout Finish would have saved', () => {
@@ -31,27 +41,27 @@ describe('what the user said becomes the workout Finish would have saved', () =>
     expect(w.routineId).toBe(null)
     expect(w.routineIds).toEqual([])
     expect(w.entries).toHaveLength(1)
-    expect(w.entries[0].id).toBe('0294')
+    expect(w.entries[0].id).toBe('7329')
     expect(w.entries[0].sets).toEqual([{ w: 12, r: 12, done: true }, { w: 12, r: 12, done: true }, { w: 12, r: 10, done: true }])
     expect(w.entries[0].topW).toBe(12)
     expect(w.vol).toBe(workoutVolume(w))
     expect(w.vol).toBe(12 * 34)
     expect(setsDone(w)).toBe(3)
     // the Stats screen's (and estimate_1rm's) estimate finds the session
-    expect(best1RM(profile({ workouts: [w] }), '0294')).toMatchObject({ w: 12, r: 12, d: TODAY })
+    expect(best1RM(profile({ workouts: [w] }), '7329')).toMatchObject({ w: 12, r: 12, d: TODAY })
   })
 
   it('a drawing alias id is filed under the exercise it draws, or its history would never find it', () => {
-    const r = build(profile(), { date: TODAY, exercises: [{ exercise: '1019', sets: [{ reps: 5, weight: 50 }] }] })
-    expect(r.workout.entries[0].id).toBe('3841')
-    expect(best1RM(profile({ workouts: [r.workout] }), '3841')).not.toBe(null)
+    const r = build(profile(), { date: TODAY, exercises: [{ exercise: '1055', sets: [{ reps: 5, weight: 50 }] }] })
+    expect(r.workout.entries[0].id).toBe('1168')
+    expect(best1RM(profile({ workouts: [r.workout] }), '1168')).not.toBe(null)
   })
 
-  it('a name the catalogue spells twice is a question with both answers, not the first of them', () => {
-    const r = build(profile(), { date: TODAY, exercises: [{ exercise: 'ez barbell spider curl', sets: [{ reps: 10, weight: 40 }] }] })
+  it('a name the catalogue spells three times is a question with all three answers, not the first of them', () => {
+    const r = build(profile(), { date: TODAY, exercises: [{ exercise: 'jefferson curl', sets: [{ reps: 10, weight: 40 }] }] })
     expect(r.workout).toBeUndefined()
-    expect(r.problems[0].candidates.map(c => c.id)).toEqual(['0454', '1628'])
-    expect(r.problems[0].candidates[0]).toMatchObject({ name: 'ez barbell spider curl', equipment: 'ez barbell' })
+    expect(r.problems[0].candidates.map(c => c.id)).toEqual(['10857', '7329', '10752'])
+    expect(r.problems[0].candidates[0]).toMatchObject({ name: 'barbell jefferson curl', equipment: 'barbell' })
   })
 
   it('a name nothing matches offers the closest entries instead of inventing an exercise', () => {
@@ -85,20 +95,20 @@ describe('what the user said becomes the workout Finish would have saved', () =>
 
 describe('the numbers', () => {
   it('pounds into a kilo profile and kilos into a pound one, to the tenth the importer keeps', () => {
-    expect(build(profile(), curls({ unit: 'lb', exercises: [{ exercise: '0294', sets: [{ reps: 10, weight: 25 }] }] })).workout.entries[0].sets[0].w).toBe(11.3)
-    expect(build(profile({ unit: 'lb' }), curls({ unit: 'kg', exercises: [{ exercise: '0294', sets: [{ reps: 10, weight: 20 }] }] })).workout.entries[0].sets[0].w).toBe(44.1)
-    expect(build(profile({ unit: 'lb' }), curls({ exercises: [{ exercise: '0294', sets: [{ reps: 10, weight: 25 }] }] })).workout.entries[0].sets[0].w).toBe(25)
+    expect(build(profile(), curls({ unit: 'lb', exercises: [{ exercise: '7329', sets: [{ reps: 10, weight: 25 }] }] })).workout.entries[0].sets[0].w).toBe(11.3)
+    expect(build(profile({ unit: 'lb' }), curls({ unit: 'kg', exercises: [{ exercise: '7329', sets: [{ reps: 10, weight: 20 }] }] })).workout.entries[0].sets[0].w).toBe(44.1)
+    expect(build(profile({ unit: 'lb' }), curls({ exercises: [{ exercise: '7329', sets: [{ reps: 10, weight: 25 }] }] })).workout.entries[0].sets[0].w).toBe(25)
   })
 
   it('a warm-up is logged as one and stays out of the top weight and the volume', () => {
-    const w = build(profile(), { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 5, weight: 120, warmup: true }, { reps: 5, weight: 100 }] }] }).workout
+    const w = build(profile(), { date: TODAY, exercises: [{ exercise: '10857', sets: [{ reps: 5, weight: 120, warmup: true }, { reps: 5, weight: 100 }] }] }).workout
     expect(w.entries[0].sets[0]).toMatchObject({ phase: 'warmup' })
     expect(w.entries[0].topW).toBe(100)
     expect(w.vol).toBe(500)
   })
 
   it('a timed hold keeps its mode on the entry, so it reads back as 1:00 and not as 0 reps', () => {
-    const w = build(profile(), { date: TODAY, exercises: [{ exercise: '0463', sets: [{ seconds: 60 }] }] }).workout
+    const w = build(profile(), { date: TODAY, exercises: [{ exercise: '4500', sets: [{ seconds: 60 }] }] }).workout
     const e = w.entries[0]
     expect(e.sets[0]).toEqual({ sec: 60, w: 0, done: true })
     expect(e.target.mode).toBe('time')
@@ -107,33 +117,33 @@ describe('the numbers', () => {
   })
 
   it("a dumbbell exercise logged 'each' keeps that meaning, and its volume counts both bells", () => {
-    const S = profile({ dbLoad: { '0289': { mode: 'each', _ts: 1 } } })
-    const w = build(S, { date: TODAY, exercises: [{ exercise: '0289', sets: [{ reps: 10, weight: 20 }] }] }).workout
+    const S = profile({ dbLoad: { '7329': { mode: 'each', _ts: 1 } } })
+    const w = build(S, { date: TODAY, exercises: [{ exercise: '7329', sets: [{ reps: 10, weight: 20 }] }] }).workout
     expect(w.entries[0].target.dbLoad).toBe('each')
     expect(w.vol).toBe(400)
-    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '0289', sets: [{ reps: 10, weight: 20 }] }] }).workout.vol).toBe(200)
-    const total = build(profile({ dbLoad: { '0289': { mode: 'total', _ts: 1 } } }), { date: TODAY, exercises: [{ exercise: '0289', sets: [{ reps: 10, weight: 40 }] }] }).workout
+    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '7329', sets: [{ reps: 10, weight: 20 }] }] }).workout.vol).toBe(200)
+    const total = build(profile({ dbLoad: { '7329': { mode: 'total', _ts: 1 } } }), { date: TODAY, exercises: [{ exercise: '7329', sets: [{ reps: 10, weight: 40 }] }] }).workout
     expect(total.entries[0].target.dbLoad).toBe('total')
     expect(total.vol).toBe(400)
   })
 
   it('failure, RIR and RPE ride on the row; both scales at once, or effort on a hold, are refused', () => {
-    const w = build(profile(), { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 5, weight: 100, rir: 2 }, { reps: 4, weight: 100, failure: true, rpe: 10 }] }] }).workout
+    const w = build(profile(), { date: TODAY, exercises: [{ exercise: '10857', sets: [{ reps: 5, weight: 100, rir: 2 }, { reps: 4, weight: 100, failure: true, rpe: 10 }] }] }).workout
     expect(w.entries[0].sets).toEqual([{ w: 100, r: 5, done: true, rir: 2 }, { w: 100, r: 4, done: true, failure: true, rpe: 10 }])
-    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 5, rir: 2, rpe: 8 }] }] }).problems).toBeDefined()
-    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '0463', sets: [{ seconds: 30, rpe: 8 }] }] }).problems).toBeDefined()
-    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 5, rpe: 3 }] }] }).problems).toBeDefined()
+    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '10857', sets: [{ reps: 5, rir: 2, rpe: 8 }] }] }).problems).toBeDefined()
+    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '4500', sets: [{ seconds: 30, rpe: 8 }] }] }).problems).toBeDefined()
+    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '10857', sets: [{ reps: 5, rpe: 3 }] }] }).problems).toBeDefined()
   })
 
   it('a set with nothing measured, a mix of reps and seconds, or half a rep is refused, all at once', () => {
     const r = build(profile(), {
       date: TODAY,
       exercises: [
-        { exercise: '0025', sets: [{}] },
-        { exercise: '0025', sets: [{ reps: 5 }, { seconds: 30 }] },
-        { exercise: '0025', sets: [{ reps: 2.5 }] },
-        { exercise: '0025', sets: [] },
-        { exercise: '0025', sets: [{ reps: 5, weight: -5 }] },
+        { exercise: '10857', sets: [{}] },
+        { exercise: '10857', sets: [{ reps: 5 }, { seconds: 30 }] },
+        { exercise: '10857', sets: [{ reps: 2.5 }] },
+        { exercise: '10857', sets: [] },
+        { exercise: '10857', sets: [{ reps: 5, weight: -5 }] },
       ],
     })
     expect(r.workout).toBeUndefined()
@@ -192,10 +202,10 @@ describe('the same call twice is one workout', () => {
 
 describe('filed the way Finish files it', () => {
   it('today: a heavier top set than history is a PR, and becomes the confirmed weight', () => {
-    const S = profile({ workouts: [bench('2026-10-13', 100, ['0025'])], exWeights: { '0025': { w: 100, d: '2026-10-13' } } })
-    const r = appendLoggedWorkout(S, build(S, { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 3, weight: 105 }] }] }), { now: NOW })
-    expect(r.workout.prs).toEqual(['0025'])
-    expect(S.exWeights['0025']).toEqual({ w: 105, d: TODAY })
+    const S = profile({ workouts: [bench('2026-10-13', 100, ['10857'])], exWeights: { '10857': { w: 100, d: '2026-10-13' } } })
+    const r = appendLoggedWorkout(S, build(S, { date: TODAY, exercises: [{ exercise: '10857', sets: [{ reps: 3, weight: 105 }] }] }), { now: NOW })
+    expect(r.workout.prs).toEqual(['10857'])
+    expect(S.exWeights['10857']).toEqual({ w: 105, d: TODAY })
     expect(S._ts).toBeGreaterThanOrEqual(NOW)
   })
 
@@ -206,12 +216,12 @@ describe('filed the way Finish files it', () => {
   })
 
   it('into the past: confirmed weights stay; badges are held against the history around it', () => {
-    const later = bench('2026-10-15', 100, ['0025'])
-    const S = profile({ workouts: [later], exWeights: { '0025': { w: 100, d: '2026-10-15' } } })
-    const r = appendLoggedWorkout(S, build(S, { date: '2026-10-10', exercises: [{ exercise: '0025', sets: [{ reps: 3, weight: 110 }] }] }), { now: NOW })
-    expect(S.exWeights['0025']).toEqual({ w: 100, d: '2026-10-15' })
+    const later = bench('2026-10-15', 100, ['10857'])
+    const S = profile({ workouts: [later], exWeights: { '10857': { w: 100, d: '2026-10-15' } } })
+    const r = appendLoggedWorkout(S, build(S, { date: '2026-10-10', exercises: [{ exercise: '10857', sets: [{ reps: 3, weight: 110 }] }] }), { now: NOW })
+    expect(S.exWeights['10857']).toEqual({ w: 100, d: '2026-10-15' })
     expect(S.workouts.map(w => w.d)).toEqual(['2026-10-10', '2026-10-15'])
-    expect(r.workout.prs).toEqual(['0025'])
+    expect(r.workout.prs).toEqual(['10857'])
     expect(r.workout._ts).toBe(NOW)
     expect(S.workouts[1].prs).toEqual([])
   })
@@ -238,13 +248,13 @@ describe('what a device does with it on its next sync', () => {
     phone._ts = stampChange(server0, phone, NOW - 60000)
     const merged = mergeStates(phone, server1)
     expect(merged.routines[0].name).toBe('Push day')
-    expect(merged.workouts.map(w => w.entries[0].id)).toEqual(['0294'])
+    expect(merged.workouts.map(w => w.entries[0].id)).toEqual(['7329'])
   })
 })
 
 describe('found in review', () => {
   it('a description without a unit is read in the unit the caller fixed, and its id does not depend on the profile', () => {
-    const input = { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 5, weight: 100 }] }] }
+    const input = { date: TODAY, exercises: [{ exercise: '10857', sets: [{ reps: 5, weight: 100 }] }] }
     const kg = buildLoggedWorkout(profile(), input, { now: NOW, unit: 'kg' })
     const nowLb = buildLoggedWorkout(profile({ unit: 'lb' }), input, { now: NOW, unit: 'kg' })
     expect(nowLb.workout.entries[0].sets[0].w).toBe(220.5)
@@ -263,11 +273,11 @@ describe('found in review', () => {
   })
 
   it("this morning's session logged after tonight's takes tonight's badge away, as a backfill does", () => {
-    const evening = { ...bench(TODAY, 100, ['0025']), start: new Date(`${TODAY}T18:00:00`).getTime(), end: new Date(`${TODAY}T19:00:00`).getTime() }
-    const S = profile({ workouts: [evening], exWeights: { '0025': { w: 100, d: TODAY } } })
-    const r = appendLoggedWorkout(S, build(S, { date: TODAY, start: '10:00', durationMin: 60, exercises: [{ exercise: '0025', sets: [{ reps: 3, weight: 110 }] }] }), { now: NOW })
+    const evening = { ...bench(TODAY, 100, ['10857']), start: new Date(`${TODAY}T18:00:00`).getTime(), end: new Date(`${TODAY}T19:00:00`).getTime() }
+    const S = profile({ workouts: [evening], exWeights: { '10857': { w: 100, d: TODAY } } })
+    const r = appendLoggedWorkout(S, build(S, { date: TODAY, start: '10:00', durationMin: 60, exercises: [{ exercise: '10857', sets: [{ reps: 3, weight: 110 }] }] }), { now: NOW })
     expect(S.workouts.map(w => w.id)).toEqual([r.workout.id, evening.id])
-    expect(r.workout.prs).toEqual(['0025'])
+    expect(r.workout.prs).toEqual(['10857'])
     expect(S.workouts[1].prs).toEqual([])
   })
 
@@ -280,7 +290,7 @@ describe('found in review', () => {
     const own = { id: 'c1', n: 'Landmine press thing', custom: true, eq: 'custom', bp: 'chest', tg: '', desc: '' }
     const w = build(profile({ customEx: [own] }), { date: TODAY, exercises: [{ exercise: 'c1', sets: [{ reps: 8, weight: 20 }] }] }).workout
     expect(w.entries[0].muscleSnapshot).toBeTruthy()
-    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 5 }] }] }).workout.entries[0].muscleSnapshot).toBeUndefined()
+    expect(build(profile(), { date: TODAY, exercises: [{ exercise: '10857', sets: [{ reps: 5 }] }] }).workout.entries[0].muscleSnapshot).toBeUndefined()
   })
 
   it('a new custom exercise filed under cardio is refused like built-in cardio', () => {
@@ -299,13 +309,13 @@ describe('found in review, round 2', () => {
   })
 
   it('"just did" after a session logged in the app this past hour is filed after it, as a live finish', () => {
-    const app = { ...bench(TODAY, 100), id: 'w-app', start: new Date(`${TODAY}T18:00:00`).getTime(), end: new Date(`${TODAY}T19:10:00`).getTime(), entries: [{ id: '0025', sets: [{ w: 100, r: 5, done: true }], topW: 100, target: null }] }
-    const S = profile({ workouts: [app], exWeights: { '0294': { w: 10, d: '2026-10-13' } } })
+    const app = { ...bench(TODAY, 100), id: 'w-app', start: new Date(`${TODAY}T18:00:00`).getTime(), end: new Date(`${TODAY}T19:10:00`).getTime(), entries: [{ id: '10857', sets: [{ w: 100, r: 5, done: true }], topW: 100, target: null }] }
+    const S = profile({ workouts: [app], exWeights: { '7329': { w: 10, d: '2026-10-13' } } })
     const built = build(S, curls())
     expect(built.workout.start).toBeGreaterThanOrEqual(app.end)
     const r = appendLoggedWorkout(S, built, { now: NOW })
     expect(S.workouts.map(w => w.id)).toEqual(['w-app', r.workout.id])
-    expect(S.exWeights['0294']).toEqual({ w: 12, d: TODAY })
+    expect(S.exWeights['7329']).toEqual({ w: 12, d: TODAY })
     expect(r.workout._ts).toBeUndefined()
   })
 
@@ -329,11 +339,11 @@ describe('found in review, round 2', () => {
   })
 
   it('the meaning fixed for a request wins over a default changed since', () => {
-    const S = profile({ dbLoad: { '0289': { mode: 'total', _ts: 2 } } })
-    const w = buildLoggedWorkout(S, { date: TODAY, exercises: [{ exercise: '0289', sets: [{ reps: 10, weight: 20 }] }] }, { now: NOW, meanings: { '0289': 'each' } }).workout
+    const S = profile({ dbLoad: { '7329': { mode: 'total', _ts: 2 } } })
+    const w = buildLoggedWorkout(S, { date: TODAY, exercises: [{ exercise: '7329', sets: [{ reps: 10, weight: 20 }] }] }, { now: NOW, meanings: { '7329': 'each' } }).workout
     expect(w.entries[0].target.dbLoad).toBe('each')
     expect(w.vol).toBe(400)
-    const asIs = buildLoggedWorkout(S, { date: TODAY, exercises: [{ exercise: '0289', sets: [{ reps: 10, weight: 20 }] }] }, { now: NOW, meanings: { '0289': 'as' } }).workout
+    const asIs = buildLoggedWorkout(S, { date: TODAY, exercises: [{ exercise: '7329', sets: [{ reps: 10, weight: 20 }] }] }, { now: NOW, meanings: { '7329': 'as' } }).workout
     expect(asIs.entries[0].target.dbLoad).toBeUndefined()
   })
 })
@@ -363,18 +373,18 @@ describe('found in review, round 3', () => {
       const r = appendLoggedWorkout(S, built, { now: NOW })
       expect(S.workouts.map(w => w.id), from).toEqual(['w-app', r.workout.id])
       expect(r.workout._ts, from).toBeUndefined()
-      expect(S.exWeights['0294'], from).toEqual({ w: 12, d: TODAY })
+      expect(S.exWeights['7329'], from).toEqual({ w: 12, d: TODAY })
     }
   })
 
   it("a session on file newer than now (another device's clock ahead) is not jumped: badges are rebuilt", () => {
-    const ahead = appSession('19:32:00', '19:35:00', 100, ['0025'])
+    const ahead = appSession('19:32:00', '19:35:00', 100, ['10857'])
     const S = profile({ workouts: [ahead] })
-    const built = build(S, { date: TODAY, exercises: [{ exercise: '0025', sets: [{ reps: 3, weight: 110 }] }] })
+    const built = build(S, { date: TODAY, exercises: [{ exercise: '10857', sets: [{ reps: 3, weight: 110 }] }] })
     expect(built.workout.end - built.workout.start).toBe(5 * 60000)
     const r = appendLoggedWorkout(S, built, { now: NOW })
     expect(S.workouts.map(w => w.id)).toEqual([r.workout.id, 'w-app'])
-    expect(r.workout.prs).toEqual(['0025'])
+    expect(r.workout.prs).toEqual(['10857'])
     expect(S.workouts[1].prs).toEqual([])
   })
 })
@@ -406,7 +416,7 @@ describe('cardio (#942): minutes at a speed, as a cardio set finished on the pho
     expect(p([{ minutes: 20, speed: 8, distance: 3 }])).toMatch(/not both/)
     expect(p([{ minutes: 20, speed: 80 }])).toMatch(/km\/h/)
     expect(p([{ minutes: 20, failure: true }])).toMatch(/failure/)
-    expect(p([{ minutes: 20 }], 'bench press')).toMatch(/cardio exercises/)
+    expect(p([{ minutes: 20 }], 'barbell jefferson curl')).toMatch(/cardio exercises/)
   })
   it('the session holds its timed minutes, and a length too short for them is a question', () => {
     const long = build(profile(), { date: '2026-10-18', exercises: [{ exercise: 'treadmill', sets: [{ minutes: 120, speed: 5 }] }] })

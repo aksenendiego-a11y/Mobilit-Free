@@ -141,12 +141,12 @@ describe('each kind and moment, on every surface', () => {
   const cases = {
     strength: { phase: 'work', big: /^80 kg × 8$/ },
     rest: { phase: 'rest', big: /^80 kg × 8$/, next: 'Up next' },
-    switch: { phase: 'switch', big: /^60 kg × 10$/, next: 'Next exercise', title: /Row/ },
+    switch: { phase: 'switch', big: /^60 kg × 10$/, next: 'Next exercise', title: /Jefferson Curl/ },
     hold: { phase: 'hold', big: /^45 s$/, heading: 'Hold' },
     cardio: { phase: 'work', big: /20 min/ },
     carry: { phase: 'work', big: /^40 m · 24 kg$/ },
     band: { phase: 'work', big: /^15 × Red$/ },
-    superset: { phase: 'work', big: /^80 kg × 8$/, chip: /Superset with Pull/ },
+    superset: { phase: 'work', big: /^80 kg × 8$/, chip: /Superset with Bodyweight Jefferson Curl/ },
     done: { phase: 'done', title: /All sets done/ },
   }
   for (const [id, want] of Object.entries(cases)) {

@@ -40,16 +40,17 @@ describe('Japanese localization', () => {
     expect(ja['{0}: {1}']).toBe('{0}：{1}')
   })
 
+  // Mobilit-Free fork: the five reviewed labels were all removed strength
+  // exercises; the Japanese name pack now carries only three reviewed names,
+  // all stretches — ankle circles, neck side stretch, side push neck stretch.
   it('corrects exercise labels against the movement instructions', () => {
-    expect(jaExerciseNames['0410']).toBe('ダンベル・ブルガリアンスクワット')
-    expect(jaExerciseNames['0977']).toBe('バンド・フロントレイズ')
-    expect(jaExerciseNames['1321']).toContain('高いシート')
-    expect(jaExerciseNames['0574']).toBe('バーベル・ベントオーバーローイング')
-    expect(jaExerciseNames['0316']).toContain('インクラインフライ')   // #1302: a fly, not a press
+    expect(jaExerciseNames['1368']).toBe('足首回し')
+    expect(jaExerciseNames['1403']).toBe('首の側面ストレッチ')
+    expect(jaExerciseNames['0716']).toBe('手で横に押す首のストレッチ')
   })
 
-  it('translates common lifts using catalogue exercise IDs', () => {
-    expect(jaExerciseNames['0025']).toContain('ベンチプレス')
-    expect(jaExerciseNames['0031']).toContain('カール')
-  })
+  // Mobilit-Free fork: the common-lifts test was deleted — no retained exercise
+  // with a Japanese name is a common lift (0025 bench press, 0031 curl and
+  // the rest are removed); the pack's only three names are the stretches
+  // above.
 })

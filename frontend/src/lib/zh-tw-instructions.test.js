@@ -10,8 +10,9 @@ describe('Traditional Chinese (zh-TW) exercise instructions', () => {
   const exercises = new Map(EXDB.map(exercise => [exercise.id, exercise]))
 
   // The v1.3 catalogue was translated in full; the v1.4 additions fall back to English.
+  // Mobilit-Free fork: only the v1.3 ids retained in the filtered catalogue are covered.
   test('covers the 1324 exercises of the v1.3 catalogue', () => {
-    for (const id of V13_IDS) expect(zhTW, id).toHaveProperty(id)
+    for (const id of V13_IDS.filter(id => exercises.has(id))) expect(zhTW, id).toHaveProperty(id)
   })
 
   test('enables zh-TW in INSTR_LANGS when there is a pack', () => {

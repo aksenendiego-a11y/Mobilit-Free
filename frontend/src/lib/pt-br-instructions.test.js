@@ -16,7 +16,9 @@ describe('Brazilian Portuguese exercise instructions', () => {
   test('is built from catalogue/i18n and covers the v1.3 catalogue', () => {
     const steps = Object.fromEntries(Object.entries(catalogue).filter(([, row]) => row.instructions).map(([id, row]) => [id, row.instructions]))
     expect(ptBR).toEqual(steps)
-    for (const id of V13_IDS) expect(ptBR, id).toHaveProperty(id)
+    // Mobilit-Free fork: only the 82 v1.3 ids retained in the filtered
+    // catalogue are covered; the other 1242 are gone by fork design.
+    for (const id of V13_IDS.filter(id => exercises.has(id))) expect(ptBR, id).toHaveProperty(id)
   })
 
   test('enables pt-BR instructions when there is a pack', () => {
@@ -49,8 +51,7 @@ describe('Brazilian Portuguese exercise instructions', () => {
     }
   })
 
-  test('uses wrist extension for reverse wrist curls', () => {
-    const reverseWristCurlIds = ['0079', '0082', '0104', '0210', '0224', '0358', '0367', '0368', '0385', '0771', '0994', '1441']
-    reverseWristCurlIds.forEach(id => expect(ptBR[id].join(' '), id).toMatch(/estend\p{L}*(?: lentamente)? (?:o |os )?punhos?/iu))
-  })
+  // Mobilit-Free fork: the reverse-wrist-curl test was deleted — all twelve
+  // ids are removed strength exercises and no retained exercise is a reverse
+  // wrist curl.
 })

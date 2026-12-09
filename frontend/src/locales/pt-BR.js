@@ -4472,6 +4472,16 @@ export const PT_BR_OVERRIDES = {
   "{0} line still needs a look.": "{0} linha ainda precisa de uma olhada.",
   "{0} lines still need a look.": "{0} linhas ainda precisam de uma olhada.",
   "Save workout": "Salvar treino",
+
+  // --- Mobility builder ("Montar mobilidade") ---
+  "A mobility plan for today, by body region or by your Cross workout.": "Um plano de mobilidade para hoje, por região do corpo ou pelo seu treino de Cross.",
+  "Pick one or more regions.": "Escolha uma ou mais regiões.",
+  "Pick from the list, or type a movement and add it.": "Escolha na lista ou digite um exercício e adicione.",
+  "Type a movement…": "Digite um exercício…",
+  "Build plan": "Montar planilha",
+  "Save and start": "Salvar e iniciar",
+  "Pick at least one region.": "Escolha pelo menos uma região.",
+  "Pick at least one movement.": "Escolha pelo menos um exercício.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

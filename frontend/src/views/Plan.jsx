@@ -511,7 +511,10 @@ function Routines({ S, update, nav }) {
       {routines.length > 0
         ? <button className="plan-textbtn" aria-pressed={edit} onClick={() => setEdit(e => !e)}>{edit ? t('Done') : t('Edit')}</button>
         : <span />}
-      <Button size="sm" variant="tinted" icon="plus" data-tour="plan-new" onClick={addRoutine}>{t('New routine')}</Button>
+      <div className="row" style={{ gap: 8 }}>
+        <Button size="sm" variant="tinted" icon="sparkles" data-tour="plan-mobility" onClick={() => nav('/mobility')}>{t('Build mobility')}</Button>
+        <Button size="sm" variant="tinted" icon="plus" data-tour="plan-new" onClick={addRoutine}>{t('New routine')}</Button>
+      </div>
     </div>
     {routines.length ? <>
       {edit

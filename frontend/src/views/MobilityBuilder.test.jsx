@@ -1,0 +1,107 @@
+// @vitest-environment happy-dom
+//
+// The "Montar mobilidade" builder view: generating a daily plan and a Cross
+// plan, and saving the result as an ordinary routine (or saving and
+// starting it). The plan math itself is covered in mobility-planner.test.js;
+// this file covers the view: what it generates, what it saves, and what it
+// refuses.
+import React, { act } from 'react'
+import { createRoot } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+globalThis.IS_REACT_ACT_ENVIRONMENT = true
+
+const mocks = vi.hoisted(() => ({
+  S: null,
+  nav: vi.fn(),
+  startOrPreview: vi.fn(),
+}))
+
+const update = vi.fn(mut => {
+  const next = structuredClone(mocks.S)
+  mut(next)
+  mocks.S = next
+})
+
+vi.mock('../store/useStore.js', () => {
+  const snap = () => ({ S: mocks.S, update })
+  const useStore = selector => (selector ? selector(snap()) : snap())
+  useStore.getState = snap
+  return { useStore }
+})
+vi.mock('react-router-dom', () => ({ useNavigate: () => mocks.nav }))
+vi.mock('../components/StartSheets.jsx', () => ({ startOrPreview: (...a) => mocks.startOrPreview(...a) }))
+
+import MobilityBuilder from './MobilityBuilder.jsx'
+
+let root
+let page
+const button = label => [...page.querySelectorAll('button')].find(b => b.textContent.trim() === label)
+const click = label => {
+  const b = button(label)
+  expect(b, `button "${label}"`).toBeTruthy()
+  act(() => b.click())
+}
+
+beforeEach(() => {
+  mocks.S = { routines: [] }
+  mocks.nav.mockClear()
+  mocks.startOrPreview.mockClear()
+  update.mockClear()
+  page = document.createElement('div')
+  document.body.appendChild(page)
+  root = createRoot(page)
+  act(() => root.render(<MobilityBuilder />))
+})
+
+afterEach(() => {
+  act(() => root.unmount())
+  page.remove()
+})
+
+describe('MobilityBuilder view', () => {
+  it('builds a daily plan from the preselected regions and saves it as a routine', () => {
+    click('Build plan')
+    expect(page.textContent).toContain('Your plan')
+    expect(page.textContent).toContain('Hips')
+    click('Save as routine')
+    expect(mocks.S.routines).toHaveLength(1)
+    const routine = mocks.S.routines[0]
+    expect(routine.name).toBe('Mobilidade diária')
+    expect(routine.ex.length).toBeGreaterThan(0)
+    expect(routine.ex.every(e => e.sets === 1 && e.sec > 0)).toBe(true)
+    expect(page.textContent).toContain('Open in Plan')
+  })
+
+  it('saves and starts the generated plan as a guided session', () => {
+    click('Build plan')
+    click('Save and start')
+    expect(mocks.S.routines).toHaveLength(1)
+    expect(mocks.startOrPreview).toHaveBeenCalledWith([mocks.S.routines[0].id])
+  })
+
+  it('refuses to build with no region picked', () => {
+    click('Hips')
+    click('Shoulders')
+    click('Build plan')
+    expect(page.textContent).toContain('Pick at least one region.')
+    expect(page.textContent).not.toContain('Your plan')
+  })
+
+  it('builds a Cross plan from picked movements', () => {
+    click('Cross workout')
+    click('Snatch')
+    click('Deadlift')
+    click('Build plan')
+    expect(page.textContent).toContain('Your plan')
+    expect(page.textContent).toContain('Hips')
+    click('Save as routine')
+    expect(mocks.S.routines[0].name).toBe('Mobilidade para o Cross de hoje')
+  })
+
+  it('refuses to build a Cross plan with no movement picked', () => {
+    click('Cross workout')
+    click('Build plan')
+    expect(page.textContent).toContain('Pick at least one movement.')
+  })
+})

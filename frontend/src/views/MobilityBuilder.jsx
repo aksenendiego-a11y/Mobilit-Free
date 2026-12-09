@@ -7,7 +7,7 @@
 // or saved and started right away. Reached from Plan → Routines
 // ("Montar mobilidade") and at /mobility.
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { t, getLang, exerciseNameFor } from '../lib/i18n.js'
 import { EXIDX } from '../lib/exercises.js'
@@ -25,10 +25,11 @@ export default function MobilityBuilder() {
   const S = useStore(s => s.S)
   const update = useStore(s => s.update)
   const assessment = latestAssessment(S.mobilityAssessments || [])
-  const [mode, setMode] = useState('daily')
+  const [params] = useSearchParams()
+  const [mode, setMode] = useState(params.get('mode') === 'cross' ? 'cross' : 'daily')
   const [regions, setRegions] = useState(['quadril', 'ombro'])
   const [minutes, setMinutes] = useState(10)
-  const [phase, setPhase] = useState('pre')
+  const [phase, setPhase] = useState(params.get('phase') === 'post' ? 'post' : 'pre')
   const [picked, setPicked] = useState([])
   const [typed, setTyped] = useState('')
   const [query, setQuery] = useState('')
@@ -91,9 +92,9 @@ export default function MobilityBuilder() {
       m.keywords.some(k => norm(k).includes(q)))
   }, [query, lang])
 
-  return <div className="narrow">
-    <h1>{t('Build mobility')}</h1>
-    <p className="sub">{t('A mobility plan for today, by body region or by your Cross workout.')}</p>
+  return <div className="narrow mobility-page">
+    <div className="hdr"><div><h1>{t('Build mobility')}</h1>
+    <p className="sub">{t('A mobility plan for today, by body region or by your Cross workout.')}</p></div></div>
 
     <Section title={t('Your mobility profile')}>
       {assessment

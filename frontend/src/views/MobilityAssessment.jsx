@@ -64,9 +64,9 @@ export default function MobilityAssessment() {
 
   const testExercise = area ? EXIDX[area.test] : null
 
-  return <div className="narrow">
-    <h1>{t('Mobility assessment')}</h1>
-    <p className="sub">{t('Answer each test to get your mobility score.')}</p>
+  return <div className="narrow mobility-page">
+    <div className="hdr"><div><h1>{t('Mobility assessment')}</h1>
+    <p className="sub">{t('Answer each test to get your mobility score.')}</p></div></div>
 
     {taking && area ? <>
       <Section title={t('Test {0} of {1}', step + 1, ASSESSMENT_AREAS.length)}>
@@ -87,14 +87,22 @@ export default function MobilityAssessment() {
       {latest ? <>
         {saved && <p className="sub" role="status">{t('Assessment saved.')}</p>}
         <Section title={t('Your mobility profile')}>
-          <p><strong>{t('Overall score')}: {latest.overall}</strong> — {scoreBandLabel(scoreBand(latest.overall), lang)}</p>
-          {delta && <p className="sub">{t('Since your last assessment: {0}', fmtDelta(delta.overall))}</p>}
-          <div className="list">
+          <div className="assessment-score">
+            <div className="score-ring" style={{ '--score': latest.overall }} aria-hidden="true">
+              <span className="score-ring-value">{latest.overall}</span>
+              <span className="score-ring-label">{t('Overall score')}</span>
+            </div>
+            <div>
+              <p><strong>{t('Overall score')}: {latest.overall}</strong> — {scoreBandLabel(scoreBand(latest.overall), lang)}</p>
+              {delta && <p className="sub">{t('Since your last assessment: {0}', fmtDelta(delta.overall))}</p>}
+            </div>
+          </div>
+          <div className="assessment-areas">
             {ASSESSMENT_AREAS.map(a => {
               const score = latest.scores?.[a.id]
               if (typeof score !== 'number') return null
               const d = delta?.areas?.[a.id]
-              return <div key={a.id} className="item">
+              return <div key={a.id} className="assessment-area">
                 <span className="grow"><span className="tt">{assessmentAreaLabel(a, lang)}</span>
                   <ScoreBar score={score} /></span>
                 <span className="tag">{score}{d ? ` (${fmtDelta(d)})` : ''}</span>

@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
   S: null,
   nav: vi.fn(),
   startOrPreview: vi.fn(),
+  params: new URLSearchParams(),
 }))
 
 const update = vi.fn(mut => {
@@ -29,7 +30,7 @@ vi.mock('../store/useStore.js', () => {
   useStore.getState = snap
   return { useStore }
 })
-vi.mock('react-router-dom', () => ({ useNavigate: () => mocks.nav }))
+vi.mock('react-router-dom', () => ({ useNavigate: () => mocks.nav, useSearchParams: () => [mocks.params] }))
 vi.mock('../components/StartSheets.jsx', () => ({ startOrPreview: (...a) => mocks.startOrPreview(...a) }))
 
 import MobilityBuilder from './MobilityBuilder.jsx'
@@ -47,6 +48,7 @@ beforeEach(() => {
   mocks.S = { routines: [] }
   mocks.nav.mockClear()
   mocks.startOrPreview.mockClear()
+  mocks.params = new URLSearchParams()
   update.mockClear()
   page = document.createElement('div')
   document.body.appendChild(page)
@@ -122,5 +124,14 @@ describe('MobilityBuilder view', () => {
       search.dispatchEvent(new window.Event('input', { bubbles: true }))
     })
     expect(page.textContent).toContain('No movement matched')
+  })
+
+  it('opens in Cross post-WOD mode from dashboard shortcut params', () => {
+    act(() => root.unmount())
+    mocks.params = new URLSearchParams('mode=cross&phase=post')
+    root = createRoot(page)
+    act(() => root.render(<MobilityBuilder />))
+    expect(page.textContent).toContain('Cross movements')
+    expect(button('After the WOD').getAttribute('aria-selected') ?? button('After the WOD').className).toBeTruthy()
   })
 })

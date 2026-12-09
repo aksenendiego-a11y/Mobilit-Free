@@ -6104,4 +6104,10 @@ export default {
   "See my assessment": "Ver a minha avaliação",
   "Prioritizing your lowest-scored areas.": "A priorizar as tuas áreas com pior score.",
 
+  "Move and recover": "Mexe-te e recupera",
+  "Mobility time": "Tempo de mobilidade",
+  "Focus area": "Área de foco",
+  "No mobility time yet.": "Ainda sem tempo de mobilidade.",
+  "{0} mobility, stretching, yoga and Pilates exercises": "{0} exercícios de mobilidade, alongamento, yoga e pilates",
+
 }

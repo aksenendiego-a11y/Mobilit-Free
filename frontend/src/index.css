@@ -4835,6 +4835,76 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* Add set / Warm-up / Remove: 44px tall, the leading glyph on the card's content edge; wrapped siblings share the same edge */
 .wk-add{min-height:44px;margin-inline-start:-14px}
 
+
+/* ------------------------------------------------------- mobility layout -- */
+/* Mobilit-Free's own identity: a calm blue-to-teal wash, white rounded cards
+   and room to breathe. The dark theme keeps the same hues on deep navy, so a
+   profile that chose dark still reads as the same app. */
+.mobility-hero{
+  position:relative;overflow:hidden;margin:4px 0 16px;padding:22px;border-radius:28px;color:#fff;
+  background:linear-gradient(145deg,#176aa8 0%,#2478c8 48%,#0e93a8 100%);
+  box-shadow:var(--hero-shadow);
+}
+.mobility-hero::after{content:'';position:absolute;width:280px;height:280px;border-radius:50%;inset-inline-end:-110px;top:-150px;background:rgba(255,255,255,.14);pointer-events:none}
+.mobility-hero-top{position:relative;z-index:1;display:flex;align-items:center;gap:18px}
+.mobility-hero-copy{flex:1;min-width:0}
+.mobility-eyebrow{display:flex;align-items:center;gap:7px;font-size:var(--fs-footnote);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.mobility-eyebrow .icn{font-size:1.125rem}
+.mobility-hero h2{margin-top:8px;font-size:1.75rem;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.mobility-hero-copy p{margin-top:8px;color:rgba(255,255,255,.88);font-size:var(--fs-callout)}
+.mobility-hero-link{display:inline-flex;align-items:center;gap:4px;margin-top:12px;padding:8px 12px;border:0;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:var(--fs-subhead);font-weight:600;cursor:pointer}
+.mobility-hero-link:active{transform:scale(var(--press-scale))}
+.score-ring{
+  --score:0;flex:none;width:118px;height:118px;border:0;border-radius:50%;cursor:pointer;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:radial-gradient(circle at center,rgba(10,55,90,.42) 0 58%,transparent 59%),conic-gradient(#7ee8d8 calc(var(--score)*1%),rgba(255,255,255,.24) 0);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 14px 30px rgba(7,35,60,.24);
+}
+.score-ring-value{font-size:2.25rem;font-weight:750;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.score-ring-label{max-width:82px;font-size:.6875rem;font-weight:600;line-height:1.15;text-align:center;color:rgba(255,255,255,.82)}
+.mobility-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.mobility-stat{display:flex;flex-direction:column;gap:2px;min-width:0;padding:13px;border-radius:18px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.mobility-stat-icon{display:grid;place-items:center;width:30px;height:30px;margin-bottom:5px;border-radius:10px;background:rgba(255,255,255,.18);font-size:1.0625rem}
+.mobility-stat-value{font-size:1.125rem;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobility-stat-area{font-size:var(--fs-callout)}
+.mobility-stat-label{font-size:var(--fs-caption);line-height:1.25;color:rgba(255,255,255,.8)}
+.mobility-empty{position:relative;z-index:1;margin-top:10px;font-size:var(--fs-footnote);color:rgba(255,255,255,.82)}
+.mobility-plan{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px;border:0;border-radius:20px;background:#fff;color:#102a3a;font:inherit;text-align:start;cursor:pointer;box-shadow:0 12px 28px rgba(7,35,60,.18)}
+.mobility-plan:active{transform:scale(var(--press-scale-card))}
+.mobility-plan-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:15px;background:var(--mobility-soft);color:var(--mobility-blue);font-size:1.375rem}
+.mobility-plan-copy{display:flex;flex:1;flex-direction:column;min-width:0}
+.mobility-plan-label{font-size:var(--fs-caption);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#527084}
+.mobility-plan-name{font-size:var(--fs-body);font-weight:650;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobility-shortcuts{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mobility-shortcuts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:76px;padding:10px 5px;border:0;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:var(--fs-caption);font-weight:600;line-height:1.2;text-align:center;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.mobility-shortcuts button:active{transform:scale(var(--press-scale))}
+.mobility-shortcuts .icn{font-size:1.375rem}
+@media (max-width:380px){
+  .mobility-hero{padding:18px;border-radius:24px}
+  .score-ring{width:102px;height:102px}
+  .mobility-hero h2{font-size:1.5rem}
+  .mobility-stat{padding:11px}
+  .mobility-shortcuts{grid-template-columns:repeat(2,1fr)}
+  .mobility-shortcuts button{min-height:62px}
+}
+/* Mobility screens: larger, calmer sections and pill choices. */
+.mobility-page .card{padding:22px}
+.mobility-page .sect,.mobility-page .card h2{font-size:var(--fs-title3);font-weight:650;color:var(--label);letter-spacing:-.015em}
+.mobility-page .sub{color:var(--label-2);line-height:1.45}
+.mobility-page .chip{min-height:44px;padding:10px 15px;border-radius:99px;font-size:var(--fs-subhead)}
+.mobility-page .chip.on{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--mobility-teal) 55%,var(--acc)));color:var(--on-acc);box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 24%,transparent)}
+.mobility-page .seg{border-radius:16px;padding:4px;background:var(--surface-2)}
+.mobility-page .seg button{min-height:44px;border-radius:12px;font-weight:600}
+.mobility-page .item{border-radius:20px}
+.assessment-score{display:flex;align-items:center;gap:18px}
+.assessment-score .score-ring{width:112px;height:112px;color:#fff;background:radial-gradient(circle at center,var(--mobility-blue) 0 58%,transparent 59%),conic-gradient(var(--mobility-teal) calc(var(--score)*1%),var(--surface-3) 0)}
+.assessment-areas{display:grid;gap:10px;margin-top:16px}
+.assessment-area{padding:14px 16px;border-radius:18px;background:var(--surface-2)}
+.assessment-area progress{width:100%;height:10px;margin-top:9px;accent-color:var(--mobility-teal)}
+.library-page .item .tt,.plan-page .item .tt{font-weight:600}
+.library-page .thumb-x{background:linear-gradient(145deg,var(--mobility-soft),color-mix(in srgb,var(--mobility-teal) 22%,var(--surface)));color:var(--mobility-blue)}
+:root[data-theme="dark"] .library-page .thumb-x,:root:not([data-theme="light"]) .library-page .thumb-x{background:linear-gradient(145deg,#17374d,#12485a);color:#8fd8f2}
+
 /* ---------------------------------------------------- translucency fallbacks -- */
 /* These two blocks must stay the LAST rules in this file. They reuse the plain selectors of the
    frosted surfaces (#timer, #toast, .pp-pill, ...) with no extra weight, so they only win by coming

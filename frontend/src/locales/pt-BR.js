@@ -4495,6 +4495,12 @@ export const PT_BR_OVERRIDES = {
   "See my assessment": "Ver minha avaliação",
   "Prioritizing your lowest-scored areas.": "Priorizando suas áreas com menor score.",
 
+  "Move and recover": "Mova-se e recupere-se",
+  "Mobility time": "Tempo de mobilidade",
+  "Focus area": "Área de foco",
+  "No mobility time yet.": "Ainda sem tempo de mobilidade.",
+  "{0} mobility, stretching, yoga and Pilates exercises": "{0} exercícios de mobilidade, alongamento, yoga e pilates",
+
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

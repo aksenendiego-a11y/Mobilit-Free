@@ -4,9 +4,9 @@
  *
  * The glyph is five rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for the
  * edges) and writes the PNGs with node:zlib: no sharp or resvg to install, and the same bytes on
- * every machine, which the test checks. A variant with `art` (Halloween) is a hand-made SVG
- * instead, drawn by the small renderer below (rect, circle, line, polyline, polygon, one radial
- * gradient). Written per variant:
+ * every machine, which the test checks. A variant with `art` is a hand-made SVG instead, drawn
+ * by the small renderer below (rect, circle, line, polyline, polygon, one radial gradient).
+ * Written per variant:
  *   resources/icons/<id>.svg                                  the source (the glyph ones only)
  *   public/app-icons/<id>.png                                 112 px preview for the settings row
  *   ios/App/App/Assets.xcassets/AppIcon-<Name>.appiconset/    1024 px, opaque (Apple refuses alpha)

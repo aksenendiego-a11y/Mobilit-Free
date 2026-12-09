@@ -14,6 +14,7 @@ import { EXIDX } from '../lib/exercises.js'
 import { REGIONS, regionById, regionLabel } from '../lib/mobility-regions.js'
 import { CROSS_MOVEMENTS, crossMovementLabel, resolveCrossMovement } from '../lib/cross-mobility-map.js'
 import { buildMobilityPlan, buildCrossPlan, planToRoutine, MOBILITY_DURATIONS } from '../lib/mobility-planner.js'
+import { latestAssessment, scoreBand, scoreBandLabel } from '../lib/mobility-assessment.js'
 import { Button, Section, Segmented, TextField } from '../components/ui.jsx'
 import { startOrPreview } from '../components/StartSheets.jsx'
 
@@ -21,7 +22,9 @@ const fmtSec = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0
 
 export default function MobilityBuilder() {
   const nav = useNavigate()
+  const S = useStore(s => s.S)
   const update = useStore(s => s.update)
+  const assessment = latestAssessment(S.mobilityAssessments || [])
   const [mode, setMode] = useState('daily')
   const [regions, setRegions] = useState(['quadril', 'ombro'])
   const [minutes, setMinutes] = useState(10)
@@ -41,7 +44,7 @@ export default function MobilityBuilder() {
     setSavedId(null)
     if (mode === 'daily') {
       if (!regions.length) { setError(t('Pick at least one region.')); return }
-      setPlan(buildMobilityPlan({ regions, minutes, phase: 'daily' }))
+      setPlan(buildMobilityPlan({ regions, minutes, phase: 'daily', assessment }))
       setUnresolved([])
     } else {
       if (!picked.length && !typed.trim()) { setError(t('Pick at least one movement.')); return }
@@ -78,6 +81,15 @@ export default function MobilityBuilder() {
   return <div className="narrow">
     <h1>{t('Build mobility')}</h1>
     <p className="sub">{t('A mobility plan for today, by body region or by your Cross workout.')}</p>
+
+    <Section title={t('Your mobility profile')}>
+      {assessment
+        ? <p>{t('Your mobility score: {0}', assessment.overall)} — {scoreBandLabel(scoreBand(assessment.overall), lang)}</p>
+        : <p className="sub">{t('No assessment yet.')}</p>}
+      <Button variant="tinted" onClick={() => nav('/mobility/assessment')}>
+        {assessment ? t('See my assessment') : t('Take the assessment')}
+      </Button>
+    </Section>
 
     <Section title={t('What to build')}>
       <Segmented options={[
@@ -134,6 +146,7 @@ export default function MobilityBuilder() {
           })}
         </div>
         <p className="sub">{t('{0} exercises, {1} in total.', plan.items.length, fmtSec(plan.totalSec))}</p>
+        {plan.assessmentId && <p className="sub">{t('Prioritizing your lowest-scored areas.')}</p>}
         {unresolved.length > 0 && <p className="sub">{t('Not matched: {0}', unresolved.join(', '))}</p>}
       </Section>
       {savedId

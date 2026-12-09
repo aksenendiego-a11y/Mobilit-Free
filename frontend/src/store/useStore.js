@@ -100,6 +100,10 @@ export const DEF = {
   // The weekly-rate corridor on the body-weight card (#759, lib/bodyweight.js rateCorridor).
   rateGoal: null,
   bodyweight: [], routines: [], week: {}, dayPlan: {},
+  // Mobility assessment profiles (lib/mobility-assessment.js): one record
+  // per assessment, newest last — { id, date, createdAt, scores, overall }.
+  // Older profiles have no key; readers default to [].
+  mobilityAssessments: [],
   // A note per day off (#261): { [iso]: { tag, text, _ts } } (lib/day-notes.js). A noted day is
   // excused from the missed-day nudge; each day merges on its own stamp (lib/sync-merge.js).
   dayNotes: {},

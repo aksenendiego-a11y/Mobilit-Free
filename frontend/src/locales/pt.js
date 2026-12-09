@@ -6086,4 +6086,21 @@ export default {
   "Pick at least one region.": "Escolhe pelo menos uma região.",
   "Pick at least one movement.": "Escolhe pelo menos um exercício.",
   "No movement matched “{0}”.": "Nenhum exercício corresponde a “{0}”.",
+  // --- Mobility assessment ("Avaliação de mobilidade") ---
+  "Mobility assessment": "Avaliação de mobilidade",
+  "Answer each test to get your mobility score.": "Responde a cada teste para obteres o teu score de mobilidade.",
+  "Test {0} of {1}": "Teste {0} de {1}",
+  "Save assessment": "Guardar avaliação",
+  "Answer this test to continue.": "Responde a este teste para continuar.",
+  "Assessment saved.": "Avaliação guardada.",
+  "Your mobility profile": "O teu perfil de mobilidade",
+  "Overall score": "Score geral",
+  "Since your last assessment: {0}": "Desde a tua última avaliação: {0}",
+  "No assessment yet.": "Ainda sem avaliação.",
+  "Retake the assessment": "Refazer avaliação",
+  "Take the assessment": "Fazer avaliação",
+  "Your mobility score: {0}": "O teu score de mobilidade: {0}",
+  "See my assessment": "Ver a minha avaliação",
+  "Prioritizing your lowest-scored areas.": "A priorizar as tuas áreas com pior score.",
+
 }

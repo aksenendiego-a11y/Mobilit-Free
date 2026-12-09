@@ -4482,6 +4482,18 @@ export const PT_BR_OVERRIDES = {
   "Save and start": "Salvar e iniciar",
   "Pick at least one region.": "Escolha pelo menos uma região.",
   "Pick at least one movement.": "Escolha pelo menos um exercício.",
+  // --- Mobility assessment ("Avaliação de mobilidade") ---
+  "Answer each test to get your mobility score.": "Responda cada teste para obter seu score de mobilidade.",
+  "Save assessment": "Salvar avaliação",
+  "Answer this test to continue.": "Responda este teste para continuar.",
+  "Assessment saved.": "Avaliação salva.",
+  "Your mobility profile": "Seu perfil de mobilidade",
+  "Since your last assessment: {0}": "Desde a última avaliação: {0}",
+  "No assessment yet.": "Sem avaliação ainda.",
+  "Your mobility score: {0}": "Seu score de mobilidade: {0}",
+  "See my assessment": "Ver minha avaliação",
+  "Prioritizing your lowest-scored areas.": "Priorizando suas áreas com menor score.",
+
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

@@ -6052,4 +6052,21 @@ export default {
   "Pick at least one region.": "Pick at least one region.",
   "Pick at least one movement.": "Pick at least one movement.",
   "No movement matched “{0}”.": "No movement matched “{0}”.",
+  // --- Mobility assessment ("Avaliação de mobilidade") ---
+  "Mobility assessment": "Mobility assessment",
+  "Answer each test to get your mobility score.": "Answer each test to get your mobility score.",
+  "Test {0} of {1}": "Test {0} of {1}",
+  "Save assessment": "Save assessment",
+  "Answer this test to continue.": "Answer this test to continue.",
+  "Assessment saved.": "Assessment saved.",
+  "Your mobility profile": "Your mobility profile",
+  "Overall score": "Overall score",
+  "Since your last assessment: {0}": "Since your last assessment: {0}",
+  "No assessment yet.": "No assessment yet.",
+  "Retake the assessment": "Retake the assessment",
+  "Take the assessment": "Take the assessment",
+  "Your mobility score: {0}": "Your mobility score: {0}",
+  "See my assessment": "See my assessment",
+  "Prioritizing your lowest-scored areas.": "Prioritizing your lowest-scored areas.",
+
 };

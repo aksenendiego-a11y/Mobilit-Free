@@ -23,15 +23,16 @@ const KEY = 'gym_state_v1'
 
 describe('the two defaults', () => {
   it('a new profile gets the brand green, everything that never picked keeps the old one', () => {
-    expect(NEW_ACCENT).toBe('brand')
-    expect(DEFAULT_ACCENT).toBe('lime')
+    expect(NEW_ACCENT).toBe('sky')
+    expect(DEFAULT_ACCENT).toBe('sky')
     expect(ACCENTS.brand).toBe('#a3e635')
     expect(ACCENTS.lime).toBe('#30d158')
-    expect(DEF.accent).toBe('lime')
+    expect(DEF.accent).toBe('sky')
+    expect(DEF.theme).toBe('light')
   })
   it('the brand green comes first in the picker, the old one stays as Classic green', () => {
-    expect(Object.keys(ACCENTS)[0]).toBe('brand')
-    expect(Object.keys(ACCENTS)[1]).toBe('lime')
+    expect(Object.keys(ACCENTS)[0]).toBe('sky')
+    expect(Object.keys(ACCENTS)[1]).toBe('brand')
     expect(ACCENT_NAMES.brand).toBe('openGym green')
     expect(ACCENT_NAMES.lime).toBe('Classic green')
     expect(Object.keys(ACCENT_NAMES)).toEqual(Object.keys(ACCENTS))
@@ -41,9 +42,9 @@ describe('the two defaults', () => {
 
 describe('a fresh install (no data at all)', () => {
   it('freshState and a start over wear the brand green', () => {
-    expect(freshState().accent).toBe('brand')
-    expect(accentValue(freshState())).toBe('brand')
-    expect(restartedState({ lang: 'de', accent: 'sky' }).accent).toBe('brand')
+    expect(freshState().accent).toBe('sky')
+    expect(accentValue(freshState())).toBe('sky')
+    expect(restartedState({ lang: 'de', accent: 'brand' }).accent).toBe('sky')
   })
 })
 
@@ -53,13 +54,13 @@ describe('a copy saved on this device before 1.4.5', () => {
   const boot = async () => (await import('../store/useStore.js')).useStore.getState().S
 
   it('nothing saved: the brand green', async () => {
-    expect((await boot()).accent).toBe('brand')
+    expect((await boot()).accent).toBe('sky')
   })
   it('saved without an accent (from before accents existed): the old green', async () => {
     localStorage.setItem(KEY, JSON.stringify({ unit: 'kg', workouts: [{ id: 'w1' }], routines: [] }))
     const S = await boot()
-    expect(S.accent).toBe('lime')
-    expect(accentKey(S)).toBe('lime')
+    expect(S.accent).toBe('sky')
+    expect(accentKey(S)).toBe('sky')
   })
   it('saved on the old default ("lime", never picked): the old green', async () => {
     localStorage.setItem(KEY, JSON.stringify({ ...clone(DEF), accent: 'lime' }))
@@ -75,18 +76,18 @@ describe('a copy saved on this device before 1.4.5', () => {
   })
   it('an empty saved object (storage that held only {}) is a profile, not a fresh install', async () => {
     localStorage.setItem(KEY, '{}')
-    expect((await boot()).accent).toBe('lime')
+    expect((await boot()).accent).toBe('sky')
   })
   it('junk in the accent field draws the old green, as it did before', async () => {
     localStorage.setItem(KEY, JSON.stringify({ accent: '"><x>' }))
-    expect((await boot()).accent).toBe('lime')
+    expect((await boot()).accent).toBe('sky')
   })
 })
 
 describe('a copy that arrives from elsewhere', () => {
   it('a server pull of a profile with no accent field: the old green', () => {
     const S = restoredStateFor(freshState(), { workouts: [{ id: 'w1' }], routines: [] })
-    expect(S.accent).toBe('lime')
+    expect(S.accent).toBe('sky')
   })
   it('a server pull of a profile on the old default, a picked one, or the brand green: as it is', () => {
     expect(restoredStateFor(freshState(), { accent: 'lime' }).accent).toBe('lime')
@@ -102,16 +103,16 @@ describe('a copy that arrives from elsewhere', () => {
     expect(mergeStates(server, local, { prefer: 'a' }).accent).toBe('lime')
     // the same with a server copy that never had the field
     const old = { ...server }; delete old.accent
-    expect(Object.assign(clone(DEF), mergeStates(old, local, { prefer: 'a' })).accent).not.toBe('brand')
+    expect(Object.assign(clone(DEF), mergeStates(old, local, { prefer: 'a' })).accent).toBe('sky')
   })
   it('a backup or a server document laid over DEF without the field: the old green', () => {
     const backup = { unit: 'kg', workouts: [{ id: 'w1' }] }
-    expect(sanitizeAccent(Object.assign(clone(DEF), backup)).accent).toBe('lime')
+    expect(sanitizeAccent(Object.assign(clone(DEF), backup)).accent).toBe('sky')
     expect(sanitizeAccent(Object.assign(clone(DEF), { ...backup, accent: 'brand' })).accent).toBe('brand')
   })
   it('two devices of one profile that never picked: both stay on the old green', () => {
     const a = { ...clone(DEF), _ts: 10 }, b = { ...clone(DEF), _ts: 20 }
-    expect(mergeStates(a, b).accent).toBe('lime')
+    expect(mergeStates(a, b).accent).toBe('sky')
   })
   it('an older app on the other end reads "brand" as a key it does not know and draws its own default', () => {
     const OLD = { lime: '#30d158', sky: '#0a84ff' }
@@ -127,9 +128,9 @@ describe('a backup imported on this device', () => {
   it('a backup from before 1.4.5 keeps its old green, a fresh one its brand green', () => {
     useStore.setState({ S: freshState(), user: null, ready: true })
     useStore.getState().importBackup({ unit: 'kg', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }], routines: [] })
-    expect(useStore.getState().S.accent).toBe('lime')
+    expect(useStore.getState().S.accent).toBe('sky')
     useStore.getState().importBackup({ ...freshState(), workouts: [{ id: 'w2', d: '2026-09-02', entries: [] }] })
-    expect(useStore.getState().S.accent).toBe('brand')
+    expect(useStore.getState().S.accent).toBe('sky')
   })
 })
 
@@ -139,8 +140,8 @@ describe('another account on this device', () => {
     localStorage.setItem('gym_owner', 'user-1')
     useStore.setState({ S: { ...clone(DEF), accent: 'pink', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }] }, user: { id: 'user-1' } })
     useStore.getState().setUser({ id: 'user-2', name: 'Two' })
-    expect(useStore.getState().S.accent).toBe('brand')
-    expect(restoredStateFor(useStore.getState().S, { workouts: [{ id: 'w9' }] }).accent).toBe('lime')
+    expect(useStore.getState().S.accent).toBe('sky')
+    expect(restoredStateFor(useStore.getState().S, { workouts: [{ id: 'w9' }] }).accent).toBe('sky')
   })
 })
 

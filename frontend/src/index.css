@@ -19,39 +19,39 @@
 /* ---------------------------------------------------------------- tokens -- */
 :root {
   /* surfaces — dark is the default */
-  --bg:        #000000;
-  --bg-el:     #0e0e10;   /* elevated backdrop (sheets, bars) */
-  --surface:   #1c1c1e;   /* card / grouped-list fill */
-  --surface-2: #2c2c2e;   /* pressed + nested fill */
-  --surface-3: #3a3a3c;   /* controls (segmented track, switch off) */
+  --bg:        #071521;
+  --bg-el:     #0a1e2e;   /* elevated backdrop (sheets, bars) */
+  --surface:   #102a3d;   /* card / grouped-list fill */
+  --surface-2: #17374d;   /* pressed + nested fill */
+  --surface-3: #21465e;   /* controls (segmented track, switch off) */
   /* Things that float over the page (the tour bubble, a dialog, the rest timer, a chart's tooltip,
      the back-to-top button): one step lighter than a card and edged with a hairline of light, so
      in the dark theme they read as lifted rather than as one more card under a shadow you cannot
      see on black (redesign 1.4.5, P11). In the light theme white with the shadow does that. */
-  --surface-raised: #2c2c2e;
-  --raised-line: rgba(255,255,255,.09);
+  --surface-raised: #17374d;
+  --raised-line: rgba(174,216,240,.14);
 
   /* text */
-  --label:     #ffffff;
-  --label-2:   rgba(235,235,245,.60);
-  --label-3:   rgba(235,235,245,.32);
-  --label-4:   rgba(235,235,245,.18);
-  --label-dim: rgba(235,235,245,.55);   /* .50 was 4.1:1 on a dialog's #2c2c2e; .55 is 4.7:1 there */
+  --label:     #f3f9fc;
+  --label-2:   rgba(218,236,246,.74);
+  --label-3:   rgba(218,236,246,.38);
+  --label-4:   rgba(218,236,246,.20);
+  --label-dim: rgba(218,236,246,.70);   /* .50 was 4.1:1 on a dialog's #2c2c2e; .55 is 4.7:1 there */
 
   /* lines */
-  --sep:       rgba(84,84,88,.60);
-  --sep-op:    rgba(84,84,88,.34);   /* for edges sitting over blur */
+  --sep:       rgba(145,190,215,.32);
+  --sep-op:    rgba(145,190,215,.22);   /* for edges sitting over blur */
   --hair:      .5px;
 
   /* system palette (iOS dark values) */
-  --blue:#0a84ff; --green:#30d158; --red:#ff453a; --orange:#ff9f0a;
-  --yellow:#ffd60a; --teal:#40c8e0; --indigo:#5e5ce6; --pink:#ff375f;
-  --purple:#bf5af2; --mint:#63e6e2; --brown:#ac8e68; --grey:#8e8e93;
+  --blue:#63aef5; --green:#35d99a; --red:#ff453a; --orange:#ff9f0a;
+  --yellow:#ffd60a; --teal:#35c8d7; --indigo:#5e5ce6; --pink:#ff375f;
+  --purple:#bf5af2; --mint:#4fe0c3; --brown:#ac8e68; --grey:#8e8e93;
 
   /* accent (per-account, synced) */
-  --acc:  var(--green);
-  --acc-2:#248a3d;
-  --on-acc:#000000;
+  --acc:  var(--blue);
+  --acc-2:#2f7fc4;
+  --on-acc:#04131f;
   --acc-soft: color-mix(in srgb, var(--acc) 16%, transparent);
   --acc-line: color-mix(in srgb, var(--acc) 38%, transparent);
   /* The accent as text, an icon or a focus ring: the accent itself in the dark theme. In the light
@@ -61,8 +61,8 @@
   --acc-ink: var(--acc);
 
   /* geometry */
-  --r-sm:8px; --r:12px; --r-lg:16px; --r-xl:22px; --r-card:14px;
-  --pad:16px;
+  --r-sm:12px; --r:16px; --r-lg:22px; --r-xl:30px; --r-card:22px;
+  --pad:18px; --mobility-blue:#2478c8; --mobility-teal:#0e93a8; --mobility-soft:#e3f1f8; --card-shadow:0 12px 32px rgba(7,21,33,.28); --hero-shadow:0 18px 42px rgba(7,21,33,.34);
   --icon-stroke:1.7;
 
   /* type scale (redesign 1.4.5, P1): the iPhone's text styles, in rem so a browser's text size
@@ -78,7 +78,7 @@
   --fs-body:1.0625rem;     /* 17: body and row titles */
   --fs-title3:1.25rem;     /* 20: card titles, an exercise name */
   --fs-title2:1.375rem;    /* 22: a lead line */
-  --fs-large:2.125rem;     /* 34: the page title (30 on a narrow phone, below) */
+  --fs-large:2.375rem;     /* 34: the page title (30 on a narrow phone, below) */
   --lh-tight:1.06; --lh-title:1.2; --lh-body:1.29; --lh-small:1.38;
   --ls-large:-.028em; --ls-title:-.021em; --ls-body:-.01em; --ls-small:-.004em;
 
@@ -113,31 +113,33 @@
 }
 
 :root[data-theme="light"] {
-  --bg:        #f2f2f7;
-  --bg-el:     #f7f7fa;
+  --bg:        #f3f8fb;
+  --bg-el:     #eaf4f8;
   --surface:   #ffffff;
-  --surface-2: #ececef;
-  --surface-3: #e3e3e8;
+  --surface-2: #e7f1f6;
+  --surface-3: #d9eaf2;
   --surface-raised: #ffffff;
-  --raised-line: rgba(60,60,67,.10);
+  --raised-line: rgba(16,55,80,.09);
 
-  --label:     #000000;
+  --label:     #102a3a;
   /* .75, not the system's .60: at .60 the secondary text was 3.5:1 on a white card and 3.2:1 on
      the grey page, under the 4.5:1 that 13-15px text needs. .75 is 5.2:1 and 4.9:1, still
      plainly the second voice next to the black (design review 1.4.5). */
-  --label-2:   rgba(60,60,67,.75);
-  --label-3:   rgba(60,60,67,.30);
-  --label-4:   rgba(60,60,67,.16);
+  --label-2:   rgba(16,42,58,.74);
+  --label-3:   rgba(16,42,58,.36);
+  --label-4:   rgba(16,42,58,.18);
   --label-dim: var(--label-2);
 
-  --sep:       rgba(60,60,67,.29);
-  --sep-op:    rgba(60,60,67,.20);
+  --sep:       rgba(16,55,80,.18);
+  --sep-op:    rgba(16,55,80,.13);
 
-  --blue:#007aff; --green:#34c759; --red:#ff3b30; --orange:#ff9500;
-  --yellow:#ffcc00; --teal:#30b0c7; --indigo:#5856d6; --pink:#ff2d55;
-  --purple:#af52de; --mint:#00c7be; --brown:#a2845e; --grey:#8e8e93;
-  --acc-2:#248a3d;
+  --blue:#2478c8; --green:#159a6c; --red:#ff3b30; --orange:#ff9500;
+  --yellow:#ffcc00; --teal:#0e93a8; --indigo:#5856d6; --pink:#ff2d55;
+  --purple:#af52de; --mint:#0aa58d; --brown:#a2845e; --grey:#8e8e93;
+  --acc:var(--blue);
+  --acc-2:#176aa8;
   --on-acc:#ffffff;
+  --mobility-blue:#2478c8; --mobility-teal:#0e93a8; --mobility-soft:#e3f1f8; --card-shadow:0 10px 30px rgba(16,55,80,.09); --hero-shadow:0 18px 42px rgba(36,120,200,.18);
 }
 
 /* The brand's own green, the logo's #a3e635 (1.4.5, the default for a new profile). Far lighter than
@@ -151,7 +153,7 @@
 :root[data-theme="light"][data-accent="brand"] { --acc:#84cc16; --acc-2:#65a30d; --green:#84cc16; --green-ink:#4a7a0e; --win-ink:#4a7a0e }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */
 :root[data-accent="lime"]  { --acc:var(--green);  --acc-2:#248a3d; --on-acc:#000 }
-:root[data-accent="sky"]   { --acc:var(--blue);   --acc-2:#0060df; --on-acc:#fff }
+:root[data-accent="sky"]   { --acc:var(--blue);   --acc-2:#2f7fc4; --on-acc:#04131f }
 :root[data-accent="orange"]{ --acc:var(--orange); --acc-2:#c76b00; --on-acc:#000 }
 :root[data-accent="violet"]{ --acc:var(--purple); --acc-2:#8944ab; --on-acc:#fff }
 :root[data-accent="pink"]  { --acc:var(--pink);   --acc-2:#d70036; --on-acc:#fff }
@@ -230,7 +232,7 @@ html{
   -webkit-text-size-adjust:100%;
 }
 body{
-  background:var(--bg);color:var(--label);
+  background:radial-gradient(720px 420px at 85% -80px,color-mix(in srgb,var(--mobility-teal) 16%,transparent),transparent 68%),radial-gradient(680px 460px at -10% 0,color-mix(in srgb,var(--mobility-blue) 14%,transparent),transparent 70%),var(--bg);color:var(--label);
   font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;
   font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--ls-body);
   min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;overflow-x:clip;
@@ -404,7 +406,7 @@ button.conn:active{filter:brightness(1.12)}
   .conn-bar{background:var(--bg)}
 }
 /* large title, the way a nav bar does it */
-.hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 0 18px}
+.hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:12px 0 22px}
 /* The title block gives way, the button on the right never does: a flex item will not shrink
    below its longest word, so "Упражнения" at 34px or "Hi Bartholomew_Jones" used to push the
    gear / "By muscle" past the screen edge. Two things follow from letting it shrink. Below 420px
@@ -422,7 +424,7 @@ button.conn:active{filter:brightness(1.12)}
 .hdr h1{font-size:var(--fs-large);line-height:var(--lh-tight);font-weight:700;letter-spacing:var(--ls-large);overflow-wrap:break-word}
 /* the page title drops a step on phone widths (the Library's header leaves it the least room) */
 @media (max-width:420px){:root{--fs-large:1.875rem}}
-.hdr .sub{color:var(--label-2);font-size:var(--fs-subhead);letter-spacing:-.006em;margin-top:4px}
+.hdr .sub{color:var(--label-2);font-size:var(--fs-callout);line-height:1.4;letter-spacing:-.006em;margin-top:4px}
 /* Library: the count line runs under the title row at full width instead of beside the "By muscle"
    button, which left it ~200px on a phone: the catalogue count plus your own exercises stays one
    line in every language. The ellipsis is only the safety net (the strings are kept short), and
@@ -512,8 +514,8 @@ h4.sec{
 
 /* ----------------------------------------------------------------- card -- */
 .card{
-  background:var(--surface);border-radius:var(--r-card);
-  padding:16px;margin-bottom:12px;
+  background:var(--surface);border:1px solid color-mix(in srgb,var(--sep) 55%,transparent);border-radius:var(--r-card);
+  padding:20px;margin-bottom:16px;box-shadow:var(--card-shadow);
 }
 .card .big{font-size:1.875rem;font-weight:600;letter-spacing:-.026em;line-height:1.1}
 /* Arrange your own Home and Stats (components/PageLayout.jsx, #1119). A folded card is one line
@@ -712,13 +714,13 @@ h4.sec{
 /* -------------------------------------------------------------- buttons -- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;
-  padding:14px 18px;border-radius:var(--r);font-size:var(--fs-body);font-weight:600;
+  padding:15px 20px;border-radius:18px;font-size:var(--fs-body);font-weight:600;
   letter-spacing:-.012em;background:var(--surface-2);color:var(--label);
   transition:transform var(--fast) var(--ease),background var(--fast),opacity var(--fast);
 }
 .btn .icn{font-size:1.1875rem}
 .btn:active{transform:scale(var(--press-scale))}
-.btn.primary{background:var(--acc);color:var(--on-acc)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--mobility-teal) 58%,var(--acc)));color:var(--on-acc);box-shadow:0 10px 24px color-mix(in srgb,var(--acc) 28%,transparent)}
 .btn.primary:active{background:var(--acc-2)}
 .btn.tinted{background:var(--acc-soft);color:var(--acc-ink)}
 .btn.danger{background:rgba(255,69,58,0.15);background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
@@ -730,7 +732,7 @@ h4.sec{
    them. Secondary grey, not the tertiary .dim: these are still words to read (design review 1.4.5). */
 .btn.ghost.dim,.btn.plain.dim{color:var(--label-2)}
 .btn.ghost.dim{text-wrap:balance}   /* no lone last word: "Übungen" under "Training vorzeitig beenden" */
-.btn.sm{padding:8px 14px;width:auto;font-size:var(--fs-subhead);border-radius:var(--r-sm);gap:5px}
+.btn.sm{padding:9px 15px;width:auto;font-size:var(--fs-subhead);border-radius:var(--r-sm);gap:5px}
 .btn.sm .icn{font-size:var(--fs-callout)}
 .btn.xs{padding:5px 10px;width:auto;font-size:var(--fs-footnote);border-radius:7px;gap:4px}
 .btn:disabled{opacity:.32;pointer-events:none}
@@ -748,12 +750,12 @@ h4.sec{
 #tabbar{
   position:fixed;inset-inline-start:0;inset-inline-end:0;bottom:0;z-index:50;
   display:flex;justify-content:space-around;align-items:flex-end;
-  padding:7px 6px calc(6px + var(--sab));
+  padding:9px 8px calc(8px + var(--sab));box-shadow:0 -12px 32px rgba(16,55,80,.08);
   background:var(--bg-el);background:color-mix(in srgb,var(--bg-el) 94%,transparent);
   -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
   border-top:var(--hair) solid var(--sep-op);
 }
-:root[data-theme="light"] #tabbar{background:rgba(249,249,251,.94)}
+:root[data-theme="light"] #tabbar{background:rgba(247,251,253,.94)}
 /* 11px: the minimum text size Apple's HIG gives for iOS (11 pt) */
 #tabbar button{
   flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
@@ -778,7 +780,7 @@ h4.sec{
 .iconbtn .tab-dot{top:5px;right:5px;box-shadow:0 0 0 2px var(--bg)}
 #tabbar button.start{margin-top:-24px}
 #tabbar button.start .cir{
-  width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--on-acc);
+  width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--mobility-teal) 58%,var(--acc)));color:var(--on-acc);
   display:flex;align-items:center;justify-content:center;position:relative;
   box-shadow:0 6px 18px -4px var(--acc);box-shadow:0 6px 18px -4px color-mix(in srgb,var(--acc) 55%,transparent);
   transition:transform var(--fast) var(--ease);
@@ -813,7 +815,7 @@ h4.sec{
 /* ------------------------------------------------------------ week strip -- */
 .week{display:flex;justify-content:space-between;gap:4px}
 .wday{
-  flex:1;text-align:center;padding:8px 2px 9px;border-radius:10px;
+  flex:1;text-align:center;padding:10px 2px 11px;border-radius:16px;
   background:none;border:none;transition:background var(--fast);
 }
 /* The weekday initials in the readable grey and in their own case (Mo, Tu), as the Plan list writes
@@ -837,7 +839,7 @@ h4.sec{
 .list{display:flex;flex-direction:column;gap:8px}
 .item{
   display:flex;align-items:center;gap:12px;background:var(--surface);
-  border-radius:var(--r-card);padding:10px 12px;min-height:60px;
+  border:1px solid color-mix(in srgb,var(--sep) 45%,transparent);border-radius:var(--r-card);padding:14px 16px;min-height:68px;box-shadow:0 6px 20px rgba(16,55,80,.06);
   transition:background var(--fast);text-align: start;width:100%;
 }
 .item:not(.tap-host):active{background:var(--press-fill)}
@@ -898,7 +900,7 @@ h4.sec{
   .routine-grip:hover{color:var(--label-2)}
 }
 .routine-list.is-reordering,.routine-list.is-reordering *{cursor:grabbing}
-.thumb{width:50px;height:50px;border-radius:9px;object-fit:cover;background:#fff;flex:none}
+.thumb{width:56px;height:56px;border-radius:16px;object-fit:cover;background:#fff;flex:none}
 /* exercise pictures are decoration inside tappable rows/cards: no save-image callout on
    a long press and no drag ghost when a scroll starts on the picture */
 .thumb,.exmedia img,.exmedia video{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
@@ -919,7 +921,7 @@ h4.sec{
 .chev{color:var(--label);flex:none;font-size:var(--fs-subhead);--icon-stroke:2.4}
 .tag{
   display:inline-flex;align-items:center;gap:3px;background:var(--surface-2);
-  color:var(--label-2);border-radius:6px;padding:3px 7px;font-size:var(--fs-caption);
+  color:var(--label-2);border-radius:99px;padding:4px 9px;font-size:var(--fs-caption);
   font-weight:500;text-transform:capitalize;
 }
 .tag.acc{background:var(--acc-soft);color:var(--acc-ink)}
@@ -4845,7 +4847,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
    fully opaque instead. Keep this in sync with the rules above. */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   #tabbar{background:var(--bg-el)}
-  :root[data-theme="light"] #tabbar{background:#f9f9fb}
+  :root[data-theme="light"] #tabbar{background:#f7fbfd}
   #timer{background:var(--surface-raised)}
   #toast{background:var(--surface-2)}
 }
@@ -4858,7 +4860,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
   .pp-pill{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.78)}
   .tr-bulk{background:var(--bg-el)}
   #tabbar{background:var(--bg-el)}
-  :root[data-theme="light"] #tabbar{background:#f9f9fb}
+  :root[data-theme="light"] #tabbar{background:#f7fbfd}
   #timer{background:var(--surface-raised)}
   #toast{background:var(--surface-2)}
   .conn-bar,.whdr.stick,.stats-index,.gl-sticky,body::before{background:var(--bg)}

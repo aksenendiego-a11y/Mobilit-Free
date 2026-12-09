@@ -3927,7 +3927,6 @@ export default {
   "Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.": "Заплановані розбори від тренера беруть паузу, поки ШІ-тренер вимкнений. Налаштування й чати залишаються.",
   "Start from": "Почати з",
   "Streaks, challenges, badges, recaps and your year in openGym.": "Серії, челенджі, значки, підсумки й твій рік в openGym.",
-  "Streaks, the Coach, themes, the lot.": "Серії, тренер, теми, усе разом.",
   "Switch off": "Вимкнути",
   "Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.": "Вимкни те, чим не користуєшся. Нічого не видаляється: увімкни знову, і все на місці.",
   "Switch off {0}?": "Вимкнути {0}?",
@@ -5999,4 +5998,5 @@ export default {
   'combat': 'єдиноборства',
   "A set of bands and a door to anchor them.": "Кілька гумок і двері, щоб їх закріпити.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Сам підлаштовується під вправу й момент: вага й повтори для підйому, годинник для утримання чи відпочинку, що далі між вправами.",
+  "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
 }

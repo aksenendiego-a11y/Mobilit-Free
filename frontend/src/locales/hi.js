@@ -3930,7 +3930,6 @@ export default {
   "Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.": "AI कोच बंद रहने तक तय कोच रिव्यू छुट्टी पर रहते हैं। आपका सेटअप और चैट बने रहते हैं।",
   "Start from": "यहाँ से शुरू करें",
   "Streaks, challenges, badges, recaps and your year in openGym.": "स्ट्रीक, चैलेंज, बैज, सार और openGym में आपका साल।",
-  "Streaks, the Coach, themes, the lot.": "स्ट्रीक, कोच, थीम, सब कुछ।",
   "Switch off": "बंद करें",
   "Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.": "जो इस्तेमाल नहीं करते, उसे बंद कर दें। कुछ भी डिलीट नहीं होता: फिर से चालू करें और सब वहीं मिलेगा।",
   "Switch off {0}?": "{0} बंद करें?",
@@ -6001,4 +6000,5 @@ export default {
   'combat': 'कॉम्बैट',
   "A set of bands and a door to anchor them.": "बैंड का एक सेट और उन्हें बाँधने के लिए एक दरवाज़ा।",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "यह खुद एक्सरसाइज़ और पल के हिसाब से चलता है: लिफ़्ट में वज़न और रेप्स, होल्ड या आराम में घड़ी, एक्सरसाइज़ों के बीच आगे क्या है।",
+  "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
 }

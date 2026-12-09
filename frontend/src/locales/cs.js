@@ -3896,7 +3896,6 @@ export default {
   'Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.': "Plánovaná hodnocení od Trenéra mají pauzu, dokud je AI trenér vypnutý. Tvoje nastavení i chaty zůstanou.",
   'Start from': 'Začít od',
   'Streaks, challenges, badges, recaps and your year in openGym.': "Týdny v řadě, výzvy, odznaky, přehledy a tvůj rok v openGym.",
-  'Streaks, the Coach, themes, the lot.': "Týdny v řadě, Trenér, motivy, prostě všechno.",
   'Switch off': 'Vypnout',
   'Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.': "Vypni, co nepoužíváš. Nic se nesmaže: až to znovu zapneš, všechno tam bude.",
   'Switch off {0}?': "Vypnout modul {0}?",
@@ -5969,4 +5968,5 @@ export default {
   'combat': 'bojové sporty',
   "A set of bands and a door to anchor them.": "Pár gum a dveře, kde je uchytit.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Sám se řídí cvikem a chvílí: váha a opakování u zvedání, hodiny u výdrže nebo pauzy, co přijde mezi cviky.",
+  "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
 }

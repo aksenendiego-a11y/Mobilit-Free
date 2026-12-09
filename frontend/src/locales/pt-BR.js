@@ -3322,7 +3322,6 @@ export const PT_BR_OVERRIDES = {
   "Reviews your training and suggests changes. You still say yes or no.": "Analisa seu treino e sugere mudanças. Quem diz sim ou não continua sendo você.",
   "Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.": "As revisões agendadas do Treinador dão uma pausa enquanto o Treinador IA está desligado. Sua configuração e suas conversas ficam.",
   "Streaks, challenges, badges, recaps and your year in openGym.": "Sequências, desafios, emblemas, resumos e seu ano no openGym.",
-  "Streaks, the Coach, themes, the lot.": "Sequências, o Treinador, temas, tudo o que tem direito.",
   "Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.": "Desligue o que você não usa. Nada é apagado: ligue de novo e está tudo lá.",
   "The plates to load under every set, and warm-ups that build themselves.": "As anilhas para colocar em cada série e aquecimentos que se montam sozinhos.",
   "Weigh-ins, measurements, progress photos and your weight goal.": "Pesagens, medidas, fotos de progresso e sua meta de peso.",
@@ -4411,6 +4410,7 @@ export const PT_BR_OVERRIDES = {
   "A set of bands and a door to anchor them.": "Um jogo de elásticos e uma porta para prendê-los.",
   'Android blocks unencrypted http:// connections from apps, so this phone can only reach an https:// endpoint. Put HTTPS in front of it (Tailscale or a reverse proxy), or choose “Use my self-hosted openGym”: your server can reach an http:// model on its own network.': 'O Android bloqueia conexões http:// não criptografadas feitas por aplicativos, então este celular só consegue acessar um endpoint https://. Coloque HTTPS na frente (Tailscale ou um proxy reverso), ou escolha “Usar meu openGym auto-hospedado”: seu servidor consegue acessar um modelo http:// na própria rede.',
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Acompanha sozinho o exercício e o momento: peso e reps em um levantamento, o relógio em uma isometria ou em um descanso, o que vem depois entre exercícios.",
+  "Streaks, the Coach, the lot.": "Sequências, o Coach, tudo.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

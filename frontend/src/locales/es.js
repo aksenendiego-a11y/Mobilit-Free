@@ -3930,7 +3930,6 @@ export default {
   "Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.": "Las revisiones programadas del Entrenador se toman un descanso mientras el Entrenador IA está desactivado. Tu configuración y tus chats se quedan.",
   "Start from": "Empezar con",
   "Streaks, challenges, badges, recaps and your year in openGym.": "Rachas, retos, insignias, resúmenes y tu año en openGym.",
-  "Streaks, the Coach, themes, the lot.": "Rachas, el Entrenador, temas, el lote completo.",
   "Switch off": "Desactivar",
   "Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.": "Desactiva lo que no uses. No se borra nada: actívalo de nuevo y todo sigue ahí.",
   "Switch off {0}?": "¿Desactivar {0}?",
@@ -6001,4 +6000,5 @@ export default {
   'combat': 'combate',
   "A set of bands and a door to anchor them.": "Unas bandas y una puerta para anclarlas.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Sigue solo el ejercicio y el momento: peso y reps en un levantamiento, el reloj en un isométrico o un descanso, lo que viene entre ejercicios.",
+  "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
 }

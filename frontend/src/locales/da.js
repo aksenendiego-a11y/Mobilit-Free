@@ -3891,7 +3891,6 @@ export default {
   "Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.": "Planlagte coach-gennemgange holder pause, mens AI-coachen er slået fra. Din opsætning og dine chats bliver.",
   "Start from": "Start fra",
   "Streaks, challenges, badges, recaps and your year in openGym.": "Streaks, udfordringer, mærker, opsummeringer og dit år i openGym.",
-  "Streaks, the Coach, themes, the lot.": "Streaks, coachen, temaer, hele pakken.",
   "Switch off": "Slå fra",
   "Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.": "Slå det fra, du ikke bruger. Intet slettes: slå det til igen, så er det hele der stadig.",
   "Switch off {0}?": "Slå {0} fra?",
@@ -5944,4 +5943,5 @@ export default {
   "combat": "kampsport",
   "A set of bands and a door to anchor them.": "Et sæt elastikker og en dør at fæstne dem i.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Den følger øvelsen og øjeblikket af sig selv: vægt og gentagelser til et løft, uret til et hold eller en pause, hvad der kommer mellem øvelserne.",
+  "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
 }

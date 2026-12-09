@@ -3896,7 +3896,6 @@ export default {
   'Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.': 'Các lần đánh giá định kỳ của Coach tạm nghỉ khi AI Coach tắt. Thiết lập và các cuộc trò chuyện vẫn giữ.',
   'Start from': 'Bắt đầu từ',
   'Streaks, challenges, badges, recaps and your year in openGym.': 'Chuỗi, thử thách, huy hiệu, tổng kết và một năm của bạn với openGym.',
-  'Streaks, the Coach, themes, the lot.': 'Chuỗi, Coach, giao diện, tất tần tật.',
   'Switch off': 'Tắt',
   'Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.': 'Tắt những gì bạn không dùng. Không có gì bị xóa: bật lại là mọi thứ vẫn còn đó.',
   'Switch off {0}?': 'Tắt {0}?',
@@ -5970,4 +5969,5 @@ export default {
   'combat': 'võ thuật',
   "A set of bands and a door to anchor them.": "Một bộ dây kháng lực và một cánh cửa để móc chúng.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Nó tự theo bài tập và khoảnh khắc: mức tạ và số lần khi nâng, đồng hồ khi giữ tư thế hoặc nghỉ, việc tiếp theo giữa các bài.",
+  "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
 };

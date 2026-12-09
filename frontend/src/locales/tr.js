@@ -3930,7 +3930,6 @@ export default {
   "Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.": "Planlı Koç değerlendirmeleri, Yapay Zekâ Koçu kapalıyken ara verir. Ayarların ve sohbetlerin kalır.",
   "Start from": "Başlangıç noktası",
   "Streaks, challenges, badges, recaps and your year in openGym.": "Seriler, görevler, rozetler, özetler ve openGym’deki yılın.",
-  "Streaks, the Coach, themes, the lot.": "Seriler, Koç, temalar, ne varsa.",
   "Switch off": "Kapat",
   "Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.": "Kullanmadığını kapat. Hiçbir şey silinmez: tekrar aç, her şey yerinde.",
   "Switch off {0}?": "{0} kapatılsın mı?",
@@ -6002,4 +6001,5 @@ export default {
   'combat': 'dövüş',
   "A set of bands and a door to anchor them.": "Bir set direnç bandı ve onları bağlayacak bir kapı.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Egzersizi ve anı kendisi takip eder: kaldırışta ağırlık ve tekrar, tutuşta ya da dinlenmede saat, egzersiz aralarında sıradaki.",
+  "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
 }

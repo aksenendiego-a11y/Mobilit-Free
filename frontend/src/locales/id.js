@@ -3884,7 +3884,6 @@ export default {
   "Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.": "Evaluasi rutin Pelatih dijeda selama Pelatih AI dinonaktifkan. Pengaturan dan obrolanmu tetap tersimpan.",
   "Start from": "Mulai dari",
   "Streaks, challenges, badges, recaps and your year in openGym.": "Streak, tantangan, lencana, rekap, dan kilas balik tahunanmu di openGym.",
-  "Streaks, the Coach, themes, the lot.": "Streak, Pelatih, tema, semuanya lengkap.",
   "Switch off": "Nonaktifkan",
   "Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.": "Nonaktifkan modul yang tidak kamu gunakan. Tidak ada data yang dihapus: aktifkan kembali dan semuanya tetap ada di sana.",
   "Switch off {0}?": "Nonaktifkan {0}?",
@@ -5969,4 +5968,5 @@ export default {
   "combat": "bela diri",
   "A set of bands and a door to anchor them.": "Satu set resistance band dan pintu untuk mengaitkannya.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Widget ini mengikuti latihan dan momennya sendiri: beban dan rep untuk angkatan, jam untuk tahan atau istirahat, serta apa yang berikutnya di antara latihan.",
+  "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
 };

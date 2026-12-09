@@ -3933,7 +3933,6 @@ export default {
   "Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.": "Az ütemezett edzői értékelések szünetelnek, amíg az MI-edző ki van kapcsolva. A beállításaid és a csevegéseid megmaradnak.",
   "Start from": "Kiindulás",
   "Streaks, challenges, badges, recaps and your year in openGym.": "Sorozatok, kihívások, jelvények, összefoglalók és az éved az openGymben.",
-  "Streaks, the Coach, themes, the lot.": "Sorozatok, az edző, témák, az egész csomag.",
   "Switch off": "Kikapcsolás",
   "Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.": "Kapcsold ki, amit nem használsz. Semmi sem törlődik: kapcsold vissza, és minden megvan.",
   "Switch off {0}?": "Kikapcsolod: {0}?",
@@ -6004,4 +6003,5 @@ export default {
   'combat': 'küzdősport',
   "A set of bands and a door to anchor them.": "Pár gumiszalag és egy ajtó, amihez rögzíted őket.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Magától követi a gyakorlatot és a pillanatot: súly és ismétlés emelésnél, az óra tartásnál vagy pihenőnél, mi jön a gyakorlatok között.",
+  "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
 }

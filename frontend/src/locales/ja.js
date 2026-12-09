@@ -3547,7 +3547,6 @@ export default {
   "Scheduled Coach reviews take a break while the AI Coach is off. Your setup and chats stay.": "AIコーチがオフの間、コーチによる定期レビューは休止します。設定とチャットは保持されます。",
   "Start from": "ベースを選択",
   "Streaks, challenges, badges, recaps and your year in openGym.": "連続記録、チャレンジ、バッジ、振り返り、openGymでの1年のまとめ。",
-  "Streaks, the Coach, themes, the lot.": "連続記録、コーチ、テーマなど、すべての機能。",
   "Switch off": "オフにする",
   "Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.": "使わない機能はオフにできます。データは削除されず、オンに戻せばそのまま使えます。",
   "Switch off {0}?": "{0}をオフにしますか？",
@@ -5937,4 +5936,5 @@ export default {
   "combat": "格闘技",
   "A set of bands and a door to anchor them.": "バンド一式と、固定するためのドア。",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "種目や場面に合わせて自動で切り替わります。挙上なら重量と回数、キープや休憩ならタイマー、種目の合間なら次の予定を表示します。",
+  "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
 }

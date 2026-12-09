@@ -10,6 +10,7 @@ import { CATALOGUE } from './exercises.js'
 import { defaultConfig } from './history.js'
 import { exercisesForRegion, regionById } from './mobility-regions.js'
 import { resolveCrossMovements, regionsForMovements } from './cross-mobility-map.js'
+import { prioritizedRegionIds, regionWeightsFromAssessment } from './mobility-assessment.js'
 
 // Durations the builder offers, minutes — Gowod offers 8/15/22; this fork
 // offers round 5/10/15/20, which is what the user asked for (time-based).
@@ -68,7 +69,11 @@ function slotsFor(minutes) {
 // Pick `count` exercises across `regions`, round-robin so every chosen region
 // gets its share, each region's picks in seeded order and never repeated.
 // `phase` orders each region's candidates by preferred category first.
-export function pickForRegions(regions, count, phase, seed, list = CATALOGUE) {
+// With `weights` ({ regionId: shares }), the picks are allocated in
+// proportion to the weights instead — the assessment's worst areas get more
+// of the plan's time — each region still getting at least one pick when
+// there are picks to spare, in seeded order and never repeated.
+export function pickForRegions(regions, count, phase, seed, list = CATALOGUE, weights = null) {
   const order = PHASE_CATEGORIES[phase] || PHASE_CATEGORIES.daily
   const pools = regions.map(id => {
     const region = regionById(id)
@@ -79,6 +84,32 @@ export function pickForRegions(regions, count, phase, seed, list = CATALOGUE) {
   })
   const taken = new Set()
   const picks = []
+  if (weights) {
+    // Largest-remainder allocation: each region's share of `count`, rounded
+    // down, with the leftover picks going to the largest remainders (ties
+    // keep region order), so the split is exact and deterministic.
+    const raw = regions.map(id => (weights[id] || 1))
+    const total = raw.reduce((n, w) => n + w, 0) || regions.length
+    const quota = raw.map(w => (w / total) * count)
+    const alloc = quota.map(q => Math.floor(q))
+    let left = count - alloc.reduce((n, a) => n + a, 0)
+    const remainders = quota.map((q, i) => ({ i, frac: q - Math.floor(q) }))
+      .sort((a, b) => b.frac - a.frac || a.i - b.i)
+    for (const { i } of remainders) {
+      if (left <= 0) break
+      alloc[i]++
+      left--
+    }
+    regions.forEach((regionId, r) => {
+      for (let k = 0; k < alloc[r]; k++) {
+        const next = pools[r].find(e => !taken.has(e.id))
+        if (!next) break
+        taken.add(next.id)
+        picks.push({ id: next.id, region: regionId })
+      }
+    })
+    return picks
+  }
   let i = 0
   while (picks.length < count) {
     let progressed = false
@@ -98,18 +129,25 @@ export function pickForRegions(regions, count, phase, seed, list = CATALOGUE) {
 
 // Build a daily mobility plan from regions. `seed` defaults to the day of
 // the year, so today's plan is stable all day and different tomorrow.
+// With an `assessment` (a saved mobility profile), the chosen regions are
+// ordered worst-first and the plan's time is weighted toward the lowest
+// scores, so the day's minutes go where the assessment says the user is
+// limited; without one, every region gets an equal share.
 // Returns null when no region is chosen or no exercise matches.
-export function buildMobilityPlan({ regions, minutes = 10, phase = 'daily', seed, list = CATALOGUE } = {}) {
+export function buildMobilityPlan({ regions, minutes = 10, phase = 'daily', seed, list = CATALOGUE, assessment = null } = {}) {
   const ids = (regions || []).filter(id => regionById(id))
   if (!ids.length) return null
   const totalMin = clampMinutes(minutes)
   const { count, sec, totalSec } = slotsFor(totalMin)
   const s = seed ?? Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000)
-  const picks = pickForRegions(ids, count, phase, s, list)
+  const ordered = assessment ? prioritizedRegionIds(assessment, ids) : ids
+  const weights = assessment ? regionWeightsFromAssessment(assessment) : null
+  const picks = pickForRegions(ordered, count, phase, s, list, weights)
   if (!picks.length) return null
   return {
     kind: 'daily', regions: ids, minutes: totalMin, phase,
     totalSec, items: picks.map(p => ({ ...p, sec, sets: 1 })),
+    ...(assessment ? { assessmentId: assessment.id } : {}),
   }
 }
 

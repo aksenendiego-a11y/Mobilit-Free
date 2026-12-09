@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CATALOGUE, EXIDX } from './exercises.js'
 import { buildMobilityPlan, buildCrossPlan, planToRoutine, defaultPlanName, MOBILITY_DURATIONS, PHASE_HOLD_SEC } from './mobility-planner.js'
+import { createAssessment } from './mobility-assessment.js'
 
 describe('mobility planner', () => {
   it('offers 5/10/15/20 minutes and 30 s pre-WOD / 45 s daily holds', () => {
@@ -80,5 +81,24 @@ describe('mobility planner', () => {
     expect(routine.ex.every(e => e.sets === 1 && e.sec === plan.items.find(i => i.id === e.id).sec)).toBe(true)
     expect(defaultPlanName({ kind: 'cross' })).toBe('Mobilidade para o Cross de hoje')
     expect(planToRoutine(null)).toBeNull()
+  })
+
+  it('spends more of the plan on the lowest-scored areas when an assessment is given', () => {
+    const all = v => Object.fromEntries(['ombro', 'overhead', 'quadril', 'cadeia', 'tornozelo', 'toracica'].map(id => [id, v]))
+    const assessment = createAssessment({ ...all(100), quadril: 0, cadeia: 0, tornozelo: 50 }, '2026-12-01')
+    const plan = buildMobilityPlan({ regions: ['quadril', 'ombro'], minutes: 10, seed: 7, assessment })
+    expect(plan.assessmentId).toBe(assessment.id)
+    expect(plan.totalSec).toBe(600)
+    const byRegion = {}
+    for (const item of plan.items) byRegion[item.region] = (byRegion[item.region] || 0) + 1
+    // Quadril is limited (0) and ombro is good (100): quadril gets more items, hence more time.
+    expect(byRegion.quadril).toBeGreaterThan(byRegion.ombro)
+    expect(byRegion.quadril).toBeGreaterThanOrEqual(2)
+    // The same regions without an assessment share the time equally.
+    const plain = buildMobilityPlan({ regions: ['quadril', 'ombro'], minutes: 10, seed: 7 })
+    const plainByRegion = {}
+    for (const item of plain.items) plainByRegion[item.region] = (plainByRegion[item.region] || 0) + 1
+    expect(plainByRegion.quadril).toBe(plainByRegion.ombro)
+    expect(plain.assessmentId).toBeUndefined()
   })
 })

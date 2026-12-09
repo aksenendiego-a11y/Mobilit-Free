@@ -22,6 +22,17 @@ describe('staging the app\'s animations (#962)', () => {
       expect(run.stderr).toMatch(/VITE_CLIP_EXT=webp/)
     } finally { rmSync(dir, { recursive: true, force: true }) }
   })
+  it('without APP_MEDIA_DIR and without repository media, stages placeholders instead of failing', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'og-stage-'))
+    try {
+      const env = { ...process.env }
+      delete env.APP_MEDIA_DIR
+      delete env.VITE_CLIP_EXT
+      const run = spawnSync(process.execPath, [script, join(dir, 'out')], { env, encoding: 'utf8' })
+      expect(run.status).toBe(0)
+      expect(run.stdout).toMatch(/media: \d+ stills, \d+ animations/)
+    } finally { rmSync(dir, { recursive: true, force: true }) }
+  })
   it('the IPA check counts animations, not stills', () => {
     const sh = readFileSync(new URL('../../../scripts/ios/finish-ipa.sh', import.meta.url), 'utf8')
     expect(sh).toMatch(/find "\$PUBLIC\/exercise-media\/clip" -name '\*\.webp'/)

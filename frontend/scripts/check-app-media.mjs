@@ -84,8 +84,12 @@ function exercisesChunk(dir) {
 
 const sample = names => names.slice(0, 5).join(', ') + (names.length > 5 ? ` and ${names.length - 5} more` : '')
 
-/** Problems with one built copy (dist/, ios/App/App/public, ...); [] when it is whole. */
-export function checkAppMedia(dir, exdb) {
+/** Problems with one built copy (dist/, ios/App/App/public, ...); [] when it is whole.
+ * With allowNoMedia, a copy carrying no exercise media at all (neither stills nor animations:
+ * a fork shipping placeholders because its media is not licensed yet) is whole too. Partial
+ * media still fails — stills without animations is exactly the #962 build. Release builds
+ * (APP_MEDIA_DIR set, finish-ipa.sh) never pass allowNoMedia and stay strict. */
+export function checkAppMedia(dir, exdb, { allowNoMedia = false } = {}) {
   const js = exercisesChunk(dir)
   if (!js) return [`${dir}: no bundle chunk names ${DEFAULT_CLIP_BASE}, cannot tell what the app asks for`]
   const cfg = bundleMediaConfig(js)
@@ -96,6 +100,10 @@ export function checkAppMedia(dir, exdb) {
   const list = sub => {
     const d = join(dir, sub)
     return existsSync(d) ? new Set(readdirSync(d)) : null
+  }
+  if (allowNoMedia) {
+    const clipHave = list(DEFAULT_CLIP_BASE), stillHave = list(DEFAULT_STILL_BASE)
+    if ((!clipHave || clipHave.size === 0) && (!stillHave || stillHave.size === 0)) return []
   }
   for (const [sub, want, kind] of [[DEFAULT_CLIP_BASE, clips, 'animations'], [DEFAULT_STILL_BASE, stills, 'stills']]) {
     const have = list(sub)

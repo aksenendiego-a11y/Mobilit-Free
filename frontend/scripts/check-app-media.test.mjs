@@ -26,7 +26,7 @@ const header = px => {
 const STILLS = ['0001', '9001', '0002', '9002', '0003'].map(n => `exercise-media/still/${n}.webp`)
 const clipsOf = ext => ['0001', '9001', '0002', '9002', '0003'].map(n => `exercise-media/clip/${n}${ext}`)
 
-function run(files, { env = 'VITE_CLIP_EXT:`webp`,', px = 180 } = {}) {
+function run(files, { env = 'VITE_CLIP_EXT:`webp`,', px = 180, allowNoMedia = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'check-media-'))
   try {
     mkdirSync(join(dir, 'assets'), { recursive: true })
@@ -35,7 +35,7 @@ function run(files, { env = 'VITE_CLIP_EXT:`webp`,', px = 180 } = {}) {
       mkdirSync(join(dir, f, '..'), { recursive: true })
       writeFileSync(join(dir, f), f.endsWith('.webp') && f.includes('/clip/') ? header(px) : '')
     }
-    return checkAppMedia(dir, DB).map(p => p.replace(dir + '/', ''))
+    return checkAppMedia(dir, DB, { allowNoMedia }).map(p => p.replace(dir + '/', ''))
   } finally { rmSync(dir, { recursive: true, force: true }) }
 }
 
@@ -80,6 +80,14 @@ describe('check-app-media', () => {
   it('fails when the built-in size the bundle claims is not the size it carries', () => {
     const [p] = run([...STILLS, ...clipsOf('.webp')], { env: 'VITE_CLIP_EXT:`webp`,VITE_BUILTIN_CLIP_PX:`360`,', px: 180 })
     expect(p).toMatch(/180 px but the bundle says 360 px/)
+  })
+
+  it('with allowNoMedia, passes a placeholder build with no media at all, but not partial media', () => {
+    expect(run([], { env: '', allowNoMedia: true })).toEqual([])
+    // Stills without animations stays the #962 failure, placeholders or not.
+    expect(run(STILLS, { env: '', allowNoMedia: true })).toHaveLength(1)
+    // And without the flag, no media at all still fails (release builds).
+    expect(run([], { env: '' }).length).toBeGreaterThan(0)
   })
 
   it('leaves a build that loads its media from elsewhere alone', () => {

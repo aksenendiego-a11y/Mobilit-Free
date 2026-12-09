@@ -26,15 +26,20 @@ if (clipExt === '.webp' && !appDir) {
 
 // A release folder holds one kind of file: asking it for the other copied nothing, and an app
 // without a single animation passed every check after (#962). Checked before anything is copied.
+// That strictness is for APP_MEDIA_DIR (a release with private media). Without it, a fork that
+// ships no exercise media at all (Mobilit-Free: media deferred for licensing, the app shows
+// placeholders) stages nothing and warns instead of failing the whole build.
 const clipFrom = appDir || path.join(media, 'clip')
-if (!fs.existsSync(clipFrom) || !fs.readdirSync(clipFrom).some(f => f.endsWith(clipExt))) {
-  console.error(`no ${clipExt} animations in ${clipFrom}${appDir && clipExt === '.mp4' ? ': a release folder holds WebP, set VITE_CLIP_EXT=webp' : ''}`)
+const hasClips = fs.existsSync(clipFrom) && fs.readdirSync(clipFrom).some(f => f.endsWith(clipExt))
+if (!hasClips && appDir) {
+  console.error(`no ${clipExt} animations in ${clipFrom}${clipExt === '.mp4' ? ': a release folder holds WebP, set VITE_CLIP_EXT=webp' : ''}`)
   process.exit(1)
 }
 
 const copyDir = (from, to, ext) => {
   fs.mkdirSync(to, { recursive: true })
   let n = 0
+  if (!fs.existsSync(from)) return n
   for (const f of fs.readdirSync(from)) {
     if (!f.endsWith(ext)) continue
     fs.copyFileSync(path.join(from, f), path.join(to, f))
@@ -44,6 +49,9 @@ const copyDir = (from, to, ext) => {
 }
 const dest = path.join(out, 'exercise-media')
 const stills = copyDir(path.join(media, 'still'), path.join(dest, 'still'), '.webp')
-const clips = copyDir(clipFrom, path.join(dest, 'clip'), clipExt)
-fs.copyFileSync(path.join(media, 'NOTICE.md'), path.join(dest, 'NOTICE.md'))
+const clips = hasClips ? copyDir(clipFrom, path.join(dest, 'clip'), clipExt) : (fs.mkdirSync(path.join(dest, 'clip'), { recursive: true }), 0)
+if (fs.existsSync(path.join(media, 'NOTICE.md')))
+  fs.copyFileSync(path.join(media, 'NOTICE.md'), path.join(dest, 'NOTICE.md'))
+if (!hasClips)
+  console.warn(`media: WARNING no ${clipExt} animations in ${clipFrom} and APP_MEDIA_DIR is not set — staging ${stills} stills and no animations; the app will show placeholders`)
 console.log(`media: ${stills} stills, ${clips} animations${appDir ? ' (app size)' : ''} -> ${path.relative(ROOT, out) || out}`)

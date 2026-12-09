@@ -43,9 +43,12 @@ export function checkMobileBundle(root) {
   return copies.flatMap(checkCopy)
 }
 
-/** The exercise media of every copy, against the catalogue (check-app-media.mjs). */
-export function checkMobileMedia(root, exdb) {
-  return COPIES.map(rel => join(root, rel)).filter(existsSync).flatMap(dir => checkAppMedia(dir, exdb))
+/** The exercise media of every copy, against the catalogue (check-app-media.mjs).
+ * A build without APP_MEDIA_DIR may carry no media at all (placeholders, media not licensed
+ * yet); a release build with APP_MEDIA_DIR stays strict (#962). */
+export function checkMobileMedia(root, exdb, { allowNoMedia = !process.env.APP_MEDIA_DIR } = {}) {
+  return COPIES.map(rel => join(root, rel)).filter(existsSync)
+    .flatMap(dir => checkAppMedia(dir, exdb, { allowNoMedia }))
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

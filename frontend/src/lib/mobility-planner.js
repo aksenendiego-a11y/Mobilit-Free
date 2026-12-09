@@ -9,7 +9,7 @@ import { uid } from './format.js'
 import { CATALOGUE } from './exercises.js'
 import { defaultConfig } from './history.js'
 import { exercisesForRegion, regionById } from './mobility-regions.js'
-import { resolveCrossMovements, regionsForMovements } from './cross-mobility-map.js'
+import { resolveCrossMovements, regionsForMovements, bestExercisesForMovements } from './cross-mobility-map.js'
 import { prioritizedRegionIds, regionWeightsFromAssessment } from './mobility-assessment.js'
 
 // Durations the builder offers, minutes — Gowod offers 8/15/22; this fork
@@ -69,18 +69,27 @@ function slotsFor(minutes) {
 // Pick `count` exercises across `regions`, round-robin so every chosen region
 // gets its share, each region's picks in seeded order and never repeated.
 // `phase` orders each region's candidates by preferred category first.
+// `preferred` ({ regionId: exerciseId }) puts a recommended exercise first
+// in its region's pool — the Cross plan's best exercise for the WOD — so
+// it is picked before any generic candidate for that region.
 // With `weights` ({ regionId: shares }), the picks are allocated in
 // proportion to the weights instead — the assessment's worst areas get more
 // of the plan's time — each region still getting at least one pick when
 // there are picks to spare, in seeded order and never repeated.
-export function pickForRegions(regions, count, phase, seed, list = CATALOGUE, weights = null) {
+export function pickForRegions(regions, count, phase, seed, list = CATALOGUE, weights = null, preferred = null) {
   const order = PHASE_CATEGORIES[phase] || PHASE_CATEGORIES.daily
   const pools = regions.map(id => {
     const region = regionById(id)
     if (!region) return []
     const cands = exercisesForRegion(id, list)
     const byCat = cat => shuffled(cands.filter(e => e.cat === cat), seed + id.length)
-    return order.flatMap(byCat)
+    const pool = order.flatMap(byCat)
+    const pick = preferred?.[id]
+    if (pick) {
+      const at = pool.findIndex(e => e.id === pick)
+      if (at > 0) { const [first] = pool.splice(at, 1); pool.unshift(first) }
+    }
+    return pool
   })
   const taken = new Set()
   const picks = []
@@ -134,7 +143,7 @@ export function pickForRegions(regions, count, phase, seed, list = CATALOGUE, we
 // scores, so the day's minutes go where the assessment says the user is
 // limited; without one, every region gets an equal share.
 // Returns null when no region is chosen or no exercise matches.
-export function buildMobilityPlan({ regions, minutes = 10, phase = 'daily', seed, list = CATALOGUE, assessment = null } = {}) {
+export function buildMobilityPlan({ regions, minutes = 10, phase = 'daily', seed, list = CATALOGUE, assessment = null, preferred = null } = {}) {
   const ids = (regions || []).filter(id => regionById(id))
   if (!ids.length) return null
   const totalMin = clampMinutes(minutes)
@@ -142,7 +151,7 @@ export function buildMobilityPlan({ regions, minutes = 10, phase = 'daily', seed
   const s = seed ?? Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000)
   const ordered = assessment ? prioritizedRegionIds(assessment, ids) : ids
   const weights = assessment ? regionWeightsFromAssessment(assessment) : null
-  const picks = pickForRegions(ordered, count, phase, s, list, weights)
+  const picks = pickForRegions(ordered, count, phase, s, list, weights, preferred)
   if (!picks.length) return null
   return {
     kind: 'daily', regions: ids, minutes: totalMin, phase,
@@ -159,7 +168,8 @@ export function buildCrossPlan({ movements, minutes = 10, phase = 'pre', seed, l
   const { resolved, unresolved } = resolveCrossMovements(movements)
   if (!resolved.length) return { plan: null, resolved, unresolved }
   const regions = regionsForMovements(resolved)
-  const plan = buildMobilityPlan({ regions, minutes, phase, seed, list })
+  const preferred = bestExercisesForMovements(resolved)
+  const plan = buildMobilityPlan({ regions, minutes, phase, seed, list, preferred })
   return { plan: plan ? { ...plan, kind: 'cross', movements: resolved.map(m => m.id) } : null, resolved, unresolved }
 }
 

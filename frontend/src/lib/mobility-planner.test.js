@@ -72,6 +72,21 @@ describe('mobility planner', () => {
     expect(unresolved).toEqual(['coisa inventada'])
   })
 
+  it('opens each region of a Cross plan with the movement’s best exercise', () => {
+    const snatch = buildCrossPlan({ movements: ['snatch'], minutes: 5, phase: 'pre', seed: 5 })
+    expect(snatch.plan.items[0]).toEqual({ id: '4394', region: 'ombro', sec: 60, sets: 1 })
+    expect(snatch.plan.items.map(i => i.id)).toContain('1428') // wrist circles, punho
+    expect(snatch.plan.items.map(i => i.id)).toContain('2761') // ankle dorsal flexion, tornozelo
+    const deadlift = buildCrossPlan({ movements: ['deadlift'], minutes: 5, phase: 'pre', seed: 5 })
+    expect(deadlift.plan.items[0]).toEqual({ id: '1511', region: 'quadril', sec: 60, sets: 1 })
+    expect(deadlift.plan.items.map(i => i.id)).toContain('1051') // cat stretch, lombar
+    // Snatch + deadlift: quadril's best comes from the deadlift (it ranks
+    // quadril first), ombro's from the snatch.
+    const both = buildCrossPlan({ movements: ['snatch', 'deadlift'], minutes: 10, phase: 'pre', seed: 5 })
+    expect(both.plan.items.find(i => i.region === 'quadril').id).toBe('1511')
+    expect(both.plan.items.find(i => i.region === 'ombro').id).toBe('4394')
+  })
+
   it('turns a plan into an ordinary timed routine', () => {
     const plan = buildMobilityPlan({ regions: ['ombro'], minutes: 5, seed: 9 })
     const routine = planToRoutine(plan)

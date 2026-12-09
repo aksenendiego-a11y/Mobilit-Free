@@ -1,42 +1,167 @@
-// CrossFit movements → mobility regions: what a WOD asks of each joint, so the
-// app can build a mobility plan specific to today's Cross workout (Gowod-style
-// pre/post-WOD). The mapping is the project's own, written from the movements'
-// biomechanics — no Gowod text, brand or content is copied. `regions` are
-// mobility-region ids (lib/mobility-regions.js), most-demanded first.
-// `keywords` are the words a typed movement matches on, in English and
-// Portuguese, so free text resolves without an exact list pick.
+// CrossFit movements → mobility regions and best mobility exercise: what a
+// WOD asks of each joint, so the app can build a mobility plan specific to
+// today's Cross workout (Gowod-style pre/post-WOD). The list covers the 126
+// movements of the official CrossFit movements library
+// (crossfit.com/crossfit-movements) — only the movement names (facts) are
+// taken from it; no CrossFit videos, images, text or brand is copied —
+// plus the generic forms the app already had (lunge, kettlebell swing /
+// snatch, rope climb). The mapping is the project's own, written from the
+// movements' biomechanics — no Gowod text, brand or content is copied.
+// `regions` are mobility-region ids (lib/mobility-regions.js),
+// most-demanded first. `keywords` are the words a typed movement matches
+// on, in English and Portuguese, so free text resolves without an exact
+// list pick. `best` names, per region, the single best retained
+// mobility/stretching/yoga exercise for that movement — the planner puts
+// that exercise first for the region, so a WOD's plan opens with the
+// movement's most targeted mobility work.
 import { REGION_IDS } from './mobility-regions.js'
 
+export const BEST_BY_REGION = {
+  quadril: '1943',
+  lombar: '1051',
+  escapular: '2945',
+  ombro: '4394',
+  punho: '1428',
+  tornozelo: '2761',
+  joelho: '1512',
+  cotovelo: '2763',
+  pescoco: '0713',
+  toracica: '3526',
+  panturrilha: '1377',
+}
+
 export const CROSS_MOVEMENTS = [
-  { id: 'snatch', name: 'Snatch', pt: 'Snatch', keywords: ['snatch', 'arranque'], regions: ['ombro', 'punho', 'tornozelo', 'quadril', 'toracica'] },
-  { id: 'clean', name: 'Clean', pt: 'Clean', keywords: ['clean'], regions: ['quadril', 'punho', 'ombro', 'lombar'] },
-  { id: 'power-clean', name: 'Power clean', pt: 'Power clean', keywords: ['power clean'], regions: ['quadril', 'punho', 'ombro', 'lombar'] },
-  { id: 'hang-clean', name: 'Hang clean', pt: 'Hang clean', keywords: ['hang clean'], regions: ['quadril', 'punho', 'ombro'] },
-  { id: 'clean-jerk', name: 'Clean and jerk', pt: 'Clean and jerk', keywords: ['clean and jerk', 'clean & jerk', 'clean jerk', 'arremesso'], regions: ['ombro', 'punho', 'quadril', 'toracica'] },
-  { id: 'jerk', name: 'Jerk', pt: 'Jerk', keywords: ['jerk', 'push jerk', 'split jerk'], regions: ['ombro', 'punho', 'quadril', 'toracica'] },
-  { id: 'overhead-squat', name: 'Overhead squat', pt: 'Overhead squat', keywords: ['overhead squat', 'ohs'], regions: ['quadril', 'tornozelo', 'ombro', 'punho', 'toracica'] },
-  { id: 'front-squat', name: 'Front squat', pt: 'Front squat', keywords: ['front squat'], regions: ['quadril', 'tornozelo', 'lombar'] },
-  { id: 'back-squat', name: 'Back squat', pt: 'Back squat', keywords: ['back squat', 'agachamento'], regions: ['quadril', 'lombar', 'tornozelo'] },
-  { id: 'deadlift', name: 'Deadlift', pt: 'Deadlift', keywords: ['deadlift', 'levantamento terra'], regions: ['quadril', 'lombar', 'panturrilha'] },
-  { id: 'sumo-deadlift', name: 'Sumo deadlift', pt: 'Sumo deadlift', keywords: ['sumo deadlift'], regions: ['quadril', 'lombar'] },
-  { id: 'pull-up', name: 'Pull-up', pt: 'Pull-up', keywords: ['pull-up', 'pullup', 'pull up', 'barra fixa'], regions: ['ombro', 'escapular', 'punho'] },
-  { id: 'chest-to-bar', name: 'Chest-to-bar pull-up', pt: 'Chest-to-bar', keywords: ['chest-to-bar', 'chest to bar', 'ctb'], regions: ['ombro', 'escapular', 'punho'] },
-  { id: 'muscle-up', name: 'Muscle-up', pt: 'Muscle-up', keywords: ['muscle-up', 'muscle up', 'mu'], regions: ['ombro', 'escapular', 'punho', 'cotovelo'] },
-  { id: 'handstand-push-up', name: 'Handstand push-up', pt: 'Handstand push-up', keywords: ['handstand push-up', 'hspu', 'parada de mão'], regions: ['ombro', 'escapular', 'punho', 'toracica'] },
-  { id: 'handstand-walk', name: 'Handstand walk', pt: 'Handstand walk', keywords: ['handstand walk'], regions: ['ombro', 'punho', 'escapular'] },
-  { id: 'burpee', name: 'Burpee', pt: 'Burpee', keywords: ['burpee'], regions: ['quadril', 'ombro', 'panturrilha'] },
-  { id: 'box-jump', name: 'Box jump', pt: 'Box jump', keywords: ['box jump', 'salto na caixa'], regions: ['quadril', 'tornozelo', 'panturrilha', 'joelho'] },
-  { id: 'row', name: 'Row', pt: 'Remo', keywords: ['row', 'remo', 'rowing'], regions: ['lombar', 'escapular', 'quadril', 'panturrilha'] },
-  { id: 'wall-ball', name: 'Wall ball', pt: 'Wall ball', keywords: ['wall ball', 'wallball'], regions: ['quadril', 'ombro', 'tornozelo'] },
-  { id: 'thruster', name: 'Thruster', pt: 'Thruster', keywords: ['thruster'], regions: ['quadril', 'ombro', 'tornozelo'] },
-  { id: 'kettlebell-swing', name: 'Kettlebell swing', pt: 'Kettlebell swing', keywords: ['kettlebell swing', 'kb swing', 'swing'], regions: ['quadril', 'lombar', 'ombro'] },
-  { id: 'kettlebell-snatch', name: 'Kettlebell snatch', pt: 'Kettlebell snatch', keywords: ['kettlebell snatch', 'kb snatch'], regions: ['ombro', 'punho', 'quadril'] },
-  { id: 'toes-to-bar', name: 'Toes-to-bar', pt: 'Toes-to-bar', keywords: ['toes-to-bar', 'toes to bar', 'ttb'], regions: ['lombar', 'quadril'] },
-  { id: 'double-under', name: 'Double-under', pt: 'Double-under', keywords: ['double-under', 'double under', 'du', 'corda dupla'], regions: ['tornozelo', 'panturrilha', 'punho'] },
-  { id: 'running', name: 'Running', pt: 'Corrida', keywords: ['running', 'run', 'corrida'], regions: ['quadril', 'panturrilha', 'tornozelo', 'joelho'] },
-  { id: 'push-up', name: 'Push-up', pt: 'Flexão', keywords: ['push-up', 'pushup', 'push up', 'flexão', 'flexao'], regions: ['ombro', 'toracica', 'punho'] },
-  { id: 'dip', name: 'Dip', pt: 'Dip', keywords: ['dip', 'mergulho'], regions: ['ombro', 'cotovelo', 'toracica'] },
-  { id: 'lunge', name: 'Lunge', pt: 'Afundo', keywords: ['lunge', 'afundo', 'passada'], regions: ['quadril', 'joelho', 'tornozelo'] },
+  { id: 'snatch', name: 'Snatch', pt: 'Snatch', keywords: ['snatch', 'arranque'], regions: ['ombro', 'punho', 'tornozelo', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', tornozelo: '2761', quadril: '1943', toracica: '3526' } },
+  { id: 'clean', name: 'Clean', pt: 'Clean', keywords: ['clean'], regions: ['quadril', 'punho', 'ombro', 'lombar'], best: { quadril: '1943', punho: '1428', ombro: '4394', lombar: '1051' } },
+  { id: 'power-clean', name: 'Power clean', pt: 'Power clean', keywords: ['power clean'], regions: ['quadril', 'punho', 'ombro', 'lombar'], best: { quadril: '1943', punho: '1428', ombro: '4394', lombar: '1051' } },
+  { id: 'hang-clean', name: 'Hang clean', pt: 'Hang clean', keywords: ['hang clean'], regions: ['quadril', 'punho', 'ombro', 'lombar'], best: { quadril: '1943', punho: '1428', ombro: '4394', lombar: '1051' } },
+  { id: 'clean-jerk', name: 'Clean and jerk', pt: 'Clean and jerk', keywords: ['clean and jerk', 'clean & jerk', 'clean jerk', 'arremesso'], regions: ['ombro', 'punho', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', quadril: '1943', toracica: '3526' } },
+  { id: 'jerk', name: 'Jerk', pt: 'Jerk', keywords: ['jerk'], regions: ['ombro', 'punho', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', quadril: '1943', toracica: '3526' } },
+  { id: 'overhead-squat', name: 'Overhead squat', pt: 'Overhead squat', keywords: ['overhead squat', 'ohs'], regions: ['ombro', 'punho', 'tornozelo', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', tornozelo: '2761', quadril: '1943', toracica: '3526' } },
+  { id: 'front-squat', name: 'Front squat', pt: 'Front squat', keywords: ['front squat'], regions: ['quadril', 'tornozelo', 'lombar'], best: { quadril: '2988', tornozelo: '2761', lombar: '1051' } },
+  { id: 'back-squat', name: 'Back squat', pt: 'Back squat', keywords: ['back squat', 'agachamento'], regions: ['quadril', 'lombar', 'tornozelo'], best: { quadril: '2988', lombar: '1051', tornozelo: '2761' } },
+  { id: 'deadlift', name: 'Deadlift', pt: 'Deadlift', keywords: ['deadlift', 'levantamento terra'], regions: ['quadril', 'lombar', 'panturrilha'], best: { quadril: '1511', lombar: '1051', panturrilha: '1377' } },
+  { id: 'sumo-deadlift', name: 'Sumo deadlift', pt: 'Sumo deadlift', keywords: ['sumo deadlift'], regions: ['quadril', 'lombar'], best: { quadril: '1511', lombar: '1051' } },
+  { id: 'pull-up', name: 'Pull-up', pt: 'Pull-up', keywords: ['pull-up', 'pullup', 'pull up', 'barra fixa'], regions: ['ombro', 'escapular', 'punho'], best: { ombro: '4394', escapular: '2945', punho: '1428' } },
+  { id: 'chest-to-bar', name: 'Chest-to-bar pull-up', pt: 'Chest-to-bar', keywords: ['chest-to-bar', 'chest to bar', 'ctb'], regions: ['ombro', 'escapular', 'punho'], best: { ombro: '4394', escapular: '2945', punho: '1428' } },
+  { id: 'muscle-up', name: 'Muscle-up', pt: 'Muscle-up', keywords: ['muscle-up', 'muscle up', 'mu'], regions: ['ombro', 'escapular', 'punho', 'cotovelo'], best: { ombro: '4394', escapular: '2945', punho: '1428', cotovelo: '2763' } },
+  { id: 'handstand-push-up', name: 'Handstand push-up', pt: 'Handstand push-up', keywords: ['handstand push-up', 'hspu', 'parada de mão'], regions: ['ombro', 'escapular', 'punho', 'toracica'], best: { ombro: '4394', escapular: '2945', punho: '1428', toracica: '3526' } },
+  { id: 'handstand-walk', name: 'Handstand walk', pt: 'Handstand walk', keywords: ['handstand walk'], regions: ['ombro', 'punho', 'escapular'], best: { ombro: '4394', punho: '1428', escapular: '2945' } },
+  { id: 'burpee', name: 'Burpee', pt: 'Burpee', keywords: ['burpee'], regions: ['quadril', 'ombro', 'panturrilha'], best: { quadril: '1943', ombro: '4394', panturrilha: '1377' } },
+  { id: 'box-jump', name: 'Box jump', pt: 'Box jump', keywords: ['box jump', 'salto na caixa'], regions: ['quadril', 'tornozelo', 'panturrilha', 'joelho'], best: { quadril: '1943', tornozelo: '2761', panturrilha: '1377', joelho: '1512' } },
+  { id: 'row', name: 'Row', pt: 'Remo', keywords: ['row', 'remo', 'rowing'], regions: ['lombar', 'escapular', 'quadril', 'panturrilha'], best: { lombar: '1051', escapular: '2945', quadril: '1943', panturrilha: '1377' } },
+  { id: 'wall-ball', name: 'Wall ball', pt: 'Wall ball', keywords: ['wall ball', 'wallball', 'wall-ball shot', 'wall ball shot'], regions: ['quadril', 'ombro', 'tornozelo'], best: { quadril: '2988', ombro: '4394', tornozelo: '2761' } },
+  { id: 'thruster', name: 'Thruster', pt: 'Thruster', keywords: ['thruster'], regions: ['quadril', 'ombro', 'tornozelo'], best: { quadril: '2988', ombro: '4394', tornozelo: '2761' } },
+  { id: 'kettlebell-swing', name: 'Kettlebell swing', pt: 'Kettlebell swing', keywords: ['kettlebell swing', 'kb swing', 'swing'], regions: ['quadril', 'lombar', 'ombro'], best: { quadril: '1511', lombar: '1051', ombro: '4394' } },
+  { id: 'kettlebell-snatch', name: 'Kettlebell snatch', pt: 'Kettlebell snatch', keywords: ['kettlebell snatch', 'kb snatch'], regions: ['ombro', 'punho', 'quadril'], best: { ombro: '4394', punho: '1428', quadril: '1943' } },
+  { id: 'toes-to-bar', name: 'Toes-to-bar', pt: 'Toes-to-bar', keywords: ['toes-to-bar', 'toes to bar', 'ttb'], regions: ['lombar', 'quadril'], best: { lombar: '1051', quadril: '1943' } },
+  { id: 'double-under', name: 'Double-under', pt: 'Double-under', keywords: ['double-under', 'double under', 'du', 'corda dupla'], regions: ['tornozelo', 'panturrilha', 'punho'], best: { tornozelo: '2761', panturrilha: '1377', punho: '1428' } },
+  { id: 'running', name: 'Running', pt: 'Corrida', keywords: ['running', 'run', 'corrida'], regions: ['quadril', 'panturrilha', 'tornozelo', 'joelho'], best: { quadril: '1943', panturrilha: '1377', tornozelo: '2761', joelho: '1512' } },
+  { id: 'push-up', name: 'Push-up', pt: 'Flexão', keywords: ['push-up', 'pushup', 'push up', 'flexão', 'flexao'], regions: ['ombro', 'toracica', 'punho'], best: { ombro: '1271', toracica: '3526', punho: '1428' } },
+  { id: 'dip', name: 'Dip', pt: 'Dip', keywords: ['dip', 'mergulho'], regions: ['ombro', 'cotovelo', 'toracica'], best: { ombro: '1271', cotovelo: '2763', toracica: '3526' } },
+  { id: 'lunge', name: 'Lunge', pt: 'Afundo', keywords: ['lunge', 'afundo', 'passada'], regions: ['quadril', 'joelho', 'tornozelo'], best: { quadril: '0560', joelho: '1512', tornozelo: '2761' } },
+  { id: 'abmat-sit-up', name: 'AbMat Sit-up', pt: 'AbMat Sit-up', keywords: ['abmat sit-up', 'abmat sit up', 'abmat'], regions: ['lombar', 'quadril'], best: { lombar: '1051', quadril: '1943' } },
+  { id: 'air-squat', name: 'Air Squat', pt: 'Air Squat', keywords: ['air squat'], regions: ['quadril', 'tornozelo', 'lombar'], best: { quadril: '2988', tornozelo: '2761', lombar: '1051' } },
+  { id: 'back-scale', name: 'Back Scale', pt: 'Back Scale', keywords: ['back scale'], regions: ['quadril', 'lombar', 'panturrilha'], best: { quadril: '1511', lombar: '1051', panturrilha: '1377' } },
+  { id: 'barbell-front-rack-lunge', name: 'Barbell Front-rack Lunge', pt: 'Barbell Front-rack Lunge', keywords: ['barbell front-rack lunge', 'barbell front rack lunge', 'front-rack lunge', 'front rack lunge'], regions: ['quadril', 'joelho', 'tornozelo'], best: { quadril: '0560', joelho: '1512', tornozelo: '2761' } },
+  { id: 'bench-press', name: 'Bench Press', pt: 'Supino', keywords: ['bench press', 'supino'], regions: ['ombro', 'cotovelo', 'toracica'], best: { ombro: '1271', cotovelo: '2763', toracica: '3526' } },
+  { id: 'box-step-up', name: 'Box Step-up', pt: 'Box Step-up', keywords: ['box step-up', 'box step up', 'subida na caixa'], regions: ['quadril', 'joelho', 'tornozelo'], best: { quadril: '0560', joelho: '1512', tornozelo: '2761' } },
+  { id: 'burpee-box-jump-over', name: 'Burpee Box Jump-over', pt: 'Burpee Box Jump-over', keywords: ['burpee box jump-over', 'burpee box jump over', 'burpee box jump', 'salto na caixa com burpee'], regions: ['quadril', 'tornozelo', 'panturrilha', 'joelho'], best: { quadril: '1943', tornozelo: '2761', panturrilha: '1377', joelho: '1512' } },
+  { id: 'butterfly-pull-up', name: 'Butterfly Pull-up', pt: 'Butterfly Pull-up', keywords: ['butterfly pull-up', 'butterfly pull up'], regions: ['ombro', 'escapular', 'punho'], best: { ombro: '4394', escapular: '2945', punho: '1428' } },
+  { id: 'chest-to-wall-handstand-push-up', name: 'Chest-to-wall Handstand Push-up', pt: 'Chest-to-wall Handstand Push-up', keywords: ['chest-to-wall handstand push-up', 'chest to wall handstand push-up', 'chest to wall hspu'], regions: ['ombro', 'escapular', 'punho', 'toracica'], best: { ombro: '4394', escapular: '2945', punho: '1428', toracica: '3526' } },
+  { id: 'clean-and-push-jerk', name: 'Clean and Push Jerk', pt: 'Clean and Push Jerk', keywords: ['clean and push jerk'], regions: ['ombro', 'punho', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', quadril: '1943', toracica: '3526' } },
+  { id: 'dumbbell-clean', name: 'Dumbbell Clean', pt: 'Dumbbell Clean', keywords: ['dumbbell clean'], regions: ['quadril', 'punho', 'ombro', 'lombar'], best: { quadril: '1943', punho: '1428', ombro: '4394', lombar: '1051' } },
+  { id: 'dumbbell-deadlift', name: 'Dumbbell Deadlift', pt: 'Dumbbell Deadlift', keywords: ['dumbbell deadlift'], regions: ['quadril', 'lombar', 'panturrilha'], best: { quadril: '1511', lombar: '1051', panturrilha: '1377' } },
+  { id: 'dumbbell-farmers-carry', name: 'Dumbbell Farmers Carry', pt: 'Dumbbell Farmers Carry', keywords: ['dumbbell farmers carry', 'farmers carry', 'caminhada do fazendeiro'], regions: ['escapular', 'ombro', 'punho', 'lombar'], best: { escapular: '2945', ombro: '4394', punho: '1428', lombar: '1051' } },
+  { id: 'dumbbell-front-rack-lunge', name: 'Dumbbell Front-rack Lunge', pt: 'Dumbbell Front-rack Lunge', keywords: ['dumbbell front-rack lunge', 'dumbbell front rack lunge'], regions: ['quadril', 'joelho', 'tornozelo'], best: { quadril: '0560', joelho: '1512', tornozelo: '2761' } },
+  { id: 'dumbbell-front-squat', name: 'Dumbbell Front Squat', pt: 'Dumbbell Front Squat', keywords: ['dumbbell front squat'], regions: ['quadril', 'tornozelo', 'lombar'], best: { quadril: '2988', tornozelo: '2761', lombar: '1051' } },
+  { id: 'dumbbell-hang-clean', name: 'Dumbbell Hang Clean', pt: 'Dumbbell Hang Clean', keywords: ['dumbbell hang clean'], regions: ['quadril', 'punho', 'ombro'], best: { quadril: '1943', punho: '1428', ombro: '4394' } },
+  { id: 'dumbbell-hang-power-clean', name: 'Dumbbell Hang Power Clean', pt: 'Dumbbell Hang Power Clean', keywords: ['dumbbell hang power clean'], regions: ['quadril', 'punho', 'ombro'], best: { quadril: '1943', punho: '1428', ombro: '4394' } },
+  { id: 'dumbbell-overhead-squat', name: 'Dumbbell Overhead Squat', pt: 'Dumbbell Overhead Squat', keywords: ['dumbbell overhead squat'], regions: ['ombro', 'punho', 'tornozelo', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', tornozelo: '2761', quadril: '1943', toracica: '3526' } },
+  { id: 'dumbbell-overhead-walking-lunge', name: 'Dumbbell Overhead Walking Lunge', pt: 'Dumbbell Overhead Walking Lunge', keywords: ['dumbbell overhead walking lunge'], regions: ['quadril', 'joelho', 'tornozelo', 'ombro'], best: { quadril: '0560', joelho: '1512', tornozelo: '2761', ombro: '4394' } },
+  { id: 'dumbbell-power-clean', name: 'Dumbbell Power Clean', pt: 'Dumbbell Power Clean', keywords: ['dumbbell power clean'], regions: ['quadril', 'punho', 'ombro', 'lombar'], best: { quadril: '1943', punho: '1428', ombro: '4394', lombar: '1051' } },
+  { id: 'dumbbell-power-snatch', name: 'Dumbbell Power Snatch', pt: 'Dumbbell Power Snatch', keywords: ['dumbbell power snatch'], regions: ['ombro', 'punho', 'quadril', 'tornozelo'], best: { ombro: '4394', punho: '1428', quadril: '1943', tornozelo: '2761' } },
+  { id: 'dumbbell-push-jerk', name: 'Dumbbell Push Jerk', pt: 'Dumbbell Push Jerk', keywords: ['dumbbell push jerk'], regions: ['ombro', 'punho', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', quadril: '1943', toracica: '3526' } },
+  { id: 'dumbbell-push-press', name: 'Dumbbell Push Press', pt: 'Dumbbell Push Press', keywords: ['dumbbell push press'], regions: ['ombro', 'toracica', 'punho'], best: { ombro: '4394', toracica: '3526', punho: '1428' } },
+  { id: 'dumbbell-squat-snatch', name: 'Dumbbell Squat Snatch', pt: 'Dumbbell Squat Snatch', keywords: ['dumbbell squat snatch'], regions: ['ombro', 'punho', 'tornozelo', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', tornozelo: '2761', quadril: '1943', toracica: '3526' } },
+  { id: 'dumbbell-thruster', name: 'Dumbbell Thruster', pt: 'Dumbbell Thruster', keywords: ['dumbbell thruster'], regions: ['quadril', 'ombro', 'tornozelo'], best: { quadril: '2988', ombro: '4394', tornozelo: '2761' } },
+  { id: 'dumbbell-turkish-get-up', name: 'Dumbbell Turkish Get-up', pt: 'Levantamento turco', keywords: ['dumbbell turkish get-up', 'turkish get-up', 'turkish get up', 'tgu', 'levantamento turco'], regions: ['ombro', 'quadril', 'toracica', 'punho'], best: { ombro: '4394', quadril: '4633', toracica: '3526', punho: '1428' } },
+  { id: 'forward-roll', name: 'Forward Roll From Support', pt: 'Forward Roll From Support', keywords: ['forward roll from support', 'forward roll'], regions: ['ombro', 'toracica', 'punho'], best: { ombro: '4394', toracica: '3526', punho: '1428' } },
+  { id: 'freestanding-handstand-push-up', name: 'Freestanding Handstand Push-up', pt: 'Freestanding Handstand Push-up', keywords: ['freestanding handstand push-up', 'freestanding hspu'], regions: ['ombro', 'escapular', 'punho', 'toracica'], best: { ombro: '4394', escapular: '2945', punho: '1428', toracica: '3526' } },
+  { id: 'front-scale', name: 'Front Scale', pt: 'Front Scale', keywords: ['front scale'], regions: ['quadril', 'lombar', 'panturrilha'], best: { quadril: '1511', lombar: '1051', panturrilha: '1377' } },
+  { id: 'ghd-back-extension', name: 'GHD Back Extension', pt: 'GHD Back Extension', keywords: ['ghd back extension'], regions: ['lombar', 'quadril'], best: { lombar: '1051', quadril: '1511' } },
+  { id: 'ghd-hip-back-extension', name: 'GHD Hip and Back Extension', pt: 'GHD Hip and Back Extension', keywords: ['ghd hip and back extension'], regions: ['quadril', 'lombar'], best: { quadril: '1511', lombar: '1051' } },
+  { id: 'ghd-hip-extension', name: 'GHD Hip Extension', pt: 'GHD Hip Extension', keywords: ['ghd hip extension'], regions: ['quadril', 'lombar'], best: { quadril: '1511', lombar: '1051' } },
+  { id: 'ghd-sit-up', name: 'GHD Sit-up', pt: 'Abdominal no GHD', keywords: ['ghd sit-up', 'ghd sit up', 'abdominal no ghd'], regions: ['lombar', 'quadril'], best: { lombar: '1051', quadril: '1943' } },
+  { id: 'glide-kip', name: 'Glide Kip', pt: 'Glide Kip', keywords: ['glide kip'], regions: ['ombro', 'escapular', 'punho'], best: { ombro: '4394', escapular: '2945', punho: '1428' } },
+  { id: 'good-morning', name: 'Good Morning', pt: 'Good Morning', keywords: ['good morning'], regions: ['quadril', 'lombar'], best: { quadril: '1511', lombar: '1051' } },
+  { id: 'handstand', name: 'Handstand', pt: 'Handstand', keywords: ['handstand'], regions: ['ombro', 'escapular', 'punho', 'toracica'], best: { ombro: '4394', escapular: '2945', punho: '1428', toracica: '3526' } },
+  { id: 'handstand-pirouette', name: 'Handstand Pirouette', pt: 'Handstand Pirouette', keywords: ['handstand pirouette', 'pirouette'], regions: ['ombro', 'punho', 'escapular'], best: { ombro: '4394', punho: '1428', escapular: '2945' } },
+  { id: 'handstand-push-up-variations', name: 'Handstand Push-up Variations', pt: 'Handstand Push-up Variations', keywords: ['handstand push-up variations', 'hspu variations'], regions: ['ombro', 'escapular', 'punho', 'toracica'], best: { ombro: '4394', escapular: '2945', punho: '1428', toracica: '3526' } },
+  { id: 'hang-clean-push-jerk', name: 'Hang Clean and Push Jerk', pt: 'Hang Clean and Push Jerk', keywords: ['hang clean and push jerk'], regions: ['ombro', 'punho', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', quadril: '1943', toracica: '3526' } },
+  { id: 'hanging-l-sit', name: 'Hanging L-sit', pt: 'Hanging L-sit', keywords: ['hanging l-sit', 'hanging l sit'], regions: ['lombar', 'quadril', 'ombro'], best: { lombar: '1051', quadril: '1943', ombro: '4394' } },
+  { id: 'hang-power-clean', name: 'Hang Power Clean', pt: 'Hang Power Clean', keywords: ['hang power clean'], regions: ['quadril', 'punho', 'ombro'], best: { quadril: '1943', punho: '1428', ombro: '4394' } },
+  { id: 'hang-power-snatch', name: 'Hang Power Snatch', pt: 'Hang Power Snatch', keywords: ['hang power snatch'], regions: ['ombro', 'punho', 'quadril', 'tornozelo'], best: { ombro: '4394', punho: '1428', quadril: '1943', tornozelo: '2761' } },
+  { id: 'hang-snatch', name: 'Hang Snatch', pt: 'Hang Snatch', keywords: ['hang snatch'], regions: ['ombro', 'punho', 'tornozelo', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', tornozelo: '2761', quadril: '1943', toracica: '3526' } },
+  { id: 'inverted-burpee', name: 'Inverted Burpee', pt: 'Inverted Burpee', keywords: ['inverted burpee'], regions: ['quadril', 'ombro', 'toracica'], best: { quadril: '1943', ombro: '4394', toracica: '3526' } },
+  { id: 'kipping-bar-muscle-up', name: 'Kipping Bar Muscle-up', pt: 'Kipping Bar Muscle-up', keywords: ['kipping bar muscle-up', 'kipping bar muscle up'], regions: ['ombro', 'escapular', 'punho', 'cotovelo'], best: { ombro: '4394', escapular: '2945', punho: '1428', cotovelo: '2763' } },
+  { id: 'kipping-chest-to-bar', name: 'Kipping Chest-to-bar Pull-up', pt: 'Kipping Chest-to-bar Pull-up', keywords: ['kipping chest-to-bar pull-up', 'kipping chest to bar pull up', 'kipping chest-to-bar', 'kipping chest to bar'], regions: ['ombro', 'escapular', 'punho'], best: { ombro: '4394', escapular: '2945', punho: '1428' } },
+  { id: 'kipping-deficit-handstand-push-up', name: 'Kipping Deficit Handstand Push-up', pt: 'Kipping Deficit Handstand Push-up', keywords: ['kipping deficit handstand push-up', 'deficit handstand push-up', 'deficit hspu'], regions: ['ombro', 'escapular', 'punho', 'toracica'], best: { ombro: '4394', escapular: '2945', punho: '1428', toracica: '3526' } },
+  { id: 'kipping-handstand-push-up', name: 'Kipping Handstand Push-up', pt: 'Kipping Handstand Push-up', keywords: ['kipping handstand push-up', 'kipping hspu'], regions: ['ombro', 'escapular', 'punho', 'toracica'], best: { ombro: '4394', escapular: '2945', punho: '1428', toracica: '3526' } },
+  { id: 'kipping-muscle-up', name: 'Kipping Muscle-up', pt: 'Kipping Muscle-up', keywords: ['kipping muscle-up', 'kipping muscle up'], regions: ['ombro', 'escapular', 'punho', 'cotovelo'], best: { ombro: '4394', escapular: '2945', punho: '1428', cotovelo: '2763' } },
+  { id: 'kipping-pull-up', name: 'Kipping Pull-up', pt: 'Kipping Pull-up', keywords: ['kipping pull-up', 'kipping pull up'], regions: ['ombro', 'escapular', 'punho'], best: { ombro: '4394', escapular: '2945', punho: '1428' } },
+  { id: 'kipping-toes-to-bar', name: 'Kipping Toes-to-bar', pt: 'Kipping Toes-to-bar', keywords: ['kipping toes-to-bar', 'kipping toes to bar'], regions: ['lombar', 'quadril'], best: { lombar: '1051', quadril: '1943' } },
+  { id: 'legless-rope-climb', name: 'Legless Rope Climb', pt: 'Legless Rope Climb', keywords: ['legless rope climb', 'subida na corda sem pernas'], regions: ['ombro', 'escapular', 'punho', 'cotovelo'], best: { ombro: '4394', escapular: '2945', punho: '1428', cotovelo: '2763' } },
+  { id: 'l-pull-up', name: 'L Pull-up', pt: 'L Pull-up', keywords: ['l pull-up', 'l pull up'], regions: ['ombro', 'escapular', 'lombar', 'quadril'], best: { ombro: '4394', escapular: '2945', lombar: '1051', quadril: '1943' } },
+  { id: 'l-sit', name: 'L-sit', pt: 'L-sit', keywords: ['l-sit', 'l sit'], regions: ['lombar', 'quadril'], best: { lombar: '1051', quadril: '1943' } },
+  { id: 'l-sit-rings', name: 'L-sit on Rings', pt: 'L-sit on Rings', keywords: ['l-sit on rings', 'l sit on rings'], regions: ['lombar', 'quadril', 'ombro'], best: { lombar: '1051', quadril: '1943', ombro: '4394' } },
+  { id: 'l-sit-rope-climb', name: 'L-sit Rope Climb', pt: 'L-sit Rope Climb', keywords: ['l-sit rope climb', 'l sit rope climb'], regions: ['ombro', 'escapular', 'punho', 'lombar'], best: { ombro: '4394', escapular: '2945', punho: '1428', lombar: '1051' } },
+  { id: 'l-sit-shoulder-stand', name: 'L-sit to Shoulder Stand', pt: 'L-sit to Shoulder Stand', keywords: ['l-sit to shoulder stand', 'l sit to shoulder stand', 'shoulder stand'], regions: ['ombro', 'lombar', 'quadril'], best: { ombro: '4394', lombar: '1051', quadril: '1943' } },
+  { id: 'medicine-ball-clean', name: 'Medicine-ball Clean', pt: 'Medicine-ball Clean', keywords: ['medicine-ball clean', 'medicine ball clean', 'med ball clean'], regions: ['quadril', 'punho', 'ombro', 'lombar'], best: { quadril: '1943', punho: '1428', ombro: '4394', lombar: '1051' } },
+  { id: 'modified-rope-climb', name: 'Modified Rope Climb', pt: 'Modified Rope Climb', keywords: ['modified rope climb', 'subida na corda modificada'], regions: ['ombro', 'escapular', 'punho'], best: { ombro: '4394', escapular: '2945', punho: '1428' } },
+  { id: 'muscle-snatch', name: 'Muscle Snatch', pt: 'Muscle Snatch', keywords: ['muscle snatch'], regions: ['ombro', 'punho', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', quadril: '1943', toracica: '3526' } },
+  { id: 'power-clean-split-jerk', name: 'Power Clean and Split Jerk', pt: 'Power Clean and Split Jerk', keywords: ['power clean and split jerk'], regions: ['ombro', 'punho', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', quadril: '1943', toracica: '3526' } },
+  { id: 'power-snatch', name: 'Power Snatch', pt: 'Power Snatch', keywords: ['power snatch'], regions: ['ombro', 'punho', 'tornozelo', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', tornozelo: '2761', quadril: '1943', toracica: '3526' } },
+  { id: 'pull-over', name: 'Pull-over', pt: 'Pull-over', keywords: ['pull-over', 'pull over'], regions: ['ombro', 'toracica', 'lombar'], best: { ombro: '4394', toracica: '3526', lombar: '1051' } },
+  { id: 'push-jerk', name: 'Push Jerk', pt: 'Push Jerk', keywords: ['push jerk'], regions: ['ombro', 'punho', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', quadril: '1943', toracica: '3526' } },
+  { id: 'push-press', name: 'Push Press', pt: 'Push Press', keywords: ['push press'], regions: ['ombro', 'toracica', 'punho'], best: { ombro: '4394', toracica: '3526', punho: '1428' } },
+  { id: 'ring-dip', name: 'Ring Dip', pt: 'Ring Dip', keywords: ['ring dip'], regions: ['ombro', 'cotovelo', 'toracica'], best: { ombro: '1271', cotovelo: '2763', toracica: '3526' } },
+  { id: 'ring-push-up', name: 'Ring Push-up', pt: 'Ring Push-up', keywords: ['ring push-up', 'ring push up'], regions: ['ombro', 'toracica', 'punho'], best: { ombro: '1271', toracica: '3526', punho: '1428' } },
+  { id: 'ring-row', name: 'Ring Row', pt: 'Ring Row', keywords: ['ring row'], regions: ['lombar', 'escapular', 'ombro'], best: { lombar: '1051', escapular: '2945', ombro: '4394' } },
+  { id: 'rope-climb-basket', name: 'Rope Climb (Basket)', pt: 'Rope Climb (Basket)', keywords: ['rope climb (basket)', 'rope climb basket'], regions: ['ombro', 'escapular', 'punho', 'cotovelo'], best: { ombro: '4394', escapular: '2945', punho: '1428', cotovelo: '2763' } },
+  { id: 'rope-climb-wrapping', name: 'Rope Climb (Wrapping)', pt: 'Rope Climb (Wrapping)', keywords: ['rope climb (wrapping)', 'rope climb wrapping'], regions: ['ombro', 'escapular', 'punho', 'cotovelo'], best: { ombro: '4394', escapular: '2945', punho: '1428', cotovelo: '2763' } },
+  { id: 'rope-climb', name: 'Rope Climb', pt: 'Rope Climb', keywords: ['rope climb', 'subida na corda'], regions: ['ombro', 'escapular', 'punho', 'cotovelo'], best: { ombro: '4394', escapular: '2945', punho: '1428', cotovelo: '2763' } },
+  { id: 'shoot-through', name: 'Shoot-through', pt: 'Shoot-through', keywords: ['shoot-through', 'shoot through'], regions: ['quadril', 'ombro', 'punho'], best: { quadril: '4633', ombro: '4394', punho: '1428' } },
+  { id: 'shoulder-press', name: 'Shoulder Press', pt: 'Desenvolvimento', keywords: ['shoulder press', 'desenvolvimento'], regions: ['ombro', 'toracica'], best: { ombro: '4394', toracica: '3526' } },
+  { id: 'pistol', name: 'Single-leg Squat (Pistol)', pt: 'Agachamento unilateral', keywords: ['single-leg squat', 'single leg squat', 'pistol', 'pistola', 'agachamento unilateral'], regions: ['quadril', 'tornozelo', 'joelho'], best: { quadril: '2988', tornozelo: '2761', joelho: '1512' } },
+  { id: 'single-under', name: 'Single-under', pt: 'Single-under', keywords: ['single-under', 'single under'], regions: ['tornozelo', 'panturrilha', 'punho'], best: { tornozelo: '2761', panturrilha: '1377', punho: '1428' } },
+  { id: 'skin-the-cat', name: 'Skin the Cat', pt: 'Skin the Cat', keywords: ['skin the cat'], regions: ['ombro', 'escapular', 'toracica'], best: { ombro: '4394', escapular: '2945', toracica: '3526' } },
+  { id: 'slam-ball', name: 'Slam Ball', pt: 'Slam Ball', keywords: ['slam ball'], regions: ['quadril', 'lombar', 'ombro'], best: { quadril: '1511', lombar: '1051', ombro: '4394' } },
+  { id: 'snatch-balance', name: 'Snatch Balance', pt: 'Snatch Balance', keywords: ['snatch balance'], regions: ['ombro', 'quadril', 'tornozelo', 'toracica'], best: { ombro: '4394', quadril: '1943', tornozelo: '2761', toracica: '3526' } },
+  { id: 'sots-press', name: 'Sots Press', pt: 'Sots Press', keywords: ['sots press'], regions: ['ombro', 'quadril', 'tornozelo', 'toracica'], best: { ombro: '4394', quadril: '1943', tornozelo: '2761', toracica: '3526' } },
+  { id: 'split-clean', name: 'Split Clean', pt: 'Split Clean', keywords: ['split clean'], regions: ['quadril', 'punho', 'ombro'], best: { quadril: '1943', punho: '1428', ombro: '4394' } },
+  { id: 'split-jerk', name: 'Split Jerk', pt: 'Split Jerk', keywords: ['split jerk'], regions: ['ombro', 'punho', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', quadril: '1943', toracica: '3526' } },
+  { id: 'split-snatch', name: 'Split Snatch', pt: 'Split Snatch', keywords: ['split snatch'], regions: ['ombro', 'punho', 'quadril', 'tornozelo'], best: { ombro: '4394', punho: '1428', quadril: '1943', tornozelo: '2761' } },
+  { id: 'straddle-press-handstand', name: 'Straddle Press to Handstand', pt: 'Straddle Press to Handstand', keywords: ['straddle press to handstand', 'straddle press'], regions: ['ombro', 'punho', 'quadril', 'toracica'], best: { ombro: '4394', punho: '1428', quadril: '1943', toracica: '3526' } },
+  { id: 'strict-bar-muscle-up', name: 'Strict Bar Muscle-up', pt: 'Strict Bar Muscle-up', keywords: ['strict bar muscle-up', 'strict bar muscle up'], regions: ['ombro', 'escapular', 'punho', 'cotovelo'], best: { ombro: '4394', escapular: '2945', punho: '1428', cotovelo: '2763' } },
+  { id: 'strict-chest-to-bar', name: 'Strict Chest-to-bar Pull-up', pt: 'Strict Chest-to-bar Pull-up', keywords: ['strict chest-to-bar pull-up', 'strict chest to bar pull up', 'strict chest-to-bar', 'strict chest to bar'], regions: ['ombro', 'escapular', 'punho'], best: { ombro: '4394', escapular: '2945', punho: '1428' } },
+  { id: 'strict-handstand-push-up', name: 'Strict Handstand Push-up', pt: 'Strict Handstand Push-up', keywords: ['strict handstand push-up', 'strict hspu'], regions: ['ombro', 'escapular', 'punho', 'toracica'], best: { ombro: '4394', escapular: '2945', punho: '1428', toracica: '3526' } },
+  { id: 'strict-knees-to-elbows', name: 'Strict Knees-to-elbows', pt: 'Strict Knees-to-elbows', keywords: ['strict knees-to-elbows', 'strict knees to elbows'], regions: ['lombar', 'quadril'], best: { lombar: '1051', quadril: '1943' } },
+  { id: 'strict-muscle-up', name: 'Strict Muscle-up', pt: 'Strict Muscle-up', keywords: ['strict muscle-up', 'strict muscle up'], regions: ['ombro', 'escapular', 'punho', 'cotovelo'], best: { ombro: '4394', escapular: '2945', punho: '1428', cotovelo: '2763' } },
+  { id: 'strict-pull-up', name: 'Strict Pull-up', pt: 'Strict Pull-up', keywords: ['strict pull-up', 'strict pull up'], regions: ['ombro', 'escapular', 'punho'], best: { ombro: '4394', escapular: '2945', punho: '1428' } },
+  { id: 'strict-toes-to-bar', name: 'Strict Toes-to-bar', pt: 'Strict Toes-to-bar', keywords: ['strict toes-to-bar', 'strict toes to bar'], regions: ['lombar', 'quadril'], best: { lombar: '1051', quadril: '1943' } },
+  { id: 'strict-toes-to-rings', name: 'Strict Toes-to-rings', pt: 'Strict Toes-to-rings', keywords: ['strict toes-to-rings', 'strict toes to rings'], regions: ['lombar', 'quadril'], best: { lombar: '1051', quadril: '1943' } },
+  { id: 'sumo-deadlift-high-pull', name: 'Sumo Deadlift High Pull', pt: 'Sumo Deadlift High Pull', keywords: ['sumo deadlift high pull', 'puxada sumô', 'puxada sumo'], regions: ['quadril', 'lombar', 'ombro', 'punho'], best: { quadril: '1511', lombar: '1051', ombro: '4394', punho: '1428' } },
+  { id: 'swing-backward-roll', name: 'Swing to Backward Roll to Support', pt: 'Swing to Backward Roll to Support', keywords: ['swing to backward roll to support', 'swing to backward roll'], regions: ['ombro', 'toracica', 'quadril'], best: { ombro: '4394', toracica: '3526', quadril: '1943' } },
+  { id: 'walking-lunge', name: 'Walking Lunge', pt: 'Walking Lunge', keywords: ['walking lunge'], regions: ['quadril', 'joelho', 'tornozelo'], best: { quadril: '0560', joelho: '1512', tornozelo: '2761' } },
+  { id: 'wall-walk', name: 'Wall Walk', pt: 'Caminhada na parede', keywords: ['wall walk', 'caminhada na parede'], regions: ['ombro', 'escapular', 'punho', 'toracica'], best: { ombro: '4394', escapular: '2945', punho: '1428', toracica: '3526' } },
+  { id: 'windshield-wiper', name: 'Windshield Wiper', pt: 'Windshield Wiper', keywords: ['windshield wiper'], regions: ['lombar', 'quadril', 'toracica'], best: { lombar: '1051', quadril: '1943', toracica: '3526' } },
+  { id: 'zercher-squat', name: 'Zercher Squat', pt: 'Zercher Squat', keywords: ['zercher squat'], regions: ['quadril', 'tornozelo', 'lombar'], best: { quadril: '2988', tornozelo: '2761', lombar: '1051' } },
+  { id: 'bike', name: 'Bike', pt: 'Bicicleta', keywords: ['bike', 'bicicleta', 'pedalar'], regions: ['quadril', 'joelho', 'panturrilha'], best: { quadril: '1943', joelho: '1512', panturrilha: '1377' } },
+  { id: 'swim', name: 'Swim', pt: 'Natação', keywords: ['swim', 'swimming', 'natação', 'nadar'], regions: ['ombro', 'toracica', 'lombar'], best: { ombro: '4394', toracica: '3526', lombar: '1051' } },
+  { id: 'skierg', name: 'SkiErg', pt: 'SkiErg', keywords: ['skierg', 'ski erg'], regions: ['lombar', 'escapular', 'quadril', 'panturrilha'], best: { lombar: '1051', escapular: '2945', quadril: '1943', panturrilha: '1377' } },
+  { id: 'assault-bike', name: 'Assault Bike', pt: 'Assault Bike', keywords: ['assault bike'], regions: ['quadril', 'joelho', 'panturrilha', 'ombro'], best: { quadril: '1943', joelho: '1512', panturrilha: '1377', ombro: '4394' } },
+  { id: 'knees-to-elbows', name: 'Knees-to-elbows', pt: 'Joelhos aos cotovelos', keywords: ['knees-to-elbows', 'knees to elbows', 'joelhos aos cotovelos'], regions: ['lombar', 'quadril'], best: { lombar: '1051', quadril: '1943' } },
 ]
 
 export function crossMovementById(id) {
@@ -101,4 +226,35 @@ export function regionsForMovements(movements) {
     }
   }
   return order.sort((a, b) => counts.get(b) - counts.get(a))
+}
+
+// The best retained mobility exercise for a movement: the recommended
+// exercise for its most-demanded region. `best` covers every region the
+// movement lists, so the planner can also ask per region.
+export function bestExerciseForMovement(movement) {
+  if (!movement || !movement.regions?.length) return null
+  const region = movement.regions[0]
+  const id = movement.best?.[region] || BEST_BY_REGION[region]
+  return id ? { region, exerciseId: id } : null
+}
+
+// The recommended exercise per region for a set of movements: the
+// movement that ranks a region highest (earliest in its own `regions`
+// list — the region the movement demands most) supplies the exercise;
+// ties keep pick order. So the plan's first pick per region is the most
+// targeted one for the WOD. Regions come back in demand order
+// (see regionsForMovements).
+export function bestExercisesForMovements(movements) {
+  const out = {}
+  const rank = {}
+  for (const m of movements || []) {
+    for (let i = 0; i < (m.regions || []).length; i++) {
+      const region = m.regions[i]
+      if (!(region in out) || i < rank[region]) {
+        out[region] = m.best?.[region] || BEST_BY_REGION[region]
+        rank[region] = i
+      }
+    }
+  }
+  return out
 }

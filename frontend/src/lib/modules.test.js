@@ -55,22 +55,22 @@ describe('modules', () => {
     // Mobilit-Free fork: plate math is off by default in 'Just training'.
     expect(isOn(s, 'plates')).toBe(false)
     expect(isOn(s, 'strength')).toBe(false)
-    for (const id of ['body', 'health', 'motivation', 'coach', 'seasonal', 'checkin']) expect(isOn(s, id)).toBe(false)
+    for (const id of ['body', 'health', 'motivation', 'coach', 'checkin']) expect(isOn(s, id)).toBe(false)
   })
 
   it('one switch away from a preset is Custom, and keeps the other keys', () => {
     const s = { modules: { foo: 1 } }
     applyPreset(s, 'body')
-    setModule(s, 'seasonal', true)
+    setModule(s, 'motivation', true)
     expect(presetOf(s)).toBe('custom')
     expect(s.modules.foo).toBe(1)
     setModule(s, 'nope', true)
     expect('nope' in s.modules).toBe(false)
-    expect(moduleStates(s).seasonal).toBe(true)
+    expect(moduleStates(s).motivation).toBe(true)
   })
 
   it('names what a change switches off', () => {
-    expect(turnedOff({}, presetModules('training')).sort()).toEqual(['body', 'checkin', 'coach', 'community', 'health', 'integrations', 'motivation', 'plates', 'seasonal', 'strength', 'videos'])
+    expect(turnedOff({}, presetModules('training')).sort()).toEqual(['body', 'checkin', 'coach', 'community', 'health', 'integrations', 'motivation', 'plates', 'strength', 'videos'])
     expect(turnedOff({ modules: { body: false } }, { body: false, coach: false })).toEqual(['coach'])
   })
 })

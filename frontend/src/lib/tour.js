@@ -301,7 +301,7 @@ export function closeTour() { if (state) { state = null; emit() } }
 export const startTour = (at = null, flow = 'tour') => openTour(flow === 'tour' ? { kind: 'run', at } : { kind: 'run', at, flow })
 
 export const useTour = () => useSyncExternalStore(subscribe, tourState, tourState)
-/** Whether the tour is running: the seasonal decorations step aside meanwhile. */
+/** Whether the tour is running. */
 export const useTourRunning = () => useSyncExternalStore(subscribe, tourRunning, tourRunning)
 
 // Android back (lib/back.js) asks here first: the open tour takes the press and closes. A

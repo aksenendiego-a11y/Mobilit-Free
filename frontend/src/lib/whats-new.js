@@ -19,7 +19,6 @@ const DAY_MS = 24 * 3600 * 1000
  *  at the moment the sheet opens. */
 export const NOTES = {
   '1.4.6': () => [
-    { icon: 'snowflake', text: t('Shake your phone in December and the snow goes wild, like a snow globe.') },
     { icon: 'dumbbell', text: t('Workouts open on the dumbbells you own. No more 30 kg when your rack stops at 28.') },
     { icon: 'pencil', text: t('Log a past workout by typing it out, the way it sits in your notes.') },
     { icon: 'flame', text: t('Your own warm-up ramp: set it once in Settings, every warm-up follows it.') },

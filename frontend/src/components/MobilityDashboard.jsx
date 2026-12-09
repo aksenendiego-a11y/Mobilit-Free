@@ -40,7 +40,7 @@ export default function MobilityDashboard({ S, planName = '', onPlan = null }) {
       <button type="button" className="score-ring" onClick={() => nav('/mobility/assessment')}
         aria-label={assessment ? t('Your mobility score: {0}', score) : t('Take the assessment')}
         style={{ '--score': ring }}>
-        <span className="score-ring-value">{score ?? '—'}</span>
+        <span className="score-ring-value">{score ?? '–'}</span>
         <span className="score-ring-label">{t('Overall score')}</span>
       </button>
     </div>
@@ -58,7 +58,7 @@ export default function MobilityDashboard({ S, planName = '', onPlan = null }) {
       </div>
       <div className="mobility-stat">
         <span className="mobility-stat-icon"><Icon name="target" /></span>
-        <span className="mobility-stat-value mobility-stat-area">{weakest ? assessmentAreaLabel(weakest.area, lang) : '—'}</span>
+        <span className="mobility-stat-value mobility-stat-area">{weakest ? assessmentAreaLabel(weakest.area, lang) : '–'}</span>
         <span className="mobility-stat-label">{t('Focus area')}</span>
       </div>
     </div>

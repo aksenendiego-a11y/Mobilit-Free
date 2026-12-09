@@ -119,32 +119,24 @@ describe('Library header count', () => {
   afterEach(() => _setLangState('en', {}, null, null))
 
   it('shows only the catalogue while you have no exercises of your own', () => {
-    expect(sub(render())).toBe(`${EXDB.length} exercises with animations`)
+    expect(sub(render())).toBe(`${EXDB.length} mobility, stretching, yoga and Pilates exercises`)
   })
 
   it('adds "+ 1 of your own" for a single custom exercise', () => {
     mocks.S.customEx = own(1)
-    expect(sub(render())).toBe(`${EXDB.length} animated exercises + 1 of your own`)
+    expect(sub(render())).toBe(`${EXDB.length + 1} mobility, stretching, yoga and Pilates exercises`)
   })
 
   it('adds the count for several custom exercises', () => {
     mocks.S.customEx = own(5)
-    expect(sub(render())).toBe(`${EXDB.length} animated exercises + 5 of your own`)
+    expect(sub(render())).toBe(`${EXDB.length + 5} mobility, stretching, yoga and Pilates exercises`)
   })
 
-  it('uses the language\'s own plural forms (Russian: 1 своё, 2 своих, 5 своих)', async () => {
+  it('shows the count line in the chosen language', async () => {
     const { default: ru } = await import('../locales/ru.js')
     _setLangState('ru', ru, null, null)
-    const forms = ru['{1} animated exercises + {0} of your own']
-    expect(typeof forms).toBe('object')
-    mocks.S.customEx = own(1)
-    const one = sub(render())
-    act(() => { mounted.splice(0).forEach(root => root.unmount()) })
     mocks.S.customEx = own(5)
-    const five = sub(render())
-    expect(one).toContain(String(EXDB.length))
-    expect(five).toBe(forms.many.replace('{0}', '5').replace('{1}', String(EXDB.length)))
-    expect(one).not.toBe(five.replace('5', '1'))
+    expect(sub(render())).toBe(ru['{0} mobility, stretching, yoga and Pilates exercises'].replace('{0}', String(EXDB.length + 5)))
   })
 
   it('keeps the subtitle on one line on wider screens, clipping with an ellipsis', () => {

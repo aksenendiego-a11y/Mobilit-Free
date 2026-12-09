@@ -49,7 +49,7 @@ export function mixColor(a, b, p) {
 // the user's own) keeps going down its own hue until it does (lib/accent.js inkIn, 1.4.5).
 export function accTextOnLight(a) {
   const mixed = mixColor(a, '#000000', 0.62)
-  if (contrast(mixed, '#f2f2f7') >= 4.5 && contrast(mixed, '#ffffff') >= 4.5) return mixed
+  if (contrast(mixed, '#f3f8fb') >= 4.5 && contrast(mixed, '#ffffff') >= 4.5) return mixed
   const p = parseColor(a)
   const hex = p ? '#' + p.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join('') : null
   return hex ? inkIn(hex, 'light') : mixed
@@ -59,8 +59,8 @@ export function cardPalette(style, acc = BRAND.green) {
   const light = style === 'light'
   const a = parseColor(acc) ? acc : BRAND.green
   return light
-    ? { bg: '#f2f2f7', surface: '#ffffff', tile: '#f2f2f7', label: '#000000', label2: '#6c6c70', acc: a, accText: accTextOnLight(a), sep: '#e5e5ea', light: true }
-    : { bg: '#000000', surface: '#1c1c1e', tile: '#2c2c2e', label: '#ffffff', label2: '#98989f', acc: a, accText: a, sep: '#38383a', light: false }
+    ? { bg: '#f3f8fb', surface: '#ffffff', tile: '#e7f1f6', label: '#102a3a', label2: '#4e616d', acc: a, accText: accTextOnLight(a), sep: '#d9eaf2', light: true }
+    : { bg: '#071521', surface: '#102a3d', tile: '#17374d', label: '#f3f9fc', label2: '#a5bac6', acc: a, accText: a, sep: '#21465e', light: false }
 }
 
 // The brand mark (assets/logo/opengym-mark.svg) on its own 352×174 grid, centred on 0,0. Square

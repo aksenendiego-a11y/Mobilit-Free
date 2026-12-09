@@ -236,8 +236,8 @@ describe('cardPalette', () => {
   it('is the app’s dark or light look with the accent, darker accent text on light paper', () => {
     const dark = cardPalette('dark', '#30d158')
     const light = cardPalette('light', '#30d158')
-    expect(dark).toMatchObject({ bg: '#000000', surface: '#1c1c1e', label: '#ffffff', acc: '#30d158', accText: '#30d158' })
-    expect(light).toMatchObject({ bg: '#f2f2f7', surface: '#ffffff', label: '#000000', acc: '#30d158' })
+    expect(dark).toMatchObject({ bg: '#071521', surface: '#102a3d', label: '#f3f9fc', acc: '#30d158', accText: '#30d158' })
+    expect(light).toMatchObject({ bg: '#f3f8fb', surface: '#ffffff', label: '#102a3a', acc: '#30d158' })
     expect(light.accText).not.toBe('#30d158')
     expect(parseColor(light.accText)[1]).toBeLessThan(parseColor('#30d158')[1])
     // no usable accent: the brand's green (1.4.5)
@@ -250,7 +250,7 @@ describe('cardPalette', () => {
     }
     for (const acc of ['#a3e635', '#84cc16', '#30d158', '#ffd60a', '#0a84ff']) {
       const { accText } = cardPalette('light', acc)
-      for (const bg of ['#f2f2f7', '#ffffff']) expect(ratio(accText, bg), acc).toBeGreaterThanOrEqual(4.5)
+      for (const bg of ['#f3f8fb', '#ffffff']) expect(ratio(accText, bg), acc).toBeGreaterThanOrEqual(4.5)
     }
   })
 })

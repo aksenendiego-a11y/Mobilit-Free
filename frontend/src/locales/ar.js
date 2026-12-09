@@ -6130,6 +6130,7 @@ export default {
   "Cross movements": "Cross movements",
   "Pick from the list, or type a movement and add it.": "Pick from the list, or type a movement and add it.",
   "Type a movement…": "Type a movement…",
+  "Search movements…": "Search movements…",
   "Before the WOD": "Before the WOD",
   "After the WOD": "After the WOD",
   "Build plan": "Build plan",

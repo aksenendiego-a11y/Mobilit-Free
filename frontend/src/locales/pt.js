@@ -6075,6 +6075,7 @@ export default {
   "Cross movements": "Exercícios de Cross",
   "Pick from the list, or type a movement and add it.": "Escolhe na lista ou escreve um exercício e adiciona-o.",
   "Type a movement…": "Escreve um exercício…",
+  "Search movements…": "Procurar exercícios…",
   "Before the WOD": "Antes do WOD",
   "After the WOD": "Depois do WOD",
   "Build plan": "Montar o plano",

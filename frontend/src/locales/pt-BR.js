@@ -4478,6 +4478,7 @@ export const PT_BR_OVERRIDES = {
   "Pick one or more regions.": "Escolha uma ou mais regiões.",
   "Pick from the list, or type a movement and add it.": "Escolha na lista ou digite um exercício e adicione.",
   "Type a movement…": "Digite um exercício…",
+  "Search movements…": "Buscar exercícios…",
   "Build plan": "Montar planilha",
   "Save and start": "Salvar e iniciar",
   "Pick at least one region.": "Escolha pelo menos uma região.",

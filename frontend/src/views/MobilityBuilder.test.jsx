@@ -104,4 +104,23 @@ describe('MobilityBuilder view', () => {
     click('Build plan')
     expect(page.textContent).toContain('Pick at least one movement.')
   })
+
+  it('filters the 131-movement list by search text', () => {
+    click('Cross workout')
+    expect(page.textContent).toContain('Deadlift')
+    const search = page.querySelector('input[placeholder="Search movements…"]')
+    expect(search, 'search field').toBeTruthy()
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set
+    act(() => {
+      setter.call(search, 'snatch')
+      search.dispatchEvent(new window.Event('input', { bubbles: true }))
+    })
+    expect(page.textContent).toContain('Snatch')
+    expect(page.textContent).not.toContain('Deadlift')
+    act(() => {
+      setter.call(search, 'zzzz')
+      search.dispatchEvent(new window.Event('input', { bubbles: true }))
+    })
+    expect(page.textContent).toContain('No movement matched')
+  })
 })

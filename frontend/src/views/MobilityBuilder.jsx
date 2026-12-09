@@ -31,6 +31,7 @@ export default function MobilityBuilder() {
   const [phase, setPhase] = useState('pre')
   const [picked, setPicked] = useState([])
   const [typed, setTyped] = useState('')
+  const [query, setQuery] = useState('')
   const [plan, setPlan] = useState(null)
   const [unresolved, setUnresolved] = useState([])
   const [savedId, setSavedId] = useState(null)
@@ -78,6 +79,18 @@ export default function MobilityBuilder() {
 
   const planRegions = useMemo(() => plan ? [...new Set(plan.items.map(i => i.region))] : [], [plan])
 
+  // 131 movements is too many chips to scan: filter the list by name, pt
+  // label or keyword as the user types (accent- and case-insensitive).
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const shownMovements = useMemo(() => {
+    const q = norm(query).trim()
+    if (!q) return CROSS_MOVEMENTS
+    return CROSS_MOVEMENTS.filter(m =>
+      norm(crossMovementLabel(m, lang)).includes(q) ||
+      norm(m.name).includes(q) ||
+      m.keywords.some(k => norm(k).includes(q)))
+  }, [query, lang])
+
   return <div className="narrow">
     <h1>{t('Build mobility')}</h1>
     <p className="sub">{t('A mobility plan for today, by body region or by your Cross workout.')}</p>
@@ -106,8 +119,12 @@ export default function MobilityBuilder() {
       </div>
     </Section> : <>
       <Section title={t('Cross movements')} footer={t('Pick from the list, or type a movement and add it.')}>
+        <div className="row" style={{ marginBottom: 10 }}>
+          <TextField value={query} onChange={e => setQuery(e.target.value)} placeholder={t('Search movements…')} />
+        </div>
+        {shownMovements.length === 0 && <p className="sub">{t('No movement matched “{0}”.', query.trim())}</p>}
         <div className="chips-row">
-          {CROSS_MOVEMENTS.map(m => <button key={m.id} type="button" className={'chip' + (picked.includes(m.id) ? ' on' : '')}
+          {shownMovements.map(m => <button key={m.id} type="button" className={'chip' + (picked.includes(m.id) ? ' on' : '')}
             aria-pressed={picked.includes(m.id)} onClick={() => toggle(picked, setPicked, m.id)}>
             {crossMovementLabel(m, lang)}</button>)}
         </div>

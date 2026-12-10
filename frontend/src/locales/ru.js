@@ -6026,4 +6026,6 @@ export default {
   "Hip mobility, Morning stretch, Monday reset. Tap the name and type your own.": "Hip mobility, Morning stretch, Monday reset. Tap the name and type your own.",
   "round": "round",
   "rounds": "rounds",
+  "Longest hold": "Longest hold",
+  "Top speed": "Top speed",
 }

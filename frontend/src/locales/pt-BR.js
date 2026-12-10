@@ -4432,6 +4432,8 @@ export const PT_BR_OVERRIDES = {
   "Hip mobility, Morning stretch, Monday reset. Tap the name and type your own.": "Mobilidade de quadril, Alongamento da manhã, Reset de segunda. Toque no nome e digite o seu.",
   "round": "rodada",
   "rounds": "rodadas",
+  "Longest hold": "Isometria mais longa",
+  "Top speed": "Velocidade máxima",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

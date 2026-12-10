@@ -411,15 +411,16 @@ export default function Stats() {
   const curMode = curEx ? (() => {
     for (let i = xw.length - 1; i >= 0; i--) {
       const data = metricDataOf(xw[i], curEx)
-      if (data.mode) return data.mode
+      if (data.mode) return data.mode === 'cardio' ? 'cardio' : 'time'
       const entries = entriesForExercise(xw[i], curEx)
       for (let j = entries.length - 1; j >= 0; j--) {
         const mode = metricModeForEntry(entries[j])
-        if (mode) return mode
+        if (mode) return mode === 'cardio' ? 'cardio' : 'time'
       }
     }
-    return modeOf({ id: curEx })
-  })() : 'reps'
+    const m = modeOf({ id: curEx })
+    return m === 'cardio' ? 'cardio' : 'time'
+  })() : 'time'
   const curCardio = curMode === 'cardio'
   const curTimed = curMode === 'time'
   // A pull-up or a push-up carries no weight, so its "best weight" is 0 — and dropping every
@@ -552,7 +553,7 @@ export default function Stats() {
   // that ran past the card ("Bod…") with a second one under it for the body weight basis. Now it is
   // one row that opens a sheet, and the basis is two entries of the same list.
   const relBoth = canRelE1 && canRelTop
-  const exOpts = [{ value: 'top', label: t('Top set') }]
+  const exOpts = [{ value: 'top', label: curCardio ? t('Top speed') : t('Longest hold') }]
   if (perSet) exOpts.push({ value: 'sets', label: t('Per set') })
   if (showE1) exOpts.push({ value: 'e1rm', label: t('Est. 1RM') })
   if (showEff) exOpts.push({ value: 'effort', label: t('Effort') })

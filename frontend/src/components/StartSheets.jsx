@@ -110,11 +110,10 @@ export const startPickerSheet = () => ui().openSheet(close => <StartPicker close
 function setsLine(entry, speedUnit) {
   const sets = entry.sets || []
   const work = sets.filter(s => !isWarmupRow(s))
-  const warm = sets.length - work.length
   const labels = work.map(s => setLabel(entry.id, s, entry.target, speedUnit))
   const same = labels.length > 0 && labels.every(l => l === labels[0])
   const body = !labels.length ? '' : same ? `${tn('{0} set', '{0} sets', labels.length)} · ${labels[0]}` : labels.join(', ')
-  return [body, warm ? t('warm-ups: {0}', String(warm)) : ''].filter(Boolean).join(' · ')
+  return body
 }
 
 function Preview({ ids, close }) {

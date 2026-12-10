@@ -33,7 +33,7 @@ export const SHARE_FORMATS = {
 }
 export const SHARE_FORMAT_IDS = Object.keys(SHARE_FORMATS)
 // Everything that can be switched off, in the order the sheet lists the switches.
-export const SHARE_ELEMENTS = ['title', 'date', 'duration', 'volume', 'sets', 'prs', 'exercises', 'map', 'streak', 'hr', 'logo']
+export const SHARE_ELEMENTS = ['title', 'date', 'duration', 'sets', 'exercises', 'map', 'streak', 'hr', 'logo']
 export const MAX_LIFTS = 8
 const PAD = 96
 const HEART = 'M12 20c-.4 0-.8-.1-1-.4l-6.2-6a4.6 4.6 0 0 1 0-6.6 4.4 4.4 0 0 1 6.2 0l1 1 1-1a4.4 4.4 0 0 1 6.2 0 4.6 4.6 0 0 1 0 6.6l-6.2 6c-.2.3-.6.4-1 .4Z'
@@ -70,23 +70,10 @@ const flatSets = sets => sets.flatMap(s => (isSideSet(s) ? [s.sides.L, s.sides.R
 export function bestSetLabel(entry, opts = {}) {
   return isoRun(bestSetText(entry, opts))
 }
-function bestSetText(entry, { unit = 'kg', speedUnit } = {}) {
+function bestSetText(entry, { speedUnit } = {}) {
   const sets = (entry?.sets || []).filter(s => hasCompletedWork(s) && !isWarmupRow(s))
   if (!sets.length) return null
-  const cfg = { ...(entry.target || {}), id: entry.target?.id ?? entry.id }
-  const mode = modeOf(cfg)
-  if (mode === 'reps') {
-    const bw = isBw(cfg)
-    const best = bw ? null : bestSetOf(entry)
-    if (best && best.w > 0) return `${fmtNum(best.w)} ${unit} × ${best.r}`
-    // Added weight beats more reps on a body-weight lift: "+10 × 6" says more than "12 reps".
-    const score = s => (Number(s.w) > 0 ? 1e6 + Number(s.w) * 1000 : 0) + (Number(s.r) || 0)
-    const top = flatSets(sets).reduce((a, s) => (!a || score(s) > score(a) ? s : a), null)
-    if (!top || !(Number(top.r) > 0)) return null
-    const r = Math.round(Number(top.r))
-    return Number(top.w) > 0 ? (bw ? `+${fmtNum(top.w)} ${unit} × ${r}` : `${fmtNum(top.w)} ${unit} × ${r}`) : t('{0} reps', r)
-  }
-  const score = s => (mode === 'time' ? Number(s.sec) || 0 : (Number(s.km) || 0) * 1e4 + (Number(s.min) || 0))
+  const score = s => Number(s.sec) || (Number(s.km) || 0) * 1e4 + (Number(s.min) || 0) * 60
   const top = sets.reduce((a, s) => (!a || score(s) > score(a) ? s : a), null)
   return top ? setLabel(entry.id, top, entry.target, speedUnit) : null
 }
@@ -119,9 +106,7 @@ export function shareCardModel(w, { unit = 'kg', nameOf, warmups = false, streak
   const records = lifts.filter(l => l.pr).length
   const stats = [
     ...(ms >= 60000 ? [{ id: 'duration', label: t('Duration'), value: fmtDur(ms) }] : []),
-    { id: 'volume', label: t('Volume'), value: fmtVol(warmups ? workoutVolume(w, { warmups }) : (w.vol ?? workoutVolume(w)), unit) },
     { id: 'sets', label: t('Sets'), value: fmtNum(lifts.reduce((n, l) => n + l.sets, 0)) },
-    { id: 'prs', label: t('PRs'), value: records ? fmtNum(records) : '–', ...(records ? { icon: 'trophy' } : {}) },
     ...(hr ? [{ id: 'hr', label: t('Heart rate'), value: t('{0} bpm', hr.avg), icon: 'heart' }] : []),
   ]
   return { title: base.title, date: base.date, stats, lifts, records: base.records, streak: base.streak, levels: base.levels, hr }

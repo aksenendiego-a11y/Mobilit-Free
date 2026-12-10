@@ -2,10 +2,10 @@
 // ideas'): something to paste into a chat, a coach's spreadsheet or a notes app. The sets are the
 // same labels the history shows, so a drop-set or a rest-pause set reads the same in both.
 // i18n-core rather than i18n, like history.js: nothing here needs the React half.
-import { setLabel, sessionSections, workoutVolume } from './history.js'
+import { setLabel, sessionSections } from './history.js'
 import { EXIDX } from './exercises.js'
 import { hasCompletedWork, isWarmupRow } from './workout-model.js'
-import { fmtDate, fmtNum, fmtVol, durPart, capWords } from './format.js'
+import { fmtDate, fmtNum, durPart, capWords } from './format.js'
 import { t, exerciseNameClass } from './i18n-core.js'
 import { viewEntry, exUnitOf } from './ex-unit.js'
 
@@ -19,8 +19,6 @@ import { viewEntry, exUnitOf } from './ex-unit.js'
 export function workoutText(w, { unit, nameOf, speedUnit, warmups = false, state = null }) {
   const facts = [
     ...durPart((w.end || 0) - (w.start || 0)),
-    // `warmups`: the profile counts warm-ups in volume (#719); the set list below stays work sets.
-    fmtVol(warmups ? workoutVolume(w, { warmups }) : (w.vol ?? workoutVolume(w)), unit),
     ...(w.bw ? [t('Body weight') + ' ' + fmtNum(w.bw) + ' ' + unit] : []),
   ]
   const blocks = [[[w.name, fmtDate(w.d, true, true)].filter(Boolean).join(' · '), facts.join(' · ')].join('\n')]

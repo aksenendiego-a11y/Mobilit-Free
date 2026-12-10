@@ -4408,8 +4408,6 @@ export const PT_BR_OVERRIDES = {
   "Pick at least one day.": "Escolha pelo menos um dia.",
   "Generate week": "Gerar a semana",
   "Regenerate week": "Regenerar a semana",
-  "Week of {0}": "Semana de {0}",
-  "Rest day": "Dia de descanso",
   "Pending": "Pendente",
   "Focus: {0}": "Foco: {0}",
   "No weekly plan yet. Pick your days and minutes, then generate the week.": "Ainda sem plano semanal. Escolha os dias e os minutos e gere a semana.",

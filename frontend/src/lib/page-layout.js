@@ -37,8 +37,6 @@ export const PAGES = {
     { id: 'bodyweight', label: 'Body weight', group: 'body', needs: 'body' },
     { id: 'progress', label: 'Exercise progress', group: 'lifts' },
     { id: 'muscles', label: 'Sets per muscle', group: 'lifts' },
-    { id: 'strength', label: 'Strength levels', group: 'lifts', needs: 'strength' },
-    { id: 'effort', label: 'Effort', group: 'effort', needs: 'effort' },
     { id: 'time', label: 'Time per exercise', group: 'effort' },
     // The list of pages behind Stats (Journal, Tools, …): under Body, or at the end of Lifts when
     // the Body module is off. Its rows can be switched off one by one too (STATS_LINKS).
@@ -54,9 +52,7 @@ export const groupOf = (c, S) => (typeof c?.group === 'function' ? c.group(S) : 
 export const STATS_LINKS = [
   { id: 'measurements', label: 'Body measurements', needs: 'body' },
   { id: 'photos', label: 'Progress photos', needs: 'body' },
-  { id: 'balance', label: 'Structural balance' },
   { id: 'journal', label: 'Journal' },
-  { id: 'tools', label: 'Tools' },
   { id: 'month', label: 'Your month', needs: 'motivation' },
   { id: 'year', label: 'Your year', needs: 'motivation' },
 ]

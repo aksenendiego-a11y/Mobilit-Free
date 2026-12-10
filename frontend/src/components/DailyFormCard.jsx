@@ -102,8 +102,8 @@ export default function DailyFormCard({ S }) {
     : t('How your days and your workouts line up')
   const sub = recent.length ? tn('{0} check-in in the last two weeks', '{0} check-ins in the last two weeks', recent.length) : null
 
-  const shown = insights.filter(x => !x.flat).slice(0, 3)
-  const flatOnes = insights.filter(x => x.flat)
+  const shown = insights.filter(x => !x.flat && !['strength', 'volume', 'effort'].includes(x.metric)).slice(0, 3)
+  const flatOnes = insights.filter(x => x.flat && !['strength', 'volume', 'effort'].includes(x.metric))
   const progress = !insights.length ? insightProgress(S, { vitals, perf }) : null
   const hm = m => { const hh = Math.floor(m / 60), mm = Math.round(m % 60); return mm ? t('{0} h {1} min', fmtNum(hh), fmtNum(mm)) : t('{0} h', fmtNum(hh)) }
   const usual = (u, f) => (u ? t('Usually {0}', f(u)) : null)

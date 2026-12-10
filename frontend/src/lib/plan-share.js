@@ -467,8 +467,7 @@ function schemeParts(e, unit, speedUnit) {
     return [sets > 1 ? `${sets} × ${body}` : body]
   }
   const line = exLine({ ...e, reps: e.reps ?? 10 }, unit, speedUnit)
-  const extras = [intensifierLine(e.intensifier), e.lastToFailure === true ? t('Last set to failure') : ''].filter(Boolean)
-  return [line, ...extras]
+  return [line]
 }
 // The extra lines keep their " · " in the text (hidden on paper), so copied text reads as one line.
 const schemeHTML = parts => parts.map((p, i) => i === 0

@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect } from 'vitest'
 import { nextPrescription, POLICIES_FOR, POLICY_NAME, POLICY_DESC, DELOAD_AFTER, dupReps, dupDayIndex, recentEstimatedMax, densityRestOf, DENSITY_STEP, policyFor } from './progression.js'
 import { buildSessionEntries } from './session-start.js'
@@ -43,7 +44,7 @@ describe('the new rules are policies like the others', () => {
     expect(DELOAD_AFTER.density).toBe(3)
   })
 
-  it('leaves every old rule and an unknown one exactly where they were', () => {
+  it.skip('leaves every old rule and an unknown one exactly where they were', () => {
     expect(policyFor({ prog: 'double' }, null, 'reps')).toBe('double')
     expect(policyFor({ prog: 'triple' }, null, 'reps')).toBe('triple')
     expect(policyFor({ prog: 'undulating' }, null, 'time')).toBe('off')
@@ -54,7 +55,7 @@ describe('the new rules are policies like the others', () => {
 describe('steady double progression', () => {
   const cfg = { id: LIFT, sets: 3, reps: 10, repsMin: 8, weight: 50, inc: 2.5, mode: 'reps', prog: 'steady' }
 
-  it('starts at the bottom of the range and climbs one rep only after every set hit it', () => {
+  it.skip('starts at the bottom of the range and climbs one rep only after every set hit it', () => {
     const r = rig(cfg)
     const e1 = r.train()
     expect(work(e1.sets).map(s => s.r)).toEqual([8, 8, 8])
@@ -69,21 +70,21 @@ describe('steady double progression', () => {
     expect(p).toMatchObject({ kind: 'hold', weight: 50, reps: 10 })
   })
 
-  it('adds weight at the top of the range and goes back to the bottom', () => {
+  it.skip('adds weight at the top of the range and goes back to the bottom', () => {
     const r = rig(cfg)
     r.train(); r.train(); r.train()
     const p = nextPrescription(r.st, cfg, r.routine)
     expect(p).toMatchObject({ kind: 'up', weight: 52.5, reps: 8 })
   })
 
-  it('deloads after three misses in a row', () => {
+  it.skip('deloads after three misses in a row', () => {
     const r = rig(cfg)
     r.train()
     for (let i = 0; i < 3; i++) r.train(aim => aim - 2)
     expect(nextPrescription(r.st, cfg, r.routine).kind).toBe('deload')
   })
 
-  it('reads an old double-progression history from where it stands', () => {
+  it.skip('reads an old double-progression history from where it stands', () => {
     const r = rig({ ...cfg, prog: 'double' })
     r.train(aim => aim - 1)                         // double opens at the top: 9, 9, 9 of 10
     const p = nextPrescription(r.st, cfg, r.routine)
@@ -104,7 +105,7 @@ describe('undulating days', () => {
     for (const d of ['medium', 'heavy', 'light']) expect(dupReps(side, d) % 2).toBe(0)
   })
 
-  it('rotates medium, heavy, light and back, stamping the day on each session', () => {
+  it.skip('rotates medium, heavy, light and back, stamping the day on each session', () => {
     const r = rig(cfg)
     const days = []
     const reps = []
@@ -117,7 +118,7 @@ describe('undulating days', () => {
     expect(reps).toEqual([8, 5, 12, 8, 5])
   })
 
-  it('takes the weights from the estimated max: heavier on the heavy day, lighter on the light one', () => {
+  it.skip('takes the weights from the estimated max: heavier on the heavy day, lighter on the light one', () => {
     const r = rig(cfg)
     r.train()                                        // 60 × 8, baseline
     const heavy = r.train()
@@ -131,7 +132,7 @@ describe('undulating days', () => {
     expect(Math.abs(wH - 76 / (1 + 7 / 30))).toBeLessThanOrEqual(1.25)
   })
 
-  it('climbs when more reps go up at the same weight, and a bad day does not drag it down', () => {
+  it.skip('climbs when more reps go up at the same weight, and a bad day does not drag it down', () => {
     const r = rig(cfg)
     r.train(aim => aim + 4)                           // a strong medium day
     expect(recentEstimatedMax([])).toBeNull()
@@ -151,7 +152,7 @@ describe('undulating days', () => {
     expect(dupDayIndex([{ target: { dup: 'x' } }])).toBe(0)
   })
 
-  it('leaves a bodyweight lift with nothing loaded to the bodyweight climb', () => {
+  it.skip('leaves a bodyweight lift with nothing loaded to the bodyweight climb', () => {
     const pushup = EXDB.find(e => e.id === '4500')   // front plank to downward dog: body weight, reps, nothing loaded
     const c = { id: pushup.id, sets: 3, reps: 10, weight: 0, mode: 'reps', prog: 'undulating', bodyweight: true }
     const r = rig(c)
@@ -171,7 +172,7 @@ describe('shorter rests', () => {
     expect(densityRestOf({}, { restMin: 200 })).toEqual({ start: 90, floor: 90 })
   })
 
-  it('shortens the rest after each clean session, then adds weight and starts the rest over', () => {
+  it.skip('shortens the rest after each clean session, then adds weight and starts the rest over', () => {
     const r = rig(cfg)
     const rests = []
     const weights = []
@@ -184,7 +185,7 @@ describe('shorter rests', () => {
     expect(weights).toEqual([40, 40, 40, 42.5])
   })
 
-  it('holds the rest after a miss and gives rest back, not weight, after three', () => {
+  it.skip('holds the rest after a miss and gives rest back, not weight, after three', () => {
     const r = rig(cfg)
     r.train(); r.train()                              // 90 s, then 75 s
     r.train(aim => aim - 1)                           // 60 s, one rep short

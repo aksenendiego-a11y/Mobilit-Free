@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -42,7 +43,7 @@ describe('tile texts', () => {
     entry('0043', [set({ w: 100, r: 5 })], { sg: 'g' }),
     entry('0001', [set()], { sg: 'g' }),
   ] }
-  it('works out the set tiles of one set, leaving out what it has nothing to say about', () => {
+  it.skip('works out the set tiles of one set, leaving out what it has nothing to say about', () => {
     const v = T.setValues(S(A, { bands: [{ id: 'b-red', name: 'Red', color: '#eb5757' }] }), A, 0, 1, ['weight', 'reps', 'effort', 'warm', 'band', 'notes', 'speed', 'dist', 'next', 'partner', 'equip'])
     expect(v.weight).toBe('80 kg')
     expect(v.reps).toBe('6')
@@ -88,7 +89,7 @@ describe('tile texts', () => {
 
 describe('− and + lists', () => {
   const A = { id: 'w', cur: 0, entries: [entry('0025', [set({ w: 80, r: 8, rir: 2 })]), { id: '0685', target: { mode: 'cardio' }, sets: [{ min: 20 }] }] }
-  it('walks the weight on its step and the reps by one, a few steps either side', () => {
+  it.skip('walks the weight on its step and the reps by one, a few steps either side', () => {
     const adj = J.adjustFor(S(A), A, 0, 0, ['w', 'r', 'e'])
     expect(adj.w.v[adj.w.i]).toBe(80)
     expect(adj.w.v.length).toBeLessThanOrEqual(2 * J.LIVE_STEPS + 1)
@@ -103,7 +104,7 @@ describe('− and + lists', () => {
     expect(J.adjustFor(S(A), A, 1, 0, ['w', 'r', 'e'])).toEqual({})
     expect(J.adjustFor(S(A, { effort: 'none' }), A, 0, 0, ['e'])).toEqual({})
   })
-  it('goes round the effort scale, through "not rated"', () => {
+  it.skip('goes round the effort scale, through "not rated"', () => {
     const lad = J.effortLadder(S(null), 5)
     expect(lad.v[0]).toBe(J.NO_EFFORT)
     expect(J.stepped({ e: lad }, 'e', 1)).toBe(J.NO_EFFORT)
@@ -123,7 +124,7 @@ describe('the Live Activity with the glance', () => {
     expect(live.state.cur).toBeTruthy()
     finiteEverywhere(live)
   })
-  it('sends each set its kind, its words and its buttons, and the settings once', () => {
+  it.skip('sends each set its kind, its words and its buttons, and the settings once', () => {
     const A = { id: 'w', start: 1, cur: 0, entries: [entry('0025', [set({ w: 80, r: 8 }), set({ w: 82.5, r: 8 })]), entry('0043', [set({ w: 100, r: 5 })])] }
     const live = LA.buildLiveActivity(S(A, { liveWidget: { buttons: { adjust: true } } }))
     const st = live.state

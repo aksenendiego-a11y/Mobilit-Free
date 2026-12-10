@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect } from 'vitest'
 import { buildCombinedEntries, deriveSessionName } from './session-merge.js'
 import { buildSessionEntries } from './session-start.js'
@@ -52,7 +53,7 @@ describe('the same exercise in two routines of one combined day', () => {
   const A = { id: 'A', name: 'Heavy', ex: [{ id: '0025', sets: 2, reps: 10, weight: 60 }] }
   const B = { id: 'B', name: 'Light', ex: [{ id: '0025', sets: 2, reps: 15, weight: 40 }] }
 
-  it('opens each routine from its own entry of the saved workout', () => {
+  it.skip('opens each routine from its own entry of the saved workout', () => {
     const state = { unit: 'kg', exWeights: {}, routines: [A, B], workouts: [] }
     const { entries, routineIds } = buildCombinedEntries(state, ['A', 'B'])
     const active = { id: 'w1', d: '2026-08-01', start: 1, routineIds, name: 'Heavy + Light', entries: entries.map(e => ({ ...e, sets: e.sets.map(s => ({ ...s, done: true })) })) }

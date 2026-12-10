@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import { buildSessionEntries } from './session-start.js'
 import { setKnownBands } from './bands.js'
@@ -16,7 +17,7 @@ const stateAfter = reps => ({
 })
 
 describe('bands that go up start the reps again', () => {
-  it('the heavier band at the plan reps, not one rep more as well', () => {
+  it.skip('the heavier band at the plan reps, not one rep more as well', () => {
     setKnownBands(BANDS)
     const [entry] = buildSessionEntries(stateAfter([12, 12]), routine)
     const work = entry.sets.filter(s => s.phase !== 'warmup')
@@ -25,7 +26,7 @@ describe('bands that go up start the reps again', () => {
     // No "go for 13 this time" over rows that say 12.
     expect(entry.plan?.why).toBeUndefined()
   })
-  it('a session that fell short keeps the band and the prescription as before', () => {
+  it.skip('a session that fell short keeps the band and the prescription as before', () => {
     setKnownBands(BANDS)
     const [entry] = buildSessionEntries(stateAfter([12, 10]), routine)
     expect(entry.sets.map(s => s.bands)).toEqual([['r'], ['r']])

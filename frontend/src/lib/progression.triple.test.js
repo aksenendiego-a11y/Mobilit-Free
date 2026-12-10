@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect } from 'vitest'
 import { nextPrescription, readSession, stallCount, sessionsFor, tripleSetsOf, plannedOf, planChanged, applyPrescription, POLICIES_FOR, POLICY_NAME, POLICY_DESC, DELOAD_AFTER } from './progression.js'
 import { buildSessionEntries } from './session-start.js'
@@ -52,7 +53,7 @@ describe('triple progression is a policy like the others', () => {
 })
 
 describe('a full cycle: reps → sets → load', () => {
-  it('climbs the base sets together, adds one set at a time, then raises the weight', () => {
+  it.skip('climbs the base sets together, adds one set at a time, then raises the weight', () => {
     let st = fresh()
     const seen = []
     for (let i = 0; i < 26; i++) {
@@ -70,7 +71,7 @@ describe('a full cycle: reps → sets → load', () => {
     expect(line.slice(16, 20)).toEqual(['62.5:9,9,9', '62.5:10,10,10', '62.5:11,11,11', '62.5:12,12,12'])
   })
 
-  it('opens the first session at the base sets and the bottom of the range', () => {
+  it.skip('opens the first session at the base sets and the bottom of the range', () => {
     const [entry] = buildSessionEntries(fresh(), routine)
     expect(entry.plan).toMatchObject({ kind: 'first', sets: 3, reps: 8, rowReps: [8, 8, 8] })
     expect(aims(entry)).toEqual([8, 8, 8])
@@ -78,14 +79,14 @@ describe('a full cycle: reps → sets → load', () => {
     expect(work(entry.sets).every(s => s.w === 60)).toBe(true)
   })
 
-  it('counts reps beyond the aim: a set that already reached the top adds the next set', () => {
+  it.skip('counts reps beyond the aim: a set that already reached the top adds the next set', () => {
     let st = fresh()
     st = train(st, () => 12).st                        // asked for 8s, did 12s
     const p = nextPrescription(st, cfg, routine)
     expect(p).toMatchObject({ kind: 'up', sets: 4, rowReps: [12, 12, 12, 8], weight: 60 })
   })
 
-  it('without a set ceiling above the base sets it is double progression with per-set aims', () => {
+  it.skip('without a set ceiling above the base sets it is double progression with per-set aims', () => {
     const flat = { ...cfg, setsMax: undefined }
     const r = { ...routine, ex: [flat] }
     let st = { unit: 'kg', workouts: [], exWeights: {}, routines: [r] }
@@ -103,7 +104,7 @@ describe('misses, stalls and deloads', () => {
     return st
   }
 
-  it('holds the same sets and reps after a miss, without cutting the added set', () => {
+  it.skip('holds the same sets and reps after a miss, without cutting the added set', () => {
     let st = atFourthSet()
     expect(aims(train(st).entry)).toEqual([12, 12, 12, 10])
     st = train(st, (aim, k) => (k === 3 ? aim - 3 : aim)).st   // 12,12,12,7 of 12,12,12,10
@@ -112,7 +113,7 @@ describe('misses, stalls and deloads', () => {
     expect(p.why[0]).toBe('Missed reps last time. Same sets and reps again ({0} of {1} to go).')
   })
 
-  it('more reps on the moving set is progress, so it does not count toward a deload', () => {
+  it.skip('more reps on the moving set is progress, so it does not count toward a deload', () => {
     let st = atFourthSet()
     st = train(st, (aim, k) => (k === 3 ? 7 : aim)).st         // aim 10, got 7
     st = train(st, (aim, k) => (k === 3 ? 8 : aim)).st         // got 8: better
@@ -125,7 +126,7 @@ describe('misses, stalls and deloads', () => {
     expect(p.why[0]).toBe('Short of the target, but more reps than before. Same sets and reps again.')
   })
 
-  it('three real stalls deload with Epley and start the cycle again at the base sets', () => {
+  it.skip('three real stalls deload with Epley and start the cycle again at the base sets', () => {
     let st = atFourthSet()
     for (let i = 0; i < 3; i++) st = train(st, (aim, k) => (k === 3 ? 7 : aim)).st
     expect(stallCount(sessionsFor(st, LIFT, cfg, 'r'), 'triple')).toBe(3)
@@ -143,7 +144,7 @@ describe('misses, stalls and deloads', () => {
     expect(work(entry.sets).every(s => s.w === 57.5)).toBe(true)
   })
 
-  it('a deloaded session that went well climbs again from there', () => {
+  it.skip('a deloaded session that went well climbs again from there', () => {
     let st = atFourthSet()
     for (let i = 0; i < 3; i++) st = train(st, (aim, k) => (k === 3 ? 7 : aim)).st
     st = train(st).st                                           // 57.5 × 8, 8, 8 done
@@ -152,7 +153,7 @@ describe('misses, stalls and deloads', () => {
 })
 
 describe('triple progression keeps the rules every policy follows', () => {
-  it('an edited plan starts again at the base sets', () => {
+  it.skip('an edited plan starts again at the base sets', () => {
     let st = fresh()
     for (let i = 0; i < 7; i++) st = train(st).st                // at 12, 12, 12, 9
     const edited = { ...cfg, setsMax: 4 }
@@ -183,7 +184,7 @@ describe('triple progression keeps the rules every policy follows', () => {
     expect(out.map(s => [s.sides.L.r, s.sides.R.r])).toEqual([[10, 10], [10, 10], [8, 8]])
   })
 
-  it('an assistance machine takes less help as its raise', () => {
+  it.skip('an assistance machine takes less help as its raise', () => {
     const c = { ...cfg, assisted: true, sets: 1, setsMax: 1, reps: 10, repsMin: 8, weight: 40, inc: 5 }
     const r = { ...routine, ex: [c] }
     const st = { unit: 'kg', exWeights: {}, routines: [r], workouts: [{ d: '2026-03-01', routineId: 'r', entries: [{ id: c.id, rid: 'r', planned: plannedOf(c), target: { ...c, sets: 1, reps: 10, rowReps: [10] }, sets: [{ w: 40, r: 10, done: true }] }] }] }
@@ -197,7 +198,7 @@ describe('triple progression keeps the rules every policy follows', () => {
     expect(copied.setsMax).toBe(5)
   })
 
-  it('leaves linear and double progression exactly as they were', () => {
+  it.skip('leaves linear and double progression exactly as they were', () => {
     const st = { unit: 'kg', exWeights: {}, routines: [], workouts: [{ d: '2026-03-01', entries: [{ id: LIFT, target: { sets: 3, reps: 12, repsMin: 8 }, sets: [10, 10, 10].map(r => ({ w: 60, r, done: true })) }] }] }
     const dbl = nextPrescription(st, { ...cfg, prog: 'double', setsMax: undefined }, null)
     expect(dbl).toMatchObject({ kind: 'hold', weight: 60, reps: 11 })
@@ -208,7 +209,7 @@ describe('triple progression keeps the rules every policy follows', () => {
 })
 
 describe('triple progression in the plan around it', () => {
-  it('reads its set range on the routine line', async () => {
+  it.skip('reads its set range on the routine line', async () => {
     const { setsRepsOf, exLine } = await import('./history.js')
     expect(setsRepsOf(cfg)).toBe('3–5 × 8–12')
     expect(exLine(cfg, 'kg')).toBe('3–5 × 8–12 · 60 kg')

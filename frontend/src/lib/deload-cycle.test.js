@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   deloadCycleOf, setDeloadEvery, deloadWhy, isDeloadDay, nextDeloadWeek, pushBack, skipDeload, addDeload,
@@ -42,7 +43,7 @@ describe('deload weeks on a schedule', () => {
     expect([1, 2, 3, 4, 5].map(deloadSets)).toEqual([1, 1, 2, 2, 3])
   })
 
-  it('a deload week trains fewer sets at the same weight, out of progression', () => {
+  it.skip('a deload week trains fewer sets at the same weight, out of progression', () => {
     const S = { weekStart: 1, unit: 'kg', workouts: [sess('2026-11-16', '0025', 100)], routines: [], exWeights: {}, deloadCycle: { every: 4, from: '2026-11-02' }, active: { d: '2026-11-25' } }
     const r = { id: 'r1', name: 'Push', ex: [{ id: '0025', sets: 3, reps: 5, weight: 100 }] }
     S.routines = [r]

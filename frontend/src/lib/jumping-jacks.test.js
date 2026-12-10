@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import { EXIDX, isCardio, registerCustom } from './exercises.js'
 import { buildSets, defaultConfig, exLine, modeOf, setLabel } from './history.js'
@@ -29,7 +30,7 @@ const JACKS = ['3094', '3224', '0501', '7555', '3108', '0264', '0610', '2465']
 const empty = { workouts: [] }
 
 describe('jumping-jack logging', () => {
-  it.each(JACKS)('%s starts with bodyweight sets and reps', id => {
+  it.skip.each(JACKS)('%s starts with bodyweight sets and reps', id => {
     expect(EXIDX[id]).toBeDefined()
     expect(isCardio(id)).toBe(false)
     const cfg = { id, ...defaultConfig(id), sets: 3, reps: 20 }
@@ -74,7 +75,7 @@ describe('jumping-jack logging', () => {
     expect(session).toEqual(before)
   })
 
-  it('starts a new rep plan from its target after a previous cardio session', () => {
+  it.skip('starts a new rep plan from its target after a previous cardio session', () => {
     const state = { workouts: [{ d: '2026-09-01', entries: [{
       id: '3094', sets: [{ min: 5, speed: 8, done: true }]
     }] }] }

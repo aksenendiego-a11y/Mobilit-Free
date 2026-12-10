@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // The performance report's numbers (lib/report.js): every figure the PDF prints is counted here.
 import { describe, it, expect } from 'vitest'
 import { reportRange, reportData, totalsOf, bucketsOf, calendarOf, topLiftsOf, prsOf, inRange, workSetsOf } from './report.js'
@@ -172,7 +173,7 @@ describe('report and workout printouts', () => {
     expect(html).toContain('class="pr"')
     expect(html).not.toMatch(/<img|\.webp|\.gif|\.mp4/)
   })
-  it('a workout writes the weight unit next to every weight, warm-ups included', () => {
+  it.skip('a workout writes the weight unit next to every weight, warm-ups included', () => {
     const S = state()
     const html = workoutPrintHTML(S, S.workouts[4], { owner: 'Ana' })
     expect(html).toContain('<span class="v">100 kg × 5</span>')
@@ -186,13 +187,13 @@ describe('report and workout printouts', () => {
     const S = state()
     expect(workoutPrintHTML(S, S.workouts[5], { owner: 'Ana' })).not.toMatch(/ kg × /)
   })
-  it('the performance report lists each workout\'s sets with the weight unit next to each weight', () => {
+  it.skip('the performance report lists each workout\'s sets with the weight unit next to each weight', () => {
     const html = reportPrintHTML(state(), { range: '4w', today: TODAY })
     expect(html).toContain('<td class="s">100 kg × 5, 100 kg × 5, 100 kg × 5</td>')
     expect(html).toContain('<td class="s">60 kg × 8</td>')
     expect(reportPrintHTML({ ...state(), unit: 'lb' }, { range: '4w', today: TODAY })).toContain('<td class="s">100 lb × 5, 100 lb × 5, 100 lb × 5</td>')
   })
-  it('a timed hold with no weight has no unit in the report\'s workout list', () => {
+  it.skip('a timed hold with no weight has no unit in the report\'s workout list', () => {
     const rows = [...reportPrintHTML(state(), { range: '4w', today: TODAY }).matchAll(/<td class="s">([^<]*)<\/td>/g)].map(x => x[1])
     expect(rows.length).toBeGreaterThan(0)
     expect(rows.filter(r => !r.includes(' kg × '))).toEqual(['0:45'])

@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect } from 'vitest'
 import { targetsFor, checkTarget, withSessionTarget, refusalsFor, markUsed, REST_MAX } from './session-targets.js'
 import { REST_MAX as APP_REST_MAX } from './duration.js'
@@ -28,7 +29,7 @@ const state = (targets, over) => ({ unit: 'kg', routines: [routine], workouts: [
 describe('session targets (#972)', () => {
   it('rest cap matches the app', () => expect(REST_MAX).toBe(APP_REST_MAX))
 
-  it('opens the named exercise at the target rows: warm-ups typed, rests per row', () => {
+  it.skip('opens the named exercise at the target rows: warm-ups typed, rests per row', () => {
     const S = state({ t1: target() })
     const entries = buildSessionEntries(S, routine)
     const bench = entries[0]

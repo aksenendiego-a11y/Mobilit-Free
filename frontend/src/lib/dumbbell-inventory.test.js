@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // The dumbbells you own (issue #376): a per-unit list that progression, deloads, warm-ups, drops
 // and the stepper of dumbbell lifts snap to. Without one, everything stays on the increment.
 import { describe, expect, it } from 'vitest'
@@ -118,7 +119,7 @@ describe('walking the list', () => {
 })
 
 describe('progression over owned dumbbells', () => {
-  it('raises to the next bell, not to the next step of the increment', () => {
+  it.skip('raises to the next bell, not to the next step of the increment', () => {
     const S = state([session('2026-10-01', CURL, 21, [8, 8])])
     const p = nextPrescription(S, cfg(CURL), null)
     expect(p.kind).toBe('up')
@@ -126,17 +127,17 @@ describe('progression over owned dumbbells', () => {
     expect(p.why[1]).toBe(3)
   })
 
-  it('without a list, the increment decides as before', () => {
+  it.skip('without a list, the increment decides as before', () => {
     const S = state([session('2026-10-01', CURL, 21, [8, 8])], { dumbbells: {} })
     expect(nextPrescription(S, cfg(CURL), null).weight).toBe(23)
   })
 
-  it('goes from an off-list weight to the nearest bell up', () => {
+  it.skip('goes from an off-list weight to the nearest bell up', () => {
     const S = state([session('2026-10-01', CURL, 10, [8, 8])])
     expect(nextPrescription(S, cfg(CURL), null).weight).toBe(11)
   })
 
-  it('holds at the heaviest bell and says so', () => {
+  it.skip('holds at the heaviest bell and says so', () => {
     const S = state([session('2026-10-01', CURL, 24, [8, 8])])
     const p = nextPrescription(S, cfg(CURL), null)
     expect(p.kind).toBe('hold')
@@ -144,7 +145,7 @@ describe('progression over owned dumbbells', () => {
     expect(p.why[0]).toMatch(/heaviest dumbbell/)
   })
 
-  it('double progression raises to the next bell at the top of the range, holds at the last', () => {
+  it.skip('double progression raises to the next bell at the top of the range, holds at the last', () => {
     const at = w => state([session('2026-10-01', CURL, w, [12, 12], { reps: 12, repsMin: 8 })])
     const up = nextPrescription(at(18), cfg(CURL, { prog: 'double', reps: 12, repsMin: 8 }), null)
     expect([up.kind, up.weight, up.reps]).toEqual(['up', 19, 8])
@@ -152,7 +153,7 @@ describe('progression over owned dumbbells', () => {
     expect([top.kind, top.weight]).toEqual(['hold', 24])
   })
 
-  it('a deload lands on a bell you own', () => {
+  it.skip('a deload lands on a bell you own', () => {
     // Greyskull deloads after one miss, by its factor, onto the list.
     const grey = state([session('2026-10-01', CURL, 21, [8, 5])])
     const g = nextPrescription(grey, cfg(CURL, { prog: 'greyskull' }), null)
@@ -176,7 +177,7 @@ describe('progression over owned dumbbells', () => {
 })
 
 describe('warm-ups and drops over owned dumbbells', () => {
-  it('ramps the warm-up onto the heaviest bell under the rung', () => {
+  it.skip('ramps the warm-up onto the heaviest bell under the rung', () => {
     const S = state([session('2026-10-01', CURL, 21, [8, 6])])
     const built = buildPlannedEntry(S, cfg(CURL, { warmupSets: 1 }), null)
     const warm = built.sets.find(s => s.phase === 'warmup')

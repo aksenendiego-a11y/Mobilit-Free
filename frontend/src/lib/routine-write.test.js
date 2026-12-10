@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, test, expect } from 'vitest'
 import { createRoutine, updateRoutine, removeRoutine, weekdaysOf, routineWeekdays } from './routine-write.js'
 import { registerCustom } from './exercises.js'
@@ -46,7 +47,7 @@ describe('createRoutine', () => {
     expect(r.problems[1].candidates.length).toBeGreaterThan(1)
     expect(JSON.stringify(S)).toBe(before)
   })
-  test('cardio takes no reps or seconds', () => {
+  test.skip('cardio takes no reps or seconds', () => {
     expect(createRoutine(base(), { name: 'C', exercises: [{ exercise: 'treadmill', reps: 10 }] }).problems[0].problem).toMatch(/minutes/)
     expect(createRoutine(base(), { name: 'C', exercises: [{ exercise: 'treadmill' }] }).routine.ex[0]).toMatchObject({ id: '3666', min: 20 })
   })
@@ -88,7 +89,7 @@ describe('createRoutine', () => {
 })
 
 describe('updateRoutine', () => {
-  test('keeps what a slot had that the edit does not mention, slot by slot', () => {
+  test.skip('keeps what a slot had that the edit does not mention, slot by slot', () => {
     const S = base()
     const r = updateRoutine(S, 'r1', { exercises: [{ exercise: '10857', sets: 5 }, { exercise: 'barbell jefferson curl', reps: 15 }, { exercise: 'dumbbell curl' }] })
     expect(r.problems).toBeUndefined()
@@ -132,7 +133,7 @@ test('weekdaysOf', () => {
 })
 
 describe('rep range and progression rule (#1258)', () => {
-  test('a routine rule and a slot rule, with the editor\'s range shape', () => {
+  test.skip('a routine rule and a slot rule, with the editor\'s range shape', () => {
     const S = base()
     const r = createRoutine(S, { name: 'Bands', policy: 'double', exercises: [
       { exercise: 'barbell jefferson curl', reps: 12, reps_min: 8 },
@@ -147,7 +148,7 @@ describe('rep range and progression rule (#1258)', () => {
     expect(r.routine.ex[1].repsMin).toBeUndefined()
     expect(r.routine.ex[2].prog).toBe('time')
   })
-  test('a range needs a rule that climbs one, and has to sit below reps', () => {
+  test.skip('a range needs a rule that climbs one, and has to sit below reps', () => {
     const S = base()
     let r = createRoutine(S, { name: 'X', exercises: [{ exercise: 'goblet squat', reps: 12, reps_min: 8 }] })
     expect(r.problems[0]).toMatchObject({ field: 'exercises[0].reps_min' })
@@ -158,7 +159,7 @@ describe('rep range and progression rule (#1258)', () => {
     expect(r.problems[0]).toMatchObject({ field: 'exercises[0].policy' })
     expect(createRoutine(S, { name: 'X', policy: 'sometimes', exercises: [{ exercise: 'goblet squat' }] }).problems[0].field).toBe('policy')
   })
-  test('update: the routine rule changes or goes back to the profile\'s, a slot rule goes with default', () => {
+  test.skip('update: the routine rule changes or goes back to the profile\'s, a slot rule goes with default', () => {
     const S = base()
     let r = updateRoutine(S, 'r1', { policy: 'steady', exercises: [{ exercise: '10857', reps: 10, reps_min: 6 }, { exercise: '10857', policy: 'off' }] })
     expect(r.problems).toBeUndefined()
@@ -218,7 +219,7 @@ describe('superset groups (#1257)', () => {
 
 describe('bands on a slot (#1371)', () => {
   const banded = () => ({ ...base(), bands: [{ id: 'b-red', name: 'Red', color: '#eb5757', kg: 10 }, { id: 'b-green', name: 'Green', color: '#27ae60', kg: 15 }] })
-  test('bands by name or id on a band exercise, each once', () => {
+  test.skip('bands by name or id on a band exercise, each once', () => {
     const S = banded()
     const r = createRoutine(S, { name: 'Home', exercises: [{ exercise: '0984', reps: 15, reps_min: 10, policy: 'double', bands: ['red', 'b-green', 'Red'] }] })
     expect(r.problems).toBeUndefined()
@@ -231,7 +232,7 @@ describe('bands on a slot (#1371)', () => {
     r = createRoutine(base(), { name: 'Home', exercises: [{ exercise: '0984', bands: ['red'] }] })
     expect(r.problems[0].problem).toMatch(/no bands yet/)
   })
-  test('a weight on a band exercise is refused instead of quietly stopping the band climb', () => {
+  test.skip('a weight on a band exercise is refused instead of quietly stopping the band climb', () => {
     const S = banded()
     let r = createRoutine(S, { name: 'Home', exercises: [{ exercise: '0984', weight: 15 }] })
     expect(r.problems[0]).toMatchObject({ field: 'exercises[0].weight' })

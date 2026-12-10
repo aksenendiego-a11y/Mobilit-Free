@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // Programmes (#159): the model, the run (start, weeks, pause, end, repeat) and the targets a
 // session opens with (session-start.js).
 import { describe, it, expect, vi, beforeAll, afterAll, afterEach } from 'vitest'
@@ -255,7 +256,7 @@ const CLOCKS = [
 ]
 const daysBefore = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
-describe.each(CLOCKS)('a session in a running programme (session-start.js), %s', (_, clock) => {
+describe.skip.each(CLOCKS)('a session in a running programme (session-start.js), %s', (_, clock) => {
   const routine = (s, id) => s.routines.find(r => r.id === id)
   const withHistory = () => {
     const s = state({ workouts: [logged('2026-01-05', BENCH, 100, 5, 'A'), logged('2026-01-05', SQUAT, 120, 5, 'B')] })
@@ -266,7 +267,7 @@ describe.each(CLOCKS)('a session in a running programme (session-start.js), %s',
   // afterEach (file level) puts the default clock back; each test sets its own again.
   const now = () => { at(...clock); return todayISO() }
 
-  it('opens at the %1RM weight and the routine\'s reps, not at the policy\'s', () => {
+  it.skip('opens at the %1RM weight and the routine\'s reps, not at the policy\'s', () => {
     const s = withHistory()
     const today = now()
     const before = buildSessionEntries(s, routine(s, 'A'))[0]
@@ -283,7 +284,7 @@ describe.each(CLOCKS)('a session in a running programme (session-start.js), %s',
     expect(bench.noProg).toBeUndefined()
   })
 
-  it('"Your last session" does not move a programme\'s reps', () => {
+  it.skip('"Your last session" does not move a programme\'s reps', () => {
     const s = { ...withHistory(), startFrom: 'last' }
     s.workouts[0].entries[0].sets = [{ w: 100, r: 7, done: true }]
     startProgramme(s, 'P', now())
@@ -292,7 +293,7 @@ describe.each(CLOCKS)('a session in a running programme (session-start.js), %s',
     expect(bench.carried).toBeUndefined()
   })
 
-  it('a deload week takes the weight down and stays out of progression', () => {
+  it.skip('a deload week takes the weight down and stays out of progression', () => {
     const s = withHistory()
     startProgramme(s, 'P', daysBefore(now(), 14))
     const [bench] = buildSessionEntries(s, routine(s, 'A'))

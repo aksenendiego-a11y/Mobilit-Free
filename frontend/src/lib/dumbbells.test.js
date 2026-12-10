@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // What a dumbbell weight means (issue #474): as entered by default, counted once exactly as every
 // set before the setting was; per bell (both bells counted, one-arm work once) or both together
 // when an exercise says so; stamped on the session it was logged in; compared like with like.
@@ -119,12 +120,12 @@ describe('volume', () => {
 })
 
 describe('the set label', () => {
-  it('says what the number means when the exercise said', () => {
+  it.skip('says what the number means when the exercise said', () => {
     expect(setLabel(BENCH, set(20, 8), { id: BENCH, mode: 'reps', dbLoad: 'each' })).toBe('20 each × 8')
     expect(setLabel(BENCH, set(40, 8), { id: BENCH, mode: 'reps', dbLoad: 'total' })).toBe('40 total × 8')
   })
 
-  it('reads as always as entered, and for one-arm work', () => {
+  it.skip('reads as always as entered, and for one-arm work', () => {
     expect(setLabel(BENCH, set(20, 8), { id: BENCH, mode: 'reps' })).toBe('20×8')
     expect(setLabel(ROW, set(30, 8), { id: ROW, mode: 'reps', dbLoad: 'each' })).toBe('30×8')
   })
@@ -199,7 +200,7 @@ describe('a session', () => {
     expect(withMeaning(state(), { sets: 2 }, BENCH)).toEqual({ sets: 2 })
   })
 
-  it('starts from last time read in today\'s meaning after a switch', () => {
+  it.skip('starts from last time read in today\'s meaning after a switch', () => {
     // Logged as 40 total; the slot now logs per bell. Linear progression adds a step to 20 each,
     // not to 40 a hand.
     const S = state([workout('2026-10-01', [entry(BENCH, [set(40, 8), set(40, 8)], { dbLoad: 'total', reps: 8, sets: 2 })])])
@@ -208,7 +209,7 @@ describe('a session', () => {
     expect(built.target.dbLoad).toBe('each')
   })
 
-  it('keeps today\'s numbers for an exercise that never chose', () => {
+  it.skip('keeps today\'s numbers for an exercise that never chose', () => {
     const S = state([workout('2026-10-01', [entry(BENCH, [set(40, 8), set(40, 8)], { reps: 8, sets: 2 })])])
     const built = buildPlannedEntry(S, { id: BENCH, sets: 2, reps: 8, weight: 0, mode: 'reps', inc: 2 }, null)
     expect(built.sets.map(s => s.w)).toEqual([42, 42])

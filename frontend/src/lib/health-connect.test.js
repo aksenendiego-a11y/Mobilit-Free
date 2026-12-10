@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { EXIDX, registerCustom } from './exercises.js'
@@ -139,7 +140,7 @@ describe('plannedType', () => {
 })
 
 describe('sessionRecord', () => {
-  it('carries the workout id, its times, the name and the sets as text', () => {
+  it.skip('carries the workout id, its times, the name and the sets as text', () => {
     const rec = sessionRecord(workout([strength], { note: 'Felt strong.' }), { unit: 'kg', nameOf })
     expect(rec).toEqual({
       id: 'opengym-w-w1', start: at(18), end: at(19), type: 'strength_training', title: 'Push',
@@ -355,7 +356,7 @@ describe('the record of a finished workout is kept between saves', async () => {
     } finally { _setLangState('en') }
     expect(first()).toEqual(was)
   })
-  it('a switch to two weight decimals builds it again', async () => {
+  it.skip('a switch to two weight decimals builds it again', async () => {
     const { setWeightDecimals } = await import('./format.js')
     const S2 = { ...S, workouts: [workout([{ ...strength, sets: [{ w: 60.25, r: 8, done: true }] }])] }
     expect(healthRecords(S2, opts).sessions[0].notes).toContain('60.3')

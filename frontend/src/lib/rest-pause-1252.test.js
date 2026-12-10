@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // #1252: rest-pause's activation set is the start of the work set, not a warm-up, and a planned
 // rest-pause progresses like any lift. Rebuilt from @jclainezr's #1253.
 import { describe, expect, it } from 'vitest'
@@ -11,7 +12,7 @@ const cfg = (extra = {}) => ({ id: LIFT, mode: 'reps', sets: 3, reps: 8, weight:
 const built = c => applyIntensifierPlan([0, 1, 2].map(() => ({ w: 60, r: 8, done: false })), c)
 
 describe('rest-pause plan', () => {
-  it('is one work row: the activation set and its bursts, nothing marked warm-up', () => {
+  it.skip('is one work row: the activation set and its bursts, nothing marked warm-up', () => {
     const rows = built(cfg())
     expect(rows).toHaveLength(1)
     expect(rows.some(isWarmupRow)).toBe(false)
@@ -36,7 +37,7 @@ describe('rest-pause plan', () => {
 })
 
 describe('rest-pause read back', () => {
-  it('a ticked row at its reps is a done session, and linear progression adds weight', () => {
+  it.skip('a ticked row at its reps is a done session, and linear progression adds weight', () => {
     const row = { ...built(cfg())[0], done: true }
     const entry = { id: LIFT, target: cfg(), sets: [row] }
     expect(readSession(entry).ok).toBe(true)

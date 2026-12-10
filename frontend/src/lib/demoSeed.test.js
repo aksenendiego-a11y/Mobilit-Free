@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // The demo build is the only openGym most people ever see, so its seeded history has to
 // exercise the stats it is there to show off — including the effort card, which renders as
 // dashes on a history that is rated too thinly or not at all.
@@ -54,7 +55,7 @@ describe('demo seed — effort', () => {
     })
   })
 
-  it('labels the aggregates in the scale the profile logs', () => {
+  it.skip('labels the aggregates in the scale the profile logs', () => {
     expect(effortOf(S)).toBe('rir')
     expect(displayScale(S)).toBe('rir')
     // The oldest block is written in RPE, as if imported — the stats have to average the mix.

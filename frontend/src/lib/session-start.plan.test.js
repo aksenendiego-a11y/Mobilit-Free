@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // A routine saved as "2 × 10" has to open as 2 × 10 (Discord report, #275). Every scenario starts
 // the session the way beginWorkout does (buildCombinedEntries → buildSessionEntries) and logs it
 // the way the finish path does (buildCompletedWorkout), so the history each one reads has the
@@ -36,7 +37,7 @@ function train(st, rids, typed) {
 }
 
 describe('a planned session opens at the plan\'s reps', () => {
-  it('when the same exercise was trained at 15 in another routine', () => {
+  it.skip('when the same exercise was trained at 15 in another routine', () => {
     const st = state([
       { id: 'A', name: 'Plan A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 60 }] },
       { id: 'B', name: 'Plan B', ex: [{ id: BENCH, sets: 2, reps: 15, weight: 40 }] },
@@ -58,7 +59,7 @@ describe('a planned session opens at the plan\'s reps', () => {
     expect(work(again).map(s => [s.w, s.r])).toEqual([[62.5, 10], [62.5, 10]])
   })
 
-  it('from the exercise\'s last weight when the other routine planned the same one', () => {
+  it.skip('from the exercise\'s last weight when the other routine planned the same one', () => {
     const st = state([
       { id: 'A', name: 'Plan A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 40 }] },
       { id: 'B', name: 'Plan B', ex: [{ id: BENCH, sets: 2, reps: 15, weight: 40 }] },
@@ -70,7 +71,7 @@ describe('a planned session opens at the plan\'s reps', () => {
   })
 
   for (const prog of [undefined, 'linear', 'greyskull', 'off']) {
-    it(`after the routine was edited from 15 to 10 · policy ${prog || '(default)'}`, () => {
+    it.skip(`after the routine was edited from 15 to 10 · policy ${prog || '(default)'}`, () => {
       const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 15, weight: 50, ...(prog ? { prog } : {}) }] }])
       train(st, ['A'])
       train(st, ['A'])
@@ -81,7 +82,7 @@ describe('a planned session opens at the plan\'s reps', () => {
     })
   }
 
-  it('after one session logged at 15 on a 10 target — it does not stick', () => {
+  it.skip('after one session logged at 15 on a 10 target — it does not stick', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 50 }] }])
     expect(reps(start(st, ['A'])[0])).toEqual([10, 10])
     train(st, ['A'], { r: 15 })
@@ -93,7 +94,7 @@ describe('a planned session opens at the plan\'s reps', () => {
     expect(reps(start(st, ['A'])[0])).toEqual([10, 10])
   })
 
-  it('under Greyskull, whose AMRAP set carried its own count before', () => {
+  it.skip('under Greyskull, whose AMRAP set carried its own count before', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 50, prog: 'greyskull' }] }])
     train(st, ['A'], i => (i === 1 ? { r: 15 } : {}))
     const [e] = start(st, ['A'])
@@ -101,7 +102,7 @@ describe('a planned session opens at the plan\'s reps', () => {
     expect(reps(e)).toEqual([10, 10])
   })
 
-  it('with planned warm-ups, which follow the plan\'s reps too', () => {
+  it.skip('with planned warm-ups, which follow the plan\'s reps too', () => {
     const st = state([
       { id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 60, warmupSets: 1 }] },
       { id: 'B', name: 'B', ex: [{ id: BENCH, sets: 2, reps: 15, weight: 40 }] },
@@ -111,7 +112,7 @@ describe('a planned session opens at the plan\'s reps', () => {
     expect(e.sets.filter(isWarmupRow).map(s => s.r)).toEqual([10])
   })
 
-  it('on a combined day that holds the exercise twice, each block at its own plan', () => {
+  it.skip('on a combined day that holds the exercise twice, each block at its own plan', () => {
     const st = state([
       { id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 60 }] },
       { id: 'B', name: 'B', ex: [{ id: BENCH, sets: 2, reps: 15, weight: 40 }] },
@@ -122,7 +123,7 @@ describe('a planned session opens at the plan\'s reps', () => {
     expect(reps(b)).toEqual([15, 15])
   })
 
-  it('for a new routine\'s default policy, with a legacy session logged at 15', () => {
+  it.skip('for a new routine\'s default policy, with a legacy session logged at 15', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 50, mode: 'reps' }] }])
     st.workouts.push({ id: 'p', d: '2026-09-01', entries: [{ id: BENCH, target: { sets: 2, reps: 10, weight: 50 }, sets: [{ w: 50, r: 15, done: true }, { w: 50, r: 15, done: true }] }] })
     const [e] = buildSessionEntries(st, st.routines[0])
@@ -139,7 +140,7 @@ describe('a planned session opens at the plan\'s reps', () => {
   }
   for (const [label, priorTarget] of Object.entries(priors)) {
     for (const prog of POLICIES) {
-      it(`every policy at 2 × 10 after a logged 2 × 15 · prior ${label} · ${prog}`, () => {
+      it.skip(`every policy at 2 × 10 after a logged 2 × 15 · prior ${label} · ${prog}`, () => {
         const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 50, mode: 'reps', prog }] }])
         st.workouts.push({ id: 'p', d: '2026-09-01', entries: [{ id: BENCH, target: priorTarget, sets: [{ w: 50, r: 15, done: true }, { w: 50, r: 15, done: true }] }] })
         const [e] = start(st, ['A'])
@@ -151,7 +152,7 @@ describe('a planned session opens at the plan\'s reps', () => {
 })
 
 describe('a routine whose only history is freestyle or imported', () => {
-  it('starts from its own sets × reps at the last weight, not from the other session\'s shape', () => {
+  it.skip('starts from its own sets × reps at the last weight, not from the other session\'s shape', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 50, mode: 'reps' }] }])
     st.workouts.push({ id: 'imp', d: '2026-09-01', routineId: null, entries: [{ id: BENCH, sets: [{ w: 30, r: 15, done: true }, { w: 30, r: 15, done: true }, { w: 30, r: 15, done: true }] }] })
     const [e] = start(st, ['A'])
@@ -161,7 +162,7 @@ describe('a routine whose only history is freestyle or imported', () => {
 })
 
 describe('an edited routine starts again from its new plan', () => {
-  it('holds the weight at the new reps under the default policy', () => {
+  it.skip('holds the weight at the new reps under the default policy', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 15, weight: 50 }] }])
     train(st, ['A'])
     cfgOf(st, 'A').reps = 10
@@ -174,7 +175,7 @@ describe('an edited routine starts again from its new plan', () => {
 
   // The same edit that changed the reps changed the weight: 3 × 5 @ 100 rewritten as 3 × 10 @ 70
   // opens at 70 × 10, not at the 102.5 progression reached for fives.
-  it('opens at the plan\'s new weight when the edit changed it too', () => {
+  it.skip('opens at the plan\'s new weight when the edit changed it too', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 3, reps: 5, weight: 100 }] }])
     train(st, ['A'])
     train(st, ['A'])
@@ -187,7 +188,7 @@ describe('an edited routine starts again from its new plan', () => {
     expect(work(start(st, ['A'])[0]).map(s => [s.w, s.r])).toEqual([[72.5, 10], [72.5, 10], [72.5, 10]])
   })
 
-  it('aims inside the new range under double progression', () => {
+  it.skip('aims inside the new range under double progression', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 15, repsMin: 13, weight: 50, prog: 'double' }] }])
     train(st, ['A'])
     Object.assign(cfgOf(st, 'A'), { reps: 10, repsMin: 8 })
@@ -198,7 +199,7 @@ describe('an edited routine starts again from its new plan', () => {
 
   // Adding a set under double progression is not a new plan (#1530): the rows grow to the new count
   // and the reps carry on from what was managed, with no banner.
-  it('adds a set under double progression without a restart', () => {
+  it.skip('adds a set under double progression without a restart', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 15, repsMin: 10, weight: 50, prog: 'double' }] }])
     train(st, ['A'], { r: 11 })
     cfgOf(st, 'A').sets = 3
@@ -207,7 +208,7 @@ describe('an edited routine starts again from its new plan', () => {
     expect(work(e).map(s => [s.w, s.r])).toEqual([[50, 12], [50, 12], [50, 12]])
   })
 
-  it('restarts a bodyweight rep goal from the new count, not from the old one plus a rep', () => {
+  it.skip('restarts a bodyweight rep goal from the new count, not from the old one plus a rep', () => {
     const ARCHER = '3294'   // archer push-up — body-weight equipment
     const st = state([{ id: 'A', name: 'A', ex: [{ id: ARCHER, sets: 2, reps: 15, weight: 0, mode: 'reps' }] }])
     train(st, ['A'])
@@ -218,7 +219,7 @@ describe('an edited routine starts again from its new plan', () => {
     expect(reps(start(st, ['A'])[0])).toEqual([11, 11])
   })
 
-  it('does not deload toward the old reps, or grow back a removed set, after three misses', () => {
+  it.skip('does not deload toward the old reps, or grow back a removed set, after three misses', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 3, reps: 15, weight: 50 }] }])
     for (let i = 0; i < 3; i++) train(st, ['A'], { r: 12 })
     Object.assign(cfgOf(st, 'A'), { sets: 2, reps: 10 })
@@ -227,7 +228,7 @@ describe('an edited routine starts again from its new plan', () => {
     expect(work(e).map(s => [s.w, s.r])).toEqual([[50, 10], [50, 10]])
   })
 
-  it('does not raise the weight off a bottom stamped after switching to double (#278)', () => {
+  it.skip('does not raise the weight off a bottom stamped after switching to double (#278)', () => {
     const A = { id: 'A', name: 'A', ex: [{ id: BENCH, sets: 3, reps: 8, weight: 36, inc: 6 }] }
     const st = state([A])
     train(st, ['A'])                                        // 3 × 8 @ 36 under linear
@@ -244,7 +245,7 @@ describe('an edited routine starts again from its new plan', () => {
 describe('bodyweight progression and a lift logged without a weight', () => {
   const PUSHUP = '0662'   // push-up — body-weight equipment
 
-  it('adds a set at the rep ceiling and keeps it: 2 × 10, 2 × 11, 3 × 10, 3 × 11, 4 × 10 (#33)', () => {
+  it.skip('adds a set at the rep ceiling and keeps it: 2 × 10, 2 × 11, 3 × 10, 3 × 11, 4 × 10 (#33)', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: PUSHUP, sets: 2, reps: 10, repsMax: 11, weight: 0, bodyweight: true }] }])
     const shape = []
     for (let i = 0; i < 5; i++) {
@@ -255,7 +256,7 @@ describe('bodyweight progression and a lift logged without a weight', () => {
     expect(shape).toEqual(['2x10', '2x11', '3x10', '3x11', '4x10'])
   })
 
-  it('climbs reps on an ab wheel logged at 0 kg — it has no load to enter', () => {
+  it.skip('climbs reps on an ab wheel logged at 0 kg — it has no load to enter', () => {
     const WHEEL = '0857'   // wheel rollerout — wheel roller equipment
     const st = state([{ id: 'A', name: 'A', ex: [{ id: WHEEL, sets: 3, reps: 10, weight: 0 }] }])
     train(st, ['A'])
@@ -265,7 +266,7 @@ describe('bodyweight progression and a lift logged without a weight', () => {
     expect(reps(e)).toEqual([12, 12, 12])
   })
 
-  it('does not climb reps on a loaded lift whose rows were logged at 0 kg', () => {
+  it.skip('does not climb reps on a loaded lift whose rows were logged at 0 kg', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 0 }] }])
     train(st, ['A'])
     const [e] = start(st, ['A'])
@@ -275,7 +276,7 @@ describe('bodyweight progression and a lift logged without a weight', () => {
 })
 
 describe('"Your last session" keeps the old carry-over', () => {
-  it('opens at the reps logged last time, judged against the plan', () => {
+  it.skip('opens at the reps logged last time, judged against the plan', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 50 }] }], { startFrom: 'last' })
     train(st, ['A'], { r: 15 })
     const [e] = start(st, ['A'])
@@ -283,7 +284,7 @@ describe('"Your last session" keeps the old carry-over', () => {
     expect(e.target.reps).toBe(10)
   })
 
-  it('still lets a policy that decides reps decide them', () => {
+  it.skip('still lets a policy that decides reps decide them', () => {
     const st = state([{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 12, repsMin: 8, weight: 40, prog: 'double' }] }], { startFrom: 'last' })
     train(st, ['A'], { r: 9 })
     const [e] = start(st, ['A'])
@@ -296,7 +297,7 @@ describe('"Your last session" for an exercise with progression off', () => {
   const routine = extra => [{ id: 'A', name: 'A', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 50, prog: 'off', ...extra }] }]
   const last = { w: 60, r: 7 }
 
-  it('opens the rows at the weight and reps logged last time', () => {
+  it.skip('opens the rows at the weight and reps logged last time', () => {
     const st = state(routine(), { startFrom: 'last' })
     train(st, ['A'], last)
     const [e] = start(st, ['A'])
@@ -304,7 +305,7 @@ describe('"Your last session" for an exercise with progression off', () => {
     expect(work(e).map(s => [s.w, s.r])).toEqual([[60, 7], [60, 7]])
   })
 
-  it('says on the card that the numbers are last time\'s (#217)', () => {
+  it.skip('says on the card that the numbers are last time\'s (#217)', () => {
     const st = state(routine(), { startFrom: 'last' })
     train(st, ['A'], last)
     expect(start(st, ['A'])[0].carried).toBe(true)
@@ -313,21 +314,21 @@ describe('"Your last session" for an exercise with progression off', () => {
     expect(start(st, ['A'])[0].carried).toBeUndefined()
   })
 
-  it('does the same for a routine that never set a weight', () => {
+  it.skip('does the same for a routine that never set a weight', () => {
     const st = state(routine({ weight: 0 }), { startFrom: 'last' })
     train(st, ['A'], last)
     const [e] = start(st, ['A'])
     expect(work(e).map(s => [s.w, s.r])).toEqual([[60, 7], [60, 7]])
   })
 
-  it('"Your plan" opens at the routine\'s weight and reps', () => {
+  it.skip('"Your plan" opens at the routine\'s weight and reps', () => {
     const st = state(routine())
     train(st, ['A'], last)
     const [e] = start(st, ['A'])
     expect(work(e).map(s => [s.w, s.r])).toEqual([[50, 10], [50, 10]])
   })
 
-  it('leaves an exercise that has a progression policy to that policy', () => {
+  it.skip('leaves an exercise that has a progression policy to that policy', () => {
     const st = state(routine({ prog: 'linear' }), { startFrom: 'last' })
     train(st, ['A'], { w: 50, r: 10 })
     const [e] = start(st, ['A'])
@@ -335,7 +336,7 @@ describe('"Your last session" for an exercise with progression off', () => {
     expect(work(e).map(s => s.w)).toEqual([52.5, 52.5])
   })
 
-  it('still opens a routine kept out of progression at its own numbers', () => {
+  it.skip('still opens a routine kept out of progression at its own numbers', () => {
     const st = state(routine(), { startFrom: 'last' })
     train(st, ['A'], last)
     st.routines[0].excludeFromProgression = true
@@ -343,7 +344,7 @@ describe('"Your last session" for an exercise with progression off', () => {
     expect(work(e).map(s => [s.w, s.r])).toEqual([[50, 10], [50, 10]])
   })
 
-  it('opens at the routine\'s numbers the first time, with nothing to copy', () => {
+  it.skip('opens at the routine\'s numbers the first time, with nothing to copy', () => {
     const st = state(routine(), { startFrom: 'last' })
     const [e] = start(st, ['A'])
     expect(work(e).map(s => [s.w, s.r])).toEqual([[50, 10], [50, 10]])

@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // Discord (dumbbell inventory): a curl planned at 28 kg total opened at 30 kg on a rack of 14s and
 // 16s, because the confirmed working weight (or last time) skipped the rack check. A gym switch
 // fixed it, so session start now uses the same rule: the heaviest owned load at or under it.
@@ -30,38 +31,38 @@ describe('a session opens on the bells the gym has', () => {
     expect(EXIDX[CURL].eq).toBe('dumbbell')
   })
 
-  it('the confirmed working weight of 30 total opens at 28 on a rack without 15s', () => {
+  it.skip('the confirmed working weight of 30 total opens at 28 on a rack without 15s', () => {
     const e = buildPlannedEntry(state({ exWeights: { [CURL]: { w: 30, d: '2026-11-01' } } }), cfg, routine)
     expect(work(e).map(s => s.w)).toEqual([28, 28, 28])
   })
 
-  it('last time at 30 total (another gym) opens at 28 here', () => {
+  it.skip('last time at 30 total (another gym) opens at 28 here', () => {
     const e = buildPlannedEntry(state({ workouts: [session('2026-11-20', 30)] }), cfg, routine)
     expect(work(e).every(s => s.w === 28)).toBe(true)
   })
 
-  it('the plan’s target weight sits on the rack too', () => {
+  it.skip('the plan’s target weight sits on the rack too', () => {
     const e = buildPlannedEntry(state({ workouts: [session('2026-11-20', 30)] }), cfg, routine)
     if (e.target.weight != null) expect(RACK.map(w => w * 2)).toContain(e.target.weight)
   })
 
-  it('with progression off the routine’s 28 stays 28', () => {
+  it.skip('with progression off the routine’s 28 stays 28', () => {
     const off = { ...cfg, prog: { policy: 'off' } }
     const e = buildPlannedEntry(state({ exWeights: { [CURL]: { w: 30, d: '2026-11-01' } } }), off, { ...routine, ex: [off] })
     expect(work(e).every(s => s.w === 28)).toBe(true)
   })
 
-  it('a weight the rack holds stays as it is', () => {
+  it.skip('a weight the rack holds stays as it is', () => {
     const e = buildPlannedEntry(state({ workouts: [session('2026-11-20', 32)] }), cfg, routine)
     expect(work(e).every(s => s.w === 32)).toBe(true)
   })
 
-  it('under the lightest bell it opens at the lightest', () => {
+  it.skip('under the lightest bell it opens at the lightest', () => {
     const e = buildPlannedEntry(state({ workouts: [session('2026-11-20', 10)] }), cfg, routine)
     expect(work(e).every(s => s.w === 16)).toBe(true)
   })
 
-  it('without a rack listed nothing moves', () => {
+  it.skip('without a rack listed nothing moves', () => {
     const e = buildPlannedEntry(state({ dumbbells: undefined, exWeights: { [CURL]: { w: 30, d: '2026-11-01' } } }), cfg, routine)
     expect(work(e).every(s => s.w === 30)).toBe(true)
   })

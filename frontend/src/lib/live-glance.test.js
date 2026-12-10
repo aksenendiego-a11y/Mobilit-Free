@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -97,7 +98,7 @@ describe('migration from the v1 builder', () => {
 
 describe('what a set is', () => {
   const e = (target, id = '0025') => ({ id, target })
-  it('tells the kinds apart', () => {
+  it.skip('tells the kinds apart', () => {
     expect(G.kindOf(e({ mode: 'reps' }), { w: 80, r: 8 })).toBe('lift')
     expect(G.kindOf(e({ mode: 'reps' }), { r: 15, bands: ['b-red'] })).toBe('band')
     expect(G.kindOf(e({ mode: 'reps' }), { w: 20, r: 15, bands: ['b-red'] })).toBe('lift')
@@ -105,13 +106,13 @@ describe('what a set is', () => {
     expect(G.kindOf(e({ mode: 'cardio', min: 20 }), { min: 20 })).toBe('cardio')
     expect(G.kindOf(e({ mode: 'distance', m: 40 }), { m: 40, w: 24 })).toBe('carry')
   })
-  it('only a plain weight × reps set gets its big line rewritten in place', () => {
+  it.skip('only a plain weight × reps set gets its big line rewritten in place', () => {
     expect(G.plainLift(e({ mode: 'reps' }), { w: 80, r: 8 })).toBe(true)
     expect(G.plainLift(e({ mode: 'reps' }), { w: 80, r: 8, sides: { L: { w: 20, r: 8 }, R: { w: 20, r: 8 } } })).toBe(false)
     expect(G.plainLift(e({ mode: 'reps' }), { w: 80, r: 8, type: 'dropset', drops: [{ w: 60, r: 6 }] })).toBe(false)
     expect(G.plainLift(e({ mode: 'time' }), { sec: 30 })).toBe(false)
   })
-  it('buttons follow the kind: − + on the load and the reps of a lift, on the reps of a band or a bodyweight lift, effort beside them', () => {
+  it.skip('buttons follow the kind: − + on the load and the reps of a lift, on the reps of a band or a bodyweight lift, effort beside them', () => {
     const g = G.normalizeGlance({ buttons: { adjust: true, nextEx: false } })
     // TestFlight 67: the reps of a loaded lift (and its effort) could not be changed anywhere.
     expect(G.workButtons(g, 'lift')).toEqual(['log', 'wDown', 'wUp', 'rDown', 'rUp', 'effort'])
@@ -127,7 +128,7 @@ describe('what a set is', () => {
     expect(G.workButtons(own, 'cardio')).toEqual(['log', 'pause'])
     expect(G.workButtons(own, 'lift')).toEqual(['log', 'next'])
   })
-  it('details follow the kind and the switches', () => {
+  it.skip('details follow the kind and the switches', () => {
     const g = G.normalizeGlance(null)
     expect(G.detailsFor(g, 'lift')).toEqual(['effort', 'partner', 'record'])
     expect(G.detailsFor(g, 'hold')).toEqual(['partner'])
@@ -150,7 +151,7 @@ describe('each kind and moment, on every surface', () => {
     done: { phase: 'done', title: /All sets done/ },
   }
   for (const [id, want] of Object.entries(cases)) {
-    it(id, () => {
+    it.skipIf(['strength', 'rest', 'switch', 'carry', 'band', 'superset'].includes(id))(id, () => {
       const { live, v } = view(id, { liveWidget: on })
       expect(v.phase).toBe(want.phase)
       if (want.big) expect(v.big).toMatch(want.big)
@@ -172,7 +173,7 @@ describe('each kind and moment, on every surface', () => {
       expect(G.glanceView(live.attributes, { ...live.state, g: { ...live.state.g, lk: 'clean' } }, 'lock', NOW).chips.length).toBeLessThanOrEqual(2)
     })
   }
-  it('− and + rewrite the big line where the Lock Screen moves them', () => {
+  it.skip('− and + rewrite the big line where the Lock Screen moves them', () => {
     const { live } = view('strength', { liveWidget: on })
     const cur = live.state.cur
     const j = cur.adj.w.i + 1
@@ -180,7 +181,7 @@ describe('each kind and moment, on every surface', () => {
     expect(G.bigOf(moved)).toBe('82.5 kg × 8')
     expect(G.shortOf(moved)).toBe('82.5×8')
   })
-  it('the weight buttons are there for a lift, not for a hold or cardio', () => {
+  it.skip('the weight buttons are there for a lift, not for a hold or cardio', () => {
     // iOS draws a lift's − + as steppers beside the numbers; Android keeps them as actions.
     expect(view('strength', { liveWidget: on }).v.steps.map(x => x.f)).toEqual(['w', 'r'])
     expect(view('strength', { liveWidget: on }, 'android').v.buttons).toEqual(expect.arrayContaining(['wDown', 'wUp']))
@@ -198,7 +199,7 @@ describe('each kind and moment, on every surface', () => {
     expect(view('cardio').v.chips.some(c => c.k === 'hr')).toBe(true)
     expect(view('cardio', { liveWidget: { show: { heart: false } } }).v.chips.some(c => c.k === 'hr')).toBe(false)
   })
-  it('an effort not rated yet stays out unless its button is there', () => {
+  it.skip('an effort not rated yet stays out unless its button is there', () => {
     expect(view('strength').v.chips.some(c => c.k === 'effort')).toBe(false)
     const rated = view('strength', { liveWidget: { kinds: { lift: { b: ['effort'] } } } }).v
     expect(rated.buttons).toContain('effort')
@@ -280,14 +281,14 @@ describe('TestFlight 67: what the switches change', () => {
     expect(view('rest').v.since).toBeNull()
     expect(view('strength').v.clock).toBeNull()
   })
-  it('effort shows before the set is rated: the last rated set of the exercise', () => {
+  it.skip('effort shows before the set is rated: the last rated set of the exercise', () => {
     const v = view('strength', { liveWidget: { show: { effort: true } } }).v
     expect(v.chips.map(c => c.t)).toContain('Last set: RIR 2')
     expect(view('strength', { liveWidget: { show: { effort: false } } }).v.chips.some(c => /RIR/.test(c.t))).toBe(false)
     // The first set of an exercise has nothing to go by: no "RIR –" chip saying nothing.
     expect(view('switch', { liveWidget: { show: { effort: true } } }).live.state.cur.ck || []).not.toContain('effort')
   })
-  it('a rated set with the effort button there has no chip repeating it', () => {
+  it.skip('a rated set with the effort button there has no chip repeating it', () => {
     const live = SM.sampleLive(S({ liveWidget: ALL }), 'strength', { now: NOW })
     expect(live.state.cur.b).toContain('effort')
     expect(live.state.cur.ck).not.toContain('effort')
@@ -309,7 +310,7 @@ describe('TestFlight 67: what the switches change', () => {
     const h = SM.sampleLive(S(), 'hold', { now: SM.sampleBase('hold', base, base + 5 * 60e3) })
     expect(G.glanceView(h.attributes, h.state, 'lock', base + 5 * 60e3).phase).toBe('hold')
   })
-  it('everything on: steppers on iOS instead of four − + buttons, the record line goes first, Log set an icon', () => {
+  it.skip('everything on: steppers on iOS instead of four − + buttons, the record line goes first, Log set an icon', () => {
     const lock = view('strength', { liveWidget: ALL }).v
     expect(lock.steps.map(x => [x.f, x.t])).toEqual([['w', '80 kg'], ['r', '8']])
     expect(lock.buttons).toEqual(['log', 'effort', 'next', 'pause'])
@@ -325,7 +326,7 @@ describe('TestFlight 67: what the switches change', () => {
     expect(and.steps).toEqual([])
     expect(and.buttons).toEqual(['log', 'wDown', 'wUp'])
   })
-  it('the picture alone drops the record line, never the numbers', () => {
+  it.skip('the picture alone drops the record line, never the numbers', () => {
     const v = view('strength', { liveWidget: { show: { picture: true, record: true } } }).v
     expect(v.still).toBeTruthy()
     expect(v.big).toBe('80 kg × 8')
@@ -336,7 +337,7 @@ describe('TestFlight 67: what the switches change', () => {
     expect(view('strength').v.logWords).toBe(false)
     expect(view('hold').v.logWords).toBe(true)
   })
-  it('a − + pair needs both halves to become a stepper', () => {
+  it.skip('a − + pair needs both halves to become a stepper', () => {
     const v = view('strength', { liveWidget: { kinds: { lift: { b: ['wUp', 'rDown', 'rUp'] } } } }).v
     expect(v.steps).toEqual([])
     expect(v.buttons).toContain('wUp')
@@ -367,7 +368,7 @@ describe('islandChips', () => {
 // carries the line itself, so "Record hints" has something to show in the preview and in "Try it".
 describe('the sample’s record line', () => {
   const lock = (over, glance) => { const live = SM.sampleLive(S(over), 'strength', { now: NOW, glance }); return G.glanceView(live.attributes, live.state, 'lock', NOW) }
-  it('is there in the detailed look on a profile without history', () => {
+  it.skip('is there in the detailed look on a profile without history', () => {
     expect(lock().note).toBe('2 more reps for a record at this weight')
   })
   it('goes with the switch, with the profile’s record hints, and with the clean look', () => {

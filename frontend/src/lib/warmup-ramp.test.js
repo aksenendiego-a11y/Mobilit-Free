@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect } from 'vitest'
 import { autoRungs, rungRows, warmupSource, warmupBlock, isCompoundEx, ownRowsFromSession, cleanOwnRow, ownRowsOf, withWarmupBlock, warmupAutoOf, rampOf } from './warmup-ramp.js'
 import { snapDown, rungWeight } from './warmup-snap.js'
@@ -57,7 +58,7 @@ describe('the ramp by load', () => {
     expect(autoRungs({ work: 20, kg: 20, bw: true, compound: true })).toEqual([{ wp: 0, r: 5 }, { wp: 60, r: 3 }])
     expect(autoRungs({ work: 40, kg: 40, assisted: true })).toEqual([])
   })
-  it('thresholds are a lifter’s, so 135 lb is a heavy squat', () => {
+  it.skip('thresholds are a lifter’s, so 135 lb is a heavy squat', () => {
     const S = state({ unit: 'lb', warmupAuto: 'compounds' })
     const rows = planned(S, cfg(SQUAT, { weight: 135 }))
     expect(pairs(rows.sets)).toEqual([[45, 10], [50, 5], [80, 3], [100, 1]])
@@ -78,7 +79,7 @@ describe('rounding to what the gym can load', () => {
     // 50 kg bench: bar, then 70% = 35. A 30 kg bench: bar (20) and 70% = 21 → 20, one rung.
     expect(rungRows([{ wb: true, r: 10 }, { wp: 70, r: 3 }], { work: 30, grid: 2.5, floor: 20 }).map(r => [r.w, r.r])).toEqual([[20, 10]])
   })
-  it('a home gym with one pair of 20s and a pair of 5s: every rung is a load those plates make', () => {
+  it.skip('a home gym with one pair of 20s and a pair of 5s: every rung is a load those plates make', () => {
     const S = state({ warmupAuto: 'all', plates: { kg: { 20: 1, 5: 1 } } })
     const c = cfg(SQUAT, { weight: 70 })
     const grid = dropGrid(S, c)
@@ -87,7 +88,7 @@ describe('rounding to what the gym can load', () => {
     for (const r of warm(rows)) expect([20, 30, 60, 70]).toContain(grid(r.w) === r.w ? r.w : NaN)
     expect(pairs(rows)[0]).toEqual([20, 10])
   })
-  it('dumbbells land on the bells you own', () => {
+  it.skip('dumbbells land on the bells you own', () => {
     const S = state({ warmupAuto: 'all', dumbbells: { kg: { weights: [4, 8, 12, 16, 20, 24], _ts: 1 } } })
     const rows = planned(S, cfg(CURL, { weight: 24, reps: 10 })).sets
     expect(pairs(rows)).toEqual([[12, 10]])
@@ -100,22 +101,22 @@ describe('where the warm-ups come from', () => {
     const rows = planned(state(), cfg(SQUAT)).sets
     expect(warm(rows)).toEqual([])
   })
-  it('auto for compounds leaves the curl alone; auto for all does not', () => {
+  it.skip('auto for compounds leaves the curl alone; auto for all does not', () => {
     const S = state({ warmupAuto: 'compounds' })
     expect(warm(planned(S, cfg(SQUAT)).sets).length).toBe(4)
     expect(warm(planned(S, cfg(LEGEXT, { weight: 60 })).sets)).toEqual([])
     expect(pairs(planned({ ...S, warmupAuto: 'all' }, cfg(LEGEXT, { weight: 60 })).sets)).toEqual([[30, 10], [45, 4]])
   })
-  it('a slot’s own number of ramp sets keeps the old halving ramp', () => {
+  it.skip('a slot’s own number of ramp sets keeps the old halving ramp', () => {
     const S = state({ warmupAuto: 'all' })
     expect(warmupSource(S, cfg(SQUAT, { warmupSets: 2 })).kind).toBe('count')
     expect(pairs(planned(S, cfg(SQUAT, { warmupSets: 2 })).sets).map(p => p[0])).toEqual([50, 75])
   })
-  it('per exercise: none wins over the setting, auto works with the setting off', () => {
+  it.skip('per exercise: none wins over the setting, auto works with the setting off', () => {
     expect(warm(planned(state({ warmupAuto: 'all' }), cfg(SQUAT, { warmup: 'none' })).sets)).toEqual([])
     expect(warm(planned(state(), cfg(SQUAT, { warmup: 'auto' })).sets).length).toBe(4)
   })
-  it('my own: the saved rows, scaled to today’s work weight', () => {
+  it.skip('my own: the saved rows, scaled to today’s work weight', () => {
     const c = cfg(BENCH, { weight: 60, warmup: 'own', warmupRows: [{ wb: true, r: 12 }, { wp: 50, r: 8 }, { wp: 67, r: 5 }] })
     expect(pairs(planned(state(), c).sets)).toEqual([[20, 12], [30, 8], [40, 5]])
     expect(pairs(planned(state(), { ...c, weight: 80 }).sets)).toEqual([[20, 12], [40, 8], [52.5, 5]])
@@ -128,20 +129,20 @@ describe('where the warm-ups come from', () => {
     expect(warmupSource(S, cfg(SQUAT, { intensifier: { type: 'restpause' } })).kind).toBe('none')
     expect(warmupSource(S, { id: PULLUP, mode: 'time', sec: 30 }).kind).toBe('none')
   })
-  it('bodyweight: none unloaded, the body alone first once loaded', () => {
+  it.skip('bodyweight: none unloaded, the body alone first once loaded', () => {
     const S = state({ warmupAuto: 'all' })
     expect(warm(planned(S, cfg(PULLUP, { weight: 0, reps: 8 })).sets)).toEqual([])
     expect(pairs(planned(S, cfg(WPULL, { weight: 20, reps: 5 })).sets)).toEqual([[0, 5], [10, 3]])
     expect(warm(planned(S, cfg(ASSISTED, { weight: 40, reps: 8 })).sets)).toEqual([])
   })
-  it('per side: each side gets the rung’s reps', () => {
+  it.skip('per side: each side gets the rung’s reps', () => {
     const S = state({ warmupAuto: 'all' })
     const rows = warm(planned(S, cfg(LUNGE, { weight: 40, reps: 20, side: true })).sets)
     expect(rows.length).toBeGreaterThan(0)
     expect(rows[0].sides.L.r).toBe(rows[0].sides.R.r)
     expect(rows[0].sides.L.r).toBe(8)
   })
-  it('a whole session builds with it, and a freestyle add too', () => {
+  it.skip('a whole session builds with it, and a freestyle add too', () => {
     const r = routine(cfg(SQUAT), cfg(CURL, { weight: 8 }))
     const S = state({ warmupAuto: 'compounds', routines: [r] })
     const [squat, curl] = buildSessionEntries(S, r)
@@ -150,7 +151,7 @@ describe('where the warm-ups come from', () => {
     const free = buildSessionEntry(S, BENCH, { sets: 3, reps: 5, weight: 100 }, null, null)
     expect(warm(free.sets).length).toBe(4)
   })
-  it('a saved block wins over "Your last session" carrying edited warm-ups', () => {
+  it.skip('a saved block wins over "Your last session" carrying edited warm-ups', () => {
     const c = cfg(BENCH, { weight: 60, prog: 'linear', warmup: 'own', warmupRows: [{ wp: 50, r: 8 }] })
     const r = routine(c)
     const S = state({ startFrom: 'last', routines: [r], workouts: [{ id: 'w', d: '2026-09-01', routineIds: ['R'], entries: [{ id: BENCH, rid: 'R', target: { sets: 3, reps: 5, weight: 60 }, sets: [{ w: 25, r: 15, done: true, phase: 'warmup', warmup: true, edited: true }, { w: 60, r: 5, done: true }, { w: 60, r: 5, done: true }, { w: 60, r: 5, done: true }] }] }] })
@@ -161,25 +162,25 @@ describe('where the warm-ups come from', () => {
 
 describe('your own warm-up ramp (#1423)', () => {
   const RAMP = [{ wb: true, r: 10 }, { wp: 50, r: 6 }, { wp: 75, r: 3 }]
-  it('replaces the built-in ramp wherever Auto applies, the setting or the slot', () => {
+  it.skip('replaces the built-in ramp wherever Auto applies, the setting or the slot', () => {
     const S = state({ warmupAuto: 'compounds', warmupRamp: RAMP })
     expect(pairs(planned(S, cfg(SQUAT)).sets)).toEqual([[20, 10], [50, 6], [75, 3]])
     expect(pairs(planned(state({ warmupRamp: RAMP }), cfg(BENCH, { weight: 60, warmup: 'auto' })).sets)).toEqual([[20, 10], [30, 6], [45, 3]])
     // The setting still decides who gets a ramp at all: compounds only leaves the curl cold.
     expect(warm(planned(S, cfg(LEGEXT, { weight: 60 })).sets)).toEqual([])
   })
-  it('skips the bar where there is none, and leaves an assistance machine alone', () => {
+  it.skip('skips the bar where there is none, and leaves an assistance machine alone', () => {
     const S = state({ warmupAuto: 'all', warmupRamp: RAMP })
     expect(pairs(planned(S, cfg(LEGEXT, { weight: 60 })).sets)).toEqual([[30, 6], [45, 3]])
     expect(warm(planned(S, cfg(ASSISTED, { weight: 40, reps: 8 })).sets)).toEqual([])
   })
-  it('a slot with its own rows, none or a count keeps them', () => {
+  it.skip('a slot with its own rows, none or a count keeps them', () => {
     const S = state({ warmupAuto: 'all', warmupRamp: RAMP })
     expect(pairs(planned(S, cfg(BENCH, { weight: 60, warmup: 'own', warmupRows: [{ wp: 50, r: 8 }] })).sets)).toEqual([[30, 8]])
     expect(warm(planned(S, cfg(SQUAT, { warmup: 'none' })).sets)).toEqual([])
     expect(warmupSource(S, cfg(SQUAT, { warmupSets: 2 })).kind).toBe('count')
   })
-  it('junk or nothing saved is the built-in ramp', () => {
+  it.skip('junk or nothing saved is the built-in ramp', () => {
     expect(rampOf(state({ warmupRamp: [{ wp: 'x' }, null] }))).toEqual([])
     expect(rampOf(state())).toEqual([])
     expect(warm(planned(state({ warmupAuto: 'all', warmupRamp: 'nope' }), cfg(SQUAT)).sets).length).toBe(4)
@@ -188,12 +189,12 @@ describe('your own warm-up ramp (#1423)', () => {
 
 describe('live re-ramp', () => {
   const block = () => withWarmupBlock(state({ warmupAuto: 'all' }), cfg(SQUAT), [{ w: 100, r: 5, done: false }, { w: 100, r: 5, done: false }], { grid: 2.5, floor: 20 })
-  it('moves the open rungs when the first work set goes from 100 to 110', () => {
+  it.skip('moves the open rungs when the first work set goes from 100 to 110', () => {
     const rows = block()
     rows[4] = { ...rows[4], w: 110 }
     expect(pairs(liveReramp(rows, 2.5, 20))).toEqual([[20, 10], [42.5, 5], [65, 3], [87.5, 1]])
   })
-  it('keeps the rungs already done and the ones you typed', () => {
+  it.skip('keeps the rungs already done and the ones you typed', () => {
     const rows = block()
     rows[0] = { ...rows[0], done: true }
     rows[1] = { ...rows[1], w: 45, edited: true }

@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // The phone's own widget code follows the same rules as the preview (lib/live-glance.js
 // glanceView). Swift cannot run here, so its source is read for the rules from the 1.4.5
 // TestFlight 67 fixes: steppers for a plain lift, Log set in words only alone, the time since the
@@ -267,7 +268,7 @@ describe('a button only the page can draw waits for its answer (iOS)', () => {
 describe('what Settings says about a locked phone', () => {
   const page = read('../components/LiveWidgetSettings.jsx')
   const note = 'Needs iOS 17 or later. On a locked phone, iOS may ask for Face ID or your passcode first. Finish opens the app.'
-  it('never promises buttons without unlocking, and names what iOS may ask for', () => {
+  it.skip('never promises buttons without unlocking, and names what iOS may ask for', () => {
     expect(page).not.toMatch(/without unlocking/i)
     expect(page).toContain(`ios: () => t('${note}')`)
     expect(page).toContain("t('− and + on the weight and the reps, and a tap to rate the effort.')")

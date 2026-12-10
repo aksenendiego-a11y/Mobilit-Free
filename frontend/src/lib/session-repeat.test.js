@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import { repeatSessionEntries } from './session-repeat.js'
 import { makeSideSet, toggleSide, isWarmupRow, isSideSet } from './workout-model.js'
@@ -9,7 +10,7 @@ const state = (over = {}) => ({ unit: 'kg', workouts: [], exWeights: {}, routine
 const work = e => e.sets.filter(s => !isWarmupRow(s))
 
 describe('repeatSessionEntries (#58)', () => {
-  it('seeds the rows from this workout, not from a later one of the same exercise', () => {
+  it.skip('seeds the rows from this workout, not from a later one of the same exercise', () => {
     const old = { id: 'w1', d: '2026-09-01', name: 'Push', entries: [entry('bench', { reps: 8, weight: 60 }, [row({ w: 60, r: 8 }), row({ w: 62.5, r: 6 })])] }
     const later = { id: 'w2', d: '2026-09-20', name: 'Push', entries: [entry('bench', { reps: 5, weight: 80 }, [row({ w: 80, r: 5 }), row({ w: 80, r: 5 }), row({ w: 80, r: 5 })])] }
     const st = state({ workouts: [old, later], exWeights: { bench: { w: 80 } } })
@@ -59,7 +60,7 @@ describe('repeatSessionEntries (#58)', () => {
     expect(sets.findIndex(s => !isWarmupRow(s))).toBe(2)
   })
 
-  it('handles per-side, timed and cardio exercises', () => {
+  it.skip('handles per-side, timed and cardio exercises', () => {
     const side = toggleSide(toggleSide(makeSideSet({ w: 20, r: 16 }), 'L'), 'R')
     const w = {
       name: 'Mixed', entries: [

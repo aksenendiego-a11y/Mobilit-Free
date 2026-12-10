@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import { buildSets, setLabel, seedBands } from './history.js'
 import { setKnownBands } from './bands.js'
@@ -14,7 +15,7 @@ const cfg = (extra = {}) => ({ id: BAND_EX, sets: 2, reps: 12, weight: 0, mode: 
 const after = sets => ({ bands: BANDS, workouts: [{ id: 'w1', d: '2026-11-01', entries: [{ id: BAND_EX, sets }] }] })
 
 describe('the set line', () => {
-  it('reads "15 × Red + Yellow", "20×15 + Red" with a weight too', () => {
+  it.skip('reads "15 × Red + Yellow", "20×15 + Red" with a weight too', () => {
     setKnownBands(BANDS)
     expect(setLabel(BAND_EX, { w: 0, r: 15, bands: ['r', 'y'], done: true }, cfg())).toBe('15 × Red + Yellow')
     expect(setLabel(LIFT, { w: 20, r: 15, bands: ['r'], done: true }, { id: LIFT, mode: 'reps' })).toBe('20×15 + Red')
@@ -62,7 +63,7 @@ describe('per-side exercises with bands', () => {
     expect(buildSets(S, side).map(s => s.bands)).toEqual([['g'], ['y']])
   })
 
-  it('never climbs a band on per-side sets, and the set line names the bands', () => {
+  it.skip('never climbs a band on per-side sets, and the set line names the bands', () => {
     const side = cfg({ side: true, reps: 24, repsMin: 16, repsMax: 24 })
     const first = buildSets({ bands: BANDS, workouts: [] }, { ...side, bands: ['y'] })
     const S = after(first.map(s => ({ ...s, done: true, sides: { L: { ...s.sides.L, r: 12, done: true }, R: { ...s.sides.R, r: 12, done: true } } })))

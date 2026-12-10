@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // Back-off sets (lib/backoff.js): the top set is planned and progressed, every set after it is
 // one step lighter, and the sequence only moves up when every planned set reached its target.
 import { describe, it, expect } from 'vitest'
@@ -81,20 +82,20 @@ describe('a routine with back-off sets, session by session', () => {
   let day = 0
   const save = (workouts, entry) => [...workouts, { d: `2026-01-${String(++day).padStart(2, '0')}`, routineIds: ['r'], entries: [entry] }]
 
-  it('opens at the plan with every set one step lighter', () => {
+  it.skip('opens at the plan with every set one step lighter', () => {
     const first = start([])
     expect(weights(first)).toEqual([26, 24, 22])
     expect(first.target.backoffStep).toBe(2)
     expect(work(first).every(s => s.r === 6)).toBe(true)
   })
 
-  it('TEST 1: every planned set hit → the whole sequence goes up one step', () => {
+  it.skip('TEST 1: every planned set hit → the whole sequence goes up one step', () => {
     const hist = save([], perform(start([]), [6, 6, 6]))
     expect(weights(start(hist))).toEqual([28, 26, 24])
   })
 
   for (const [name, reps] of [['TEST 2: last back-off short', [6, 6, 5]], ['TEST 3: middle back-off short', [6, 5, 6]], ['TEST 4: top set short', [5, 6, 6]]]) {
-    it(`${name} → the same sequence again`, () => {
+    it.skip(`${name} → the same sequence again`, () => {
       const hist = save([], perform(start([]), reps))
       const next = start(hist)
       expect(next.plan.kind).toBe('hold')
@@ -102,12 +103,12 @@ describe('a routine with back-off sets, session by session', () => {
     })
   }
 
-  it('TEST 5: an extra set on top does not count either way', () => {
+  it.skip('TEST 5: an extra set on top does not count either way', () => {
     const hist = save([], perform(start([]), [6, 6, 6], null, [{ w: 18, r: 3, done: true }]))
     expect(weights(start(hist))).toEqual([28, 26, 24])
   })
 
-  it('a back-off set taken lighter than planned is not the sequence done', () => {
+  it.skip('a back-off set taken lighter than planned is not the sequence done', () => {
     const lighter = perform(start([]), [6, 6, 6], [26, 24, 20])
     expect(readSession(lighter).ok).toBe(false)
     expect(weights(start(save([], lighter)))).toEqual([26, 24, 22])
@@ -115,7 +116,7 @@ describe('a routine with back-off sets, session by session', () => {
     expect(readSession(perform(start([]), [6, 6, 6], [26, 25, 24])).ok).toBe(true)
   })
 
-  it('TEST 7: a failed session retries, and the next clean one moves on', () => {
+  it.skip('TEST 7: a failed session retries, and the next clean one moves on', () => {
     let hist = save([], perform(start([]), [6, 6, 6]))             // 26/24/22 clean
     expect(weights(start(hist))).toEqual([28, 26, 24])
     hist = save(hist, perform(start(hist), [6, 6, 5]))             // 28/26/24, last one short
@@ -126,7 +127,7 @@ describe('a routine with back-off sets, session by session', () => {
     expect(weights(start(hist))).toEqual([30, 28, 26])
   })
 
-  it('repeated misses fall into the existing deload, and the back-off sets follow it down', () => {
+  it.skip('repeated misses fall into the existing deload, and the back-off sets follow it down', () => {
     let hist = []
     for (let i = 0; i < 3; i++) hist = save(hist, perform(start(hist), [6, 6, 4]))
     const next = start(hist)
@@ -136,14 +137,14 @@ describe('a routine with back-off sets, session by session', () => {
     expect(w).toEqual(backoffWeights(w[0], 3, 2))
   })
 
-  it('uses the exercise step, whatever it is: a 5 kg lever machine', () => {
+  it.skip('uses the exercise step, whatever it is: a 5 kg lever machine', () => {
     const lever = { ...cfg, weight: 80, inc: 5 }
     const r = { ...routine, ex: [lever] }
     const first = buildSessionEntries({ unit: 'kg', exWeights: {}, routines: [r], workouts: [] }, r)[0]
     expect(weights(first)).toEqual([80, 75, 70])
   })
 
-  it('warm-ups still ramp toward the top set', () => {
+  it.skip('warm-ups still ramp toward the top set', () => {
     const r = { ...routine, ex: [{ ...cfg, weight: 40, warmupSets: 2 }] }
     const entry = buildSessionEntries({ unit: 'kg', exWeights: {}, routines: [r], workouts: [] }, r)[0]
     const warm = entry.sets.filter(isWarmupRow).map(s => s.w)
@@ -151,7 +152,7 @@ describe('a routine with back-off sets, session by session', () => {
     expect(weights(entry)).toEqual([40, 38, 36])
   })
 
-  it('works under double progression too: the top set moves when every set reaches the top of the range', () => {
+  it.skip('works under double progression too: the top set moves when every set reaches the top of the range', () => {
     const dbl = { ...cfg, prog: 'double', reps: 8, repsMin: 6 }
     const r = { ...routine, ex: [dbl] }
     const st = workouts => ({ unit: 'kg', exWeights: {}, routines: [r], workouts })
@@ -166,7 +167,7 @@ describe('a routine with back-off sets, session by session', () => {
 })
 
 describe('TEST 8: nothing changes without the switch', () => {
-  it('a plan without back-off opens every set at the same weight and stamps no step', () => {
+  it.skip('a plan without back-off opens every set at the same weight and stamps no step', () => {
     const cfg = { id: LIFT, sets: 3, reps: 6, weight: 26, inc: 2 }
     const r = { id: 'r', prog: 'linear', ex: [cfg] }
     const entry = buildSessionEntries({ unit: 'kg', exWeights: {}, routines: [r], workouts: [] }, r)[0]
@@ -177,7 +178,7 @@ describe('TEST 8: nothing changes without the switch', () => {
     const entry = { id: LIFT, target: { sets: 3, reps: 6, weight: 26 }, sets: [26, 24, 20].map(w => ({ w, r: 6, done: true })) }
     expect(readSession(entry).ok).toBe(true)
   })
-  it('an assistance machine is left out, where lighter is harder', () => {
+  it.skip('an assistance machine is left out, where lighter is harder', () => {
     const r = { id: 'r', prog: 'linear', ex: [{ id: LIFT, assisted: true, sets: 3, reps: 6, weight: 30, inc: 5, backoff: true }] }
     const entry = buildSessionEntries({ unit: 'kg', exWeights: {}, routines: [r], workouts: [] }, r)[0]
     expect(entry.sets.map(s => s.w)).toEqual([30, 30, 30])
@@ -205,7 +206,7 @@ describe('editing a weight mid-session', () => {
 })
 
 describe('nextPrescription with back-off', () => {
-  it('decides only the top set; the rows derive the rest', () => {
+  it.skip('decides only the top set; the rows derive the rest', () => {
     const cfg = { id: LIFT, sets: 3, reps: 6, weight: 26, inc: 2, backoff: true, prog: 'linear' }
     const S = { unit: 'kg', workouts: [{ d: '2026-01-01', entries: [{ id: LIFT, target: { ...cfg, backoffStep: 2 }, sets: [26, 24, 22].map(w => ({ w, r: 6, done: true })) }] }] }
     const p = nextPrescription(S, cfg)

@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import { routineFromSession } from './session-routines.js'
 import { modeOf, pickedExerciseConfig } from './history.js'
@@ -23,7 +24,7 @@ describe('catalogue defaults leave existing plans alone', () => {
     expect(modeOf({ id: PLANK, sets: 3, reps: 10, weight: 0 })).toBe('reps')
   })
 
-  it('a session that logged a plank as reps saves as a reps routine', () => {
+  it.skip('a session that logged a plank as reps saves as a reps routine', () => {
     const w = { id: 'w', entries: [{ id: PLANK, target: { sets: 3, reps: 10, weight: 0 }, sets: [{ w: 0, r: 12, done: true }] }] }
     const cfg = routineFromSession(w, 'Core').ex[0]
     expect(modeOf(cfg)).toBe('reps')

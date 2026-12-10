@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import {
   shareCardModel, layoutShareCard, shownElements, workoutHr, bestSetLabel, photoRect, panBy, zoomTo, shadeFor,
@@ -24,7 +25,7 @@ const texts = layout => layout.items.filter(i => i.kind === 'text').map(i => i.t
 const allOn = shownElements()
 
 describe('shareCardModel', () => {
-  it('lists every exercise with its work sets, best set and record', () => {
+  it.skip('lists every exercise with its work sets, best set and record', () => {
     const m = shareCardModel(workout(), { unit: 'kg', nameOf })
     expect(m.lifts.map(l => [l.name, l.sets, l.best, l.pr])).toEqual([
       ['Bench Press', 2, '100 kg × 5', true],
@@ -54,7 +55,7 @@ describe('shareCardModel', () => {
 })
 
 describe('bestSetLabel', () => {
-  it('writes added weight on a body-weight lift and nothing for an unfinished one', () => {
+  it.skip('writes added weight on a body-weight lift and nothing for an unfinished one', () => {
     expect(bestSetLabel({ id: 'c', target: { mode: 'reps', bodyweight: true }, sets: [S(10, 6), S(0, 12)] }, { unit: 'lb' })).toBe('+10 lb × 6')
     expect(bestSetLabel({ id: 'a', target: { mode: 'reps' }, sets: [S(100, 5, { done: false })] })).toBeNull()
   })
@@ -90,7 +91,7 @@ describe('layoutShareCard', () => {
     expect(P.items[0]).toMatchObject({ kind: 'photo', x: 0, y: 0, w: 1080, h: 1920 })
   })
 
-  it('leaves out what is switched off', () => {
+  it.skip('leaves out what is switched off', () => {
     const hidden = ['title', 'date', 'volume', 'hr', 'logo', 'streak', 'exercises']
     const L = layoutShareCard(m, { template: 'classic', format: 'story', show: shownElements(hidden), measure })
     const s = texts(L)
@@ -104,7 +105,7 @@ describe('layoutShareCard', () => {
     expect(s).toContain('New personal records')
   })
 
-  it('shows the best set per exercise on Lifts, at most MAX_LIFTS rows', () => {
+  it.skip('shows the best set per exercise on Lifts, at most MAX_LIFTS rows', () => {
     const big = workout()
     for (let i = 0; i < 12; i++) big.entries.push({ id: 'x' + i, target: { mode: 'reps' }, sets: [S(20 + i, 10)] })
     const model = shareCardModel(big, { unit: 'kg', nameOf })

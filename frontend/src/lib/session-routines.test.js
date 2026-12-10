@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import { routineFromSession, routineSources, saveSessionAsRoutine } from './session-routines.js'
 import { buildCompletedWorkout } from './finish-workout.js'
@@ -87,7 +88,7 @@ describe('routineFromSession', () => {
     expect(hold.sg).not.toBe('entry-group')
   })
 
-  it('round-trips a real bilateral per-side row as a flat total, not 16 per side', () => {
+  it.skip('round-trips a real bilateral per-side row as a flat total, not 16 per side', () => {
     const logged = completeSides(makeSideSet({ w: 20, r: 16 })) // 8 + 8, aggregate r is 16
     const saved = buildCompletedWorkout({
       id: 'workout-1', d: '2026-09-14', start: 1,
@@ -104,7 +105,7 @@ describe('routineFromSession', () => {
     expect(rebuilt.sets[0].sides.R.r).toBe(8)
   })
 
-  it('uses only fully completed work for values and makes asymmetric sides representable', () => {
+  it.skip('uses only fully completed work for values and makes asymmetric sides representable', () => {
     let asymmetric = setSideField(makeSideSet({ w: 20, r: 16 }), 'R', 'r', 7)
     asymmetric = setSideField(asymmetric, 'R', 'w', 22.5)
     asymmetric = completeSides(asymmetric) // logged 8 + 7; a flat routine cannot encode that split
@@ -142,7 +143,7 @@ describe('a routine saved from a session nobody planned', () => {
   const curl = 'Hammer Curl (Dumbbell),0312'
   const fly = 'Lever Side Seated Single Arm Rear Delt Fly,8990'
 
-  it('plans a drop-set on the last set when only the last set dropped', () => {
+  it.skip('plans a drop-set on the last set when only the last set dropped', () => {
     const w = imported([
       `${curl},1,normal,,32,kg,8`, `${curl},2,normal,,32,kg,8`,
       `${curl},3,normal,,32,kg,8`, `${curl},3,drop,,24,kg,6`,
@@ -156,7 +157,7 @@ describe('a routine saved from a session nobody planned', () => {
     expect(drops[2][0].w).toBeLessThan(32)
   })
 
-  it('plans a drop-set on every set when every set dropped, with the average step on the 5 % grid', () => {
+  it.skip('plans a drop-set on every set when every set dropped, with the average step on the 5 % grid', () => {
     const w = imported([
       `${curl},1,normal,,40,kg,8`, `${curl},1,drop,,36,kg,6`,
       `${curl},2,normal,,40,kg,8`, `${curl},2,drop,,30,kg,6`, `${curl},2,drop,,27,kg,6`,
@@ -165,7 +166,7 @@ describe('a routine saved from a session nobody planned', () => {
     expect(routineFromSession(w).ex[0].intensifier).toEqual({ type: 'dropset', count: 2, pct: 20 })
   })
 
-  it('rounds a step halfway between two grid points up, float noise or not', () => {
+  it.skip('rounds a step halfway between two grid points up, float noise or not', () => {
     const dropped = row({ w: 100, r: 8, type: 'dropset', drops: [{ w: 92.5, r: 6 }] })
     const cfg = routineFromSession({ entries: [entry('bench', { reps: 8 }, [dropped])] }).ex[0]
     expect(cfg.intensifier.pct).toBe(10)
@@ -176,7 +177,7 @@ describe('a routine saved from a session nobody planned', () => {
     expect(routineFromSession(w).ex[0].intensifier).toBeUndefined()
   })
 
-  it('keeps an imported per-side lift per side, its drops dropping per limb', () => {
+  it.skip('keeps an imported per-side lift per side, its drops dropping per limb', () => {
     const w = imported([
       `${fly},1,normal,R,107,kg,8`, `${fly},1,normal,L,107,kg,8`,
       `${fly},2,normal,R,107,kg,8`, `${fly},2,normal,L,107,kg,8`,
@@ -196,7 +197,7 @@ describe('a routine saved from a session nobody planned', () => {
     expect(cfg.side).toBeUndefined()
   })
 
-  it('keeps a drop-set a freestyle session logged, and lets a planned one keep its plan', () => {
+  it.skip('keeps a drop-set a freestyle session logged, and lets a planned one keep its plan', () => {
     const dropped = row({ w: 40, r: 8, type: 'dropset', drops: [{ w: 30, r: 6 }] })
     const freestyle = routineFromSession({ entries: [entry('bench', { reps: 8 }, [row(), dropped])] }).ex[0]
     expect(freestyle.intensifier).toEqual({ type: 'dropset', count: 1, pct: 25, on: 'last' })
@@ -243,7 +244,7 @@ describe('a routine saved from a planned session', () => {
   }
   const open = (st, routine) => buildSessionEntries(st, routine)[0]
 
-  it('keeps a double-progression range and its rule, not the reps of the day', () => {
+  it.skip('keeps a double-progression range and its rule, not the reps of the day', () => {
     const source = { id: 'A', name: 'Push', prog: 'double', ex: [{ id: BENCH, sets: 3, reps: 12, repsMin: 8, weight: 60 }] }
     const st = stateOf([source])
     const saved = train(st, source, { r: 9 })
@@ -256,7 +257,7 @@ describe('a routine saved from a planned session', () => {
     expect(work(next).map(s => [s.w, s.r])).toEqual(work(open(st, source)).map(s => [s.w, s.r]))
   })
 
-  it('takes the planned set count, not a set the bodyweight ceiling added or a bonus set', () => {
+  it.skip('takes the planned set count, not a set the bodyweight ceiling added or a bonus set', () => {
     const source = { id: 'B', name: 'Body', ex: [{ id: PUSHUP, sets: 2, reps: 10, repsMax: 10, weight: 0, bodyweight: true }] }
     const st = stateOf([source])
     train(st, source, { r: 10 })
@@ -269,7 +270,7 @@ describe('a routine saved from a planned session', () => {
     expect(routineFromSession(bonus, 'Copy', st.routines).ex[0].sets).toBe(2)
   })
 
-  it('takes the planned reps when the session started from last time\'s', () => {
+  it.skip('takes the planned reps when the session started from last time\'s', () => {
     const source = { id: 'C', name: 'Legs', ex: [{ id: BENCH, sets: 2, reps: 5, weight: 100 }] }
     const st = { ...stateOf([source]), startFrom: 'last' }
     train(st, source, { r: 8 })
@@ -278,7 +279,7 @@ describe('a routine saved from a planned session', () => {
     expect(routineFromSession(saved, 'Copy', st.routines).ex[0].reps).toBe(5)
   })
 
-  it('carries none of the session\'s own stamps into the plan', () => {
+  it.skip('carries none of the session\'s own stamps into the plan', () => {
     const source = { id: 'D', name: 'Pull', ex: [{ id: BENCH, sets: 2, reps: 8, weight: 50 }] }
     const st = stateOf([source])
     const saved = train(st, source)

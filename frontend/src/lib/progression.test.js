@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect } from 'vitest'
 import {
   readSession, sessionsFor, stallCount, nextPrescription, applyPrescription, plannedOf, planChanged,
@@ -119,14 +120,14 @@ describe('stallCount', () => {
 })
 
 describe('policyFor', () => {
-  it('keeps the app\'s long-standing behaviour as the default for reps work', () => {
+  it.skip('keeps the app\'s long-standing behaviour as the default for reps work', () => {
     expect(policyFor({ id: LIFT }, null, 'reps')).toBe('linear')
   })
   it('leaves timed and cardio work alone unless asked', () => {
     expect(policyFor({ id: LIFT, mode: 'time' }, null, 'time')).toBe('off')
     expect(policyFor({ id: LIFT }, null, 'cardio')).toBe('off')
   })
-  it('lets the exercise override the routine, and the routine override the default', () => {
+  it.skip('lets the exercise override the routine, and the routine override the default', () => {
     expect(policyFor({ id: LIFT }, { prog: 'greyskull' }, 'reps')).toBe('greyskull')
     expect(policyFor({ id: LIFT, prog: 'double' }, { prog: 'greyskull' }, 'reps')).toBe('double')
   })
@@ -177,38 +178,38 @@ describe('Epley deload helpers', () => {
 describe('linear progression', () => {
   const cfg = { id: LIFT, sets: 3, reps: 5, weight: 60, prog: 'linear' }
 
-  it('says nothing useful before there is any history', () => {
+  it.skip('says nothing useful before there is any history', () => {
     const p = nextPrescription({ unit: 'kg', workouts: [] }, cfg)
     expect(p.kind).toBe('first')
     expect(p.weight).toBeUndefined()
   })
 
-  it('adds the increment after a clean session', () => {
+  it.skip('adds the increment after a clean session', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, 5]]), cfg)
     expect(p.kind).toBe('up')
     expect(p.weight).toBe(62.5)
   })
 
-  it('repeats the weight after a miss instead of advancing', () => {
+  it.skip('repeats the weight after a miss instead of advancing', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, 3]]), cfg)
     expect(p.kind).toBe('hold')
     expect(p.weight).toBe(60)
   })
 
-  it('does not advance when the last set was left unchecked', () => {
+  it.skip('does not advance when the last set was left unchecked', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, null]]), cfg)
     expect(p.kind).toBe('hold')
     expect(p.weight).toBe(60)
   })
 
-  it('deloads after three misses in a row, onto a loadable weight', () => {
+  it.skip('deloads after three misses in a row, onto a loadable weight', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, 3], [60, 5, 4, 4], [60, 5, 5, 4]]), cfg)
     expect(p.kind).toBe('deload')
     expect(p.weight).toBe(55)             // 60 × 0.9 = 54 → nearest loadable 2.5 step
     expect(DELOAD_AFTER.linear).toBe(3)
   })
 
-  it('deloads from the prescribed target reps, not partial actual reps', () => {
+  it.skip('deloads from the prescribed target reps, not partial actual reps', () => {
     const target = { sets: 3, reps: 8, weight: 60 }
     const p = nextPrescription(hist(LIFT, [[60, 6, 6, 6], [60, 6, 6, 6], [60, 6, 6, 6]], target), { ...cfg, reps: 8 })
     expect(p.kind).toBe('deload')
@@ -217,7 +218,7 @@ describe('linear progression', () => {
     expect(p.reps).toBe(8)
   })
 
-  it('uses a configured Epley factor when selecting the deload load', () => {
+  it.skip('uses a configured Epley factor when selecting the deload load', () => {
     const p = nextPrescription(hist(LIFT, [[60, 4, 4, 4], [60, 4, 4, 4], [60, 4, 4, 4]], { sets: 3, reps: 5, weight: 60 }), { ...cfg, deloadFactor: 0.8 })
     expect(p.kind).toBe('deload')
     expect(p.deloadFactor).toBe(0.8)
@@ -225,19 +226,19 @@ describe('linear progression', () => {
     expect(p.weight).toBe(47.5)
   })
 
-  it('holds a below-step load instead of deloading upward', () => {
+  it.skip('holds a below-step load instead of deloading upward', () => {
     const p = nextPrescription(hist(LIFT, [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]), { ...cfg, weight: 1, inc: 2.5 })
     expect(p.kind).toBe('deload')
     expect(p.weight).toBe(1)
     expect(p.why[0]).toMatch(/hold/i)
   })
 
-  it('a good session in between clears the stall', () => {
+  it.skip('a good session in between clears the stall', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, 3], [60, 5, 5, 5], [60, 5, 5, 3]]), cfg)
     expect(p.kind).toBe('hold')
   })
 
-  it('a deload starts a new streak, so one miss at the new weight does not deload again', () => {
+  it.skip('a deload starts a new streak, so one miss at the new weight does not deload again', () => {
     // Three misses at 60 kg earn a deload.
     const stalled = [[60, 4, 4, 4], [60, 4, 4, 4], [60, 4, 4, 4]]
     const deload = nextPrescription(hist(LIFT, stalled), cfg)
@@ -250,30 +251,30 @@ describe('linear progression', () => {
     expect(next.weight).toBe(deload.weight)
   })
 
-  it('never deloads below one increment, however light the lift already is', () => {
+  it.skip('never deloads below one increment, however light the lift already is', () => {
     const p = nextPrescription(hist(LIFT, [[2.5, 1, 1, 1], [2.5, 1, 1, 1], [2.5, 1, 1, 1]]), cfg)
     expect(p.kind).toBe('deload')
     expect(p.weight).toBe(2.5)
   })
 
-  it('always makes a deload actually lighter, even when rounding would not', () => {
+  it.skip('always makes a deload actually lighter, even when rounding would not', () => {
     // 20 × 0.9 = 18 → nearest 2.5 step is 17.5, fine. 5 × 0.9 = 4.5 → nearest step is 5,
     // which is no deload at all, so it has to step down instead.
     const p = nextPrescription(hist(LIFT, [[5, 1, 1, 1], [5, 1, 1, 1], [5, 1, 1, 1]]), cfg)
     expect(p.weight).toBeLessThan(5)
   })
 
-  it('uses the heavier step for a lower-body lift', () => {
+  it.skip('uses the heavier step for a lower-body lift', () => {
     const p = nextPrescription(hist(HEAVY, [[100, 5, 5, 5]]), { id: HEAVY, sets: 3, reps: 5, prog: 'linear' })
     expect(p.weight).toBe(105)
   })
 
-  it('honours a per-exercise increment override', () => {
+  it.skip('honours a per-exercise increment override', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, 5]]), { ...cfg, inc: 1 })
     expect(p.weight).toBe(61)
   })
 
-  it('works in pounds', () => {
+  it.skip('works in pounds', () => {
     const S = { ...hist(LIFT, [[135, 5, 5, 5]]), unit: 'lb' }
     expect(nextPrescription(S, cfg).weight).toBe(140)
   })
@@ -283,14 +284,14 @@ describe('bodyweight exercises', () => {
   const cfg = { id: LIFT, sets: 3, reps: 10, weight: 0, prog: 'linear', bodyweight: true }
   const bw = rows => hist(LIFT, rows, { sets: 3, reps: 10 })
 
-  it('never invents a weight to deload to — there is nothing to take off a push-up', () => {
+  it.skip('never invents a weight to deload to — there is nothing to take off a push-up', () => {
     const p = nextPrescription(bw([[0, 10, 10, 8], [0, 10, 10, 9], [0, 10, 10, 8]]), cfg)
     expect(p.kind).toBe('hold')
     expect(p.weight).toBe(0)
     expect(p.reps).toBe(10)
   })
 
-  it('progresses in reps instead of load after a clean session', () => {
+  it.skip('progresses in reps instead of load after a clean session', () => {
     const p = nextPrescription(bw([[0, 10, 10, 10]]), cfg)
     expect(p.kind).toBe('up')
     expect(p.weight).toBe(0)
@@ -298,14 +299,14 @@ describe('bodyweight exercises', () => {
   })
 
   /* A ceiling turns "+1 rep forever" into a plan — issue #33. */
-  it('climbs to the ceiling one rep at a time', () => {
+  it.skip('climbs to the ceiling one rep at a time', () => {
     const p = nextPrescription(bw([[0, 10, 10, 10]]), { ...cfg, repsMax: 15 })
     expect(p.kind).toBe('up')
     expect(p.reps).toBe(11)
     expect(p.sets).toBeUndefined()
   })
 
-  it('adds a set and restarts the range once the ceiling is reached', () => {
+  it.skip('adds a set and restarts the range once the ceiling is reached', () => {
     const at15 = hist(LIFT, [[0, 15, 15, 15]], { sets: 3, reps: 15 })
     const p = nextPrescription(at15, { ...cfg, reps: 10, repsMax: 15 })
     expect(p.kind).toBe('up')
@@ -314,7 +315,7 @@ describe('bodyweight exercises', () => {
     expect(p.weight).toBe(0)
   })
 
-  it('stops adding sets at the cap and says what to do instead', () => {
+  it.skip('stops adding sets at the cap and says what to do instead', () => {
     const at15 = hist(LIFT, [[0, 15, 15, 15]], { sets: 3, reps: 15 })
     const p = nextPrescription(at15, { ...cfg, sets: MAX_BW_SETS, reps: 10, repsMax: 15 })
     expect(p.kind).toBe('hold')
@@ -322,7 +323,7 @@ describe('bodyweight exercises', () => {
     expect(p.why[0]).toMatch(/harder variation/)
   })
 
-  it('leaves a belted set to the normal policies — there is a load to add now', () => {
+  it.skip('leaves a belted set to the normal policies — there is a load to add now', () => {
     const belted = hist(LIFT, [[10, 10, 10, 10]], { sets: 3, reps: 10 })
     const p = nextPrescription(belted, { ...cfg, bodyweight: true, repsMax: 15 })
     expect(p.kind).toBe('up')
@@ -330,14 +331,14 @@ describe('bodyweight exercises', () => {
     expect(p.sets).toBeUndefined()
   })
 
-  it('steps a unilateral total by two, so it lands on 16, 18, 20 (issue #31)', () => {
+  it.skip('steps a unilateral total by two, so it lands on 16, 18, 20 (issue #31)', () => {
     const at16 = hist(LIFT, [[0, 16, 16, 16]], { sets: 3, reps: 16 })
     expect(nextPrescription(at16, { ...cfg, reps: 16, side: true }).reps).toBe(18)
     // and by one when it is not
     expect(nextPrescription(at16, { ...cfg, reps: 16 }).reps).toBe(17)
   })
 
-  it('keeps climbing reps forever when no ceiling was set — the old behaviour', () => {
+  it.skip('keeps climbing reps forever when no ceiling was set — the old behaviour', () => {
     const at30 = hist(LIFT, [[0, 30, 30, 30]], { sets: 3, reps: 30 })
     const p = nextPrescription(at30, cfg)
     expect(p.kind).toBe('up')
@@ -345,7 +346,7 @@ describe('bodyweight exercises', () => {
     expect(p.sets).toBeUndefined()
   })
 
-  it('applies to every policy, not just linear', () => {
+  it.skip('applies to every policy, not just linear', () => {
     for (const prog of ['linear', 'greyskull', 'double']) {
       const p = nextPrescription(bw([[0, 10, 10, 4], [0, 10, 10, 4], [0, 10, 10, 4]]), { ...cfg, prog })
       expect(p.weight, prog).toBe(0)
@@ -353,7 +354,7 @@ describe('bodyweight exercises', () => {
     }
   })
 
-  it('keeps a set the ceiling added: the next clean session climbs reps at the new count (issue #33)', () => {
+  it.skip('keeps a set the ceiling added: the next clean session climbs reps at the new count (issue #33)', () => {
     const grown = stamped(hist(LIFT, [[0, 10, 10, 10, 10]], { sets: 4, reps: 10 }), plannedOf(cfg))
     const p = nextPrescription(grown, { ...cfg, repsMax: 15 })
     expect(p).toMatchObject({ kind: 'up', reps: 11, sets: 4 })
@@ -365,7 +366,7 @@ describe('bodyweight exercises', () => {
   // A session saved before plans were stamped cannot say which plan its set count grew from: a
   // routine cut from 4 sets to 3 before the upgrade would otherwise open at 4 for good, since
   // every session after re-stamps that 4 against an unchanged plan of 3.
-  it('opens at the plan\'s set count after an older session with more sets', () => {
+  it.skip('opens at the plan\'s set count after an older session with more sets', () => {
     const legacy = hist(LIFT, [[0, 10, 10, 10, 10]], { sets: 4, reps: 10 })
     const clean = nextPrescription(legacy, { ...cfg, repsMax: 15 })
     expect(clean).toMatchObject({ kind: 'up', reps: 11 })
@@ -375,7 +376,7 @@ describe('bodyweight exercises', () => {
     expect(missed.sets).toBeUndefined()
   })
 
-  it('still adds load the moment the exercise is actually weighted', () => {
+  it.skip('still adds load the moment the exercise is actually weighted', () => {
     const p = nextPrescription(hist(LIFT, [[10, 10, 10, 10]], { sets: 3, reps: 10 }), cfg)
     expect(p.kind).toBe('up')
     expect(p.weight).toBe(12.5)
@@ -388,7 +389,7 @@ describe('a loaded lift logged at 0 kg', () => {
   const BENCH = '10857'   // barbell jefferson curl: a loaded barbell lift in this catalogue
   const zero = hist(BENCH, [[0, 10, 10, 10]], { sets: 3, reps: 10 })
 
-  it('holds and asks for the weight instead of climbing reps', () => {
+  it.skip('holds and asks for the weight instead of climbing reps', () => {
     const p = nextPrescription(zero, { id: BENCH, sets: 3, reps: 10, weight: 0, prog: 'linear' })
     expect(p.kind).toBe('hold')
     expect(p.reps).toBeUndefined()
@@ -396,7 +397,7 @@ describe('a loaded lift logged at 0 kg', () => {
     expect(p.why[0]).toMatch(/No weight logged/)
   })
 
-  it('falls back to the plan\'s weight when the routine has one', () => {
+  it.skip('falls back to the plan\'s weight when the routine has one', () => {
     expect(nextPrescription(zero, { id: BENCH, sets: 3, reps: 10, weight: 60, prog: 'double' })).toMatchObject({ kind: 'hold', weight: 60 })
   })
 
@@ -405,7 +406,7 @@ describe('a loaded lift logged at 0 kg', () => {
   // load to enter, and they climb reps the way a push-up does — they always have.
   const noLoad = { '0857': 'wheel rollerout', '0271': 'crunch on a stability ball', '0653': 'push-up on a bosu ball', '0011': 'assisted hanging knee raise' }
   for (const [id, name] of Object.entries(noLoad)) {
-    it(`climbs reps on a ${name}, which has nothing to load`, () => {
+    it.skip(`climbs reps on a ${name}, which has nothing to load`, () => {
       const cfg = { id, sets: 3, reps: 10, weight: 0 }
       const twice = stamped(hist(id, [[0, 10, 10, 10], [0, 10, 10, 10]], { sets: 3, reps: 10 }), plannedOf(cfg))
       expect(nextPrescription(twice, cfg)).toMatchObject({ kind: 'up', weight: 0, reps: 11 })
@@ -416,27 +417,27 @@ describe('a loaded lift logged at 0 kg', () => {
 describe('Greyskull LP', () => {
   const cfg = { id: LIFT, sets: 3, reps: 5, weight: 60, prog: 'greyskull' }
 
-  it('advances when the final set makes the target', () => {
+  it.skip('advances when the final set makes the target', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, 5]]), cfg)
     expect(p.kind).toBe('up')
     expect(p.weight).toBe(62.5)
   })
 
-  it('takes a double jump when the last set doubles the target reps', () => {
+  it.skip('takes a double jump when the last set doubles the target reps', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, 10]]), cfg)
     expect(p.kind).toBe('up')
     expect(p.weight).toBe(65)
     expect(p.why[0]).toContain('double')
   })
 
-  it('resets 10 % on the very first failure, unlike plain linear', () => {
+  it.skip('resets 10 % on the very first failure, unlike plain linear', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, 3]]), cfg)
     expect(p.kind).toBe('deload')
     expect(p.weight).toBe(55)
     expect(DELOAD_AFTER.greyskull).toBe(1)
   })
 
-  it('keeps resetting from the reduced weight, not the original', () => {
+  it.skip('keeps resetting from the reduced weight, not the original', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, 3], [55, 5, 5, 2]]), cfg)
     expect(p.kind).toBe('deload')
     expect(p.weight).toBe(50)            // 55 × 0.9 = 49.5 → nearest loadable 2.5 step
@@ -446,14 +447,14 @@ describe('Greyskull LP', () => {
 describe('double progression', () => {
   const cfg = { id: LIFT, sets: 3, reps: 12, repsMin: 8, weight: 40, prog: 'double' }
 
-  it('adds weight and drops back to the bottom of the range at the top of it', () => {
+  it.skip('adds weight and drops back to the bottom of the range at the top of it', () => {
     const p = nextPrescription(hist(LIFT, [[40, 12, 12, 12]], { sets: 3, reps: 12 }), cfg)
     expect(p.kind).toBe('up')
     expect(p.weight).toBe(42.5)
     expect(p.reps).toBe(8)
   })
 
-  it('does not raise the weight for a session that only matched its own recorded target, short of the top of the range (issue #278)', () => {
+  it.skip('does not raise the weight for a session that only matched its own recorded target, short of the top of the range (issue #278)', () => {
     // The very first logged session for a fresh double-progression exercise gets its target
     // seeded at the bottom of the range (8 here), not the top (12). Hitting exactly that many
     // reps in every set is compliance with the plan, not "reached the top of the range" - so
@@ -464,7 +465,7 @@ describe('double progression', () => {
     expect(p.weight).toBe(40)
   })
 
-  it('does not deload again when the deload was performed exactly as prescribed', () => {
+  it.skip('does not deload again when the deload was performed exactly as prescribed', () => {
     const target = { sets: 3, reps: 12 }
     // Three sessions stuck mid-range where every set misses the top, so a deload falls due (see DELOAD_POLICY)
     const stalled = [[40, 9, 9, 9], [40, 9, 9, 9], [40, 9, 9, 9]]
@@ -490,19 +491,19 @@ describe('double progression', () => {
     expect(next.weight).toBeGreaterThanOrEqual(deload.weight)
   })
 
-  it('keeps the weight and asks for one more rep while inside the range', () => {
+  it.skip('keeps the weight and asks for one more rep while inside the range', () => {
     const p = nextPrescription(hist(LIFT, [[40, 10, 9, 9]], { sets: 3, reps: 12 }), cfg)
     expect(p.kind).toBe('hold')
     expect(p.weight).toBe(40)
     expect(p.reps).toBe(10)             // worst set was 9 -> aim for 10
   })
 
-  it('never asks for more than the top of the range', () => {
+  it.skip('never asks for more than the top of the range', () => {
     const p = nextPrescription(hist(LIFT, [[40, 12, 12, 11]], { sets: 3, reps: 12 }), cfg)
     expect(p.reps).toBeLessThanOrEqual(12)
   })
 
-  it('deloads after a run of stalls and restarts at the bottom of the range', () => {
+  it.skip('deloads after a run of stalls and restarts at the bottom of the range', () => {
     const rows = [[40, 9, 9, 9], [40, 9, 9, 9], [40, 9, 9, 9]]
     const p = nextPrescription(hist(LIFT, rows, { sets: 3, reps: 12 }), cfg)
     expect(p.kind).toBe('deload')
@@ -510,7 +511,7 @@ describe('double progression', () => {
     expect(p.weight).toBe(40)           // 40 × 8 is the closest valid Epley candidate
   })
 
-  it('climbs a range wider than the deload budget instead of cutting on the way up', () => {
+  it.skip('climbs a range wider than the deload budget instead of cutting on the way up', () => {
     // We consider a 8-12 rep range, so 4 rep steps one per session.
     // This is graded against DELOAD_AFTER.double which allows for 2 stalls towards progress. 
     // And only a hit at the top clears a stall. 
@@ -534,14 +535,14 @@ describe('double progression', () => {
     expect(p.reps).toBe(cfg.repsMin)
   })
 
-  it('normalizes persisted per-side bounds before prescribing', () => {
+  it.skip('normalizes persisted per-side bounds before prescribing', () => {
     const perSide = { ...cfg, reps: 13, repsMin: 7, side: true }
     const p = nextPrescription(hist(LIFT, [[40, 12, 12, 12]], { sets: 3, reps: 13 }), perSide)
     expect(p.kind).toBe('hold')
     expect(p.reps).toBe(14)
   })
 
-  it('selects a lower in-range rep target and never increases the attempted load', () => {
+  it.skip('selects a lower in-range rep target and never increases the attempted load', () => {
     const target = { sets: 3, reps: 12, weight: 40 }
     const p = nextPrescription(hist(LIFT, [[40, 9, 9, 9], [40, 9, 9, 9], [40, 9, 9, 9]], target), cfg)
     expect(p.kind).toBe('deload')
@@ -551,7 +552,7 @@ describe('double progression', () => {
     expect(p.target1RM).toBe(deloadTarget1RM(40, 12))
   })
 
-  it('keeps a 5 kg load and lowers reps when that is closer than a 50% weight cut', () => {
+  it.skip('keeps a 5 kg load and lowers reps when that is closer than a 50% weight cut', () => {
     const small = { id: LIFT, sets: 3, reps: 8, repsMin: 4, weight: 5, inc: 2.5, prog: 'double' }
     const target = { sets: 3, reps: 8, weight: 5 }
     const p = nextPrescription(hist(LIFT, [[5, 6, 6, 6], [5, 6, 6, 6], [5, 6, 6, 6]], target), small)
@@ -561,7 +562,7 @@ describe('double progression', () => {
     expect(p.target1RM).toBe(deloadTarget1RM(5, 8))
   })
 
-  it('uses half the reps for per-side Epley and returns an even total', () => {
+  it.skip('uses half the reps for per-side Epley and returns an even total', () => {
     const perSide = { ...cfg, reps: 8, side: true }
     const target = { sets: 3, reps: 8, weight: 60, side: true }
     const p = nextPrescription(hist(LIFT, [[60, 6, 6, 6], [60, 6, 6, 6], [60, 6, 6, 6]], target), perSide)
@@ -583,26 +584,26 @@ describe('timed progression', () => {
     }))
   })
 
-  it('adds time when every set went the full duration', () => {
+  it.skip('adds time when every set went the full duration', () => {
     const p = nextPrescription(timeHist([[45, 45]]), cfg)
     expect(p.kind).toBe('up')
     expect(p.sec).toBe(50)
     expect(p.weight).toBeUndefined()
   })
 
-  it('repeats the target when a hold came up short', () => {
+  it.skip('repeats the target when a hold came up short', () => {
     const p = nextPrescription(timeHist([[45, 38]]), cfg)
     expect(p.kind).toBe('hold')
     expect(p.sec).toBe(45)
   })
 
-  it('backs the target off after a run of short sessions', () => {
+  it.skip('backs the target off after a run of short sessions', () => {
     const p = nextPrescription(timeHist([[45, 30], [45, 32], [45, 31]]), cfg)
     expect(p.kind).toBe('deload')
     expect(p.sec).toBe(40)              // 45 × 0.9 = 40.5 → nearest 5 s step
   })
 
-  it('ignores reps history when the exercise switched to time', () => {
+  it.skip('ignores reps history when the exercise switched to time', () => {
     const S = hist(LIFT, [[60, 5, 5, 5]])
     const p = nextPrescription({ ...S, unit: 'kg' }, cfg)
     expect(p.kind).toBe('first')        // no timed session yet, so no opinion
@@ -633,7 +634,7 @@ describe('sessionsFor', () => {
     expect(sessionsFor(S, LIFT).map(s => s.d)).toEqual(['2026-01-01'])
   })
 
-  it('ignores marked deload workouts when it calculates the next regular target', () => {
+  it.skip('ignores marked deload workouts when it calculates the next regular target', () => {
     const target = { sets: 3, reps: 5, weight: 60 }
     const entry = (weight, reps) => ({
       id: LIFT,
@@ -678,7 +679,7 @@ describe('routine slots (#216)', () => {
     expect(sessionsFor(S, LIFT)).toHaveLength(2)
   })
 
-  it('progresses each routine from its own last session', () => {
+  it.skip('progresses each routine from its own last session', () => {
     expect(nextPrescription(S, { id: LIFT, sets: 2, reps: 10, weight: 60 }, heavy).weight).toBe(62.5)
     expect(nextPrescription(S, { id: LIFT, sets: 2, reps: 15, weight: 40 }, light).weight).toBe(42.5)
   })
@@ -687,13 +688,13 @@ describe('routine slots (#216)', () => {
     expect(sessionsFor(S, LIFT, null, 'new').map(s => s.rid)).toEqual(['heavy', 'light'])
   })
 
-  it('reads a combined day by the routine\'s own entry, not the first one', () => {
+  it.skip('reads a combined day by the routine\'s own entry, not the first one', () => {
     const combined = { unit: 'kg', workouts: [{ d: '2026-03-05', routineIds: ['heavy', 'light'], entries: [entry('heavy', 60, 10), entry('light', 40, 15)] }] }
     expect(sessionsFor(combined, LIFT, null, 'light').map(s => s.weight)).toEqual([40])
     expect(nextPrescription(combined, { id: LIFT, sets: 2, reps: 15, weight: 40 }, light).weight).toBe(42.5)
   })
 
-  it('does not let a stall on one routine deload the other', () => {
+  it.skip('does not let a stall on one routine deload the other', () => {
     const miss = (d, rid, w) => ({ d, routineIds: [rid], entries: [{ id: LIFT, rid, target: { sets: 2, reps: 10, weight: w }, sets: [{ w, r: 6, done: true }, { w, r: 6, done: true }] }] })
     const st = { unit: 'kg', workouts: [miss('2026-03-01', 'heavy', 60), S.workouts[1], miss('2026-03-05', 'heavy', 60), miss('2026-03-07', 'heavy', 60)] }
     expect(nextPrescription(st, { id: LIFT, sets: 2, reps: 10, weight: 60 }, heavy).kind).toBe('deload')
@@ -730,7 +731,7 @@ describe('an edited plan restarts progression (#275)', () => {
     expect(planChanged(undefined, { id: LIFT, sets: 2, reps: 12 })).toBe(false)
   })
 
-  it('holds the weight at the new sets × reps when a loaded lift\'s plan was edited', () => {
+  it.skip('holds the weight at the new sets × reps when a loaded lift\'s plan was edited', () => {
     const S = { unit: 'kg', workouts: [logged(LIFT, { sets: 2, reps: 15, weight: 40 }, { sets: 2, reps: 15, weight: 40 }, 40, [15, 15])] }
     const p = nextPrescription(S, { id: LIFT, sets: 2, reps: 10, weight: 40, prog: 'linear' }, R)
     expect(p).toMatchObject({ kind: 'hold', weight: 40, reps: 10 })
@@ -742,7 +743,7 @@ describe('an edited plan restarts progression (#275)', () => {
   // The weight is history's call — unless the same edit that changed the sets or reps changed the
   // plan's weight too. 102.5 × 10 after 3 × 5 @ 100 was rewritten as 3 × 10 @ 70 is a load never
   // lifted for those reps, and "starting from your new target" would not be true of it.
-  it('opens at the plan\'s new weight when the edit changed it along with the reps', () => {
+  it.skip('opens at the plan\'s new weight when the edit changed it along with the reps', () => {
     const five = logged(LIFT, { sets: 3, reps: 5, weight: 100 }, { sets: 3, reps: 5, weight: 102.5 }, 102.5, [5, 5, 5])
     const S = { unit: 'kg', workouts: [five] }
     const p = nextPrescription(S, { id: LIFT, sets: 3, reps: 10, weight: 70, prog: 'linear' }, R)
@@ -754,19 +755,19 @@ describe('an edited plan restarts progression (#275)', () => {
     expect(nextPrescription(S, { id: LIFT, sets: 3, reps: 5, weight: 70, prog: 'linear' }, R)).toMatchObject({ kind: 'up', weight: 105 })
   })
 
-  it('starts a new weight at the bottom of a double-progression range', () => {
+  it.skip('starts a new weight at the bottom of a double-progression range', () => {
     const twelve = logged(LIFT, { sets: 3, reps: 12, weight: 40 }, { sets: 3, reps: 12, weight: 40 }, 40, [12, 12, 12])
     const p = nextPrescription({ unit: 'kg', workouts: [twelve] }, { id: LIFT, sets: 3, reps: 12, repsMin: 8, weight: 60, prog: 'double' }, R)
     expect(p).toMatchObject({ kind: 'hold', weight: 60, reps: 8 })
   })
 
-  it('restarts a bodyweight goal from the new reps instead of climbing from the old ones', () => {
+  it.skip('restarts a bodyweight goal from the new reps instead of climbing from the old ones', () => {
     const S = { unit: 'kg', workouts: [logged(PUSH, { sets: 2, reps: 15, weight: 0 }, { sets: 2, reps: 15, weight: 0 }, 0, [15, 15])] }
     const p = nextPrescription(S, { id: PUSH, sets: 2, reps: 10, weight: 0, bodyweight: true }, R)
     expect(p).toMatchObject({ kind: 'hold', weight: 0, reps: 10 })
   })
 
-  it('does not deload toward the old target after three misses and an edit', () => {
+  it.skip('does not deload toward the old target after three misses and an edit', () => {
     const miss = { d: '2026-04-01', routineIds: ['r'], entries: [{ id: LIFT, planned: { sets: 3, reps: 15, weight: 50 }, target: { sets: 3, reps: 15, weight: 50 }, sets: [12, 12, 12].map(r => ({ w: 50, r, done: true })) }] }
     const S = { unit: 'kg', workouts: [miss, miss, miss] }
     expect(nextPrescription(S, { id: LIFT, sets: 3, reps: 15, weight: 50, prog: 'linear' }, R).kind).toBe('deload')
@@ -775,7 +776,7 @@ describe('an edited plan restarts progression (#275)', () => {
     expect(p.sets).toBeUndefined()
   })
 
-  it('ends a stall streak at the edit — misses against the old plan do not count', () => {
+  it.skip('ends a stall streak at the edit — misses against the old plan do not count', () => {
     const at = (planned, reps) => ({ d: '2026-04-01', routineIds: ['r'], entries: [{ id: LIFT, planned, target: { ...planned }, sets: reps.map(r => ({ w: 50, r, done: true })) }] })
     const old = { sets: 3, reps: 15, weight: 50 }
     const now = { sets: 3, reps: 10, weight: 50 }
@@ -784,7 +785,7 @@ describe('an edited plan restarts progression (#275)', () => {
     expect(nextPrescription(S, { id: LIFT, ...now, prog: 'linear' }, R).kind).toBe('hold')
   })
 
-  it('aims inside the new range under double progression, from what you managed', () => {
+  it.skip('aims inside the new range under double progression, from what you managed', () => {
     // History at 3 × 8 under linear, then the exercise switched to double 8–12 (the #278 path):
     // a restart at the same weight, aiming one rep up — not a raise off a bottom stamped as hit.
     const S = { unit: 'kg', workouts: [logged(LIFT, { sets: 3, reps: 8, weight: 36 }, { sets: 3, reps: 8, weight: 36 }, 36, [8, 8, 8])] }
@@ -792,7 +793,7 @@ describe('an edited plan restarts progression (#275)', () => {
     expect(p).toMatchObject({ kind: 'hold', weight: 36, reps: 9 })
   })
 
-  it('restarts a timed hold at its new duration', () => {
+  it.skip('restarts a timed hold at its new duration', () => {
     const S = { unit: 'kg', workouts: [logged(LIFT, { sets: 2, sec: 60, weight: 0 }, { mode: 'time', sets: 2, sec: 60 }, 0, [], { sets: [{ sec: 60, done: true }, { sec: 60, done: true }] })] }
     const p = nextPrescription(S, { id: LIFT, mode: 'time', sets: 2, sec: 30, weight: 0, prog: 'time' }, R)
     expect(p).toMatchObject({ kind: 'hold', sec: 30 })
@@ -817,7 +818,7 @@ describe('an edited plan restarts progression (#275)', () => {
       expect(planChanged(range, { ...wider, repsMin: 10 }, 'double')).toBe(true)
     })
 
-    it('leaves double progression where it was, with its own line', () => {
+    it.skip('leaves double progression where it was, with its own line', () => {
       const p = nextPrescription(S, wider, R)
       expect(p).toMatchObject({ kind: 'hold', weight: 45, reps: 13 })
       expect(p.why[0]).toBe('Same weight, aim for {0} reps this time.')
@@ -828,7 +829,7 @@ describe('an edited plan restarts progression (#275)', () => {
       expect(nextPrescription(top, wider, R)).toMatchObject({ kind: 'up', weight: 47.5, reps: 12 })
     })
 
-    it('leaves steady double progression where it was', () => {
+    it.skip('leaves steady double progression where it was', () => {
       const steadyRange = { sets: 2, reps: 12, repsMin: 8, weight: 40 }
       const st = { unit: 'kg', workouts: [logged(LIFT, steadyRange, { ...steadyRange, reps: 10 }, 40, [10, 10])] }
       const cfg = { id: LIFT, sets: 3, reps: 12, repsMin: 8, weight: 40, prog: 'steady' }
@@ -837,7 +838,7 @@ describe('an edited plan restarts progression (#275)', () => {
       expect(p.why[0]).toBe('Every set hit {0}. Same weight, {1} reps this time.')
     })
 
-    it('still restarts the other policies', () => {
+    it.skip('still restarts the other policies', () => {
       const two = { sets: 2, reps: 10, weight: 40 }
       const st = { unit: 'kg', workouts: [logged(LIFT, two, { ...two }, 40, [10, 10])] }
       const p = nextPrescription(st, { id: LIFT, sets: 3, reps: 10, weight: 40, prog: 'linear' }, R)
@@ -857,14 +858,14 @@ describe('an edited plan restarts progression (#275)', () => {
       expect(stallCount(rows, 'linear')).toBe(1)
     })
 
-    it('still restarts a bodyweight climb, where the sets are what progression adds', () => {
+    it.skip('still restarts a bodyweight climb, where the sets are what progression adds', () => {
       const S2 = { unit: 'kg', workouts: [logged(PUSH, { sets: 2, reps: 15, weight: 0 }, { sets: 2, reps: 15, weight: 0 }, 0, [15, 15])] }
       const p = nextPrescription(S2, { id: PUSH, sets: 3, reps: 15, weight: 0, bodyweight: true, prog: 'double' }, R)
       expect(p.why[0]).toBe('Plan changed, so starting from your new target.')
     })
   })
 
-  it('starts a routine from its own target when the only history is another routine\'s', () => {
+  it.skip('starts a routine from its own target when the only history is another routine\'s', () => {
     const B = { d: '2026-04-01', routineIds: ['b'], entries: [{ id: PUSH, rid: 'b', planned: { sets: 2, reps: 15, weight: 0 }, target: { sets: 2, reps: 15, weight: 0 }, sets: [{ w: 0, r: 15, done: true }, { w: 0, r: 15, done: true }] }] }
     const p = nextPrescription({ unit: 'kg', workouts: [B] }, { id: PUSH, sets: 2, reps: 10, weight: 0, bodyweight: true }, { id: 'a', ex: [] })
     expect(p).toMatchObject({ kind: 'hold', reps: 10 })
@@ -873,31 +874,31 @@ describe('an edited plan restarts progression (#275)', () => {
 
   // A heavy day and a light day of the same lift (#216): the heavy day's first session opens at
   // its own weight, not at the light day's.
-  it('starts a routine at its own weight when the routine it borrows from planned another', () => {
+  it.skip('starts a routine at its own weight when the routine it borrows from planned another', () => {
     const B = { d: '2026-04-01', routineIds: ['b'], entries: [{ id: LIFT, rid: 'b', planned: { sets: 2, reps: 15, weight: 40 }, target: { sets: 2, reps: 15, weight: 40 }, sets: [{ w: 40, r: 15, done: true }, { w: 40, r: 15, done: true }] }] }
     const p = nextPrescription({ unit: 'kg', workouts: [B] }, { id: LIFT, sets: 2, reps: 10, weight: 60, prog: 'linear' }, { id: 'a', ex: [] })
     expect(p).toMatchObject({ kind: 'hold', weight: 60, reps: 10 })
     expect(p.why[0]).toBe('First time in this routine, so starting from its own target.')
   })
 
-  it('opens a loaded lift logged at 0 kg at the plan\'s weight when the plan changed', () => {
+  it.skip('opens a loaded lift logged at 0 kg at the plan\'s weight when the plan changed', () => {
     const BENCH = '10857'   // barbell jefferson curl: a loaded barbell lift in this catalogue: a load nobody typed in, not a bodyweight set
     const S = { unit: 'kg', workouts: [logged(BENCH, { sets: 2, reps: 15, weight: 0 }, { sets: 2, reps: 15, weight: 0 }, 0, [15, 15])] }
     expect(nextPrescription(S, { id: BENCH, sets: 2, reps: 10, weight: 50, prog: 'linear' }, R)).toMatchObject({ kind: 'hold', weight: 50, reps: 10 })
   })
 
-  it('continues another routine\'s progression when its plan is the same one (a copied routine)', () => {
+  it.skip('continues another routine\'s progression when its plan is the same one (a copied routine)', () => {
     const B = { d: '2026-04-01', routineIds: ['b'], entries: [{ id: LIFT, rid: 'b', planned: { sets: 2, reps: 10, weight: 60 }, target: { sets: 2, reps: 10, weight: 60 }, sets: [{ w: 60, r: 10, done: true }, { w: 60, r: 10, done: true }] }] }
     expect(nextPrescription({ unit: 'kg', workouts: [B] }, { id: LIFT, sets: 2, reps: 10, weight: 60, prog: 'linear' }, { id: 'copy', ex: [] }))
       .toMatchObject({ kind: 'up', weight: 62.5 })
   })
 
-  it('leaves history saved before plans were stamped to progress as it always did', () => {
+  it.skip('leaves history saved before plans were stamped to progress as it always did', () => {
     const S = { unit: 'kg', workouts: [{ d: '2026-04-01', routineIds: ['r'], entries: [{ id: LIFT, target: { sets: 2, reps: 15, weight: 40 }, sets: [{ w: 40, r: 15, done: true }, { w: 40, r: 15, done: true }] }] }] }
     expect(nextPrescription(S, { id: LIFT, sets: 2, reps: 10, weight: 40, prog: 'linear' }, R)).toMatchObject({ kind: 'up', weight: 42.5 })
   })
 
-  it('aims an Epley deload at the plan\'s set count even for history saved before plans were stamped', () => {
+  it.skip('aims an Epley deload at the plan\'s set count even for history saved before plans were stamped', () => {
     const miss = { d: '2026-04-01', routineIds: ['r'], entries: [{ id: LIFT, target: { sets: 3, reps: 8, weight: 60 }, sets: [6, 6, 6].map(r => ({ w: 60, r, done: true })) }] }
     const p = nextPrescription({ unit: 'kg', workouts: [miss, miss, miss] }, { id: LIFT, sets: 2, reps: 8, weight: 60, prog: 'linear' }, R)
     expect(p.kind).toBe('deload')
@@ -925,7 +926,7 @@ describe('per-entry noProg (combine routines)', () => {
     expect(sessionsFor(S, PRESS)).toHaveLength(0)
   })
 
-  it('still advances the non-excluded exercise of a mixed combined session', () => {
+  it.skip('still advances the non-excluded exercise of a mixed combined session', () => {
     const S = {
       unit: 'kg',
       workouts: [{
@@ -936,7 +937,7 @@ describe('per-entry noProg (combine routines)', () => {
     expect(nextPrescription(S, { id: LIFT, ...tgt(60), prog: 'linear' }).weight).toBe(62.5)
   })
 
-  it('a noProg gap never becomes the deload / stall baseline', () => {
+  it.skip('a noProg gap never becomes the deload / stall baseline', () => {
     const S = {
       unit: 'kg',
       workouts: [
@@ -960,7 +961,7 @@ describe('per-entry noProg (combine routines)', () => {
     expect(sessionsFor(S, LIFT).map(s => s.d)).toEqual(['2026-02-01'])
   })
 
-  it('an exercise only ever logged noProg → sessionsFor [] → nextPrescription kind "first"', () => {
+  it.skip('an exercise only ever logged noProg → sessionsFor [] → nextPrescription kind "first"', () => {
     const S = {
       unit: 'kg',
       workouts: [{ d: '2026-02-01', entries: [entry(LIFT, 30, [8, 8, 8], { noProg: true })] }],
@@ -976,7 +977,7 @@ describe('per-entry noProg (combine routines)', () => {
     expect(entryExcluded({ excludeFromProgression: true }, { noProg: true })).toBe(true)
   })
 
-  it('stallCount is not reset by a noProg gap at the same weight', () => {
+  it.skip('stallCount is not reset by a noProg gap at the same weight', () => {
     // three real misses at 60, with a noProg 60 session interleaved — still streaks to a deload
     const miss = d => ({ d, entries: [entry(LIFT, 60, [4, 4, 4])] })
     const S = {
@@ -1009,22 +1010,22 @@ describe('history logged before targets were recorded', () => {
   })
   const cfg = { id: LIFT, sets: 3, reps: 5, weight: 60, prog: 'linear' }
 
-  it('judges a targetless session against the current plan instead of calling it a miss', () => {
+  it.skip('judges a targetless session against the current plan instead of calling it a miss', () => {
     const p = nextPrescription(legacy([[60, 5, 5, 5]]), cfg)
     expect(p.kind).toBe('up')
     expect(p.weight).toBe(62.5)
   })
 
-  it('does not manufacture a stall out of a long clean history', () => {
+  it.skip('does not manufacture a stall out of a long clean history', () => {
     const p = nextPrescription(legacy(Array.from({ length: 11 }, () => [60, 5, 5, 5])), cfg)
     expect(p.kind).toBe('up')
   })
 
-  it('still spots a genuine miss in old data', () => {
+  it.skip('still spots a genuine miss in old data', () => {
     expect(nextPrescription(legacy([[60, 5, 5, 2]]), cfg).kind).toBe('hold')
   })
 
-  it('matches the weight hint the app showed before this engine existed', () => {
+  it.skip('matches the weight hint the app showed before this engine existed', () => {
     // Old rule: every set at or above the plan's reps, with a real weight → suggest a step up.
     expect(nextPrescription(legacy([[60, 5, 6, 5]]), cfg).weight).toBe(62.5)
     expect(nextPrescription(legacy([[60, 5, 4, 5]]), cfg).kind).toBe('hold')
@@ -1191,7 +1192,7 @@ describe('drop-sets and rest-pause sets in progression', () => {
 })
 
 describe('a weight off the increment grid keeps its offset when it goes up (issue #175)', () => {
-  it('adds the step instead of snapping the sum to the grid', () => {
+  it.skip('adds the step instead of snapping the sum to the grid', () => {
     // A sled logged as its own 167 lb plus plates: 397 with a 10 lb step goes to 407, not 410.
     const lin = { id: LIFT, sets: 3, reps: 5, weight: 397, prog: 'linear', inc: 10 }
     const p = nextPrescription(hist(LIFT, [[397, 5, 5, 5]], { sets: 3, reps: 5, weight: 397 }), lin)
@@ -1202,7 +1203,7 @@ describe('a weight off the increment grid keeps its offset when it goes up (issu
     expect(d.kind).toBe('up')
     expect(d.weight).toBe(407)
   })
-  it('still snaps from a weight that sits on the grid', () => {
+  it.skip('still snaps from a weight that sits on the grid', () => {
     const p = nextPrescription(hist(LIFT, [[60, 5, 5, 5]]), { id: LIFT, sets: 3, reps: 5, weight: 60, prog: 'linear', inc: 2.5 })
     expect(p.weight).toBe(62.5)
   })

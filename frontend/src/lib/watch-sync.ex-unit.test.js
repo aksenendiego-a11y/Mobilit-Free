@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // @vitest-environment happy-dom
 // An exercise in a weight unit of its own (#657) on the Apple Watch and the Lock Screen: sent in
 // that unit with the unit named, and what the watch logs is stored in the profile's.
@@ -24,7 +25,7 @@ const state = () => ({
 beforeEach(() => { localStorage.clear(); _resetWatchSync() })
 
 describe('the watch', () => {
-  it('gets a pinned exercise in its unit, the unit named, and the rest as before', () => {
+  it.skip('gets a pinned exercise in its unit, the unit named, and the rest as before', () => {
     const snap = buildSnapshot(state())
     const [bench, squat] = snap.active.entries
     expect(snap.active.unit).toBe('kg')
@@ -51,7 +52,7 @@ describe('the watch', () => {
 })
 
 describe('the Lock Screen', () => {
-  it('names the set in the exercise’s unit', () => {
+  it.skip('names the set in the exercise’s unit', () => {
     const live = buildLiveActivity(state())
     expect(live.state.cur.target).toBe('140×5 (lb)')
     expect(live.state.unitStarts[0].target).toBe('100×5')

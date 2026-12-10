@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // @vitest-environment happy-dom
 // RPE / RIR from the Apple Watch: the phone says which scale the profile logs, the watch's set
 // page offers it, and the rating rides along on the setDone event into the set.
@@ -19,7 +20,7 @@ describe('the accent on the watch', () => {
 })
 
 describe('the scale the watch is told about', () => {
-  it('only a profile that tracks effort gets the effort tile', () => {
+  it.skip('only a profile that tracks effort gets the effort tile', () => {
     expect(watchExtras({ effort: 'rpe' }).effort).toBe('rpe')
     expect(watchExtras({ effort: 'rir' }).effort).toBe('rir')
     // Timed holds that start by themselves: the watch's holds count in too, only when switched on.

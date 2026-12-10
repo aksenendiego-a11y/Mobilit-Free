@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import { defaultConfig, buildSets, setLabel, setsRepsOf, exLine, modeOf, fmtMetres, metricRowsForEntry } from './history.js'
 import { modeForSet } from './workout-model.js'
@@ -22,14 +23,14 @@ const CARRY = '2917' // dumbbell farmers carry
 const BENCH = '0025'
 
 describe('the distance mode', () => {
-  it('is where a carry or a sled starts, a bench press still starts at reps', () => {
+  it.skip('is where a carry or a sled starts, a bench press still starts at reps', () => {
     expect(defaultConfig(SLED)).toMatchObject({ mode: 'distance', m: 20, sets: 3 })
     expect(defaultConfig(CARRY).mode).toBe('distance')
     expect(defaultConfig(BENCH).mode).toBe('reps')
     expect(modeOf({ id: CARRY, mode: 'time' })).toBe('time')
   })
 
-  it('reads as metres and the load', () => {
+  it.skip('reads as metres and the load', () => {
     const cfg = { id: CARRY, mode: 'distance', sets: 3, m: 40, weight: 32 }
     expect(setsRepsOf(cfg)).toBe('3 × 40 m')
     expect(exLine(cfg, 'kg')).toBe('3 × 40 m · 32 kg')

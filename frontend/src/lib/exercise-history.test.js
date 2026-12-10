@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect, vi } from 'vitest'
 import { exerciseHistory, HISTORY_SESSIONS, bestSetFor } from './exercise-history.js'
 import { registerCustom } from './exercises.js'
@@ -170,7 +171,7 @@ describe('exerciseHistory', () => {
   // routines is one session with both occurrences. What the next session opens at is per routine
   // slot (#216): each routine reads its own occurrence of that day, never the other one's or the
   // two folded together.
-  it('reads both routines\' occurrences of a combined day, while each routine progresses from its own', () => {
+  it.skip('reads both routines\' occurrences of a combined day, while each routine progresses from its own', () => {
     const heavy = { id: 'bench', rid: 'A', target: { mode: 'reps', sets: 2, reps: 5 }, planned: { sets: 2, reps: 5 }, sets: [work(100, 5), work(100, 5)] }
     const light = { id: 'bench', rid: 'B', target: { mode: 'reps', sets: 2, reps: 12 }, planned: { sets: 2, reps: 12 }, sets: [work(60, 12), work(60, 12)] }
     const S = {

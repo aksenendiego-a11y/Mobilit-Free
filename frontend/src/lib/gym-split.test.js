@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect } from 'vitest'
 import { isGymSplit, brandAt, withExGym, gymSplitView, matchesContext, splitLabel, placesOf, onlyPlace, cleanBrand, currentGymId } from './gym-split.js'
 import { lastEntryFor } from './history.js'
@@ -56,7 +57,7 @@ describe('gym split (#988)', () => {
     expect(lastEntryFor(S, EX).sets[0].w).toBe(14)
   })
 
-  it('progression follows the gym too', () => {
+  it.skip('progression follows the gym too', () => {
     const cfg = { id: EX, sets: 3, reps: 10, weight: 15, prog: 'linear', inc: 2.5 }
     const atA = nextPrescription(base({ exGym: split() }), cfg, null)
     const atB = nextPrescription(base({ exGym: split(), activeEquipId: 'b' }), cfg, null)

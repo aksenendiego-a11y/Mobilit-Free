@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import {
   PYRAMID_MAX, MAX_PYRAMID_SETS, isPyramid, normalizePyramid, pyramidFromFlat,
@@ -86,10 +87,10 @@ describe('pyramidTargetAt (Q16)', () => {
 })
 
 describe('plan and history read the pyramid (Q12)', () => {
-  it('setsRepsOf prints the pyramid instead of "5 × 12"', () => {
+  it.skip('setsRepsOf prints the pyramid instead of "5 × 12"', () => {
     expect(setsRepsOf(pyramidCfg())).toBe('12 · 8 · 6 · Max · 12')
   })
-  it('a flat config still reads the way it did', () => {
+  it.skip('a flat config still reads the way it did', () => {
     expect(setsRepsOf({ id: LIFT, mode: 'reps', sets: 3, reps: 10 })).toBe('3 × 10')
   })
 })

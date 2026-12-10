@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect } from 'vitest'
 import { buildSessionEntries, plannedConfigOf, builtOutOfProgression } from './session-start.js'
 import { readSession } from './progression.js'
@@ -17,7 +18,7 @@ registerCustom([
 describe('buildSessionEntries', () => {
   const st = { unit: 'kg', workouts: [], exWeights: {}, routines: [] }
 
-  it('ramps the warm-ups on the exercise’s own increment, not the unit default', () => {
+  it.skip('ramps the warm-ups on the exercise’s own increment, not the unit default', () => {
     const r = { id: 'r', prog: 'off', ex: [{ id: '0025', sets: 3, reps: 5, weight: 60, inc: 1.25, warmupSets: 2 }] }
     const entries = buildSessionEntries(st, r)
     const warm = entries[0].sets.filter(isWarmupRow).map(s => s.w)
@@ -26,7 +27,7 @@ describe('buildSessionEntries', () => {
     expect(entries[0].sets.filter(s => !isWarmupRow(s)).every(s => s.w === 60)).toBe(true)
   })
 
-  it('an assistance machine warms up with more help than its work sets, not less', () => {
+  it.skip('an assistance machine warms up with more help than its work sets, not less', () => {
     // 0017 assisted pull-up: 1.5 × 25 = 37.5, rounded up to the 5 kg step; then halfway down
     const r = { id: 'r', prog: 'off', ex: [{ id: '0017', sets: 3, reps: 10, weight: 25, inc: 5, warmupSets: 2 }] }
     expect(buildSessionEntries(st, r)[0].sets.filter(isWarmupRow).map(s => s.w)).toEqual([40, 35])
@@ -35,7 +36,7 @@ describe('buildSessionEntries', () => {
     expect(buildSessionEntries(st, bench)[0].sets.find(isWarmupRow).w).toBeLessThan(25)
   })
 
-  it('an assistance machine re-ramps its warm-up toward the prescribed weight, from above', () => {
+  it.skip('an assistance machine re-ramps its warm-up toward the prescribed weight, from above', () => {
     // Every set at the top of 8-12: double progression takes 5 kg of help away (25 → 20), and the
     // warm-up follows the new work weight: 1.5 × 20 = 30.
     const cfg = { id: '0017', sets: 3, reps: 12, repsMin: 8, weight: 25, inc: 5, warmupSets: 1 }
@@ -55,7 +56,7 @@ describe('buildSessionEntries', () => {
     expect(entries[0].sets.every(s => s.sec === 30)).toBe(true)
   })
 
-  it('persists the effective deload target so completing the opened rows reads as a hit', () => {
+  it.skip('persists the effective deload target so completing the opened rows reads as a hit', () => {
     const cfg = { id: '0025', sets: 3, reps: 8, weight: 60, prog: 'linear' }
     const st = {
       unit: 'kg', exWeights: {}, routines: [],
@@ -90,7 +91,7 @@ describe('buildSessionEntries', () => {
   })
   // Greyskull has no hold: one failure resets it, so its miss case is a (non-Epley) deload.
   for (const [prog, kind, reps] of [['linear', 'up', [15, 15]], ['linear', 'hold', [15, 9]], ['greyskull', 'up', [15, 15]], ['greyskull', 'deload', [15, 9]]]) {
-    it(`opens ${prog} ${kind} at the plan's reps, and completing the rows reads as a hit`, () => {
+    it.skip(`opens ${prog} ${kind} at the plan's reps, and completing the rows reads as a hit`, () => {
       const cfg = { id: '0025', sets: 2, reps: 10, weight: 40, prog }
       const [entry] = buildSessionEntries(history(reps), { id: 'r', prog, ex: [cfg] })
       const work = entry.sets.filter(s => !isWarmupRow(s))
@@ -102,7 +103,7 @@ describe('buildSessionEntries', () => {
     })
   }
 
-  it('carries last session\'s reps instead when the profile starts from the last session', () => {
+  it.skip('carries last session\'s reps instead when the profile starts from the last session', () => {
     const cfg = { id: '0025', sets: 2, reps: 10, weight: 40, prog: 'linear' }
     const [entry] = buildSessionEntries(history([15, 15], { startFrom: 'last' }), { id: 'r', prog: 'linear', ex: [cfg] })
     expect(entry.sets.map(s => [s.w, s.r])).toEqual([[42.5, 15], [42.5, 15]])
@@ -113,13 +114,13 @@ describe('buildSessionEntries', () => {
     expect(buildSessionEntries(history([10, 10], { startFrom: 'last' }), { id: 'r', prog: 'linear', ex: [cfg] })[0].carried).toBeUndefined()
   })
 
-  it('warms up at the plan\'s reps, not at last session\'s', () => {
+  it.skip('warms up at the plan\'s reps, not at last session\'s', () => {
     const cfg = { id: '0025', sets: 2, reps: 10, weight: 40, warmupSets: 1 }
     const [entry] = buildSessionEntries(history([15, 15]), { id: 'r', prog: 'linear', ex: [cfg] })
     expect(entry.sets.map(s => [isWarmupRow(s) ? 'warm' : 'work', s.r])).toEqual([['warm', 10], ['work', 10], ['work', 10]])
   })
 
-  it('re-ramps a progressed barbell lift\'s warm-up from the bar, not from half the weight', () => {
+  it.skip('re-ramps a progressed barbell lift\'s warm-up from the bar, not from half the weight', () => {
     const lb = { unit: 'lb', exWeights: {}, routines: [], workouts: [{ d: '2026-01-01', routineIds: ['r'], entries: [{ id: '0025', target: { sets: 2, reps: 10, weight: 50 }, sets: [10, 10].map(r => ({ w: 50, r, done: true })) }] }] }
     const cfg = { id: '0025', sets: 2, reps: 10, weight: 50, prog: 'linear', warmupSets: 1 }
     const [entry] = buildSessionEntries(lb, { id: 'r', prog: 'linear', ex: [cfg] })
@@ -129,7 +130,7 @@ describe('buildSessionEntries', () => {
     expect(noBar.sets.map(s => s.w)).toEqual([25, 55, 55])
   })
 
-  it('splits the plan\'s reps evenly per side', () => {
+  it.skip('splits the plan\'s reps evenly per side', () => {
     const cfg = { id: '0025', sets: 1, reps: 16, weight: 20, side: true, prog: 'linear' }
     const side = (w, r) => ({ w, r, done: true })
     const st = {
@@ -145,14 +146,14 @@ describe('buildSessionEntries', () => {
     expect(row.r).toBe(entry.target.reps)
   })
 
-  it('stamps what the routine asked for on every entry, apart from the target it progressed', () => {
+  it.skip('stamps what the routine asked for on every entry, apart from the target it progressed', () => {
     const cfg = { id: '0025', sets: 2, reps: 10, weight: 40, prog: 'linear' }
     const [entry] = buildSessionEntries(history([15, 15]), { id: 'r', prog: 'linear', ex: [cfg] })
     expect(entry.planned).toEqual({ sets: 2, reps: 10, weight: 40 })
     expect(entry.target.weight).toBe(42.5)
   })
 
-  it('opens an edited plan at its new numbers, and completing them reads as a hit', () => {
+  it.skip('opens an edited plan at its new numbers, and completing them reads as a hit', () => {
     const st = history([15, 15])
     st.workouts[0].entries[0].planned = { sets: 2, reps: 15, weight: 40 }
     const cfg = { id: '0025', sets: 3, reps: 10, weight: 40, prog: 'linear' }

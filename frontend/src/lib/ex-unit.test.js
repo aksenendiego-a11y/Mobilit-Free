@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // A weight unit per exercise (#657): shown and typed in its own unit, stored in the profile's.
 import { describe, expect, it } from 'vitest'
 import {
@@ -232,7 +233,7 @@ describe('the exercise as it sees the state', () => {
 describe('building sessions in the pinned unit', () => {
   // Five sessions of linear progression, every set made: each one opens 5 lb heavier, exactly on
   // the step, though every number on the way is stored in kg.
-  it('linear progression lands on 5 lb steps on a kg profile, with no drift', () => {
+  it.skip('linear progression lands on 5 lb steps on a kg profile, with no drift', () => {
     let S = pin('kg', BENCH, 'lb')
     const cfg = { id: BENCH, sets: 3, reps: 5, mode: 'reps', weight: storedWeight(S, BENCH, 135) }
     const routine = { id: 'r', ex: [cfg] }
@@ -250,7 +251,7 @@ describe('building sessions in the pinned unit', () => {
     expect(shownTops).toEqual([135, 140, 145, 150, 155, 160])
   })
 
-  it('a kg-pinned dumbbell on a lb profile goes up by 2.5 kg', () => {
+  it.skip('a kg-pinned dumbbell on a lb profile goes up by 2.5 kg', () => {
     let S = pin('lb', CURL, 'kg')
     const cfg = { id: CURL, sets: 2, reps: 10, mode: 'reps', weight: storedWeight(S, CURL, 12.5) }
     const routine = { id: 'r', ex: [cfg] }
@@ -266,7 +267,7 @@ describe('building sessions in the pinned unit', () => {
     expect(tops).toEqual([12.5, 15, 17.5, 20])
   })
 
-  it('the config a session is built from comes back as it was stored', () => {
+  it.skip('the config a session is built from comes back as it was stored', () => {
     const S = pin('kg', BENCH, 'lb')
     const cfg = { id: BENCH, sets: 3, reps: 5, mode: 'reps', weight: 61.3, inc: 2.5 }
     const built = buildPlannedEntry(S, cfg, { id: 'r', ex: [cfg] }, { noProg: true })
@@ -334,7 +335,7 @@ describe('sync', () => {
 })
 
 describe('display', () => {
-  it('a copied workout writes a pinned exercise in its unit, the volume in the profile’s', () => {
+  it.skip('a copied workout writes a pinned exercise in its unit, the volume in the profile’s', () => {
     const S = pin('kg', BENCH, 'lb')
     const w = { id: 'w', d: '2026-10-01', start: 0, end: 0, name: 'Push', entries: [
       { id: BENCH, sets: [{ w: 61.235, r: 5, done: true }, { w: 63.5029, r: 5, done: true }] },

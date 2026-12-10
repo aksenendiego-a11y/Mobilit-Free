@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect } from 'vitest'
 import { makeSideSet, setSideField, toggleSide, addSideDrop, setSideDropAt, isSideSet } from './workout-model.js'
 import { applyPrescription } from './progression.js'
@@ -40,7 +41,7 @@ describe('unilateral sets across session boundaries', () => {
     expect(next[1].sides.L).not.toBe(next[2].sides.L)
   })
 
-  it('uses progressed side weights when building a routine session and its planned drops', () => {
+  it.skip('uses progressed side weights when building a routine session and its planned drops', () => {
     const cfg = { id: '0025', mode: 'reps', side: true, bodyweight: false, sets: 1, reps: 16, weight: 20, policy: 'linear', inc: 2.5, intensifier: { type: 'dropset', count: 1, pct: 20 } }
     const S = { unit: 'kg', exWeights: {}, workouts: [{ id: 'w', d: '2026-09-01', routineIds: ['r'], entries: [{ ...entry(done(row())), target: cfg }] }] }
     const [built] = buildSessionEntries(S, { id: 'r', policy: 'linear', ex: [cfg] })
@@ -72,7 +73,7 @@ describe('unilateral sets across session boundaries', () => {
     expect(exerciseHistory({ workouts: [w] }, '0025').sessions[0].volume).toBe(400)
   })
 
-  it('retains a single completed limb, counts only its volume and labels its partner as unlogged', () => {
+  it.skip('retains a single completed limb, counts only its volume and labels its partner as unlogged', () => {
     const s = toggleSide(addSideDrop(row()), 'L')
     const completed = buildCompletedWorkout({ id: 'a', entries: [entry(s), entry(row())] })
     expect(completed.entries).toHaveLength(1)

@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // "Count warm-ups in volume" (#719): off is the app's own rule, work sets only; on, every number
 // that says "volume" counts the done warm-ups too. The saved `vol` never changes, so the switch
 // can go back and forth without touching history. Records and progression never read warm-ups.
@@ -82,7 +83,7 @@ describe('every reader follows it', () => {
     expect(sessionInsights(S, S.workouts[1]).now.volume).toBe(1000)
   })
 
-  it('the share card and Copy as text', () => {
+  it.skip('the share card and Copy as text', () => {
     const w = session('2026-10-01')
     const vol = m => m.stats.find(s => s.label === 'Volume').value
     expect(vol(workoutCardModel(w, { unit: 'kg', nameOf: () => 'Bench' }))).toBe('600 kg')

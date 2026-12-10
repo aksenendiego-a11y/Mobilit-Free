@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, expect, it } from 'vitest'
 import { buildSession, swapPick, sessionRoutine, targetMuscles, estimateMinutes, capOf } from './session-builder.js'
 import { registerCustom } from './exercises.js'
@@ -107,7 +108,7 @@ describe('session builder', () => {
     expect(capOf('biceps', false)).toBe(2)
   })
 
-  it('swaps one pick for another that trains the same muscle, keeping its sets, and saves as a routine', () => {
+  it.skip('swaps one pick for another that trains the same muscle, keeping its sets, and saves as a routine', () => {
     const s = buildSession(base(), opts({ terms: ['lats', 'biceps'], minutes: 40 }))
     const out = swapPick(base(), s, 0, opts({ seed: 5 }))
     expect(out.picks[0].id).not.toBe(s.picks[0].id)

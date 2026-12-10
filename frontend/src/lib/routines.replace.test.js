@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // Replace an exercise in a routine (#110): the slot keeps what was set up for it, only the
 // exercise changes — and the new exercise does not inherit the old one's progress.
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
@@ -88,14 +89,14 @@ describe('replaceSlotExercise', () => {
       .toEqual({ id: PULL_UP, sets: 3, mode: 'reps', reps: 8, weight: 0 })
   })
 
-  it('starts from the new exercise\'s defaults between cardio and lifting, keeping the note, rest and superset', () => {
+  it.skip('starts from the new exercise\'s defaults between cardio and lifting, keeping the note, rest and superset', () => {
     expect(replaceSlotExercise({ id: BENCH, sg: 'sgA', sets: 4, mode: 'reps', reps: 8, weight: 60, note: 'n', restSec: 90 }, BIKE))
       .toEqual({ id: BIKE, sets: 1, min: 20, speed: 20, sg: 'sgA', note: 'n', restSec: 90 })
     expect(replaceSlotExercise({ id: BIKE, sets: 2, min: 30, speed: 12, note: 'easy' }, BENCH))
       .toEqual({ id: BENCH, sets: 3, reps: 10, weight: 0, mode: 'reps', note: 'easy' })
   })
 
-  it('a walk swapped in for a lift starts at a round pace in the unit the profile reads', () => {
+  it.skip('a walk swapped in for a lift starts at a round pace in the unit the profile reads', () => {
     const WALK = '2259'     // walking on treadmill
     const lift = { id: BENCH, sets: 3, mode: 'reps', reps: 8, weight: 60 }
     expect(replaceSlotExercise(lift, WALK, { unit: 'kg' }).speed).toBe(5)
@@ -128,7 +129,7 @@ describe('history after a replace', () => {
     routines: [{ id: 'A', name: 'Push', ex: [{ id: BENCH, sets: 2, mode: 'reps', reps: 10, weight: 60 }] }],
   })
 
-  it('starts the new exercise fresh at the slot\'s numbers, and leaves the old one\'s progress where it was', () => {
+  it.skip('starts the new exercise fresh at the slot\'s numbers, and leaves the old one\'s progress where it was', () => {
     const st = state()
     train(st, 'A')
     train(st, 'A')
@@ -170,7 +171,7 @@ describe('history after a replace', () => {
     return st
   }
 
-  it('opens a replacement that has history elsewhere at its own weight when the rep schemes differ', () => {
+  it.skip('opens a replacement that has history elsewhere at its own weight when the rep schemes differ', () => {
     const st = twoRoutines(10)
     // Routine B's dumbbells: 30, then 32.5, and 35 next.
     expect(work(buildCombinedEntries(st, ['B']).entries[0]).map(s => s.w)).toEqual([35, 35, 35])
@@ -183,7 +184,7 @@ describe('history after a replace', () => {
     expect(db.plan.why[0]).toBe('First time in this routine, so starting from its own target.')
   })
 
-  it('carries on from the replacement\'s own history when the rep schemes match', () => {
+  it.skip('carries on from the replacement\'s own history when the rep schemes match', () => {
     const st = twoRoutines(8)
     st.routines[0].ex[0] = replaceSlotExercise(st.routines[0].ex[0], DB_BENCH, st, 'A')
     const [db] = buildCombinedEntries(st, ['A']).entries

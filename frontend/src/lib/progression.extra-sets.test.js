@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // Issue #233: a set logged on top of the plan is extra work, not part of the prescription.
 // Before this, one heavier bonus set pulled the next session's weight up with it, and a bonus
 // set taken short of the target reps reported the whole session as missed.
@@ -67,7 +68,7 @@ describe('a session with no plan of its own is read whole', () => {
     expect(readSession({ ...ramp(), target: { ...plan, reps: 5 } }, plan).weight).toBe(60)
   })
 
-  it('so the first prescription after an import starts from the top set, not the third', () => {
+  it.skip('so the first prescription after an import starts from the top set, not the third', () => {
     const cfg = { id: '0025', mode: 'reps', sets: 3, reps: 5, weight: 60, prog: 'linear' }
     const S = { unit: 'kg', workouts: [{ id: 'hevy-1', d: '2026-09-01', entries: [ramp()] }] }
     const p = nextPrescription(S, cfg)

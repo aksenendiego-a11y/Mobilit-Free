@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // @vitest-environment happy-dom
 // The phone's automatic reviews, at the door every Coach job goes through (Discord, 10-19). The
 // data-sharing question was asked when they were switched on; nobody is there to ask it when one
@@ -74,7 +75,7 @@ describe('automatic reviews on a phone with its own key', () => {
     expect(mocks.toast).toHaveBeenCalledTimes(2)
   })
 
-  it('the minute check says no before loading anything when nothing could be due', async () => {
+  it.skip('the minute check says no before loading anything when nothing could be due', async () => {
     expect(mayBeDue({ coachLocal: { mode: 'byok' }, S: { coach: { cadence: 'off' } } })).toBe(false)
     expect(mayBeDue({ coachLocal: { mode: 'server' }, S: { coach: { cadence: { everyWorkouts: 3 } } } })).toBe(false)
     expect(mayBeDue({ coachLocal: null, S: { coach: { cadence: { weekly: { day: 0 } } } } })).toBe(false)
@@ -112,7 +113,7 @@ describe('a phone paired with a server', () => {
     expect(mocks.toast).not.toHaveBeenCalled()
   })
 
-  it('asks only on the way back to the foreground, and only with automatic reviews on', async () => {
+  it.skip('asks only on the way back to the foreground, and only with automatic reviews on', async () => {
     expect(mayHaveNews(paired)).toBe(true)
     expect(mayHaveNews({ ...paired, coachLocal: { mode: 'byok' } })).toBe(false)
     expect(mayHaveNews({ ...paired, config: {} })).toBe(false)

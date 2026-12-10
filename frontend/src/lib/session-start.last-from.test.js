@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // "Last time means → Any workout" (#770): the same lift on Monday and Thursday read as one line of
 // history instead of one per routine. The default keeps each routine's own last session (#216),
 // for the lifter whose Monday is heavy and Thursday light. Sessions are started and finished the
@@ -36,7 +37,7 @@ describe('"Last time means"', () => {
     expect(lastAcrossRoutines({ lastFrom: 'any' })).toBe(true)
   })
 
-  it('per routine, Thursday progresses from last Thursday even after a better Monday', () => {
+  it.skip('per routine, Thursday progresses from last Thursday even after a better Monday', () => {
     const st = state(twoDays())
     train(st, ['THU'])
     train(st, ['MON'])
@@ -46,7 +47,7 @@ describe('"Last time means"', () => {
     expect(lastEntryFor(st, BENCH, 'THU').d).toBe('2026-08-01')
   })
 
-  it('across workouts, Thursday picks up from Monday', () => {
+  it.skip('across workouts, Thursday picks up from Monday', () => {
     const st = state(twoDays(), { lastFrom: 'any' })
     train(st, ['THU'])
     train(st, ['MON'])
@@ -60,7 +61,7 @@ describe('"Last time means"', () => {
     expect(last.sets.map(s => s.w)).toEqual([105, 105])
   })
 
-  it('across workouts, another routine\'s different plan is no reason to restart', () => {
+  it.skip('across workouts, another routine\'s different plan is no reason to restart', () => {
     const st = state(twoDays({}, { reps: 8, weight: 80 }), { lastFrom: 'any' })
     train(st, ['THU'])
     train(st, ['MON'])
@@ -70,7 +71,7 @@ describe('"Last time means"', () => {
     expect(work(thu).map(s => s.r)).toEqual([8, 8])
   })
 
-  it('across workouts, editing this routine\'s own plan still restarts it', () => {
+  it.skip('across workouts, editing this routine\'s own plan still restarts it', () => {
     const st = state(twoDays(), { lastFrom: 'any' })
     train(st, ['THU'])
     st.routines[1].ex[0].reps = 8
@@ -78,7 +79,7 @@ describe('"Last time means"', () => {
     expect(thu.plan.why[0]).toBe('Plan changed, so starting from your new target.')
   })
 
-  it('with progression off and "Your last session", the rows copy the newest session anywhere', () => {
+  it.skip('with progression off and "Your last session", the rows copy the newest session anywhere', () => {
     const st = state(twoDays({ prog: 'off' }, { prog: 'off' }), { lastFrom: 'any', startFrom: 'last' })
     train(st, ['THU'], { w: 90, r: 6 })
     train(st, ['MON'], { w: 110, r: 4 })

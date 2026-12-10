@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // A machine's own weight stack (issue #688): the weights a LifeFitness fly really has (5, 11.3,
 // 18.1 …), listed on the exercise. Progression, deloads, the Epley target, warm-ups, drops and the
 // + and − buttons land on them, the same way the dumbbell inventory (#376) works for dumbbells.
@@ -113,19 +114,19 @@ describe('the stack', () => {
 })
 
 describe('progression over the stack', () => {
-  it('raises to the next weight on the stack, not by the increment', () => {
+  it.skip('raises to the next weight on the stack, not by the increment', () => {
     const S = state([session('2026-10-01', FLY, 18.1, [8, 8])])
     const p = nextPrescription(S, cfg(FLY), null)
     expect(p.kind).toBe('up')
     expect(p.weight).toBe(24.9)
   })
 
-  it('without a list, the increment decides as before', () => {
+  it.skip('without a list, the increment decides as before', () => {
     const S = state([session('2026-10-01', FLY, 18.1, [8, 8])], { stackWeights: {} })
     expect(nextPrescription(S, cfg(FLY), null).weight).toBe(20.6)
   })
 
-  it('holds at the heaviest plate of the stack and says it is the stack, not a dumbbell', () => {
+  it.skip('holds at the heaviest plate of the stack and says it is the stack, not a dumbbell', () => {
     const S = state([session('2026-10-01', FLY, 45.3, [8, 8])])
     const p = nextPrescription(S, cfg(FLY), null)
     expect(p.kind).toBe('hold')
@@ -134,7 +135,7 @@ describe('progression over the stack', () => {
     expect(p.why[0]).not.toMatch(/dumbbell/)
   })
 
-  it('the Epley deload after three stalls lands on the stack', () => {
+  it.skip('the Epley deload after three stalls lands on the stack', () => {
     const S = state(['2026-10-01', '2026-10-03', '2026-10-05'].map(d => session(d, FLY, 31.7, [8, 5])))
     const p = nextPrescription(S, cfg(FLY), null)
     expect(p.kind).toBe('deload')
@@ -144,7 +145,7 @@ describe('progression over the stack', () => {
 })
 
 describe('warm-ups and drops over the stack', () => {
-  it('ramps the warm-up onto a weight the stack has', () => {
+  it.skip('ramps the warm-up onto a weight the stack has', () => {
     const S = state([session('2026-10-01', FLY, 31.7, [8, 6])])
     const built = buildPlannedEntry(S, cfg(FLY, { warmupSets: 1 }), null)
     const warm = built.sets.find(s => s.phase === 'warmup')

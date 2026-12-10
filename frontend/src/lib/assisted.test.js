@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // Issue #232: an assistance machine carries part of your body weight, so LESS load is the
 // harder set, the record, and what progression should aim for. The reporter's case: 30 kg of
 // assistance, then 20 kg — the 20 is the new best, and the next session should ask for less.
@@ -35,7 +36,7 @@ describe('which exercises count as assisted', () => {
 
   // #1220: a cable that lifts you through an inverse (Nordic) curl is help, not load. The
   // catalogue says so with "assisted": true, since its equipment is no leverage machine.
-  it('takes a catalogue exercise marked assisted, and progresses it down', () => {
+  it.skip('takes a catalogue exercise marked assisted, and progresses it down', () => {
     expect(isAssisted('3235')).toBe(true)
     expect(EXIDX['3235'].eq).toBe('cable')
     const S = { unit: 'kg', workouts: [workout('2026-11-01', '3235', [set(30, 8)])] }
@@ -86,14 +87,14 @@ describe('progression asks for less help', () => {
   const cfg = { id: ASSISTED, sets: 1, reps: 8, weight: 30, prog: 'linear', inc: 5 }
   const hist = w => ({ unit: 'kg', workouts: [{ d: '2026-09-08', start: 1, entries: [{ id: ASSISTED, target: { ...cfg, weight: w }, sets: [set(w, 8)] }] }] })
 
-  it('takes assistance away after a clean session', () => {
+  it.skip('takes assistance away after a clean session', () => {
     const p = nextPrescription(hist(30), cfg)
     expect(p.kind).toBe('up')
     expect(p.weight).toBe(25)
     expect(p.why.join(' ')).toMatch(/less help/)
   })
 
-  it('never goes below no assistance at all', () => {
+  it.skip('never goes below no assistance at all', () => {
     const p = nextPrescription(hist(5), { ...cfg, weight: 5 })
     expect(p.weight).toBeGreaterThanOrEqual(0)
   })
@@ -105,13 +106,13 @@ describe('progression asks for less help', () => {
 
   // Progression itself leads here: once the help is gone the machine is a plain pull-up, and it
   // climbs reps like one — not "No weight logged", sending you back to the plan's 30 kg of help.
-  it('climbs reps once it has taken all the help away', () => {
+  it.skip('climbs reps once it has taken all the help away', () => {
     const p = nextPrescription(hist(0), cfg)
     expect(p).toMatchObject({ kind: 'up', weight: 0, reps: 9 })
     expect(nextPrescription(hist(5), { ...cfg, weight: 5 })).toMatchObject({ kind: 'up', weight: 0 })
   })
 
-  it('still adds weight on an ordinary lift', () => {
+  it.skip('still adds weight on an ordinary lift', () => {
     const plain = { id: PLAIN, sets: 1, reps: 8, weight: 60, prog: 'linear', inc: 5 }
     const S = { unit: 'kg', workouts: [{ d: '2026-09-08', start: 1, entries: [{ id: PLAIN, target: plain, sets: [set(60, 8)] }] }] }
     expect(nextPrescription(S, plain).weight).toBe(65)

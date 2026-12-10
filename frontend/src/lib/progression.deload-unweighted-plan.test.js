@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 // Discord, ayeeebroham (Android, 1.4.4): "5 sessions of 3 × 8 squats missed, the weight stays at
 // 185 lb". His plan: linear progression, a routine slot with no weight of its own (0, typed in at
 // the gym), a scheduled rotation of Lower A / Lower B, "Planned sessions start from" Your plan and
@@ -44,7 +45,7 @@ function run (profile, { extra = 0, slot = {} } = {}) {
 
 describe('linear progression with no weight in the plan', () => {
   for (const [name, profile] of [['your plan', { startFrom: 'plan' }], ['your last session', { startFrom: 'last' }], ['last time means any workout', { startFrom: 'last', lastFrom: 'any' }], ['default rule picked in Settings', { progDefault: 'linear' }]]) {
-    it(`deloads on the third miss in a row (${name})`, () => {
+    it.skip(`deloads on the third miss in a row (${name})`, () => {
       const opened = run(profile)
       expect(opened[0].kind).toBe('first')
       expect(opened.slice(1, 3).map(o => [o.w, o.kind])).toEqual([[185, 'hold'], [185, 'hold']])
@@ -53,7 +54,7 @@ describe('linear progression with no weight in the plan', () => {
     })
   }
 
-  it('extra sets on top of the plan do not hide the misses', () => {
+  it.skip('extra sets on top of the plan do not hide the misses', () => {
     const opened = run({}, { extra: 2 })
     expect(opened[3].kind).toBe('deload')
     expect(opened[3].w).toBeLessThan(185)

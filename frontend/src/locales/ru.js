@@ -6025,7 +6025,7 @@ export default {
   "Reopens it: exercises and hold times. Nothing changes until you tap Save.": "Reopens it: exercises and hold times. Nothing changes until you tap Save.",
   "Hip mobility, Morning stretch, Monday reset. Tap the name and type your own.": "Hip mobility, Morning stretch, Monday reset. Tap the name and type your own.",
   "round": "round",
-  "rounds": "rounds",
+  "rounds": { one: 'круг', few: 'круга', many: 'кругов', other: 'круга' },
   "Longest hold": "Longest hold",
   "Top speed": "Top speed",
   "Streaks, challenges, badges and recaps.": "Streaks, challenges, badges and recaps.",

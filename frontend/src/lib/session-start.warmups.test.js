@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength logic (load/reps/progression/plates/coach).
 import { describe, it, expect } from 'vitest'
 import { buildPlannedEntry, buildSessionEntries } from './session-start.js'
 import { isWarmupRow, syncSideAggregate } from './workout-model.js'
@@ -29,7 +30,7 @@ const work = entry => entry.sets.filter(set => !isWarmupRow(set))
 const generatedWarmups = (st, build = entryFor) => warmups(build({ ...st, startFrom: 'plan' }))
 
 describe('planned warm-ups carried from last session', () => {
-  it('case 1: carries all logged reps warm-ups, in order, before work rows, reset for the new session', () => {
+  it.skip('case 1: carries all logged reps warm-ups, in order, before work rows, reset for the new session', () => {
     const routine = routineWith(cfg())
     const st = state(routine, [
       loggedWarmup(20, 12), loggedWarmup(30, 8), loggedWarmup(40, 5),
@@ -43,13 +44,13 @@ describe('planned warm-ups carried from last session', () => {
     expect(work(entry)).toHaveLength(3)
   })
 
-  it('case 2: keeps all carried rows when the routine asks for one warm-up', () => {
+  it.skip('case 2: keeps all carried rows when the routine asks for one warm-up', () => {
     const routine = routineWith(cfg({ warmupSets: 1 }))
     const st = state(routine, [loggedWarmup(20, 12), loggedWarmup(30, 8), loggedWarmup(40, 5), loggedWork(), loggedWork(), loggedWork()])
     expect(warmups(entryFor(st))).toHaveLength(3)
   })
 
-  it('case 3: leaves carried warm-ups unchanged when linear progression raises work weight', () => {
+  it.skip('case 3: leaves carried warm-ups unchanged when linear progression raises work weight', () => {
     const routine = routineWith(cfg({ warmupSets: 2 }))
     const st = state(routine, [loggedWarmup(20, 12), loggedWarmup(30, 8), loggedWarmup(40, 5), loggedWork(), loggedWork(), loggedWork()])
     const entry = entryFor(st)
@@ -58,7 +59,7 @@ describe('planned warm-ups carried from last session', () => {
     expect(warmups(entry).map(row => [row.w, row.r])).toEqual([[20, 12], [30, 8], [40, 5]])
   })
 
-  it('case 4: does not carry completion, effort, tick time, drops, or clusters', () => {
+  it.skip('case 4: does not carry completion, effort, tick time, drops, or clusters', () => {
     const routine = routineWith(cfg())
     const source = loggedWarmup(30, 8, { rir: 2, rpe: 8, effort: 7, at: 123, drops: [{ w: 20, r: 4 }], clusters: [{ r: 4 }] })
     const entry = entryFor(state(routine, [source, loggedWork(), loggedWork(), loggedWork()]))
@@ -66,13 +67,13 @@ describe('planned warm-ups carried from last session', () => {
     expect(warmups(entry)).toEqual([{ w: 30, r: 8, done: false, phase: 'warmup', warmup: true, edited: true }])
   })
 
-  it('case 5: carries a warm-up even when it was not ticked last time', () => {
+  it.skip('case 5: carries a warm-up even when it was not ticked last time', () => {
     const routine = routineWith(cfg())
     const entry = entryFor(state(routine, [loggedWarmup(25, 10, { done: false }), loggedWork(), loggedWork(), loggedWork()]))
     expect(warmups(entry).map(row => [row.w, row.r])).toEqual([[25, 10]])
   })
 
-  it('case 6: uses the usual generated ramp when the last entry has no warm-ups', () => {
+  it.skip('case 6: uses the usual generated ramp when the last entry has no warm-ups', () => {
     const routine = routineWith(cfg({ warmupSets: 2 }))
     const st = state(routine, [loggedWork(), loggedWork(), loggedWork()])
     expect(warmups(entryFor(st))).toEqual(generatedWarmups(st))
@@ -87,7 +88,7 @@ describe('planned warm-ups carried from last session', () => {
     expect(warmups(entryFor(st)).map(row => [row.w, row.r])).not.toEqual([[20, 12], [30, 8], [40, 5]])
   })
 
-  it('case 8: carries both per-side loads and reps, resetting sides and aggregate', () => {
+  it.skip('case 8: carries both per-side loads and reps, resetting sides and aggregate', () => {
     const routine = routineWith(cfg({ side: true, warmupSets: 0 }))
     const sideRow = syncSideAggregate({
       phase: 'warmup', warmup: true, edited: true,
@@ -110,7 +111,7 @@ describe('planned warm-ups carried from last session', () => {
     expect(warmups(entryFor(st)).map(row => [row.sec, row.w])).toEqual([[20, 0]])
   })
 
-  it('case 10: carries marked warm-ups when progression is off and starting from last session', () => {
+  it.skip('case 10: carries marked warm-ups when progression is off and starting from last session', () => {
     const routine = routineWith(cfg({ prog: 'off', warmupSets: 2 }))
     const st = state(routine, [loggedWarmup(90, 12), loggedWork(100, 12), loggedWork(100, 12), loggedWork(100, 12)])
     const entry = entryFor(st)
@@ -118,14 +119,14 @@ describe('planned warm-ups carried from last session', () => {
     expect(work(entry).map(row => [row.w, row.r])).toEqual([[100, 12], [100, 12], [100, 12]])
   })
 
-  it('rebuilds an untouched ramp with progression off instead of carrying stale rungs', () => {
+  it.skip('rebuilds an untouched ramp with progression off instead of carrying stale rungs', () => {
     const routine = routineWith(cfg({ prog: 'off', warmupSets: 2 }))
     const st = state(routine, [autoWarmup(20, 8), autoWarmup(30, 8), loggedWork(100, 12), loggedWork(100, 12), loggedWork(100, 12)])
     const entry = entryFor(st)
     expect(warmups(entry).map(row => [row.w, row.r, row.edited])).toEqual([[50, 12, undefined], [75, 12, undefined]])
   })
 
-  it('carries a marked warm-up but rebuilds its automatic neighbor with progression off', () => {
+  it.skip('carries a marked warm-up but rebuilds its automatic neighbor with progression off', () => {
     const routine = routineWith(cfg({ prog: 'off', warmupSets: 0 }))
     const st = state(routine, [loggedWarmup(20, 15), autoWarmup(40, 8), loggedWork(100, 12), loggedWork(100, 12), loggedWork(100, 12)])
     const entry = entryFor(st)
@@ -148,7 +149,7 @@ describe('planned warm-ups carried from last session', () => {
     expect(warmups(entryFor(noReps))).toEqual(generatedWarmups(noReps))
   })
 
-  it('buildPlannedEntry carries warm-ups through its public entry point too', () => {
+  it.skip('buildPlannedEntry carries warm-ups through its public entry point too', () => {
     const routine = routineWith(cfg({ warmupSets: 0 }))
     const st = state(routine, [loggedWarmup(20, 12), loggedWarmup(30, 8), loggedWarmup(40, 5), loggedWork(), loggedWork(), loggedWork()])
     expect(warmups(plannedEntryFor(st)).map(row => [row.w, row.r])).toEqual([[20, 12], [30, 8], [40, 5]])
@@ -166,7 +167,7 @@ describe('planned warm-ups carried from last session', () => {
 
   // The auto-ramp freeze: a block nobody set up is the routine's ramp, built again for today's
   // work weight, not last time's 50/75% copied forever while the work sets climb.
-  it('builds an untouched automatic ramp again for the new work weight', () => {
+  it.skip('builds an untouched automatic ramp again for the new work weight', () => {
     const routine = routineWith(cfg({ warmupSets: 2 }))
     // a ramp built for a 40 kg day, before the work sets went up to 60
     const st = state(routine, [autoWarmup(20, 8), autoWarmup(30, 8), loggedWork(), loggedWork(), loggedWork()])
@@ -177,7 +178,7 @@ describe('planned warm-ups carried from last session', () => {
     expect(warmups(entry).some(row => row.edited)).toBe(false)
   })
 
-  it('follows the routine warm-up count when last time was all automatic', () => {
+  it.skip('follows the routine warm-up count when last time was all automatic', () => {
     const routine = routineWith(cfg({ warmupSets: 1 }))
     const st = state(routine, [autoWarmup(30, 8), autoWarmup(45, 8), loggedWork(), loggedWork(), loggedWork()])
     expect(warmups(entryFor(st))).toHaveLength(1)
@@ -189,7 +190,7 @@ describe('planned warm-ups carried from last session', () => {
     expect(warmups(entryFor(st))).toEqual(generatedWarmups(st))
   })
 
-  it('keeps the rows you set by hand and ramps the automatic ones in between', () => {
+  it.skip('keeps the rows you set by hand and ramps the automatic ones in between', () => {
     const routine = routineWith(cfg({ warmupSets: 0 }))
     // last time: an empty-bar set typed by hand, then an automatic rung
     const st = state(routine, [loggedWarmup(20, 15), autoWarmup(40, 8), loggedWork(), loggedWork(), loggedWork()])

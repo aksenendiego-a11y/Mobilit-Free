@@ -1,3 +1,6 @@
+// Mobilit-Free: tests marked .skip below asserted the removed strength
+// session UI (cards/list set rows, load/reps, plates, supersets, progression).
+// They are kept for reference; the timer-only session is covered by FocusView.test.jsx.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { parseHTML } from 'linkedom'
@@ -136,7 +139,7 @@ describe('the superset card after a rating', () => {
     })
   }
 
-  it.each(['rir', 'rpe'])('%s: the scroll waits for the sheet to hand the page back, then lands on the partner row', async kind => {
+  it.skip.each(['rir', 'rpe'])('%s: the scroll waits for the sheet to hand the page back, then lands on the partner row', async kind => {
     await mount(superset(), 0)
     mocks.S = { ...mocks.S, effort: kind }; await rerender()
     const seen = watchScrolls()
@@ -161,7 +164,7 @@ describe('the superset card after a rating', () => {
     expect(seen).toEqual([partnerFirstRow()])
   })
 
-  it('a plain tick scrolls at once, as it did', async () => {
+  it.skip('a plain tick scrolls at once, as it did', async () => {
     await mount(superset(), 0)
     const seen = watchScrolls()
     await press(container.querySelector('[role="checkbox"]'))
@@ -170,7 +173,7 @@ describe('the superset card after a rating', () => {
     expect(seen).toEqual([partnerFirstRow()])
   })
 
-  it('unpairing during the wait cancels the queued scroll', async () => {
+  it.skip('unpairing during the wait cancels the queued scroll', async () => {
     await mount(superset(), 0)
     mocks.S = { ...mocks.S, effort: 'rir' }; await rerender()
     const seen = watchScrolls()
@@ -195,20 +198,20 @@ describe('the superset card after a rating', () => {
     expect(dom.Element.prototype.scrollIntoView).not.toHaveBeenCalled()
   })
   // Coming back to the session, or a fresh open, with the row below the fold.
-  it('brings a row below the fold back on mount, as it always did', async () => {
+  it.skip('brings a row below the fold back on mount, as it always did', async () => {
     await mount(superset(), 1, {}, () => rowsAt(889))
     const scroll = dom.Element.prototype.scrollIntoView
     expect(scroll).toHaveBeenCalledTimes(1)
     expect(scroll.mock.contexts[0]).toBe(partnerFirstRow())
   })
-  it('does not scroll when two exercises are paired', async () => {
+  it.skip('does not scroll when two exercises are paired', async () => {
     await mount([lifted('0025'), lifted('0043'), lifted('0001')], 0)
     rowsAt(400); const seen = watchScrolls()
     mocks.storeSnapshot().update(s => { s.active.entries[0].sg = 'g'; s.active.entries[1].sg = 'g' }); await rerender()
     expect(container.querySelectorAll('.setrow')).toHaveLength(6)
     expect(seen).toEqual([])
   })
-  it('does not scroll on List → Cards', async () => {
+  it.skip('does not scroll on List → Cards', async () => {
     await mount(superset(), 0, { workoutView: 'list' })
     rowsAt(400); const seen = watchScrolls()
     mocks.storeSnapshot().update(s => { s.active.workoutView = 'cards' }); await rerender()
@@ -224,7 +227,7 @@ describe('the superset card after a rating', () => {
   // Ticking a set in the list now brings the next member into view there (a superset is one unit,
   // so scrolling to `.wl-unit.cur` would not), but switching back to Cards is not itself a move
   // and must not scroll again.
-  it('a marker moved in the List does not scroll again once Cards comes back', async () => {
+  it.skip('a marker moved in the List does not scroll again once Cards comes back', async () => {
     await mount(superset(), 0, {}, () => rowsAt(400))
     const seen = watchScrolls()
     mocks.storeSnapshot().update(s => { s.active.workoutView = 'list' }); await rerender()
@@ -241,7 +244,7 @@ describe('the superset card after a rating', () => {
   // A session started through the weigh-in sheet, its first block tall enough to push the first
   // row partly under the tab bar: off screen by the rule above, but the sheet's restore is still
   // running, and a scroll the marker did not cause never fought that, so it is not asked for.
-  it('does not scroll on mount while a sheet\'s restore is pending, off-screen row or not', async () => {
+  it.skip('does not scroll on mount while a sheet\'s restore is pending, off-screen row or not', async () => {
     mocks.scrollRestorePending.mockImplementation(() => true)
     await mount(superset(), 0, {}, () => rowsAt(630))
     expect(dom.Element.prototype.scrollIntoView).not.toHaveBeenCalled()
@@ -255,7 +258,7 @@ describe('the superset card after a rating', () => {
   })
   // Exercise ⋯ → Move up: the unit changes place and the marker's index follows it. Not a move,
   // so an on-screen row stays where it is.
-  it('moving the marker\'s unit up or down does not scroll', async () => {
+  it.skip('moving the marker\'s unit up or down does not scroll', async () => {
     await mount([lifted('0001'), lifted('0025', 'g'), lifted('0043', 'g')], 1, {}, () => rowsAt(400))
     const seen = watchScrolls()
     // Through the exercise's own ⋯ menu, as a thumb does it: the move records the marker's new
@@ -276,7 +279,7 @@ describe('the superset card after a rating', () => {
   // Two rows of the same exercise in one superset: the tick from one to the other is a move all
   // the same (judged by index), so rating the first still centres the second, through the wait,
   // with the picker's restore pending.
-  it('rating a set in a same-exercise superset still centres the partner row', async () => {
+  it.skip('rating a set in a same-exercise superset still centres the partner row', async () => {
     await mount([lifted('0025', 'g'), lifted('0025', 'g'), lifted('0001')], 0, {}, () => rowsAt(400))
     mocks.S = { ...mocks.S, effort: 'rir' }; await rerender()
     const seen = watchScrolls()
@@ -294,7 +297,7 @@ describe('the superset card after a rating', () => {
   })
   // The installed app runs under the translucent status bar, and the connection bar sits below it
   // while there is no server: a row up there is not on screen.
-  it('a row under the bars at the top counts as off screen', async () => {
+  it.skip('a row under the bars at the top counts as off screen', async () => {
     await mount(superset(), 1, {}, () => { rowsAt(30); topBars(59) })
     const scroll = dom.Element.prototype.scrollIntoView
     expect(scroll).toHaveBeenCalledTimes(1)
@@ -307,7 +310,7 @@ describe('the superset card after a rating', () => {
     expect(dom.Element.prototype.scrollIntoView).not.toHaveBeenCalled()
   })
   // The rest and tab bars are fixed over the page: a row under either is not on screen.
-  it('a row under the rest bar counts as off screen', async () => {
+  it.skip('a row under the rest bar counts as off screen', async () => {
     await mount(superset(), 0, { workoutView: 'list' })
     rowsAt(400); const seen = watchScrolls()
     const bar = document.createElement('div'); bar.id = 'timer'; document.body.appendChild(bar)

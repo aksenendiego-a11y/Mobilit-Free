@@ -1,3 +1,6 @@
+// Mobilit-Free: tests marked .skip below asserted the removed strength
+// session UI (cards/list set rows, load/reps, plates, supersets, progression).
+// They are kept for reference; the timer-only session is covered by FocusView.test.jsx.
 // @vitest-environment happy-dom
 // An exercise in a weight unit of its own on the workout screen (#657): the rows, the steppers,
 // the plates and the warm-up speak its unit, and every change is stored in the profile's.
@@ -59,13 +62,13 @@ const tapIn = (unit, label) => act(() => container.querySelectorAll('.wl-unit')[
 const LB = { exUnit: withExUnit({}, BENCH, 'lb', 1) }
 
 describe('a pinned exercise in a running session', () => {
-  it('labels and shows its own unit, next to an exercise in the profile’s', () => {
+  it.skip('labels and shows its own unit, next to an exercise in the profile’s', () => {
     mount([entry(BENCH, [work(61.235)]), entry(SQUAT, [work(100)])], LB)
     expect(heads()).toEqual(['Weight (lb)', 'Weight (kg)'])
     expect(weights()).toEqual([['135'], ['100']])
   })
 
-  it('steps by 5 lb and stores the exact kg', () => {
+  it.skip('steps by 5 lb and stores the exact kg', () => {
     mount([entry(BENCH, [work(61.235)])], LB)
     tapIn(0, 'Increase')
     expect(stored()).toBe(63.5029)
@@ -76,7 +79,7 @@ describe('a pinned exercise in a running session', () => {
     expect(stored()).toBe(63.5029)
   })
 
-  it('a weight typed in lb is stored in kg and cascades to the rows after it', () => {
+  it.skip('a weight typed in lb is stored in kg and cascades to the rows after it', () => {
     mount([entry(BENCH, [work(61.235), work(61.235), work(61.235)])], LB)
     const input = container.querySelector('.stp input')
     act(() => {
@@ -89,13 +92,13 @@ describe('a pinned exercise in a running session', () => {
     expect(S.active.entries[0].sets.map(s => shownWeight(S, BENCH, s.w))).toEqual([225, 225, 225])
   })
 
-  it('loads lb plates on the 45 lb bar', () => {
+  it.skip('loads lb plates on the 45 lb bar', () => {
     mount([entry(BENCH, [work(61.235)])], LB)
     const line = container.querySelector('.plateline')
     expect(line.textContent).toContain('45 per side')
   })
 
-  it('walks the lb dumbbell rack on a kg profile', () => {
+  it.skip('walks the lb dumbbell rack on a kg profile', () => {
     mount([entry(CURL, [work(storedOf(25))])], { exUnit: withExUnit({}, CURL, 'lb', 1), dumbbells: { lb: { weights: [20, 25, 30, 35], _ts: 1 }, kg: { weights: [10, 12], _ts: 1 } } })
     tapIn(0, 'Increase')
     expect(weights()).toEqual([['30']])
@@ -104,7 +107,7 @@ describe('a pinned exercise in a running session', () => {
     expect(weights()).toEqual([['20']])
   })
 
-  it('an untouched weight keeps its stored value to the last place', () => {
+  it.skip('an untouched weight keeps its stored value to the last place', () => {
     // 61.3 kg is 135.143 lb on screen, which would come back as 61.3001: a change of the reps
     // must not move it.
     mount([entry(BENCH, [work(61.3), work(61.3)])], LB)
@@ -119,7 +122,7 @@ describe('a pinned exercise in a running session', () => {
     expect(sets.map(s => s.w)).toEqual([61.3, 61.3])
   })
 
-  it('a CSV round trip (20.41 kg) shows 45 lb, keeps 20.41 untouched, and + goes to 50', () => {
+  it.skip('a CSV round trip (20.41 kg) shows 45 lb, keeps 20.41 untouched, and + goes to 50', () => {
     mount([entry(BENCH, [work(20.41)])], LB)
     expect(weights()).toEqual([['45']])
     expect(stored()).toBe(20.41)
@@ -127,7 +130,7 @@ describe('a pinned exercise in a running session', () => {
     expect(weights()).toEqual([['50']])
   })
 
-  it('after unpinning, a lb-typed weight shows 20.41 kg and stays exact', () => {
+  it.skip('after unpinning, a lb-typed weight shows 20.41 kg and stays exact', () => {
     mount([entry(BENCH, [work(20.4117)])], { exUnit: withExUnit({}, BENCH, null, 2) })
     expect(weights()).toEqual([['20.41']])
     expect(stored()).toBe(20.4117)
@@ -147,7 +150,7 @@ describe('a weight typed into one set of a pyramid', () => {
     set.call(input, v)
     input.dispatchEvent(new Event('input', { bubbles: true }))
   })
-  it('leaves the later sets on their own loads, and flat sets still follow', () => {
+  it.skip('leaves the later sets on their own loads, and flat sets still follow', () => {
     mount([entry(SQUAT, [work(70), work(85), work(100), work(110)]), entry(BENCH, [work(60), work(60), work(60)])])
     const inputs = u => [...container.querySelectorAll('.wl-unit')[u].querySelectorAll('.stp input')].filter((_, i) => i % 2 === 0)
     type(inputs(0)[1], '95')

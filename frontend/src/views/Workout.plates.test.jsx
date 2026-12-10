@@ -1,3 +1,6 @@
+// Mobilit-Free: tests marked .skip below asserted the removed strength
+// session UI (cards/list set rows, load/reps, plates, supersets, progression).
+// They are kept for reference; the timer-only session is covered by FocusView.test.jsx.
 // @vitest-environment happy-dom
 // The plate line under a set row (lib/plates.js via Workout.jsx loadLine): which plates make
 // this row's weight, shown where the stack changes and once for a run of equal weights.
@@ -69,7 +72,7 @@ describe('plate line under set rows', () => {
     expect(EXIDX[BAND_PULL].eq).toBe('band')
   })
 
-  it('a per-side bar exercise (barbell lunge): the work rows load from the sides\' shared bar', () => {
+  it.skip('a per-side bar exercise (barbell lunge): the work rows load from the sides\' shared bar', () => {
     const side = (L, R) => ({ w: Math.max(L, R), r: 16, done: false, sides: { L: { w: L, r: 8, done: false }, R: { w: R, r: 8, done: false } } })
     mount([entry(LUNGE, [warm(45), side(65, 65), side(65, 65), side(65, 0)], { w: 65, side: true })])
     expect(lines()).toEqual([
@@ -90,7 +93,7 @@ describe('plate line under set rows', () => {
     expect(lines()).toEqual([])
   })
 
-  it("Monday's squat ramp: a line where the stack changes, once for the three work sets", () => {
+  it.skip("Monday's squat ramp: a line where the stack changes, once for the three work sets", () => {
     mount([entry(SQUAT, [warm(70), warm(100), warm(120), work(145), work(145), work(145)], { w: 145 })])
     expect(lines()).toEqual([
       { text: '10 + 2.5 per side on a 45 lb bar', moves: null },
@@ -102,7 +105,7 @@ describe('plate line under set rows', () => {
     expect(container.querySelectorAll('.setrow').length).toBe(6)
   })
 
-  it('the empty bar is "Bar only"; the first plates after it are all adds', () => {
+  it.skip('the empty bar is "Bar only"; the first plates after it are all adds', () => {
     mount([entry(SQUAT, [warm(45), work(95), work(95)], { w: 95 })])
     expect(lines()).toEqual([
       { text: 'Bar only', moves: null },
@@ -110,18 +113,18 @@ describe('plate line under set rows', () => {
     ])
   })
 
-  it('what the inventory cannot make says how much is short', () => {
+  it.skip('what the inventory cannot make says how much is short', () => {
     mount([entry(SQUAT, [work(70)], { w: 70 })], { plates: { lb: { 45: 1, 10: 1 } } })
     expect(lines()).toEqual([{ text: '10 per side on a 45 lb bar · 2.5 lb short', moves: null }])
     expect(container.querySelector('.plateline .short').textContent).toBe('2.5 lb short')
   })
 
-  it('"no bar" (an explicit 0) loads the whole total', () => {
+  it.skip('"no bar" (an explicit 0) loads the whole total', () => {
     mount([entry(SQUAT, [work(90)], { w: 90 })], { barWeights: { [SQUAT]: 0 } })
     expect(lines()).toEqual([{ text: '45 per side', moves: null }])
   })
 
-  it('a body-weight exercise with added weight is one stack; a dumbbell gets no line', () => {
+  it.skip('a body-weight exercise with added weight is one stack; a dumbbell gets no line', () => {
     mount([
       entry(COCOONS, [work(25), work(25)], { w: 25 }),
       entry(DB_BENCH, [work(25), work(25)], { w: 25 }),
@@ -134,7 +137,7 @@ describe('plate line under set rows', () => {
     expect(lines()).toEqual([])
   })
 
-  it('a drop set is a weight change too: its line sits under the drop row and the next set restacks', () => {
+  it.skip('a drop set is a weight change too: its line sits under the drop row and the next set restacks', () => {
     const dropped = { w: 145, r: 6, done: false, type: 'dropset', drops: [{ w: 115, r: 8 }] }
     mount([entry(SQUAT, [dropped, work(145)], { w: 145 })])
     expect(lines()).toEqual([
@@ -147,12 +150,12 @@ describe('plate line under set rows', () => {
     expect(sub.nextElementSibling.classList.contains('plateline')).toBe(true)
   })
 
-  it('a single stack the inventory cannot make says how much is short', () => {
+  it.skip('a single stack the inventory cannot make says how much is short', () => {
     mount([entry(COCOONS, [work(30)], { w: 30 })], { plates: { lb: { 25: 1 } } })
     expect(lines()).toEqual([{ text: 'Load 25 · 5 lb short', moves: null }])
   })
 
-  it('the compact view keeps the stacks and drops the strip/add moves', () => {
+  it.skip('the compact view keeps the stacks and drops the strip/add moves', () => {
     mount([entry(SQUAT, [warm(70), warm(100), work(145)], { w: 145 })], { workoutView: 'compact' })
     expect(lines()).toEqual([
       { text: '10 + 2.5 per side on a 45 lb bar', moves: null },
@@ -161,7 +164,7 @@ describe('plate line under set rows', () => {
     ])
   })
 
-  it('the ⋯ menu offers Plate loading with the bar as its summary', () => {
+  it.skip('the ⋯ menu offers Plate loading with the bar as its summary', () => {
     mount([entry(SQUAT, [work(145)], { w: 145 })])
     const more = [...container.querySelectorAll('button')].find(b => /^More(, |$)/.test(b.getAttribute('aria-label') || b.title || '') && !b.classList.contains('n'))
     expect(more).toBeTruthy()
@@ -179,7 +182,7 @@ describe('plate line under set rows', () => {
     act(() => sr.unmount()); sc.remove()
   })
 
-  it('the ⋯ menu names a bar only for a bar: a machine loaded per side with its own weight reads Per side', () => {
+  it.skip('the ⋯ menu names a bar only for a bar: a machine loaded per side with its own weight reads Per side', () => {
     const MACHINE = Object.values(EXIDX).find(e => e.eq === 'leverage machine').id
     mount([entry(MACHINE, [work(145)], { w: 145 })], {
       loadKind: { [MACHINE]: { kind: 'pairs', _ts: 1 } }, barWeights: { [MACHINE]: 50 },
@@ -198,7 +201,7 @@ describe('plate line under set rows', () => {
     act(() => sr.unmount()); sc.remove()
   })
 
-  it('a saved workout being corrected (#203) has no plate line and no Plate loading in its menu', () => {
+  it.skip('a saved workout being corrected (#203) has no plate line and no Plate loading in its menu', () => {
     mount([entry(SQUAT, [warm(95), work(145)], { w: 145 })])
     expect(lines().length).toBe(2)
     act(() => useStore.setState(s => ({ S: { ...s.S, active: { ...s.S.active, editingWorkoutId: 'saved' } } })))

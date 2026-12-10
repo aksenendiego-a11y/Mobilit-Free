@@ -1,3 +1,6 @@
+// Mobilit-Free: tests marked .skip below asserted the removed strength
+// session UI (cards/list set rows, load/reps, plates, supersets, progression).
+// They are kept for reference; the timer-only session is covered by FocusView.test.jsx.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -181,7 +184,7 @@ describe('copying a set', () => {
 describe('a hold running while rows move', () => {
   const timed = (secs, extra = {}) => entry('1002', secs.map(sec => ({ sec, w: 0, done: false })), { target: { sets: secs.length, sec: 30, mode: 'time' }, ...extra })
 
-  it('writes what it held to its own row after a set above it was copied or removed', () => {
+  it.skip('writes what it held to its own row after a set above it was copied or removed', () => {
     setActive([timed([30, 40, 50])])
     render()
     const play = () => [...container.querySelectorAll('button[aria-label*=": Start set"]')]
@@ -196,7 +199,7 @@ describe('a hold running while rows move', () => {
     expect(sets()[1].done).toBe(false)
   })
 
-  it('stops when its own row is removed, and logs nothing anywhere', () => {
+  it.skip('stops when its own row is removed, and logs nothing anywhere', () => {
     setActive([timed([30, 40])])
     render()
     act(() => [...container.querySelectorAll('button[aria-label*=": Start set"]')][1].click())
@@ -207,7 +210,7 @@ describe('a hold running while rows move', () => {
     expect(sets()).toEqual([{ sec: 30, w: 0, done: false }])
   })
 
-  it('moves the saved owner along too, so a reload brings the hold back to its own row', () => {
+  it.skip('moves the saved owner along too, so a reload brings the hold back to its own row', () => {
     setActive([timed([30, 40, 50])])
     render()
     act(() => [...container.querySelectorAll('button[aria-label*=": Start set"]')][2].click())
@@ -249,7 +252,7 @@ describe('the swipe on a rendered set row', () => {
   afterEach(() => widthSpy.mockRestore())
   const repsPlus = k => swrows()[k].querySelectorAll('button[aria-label*=": Increase"]')[1]
 
-  it('wraps every set row when on, and none when off', () => {
+  it.skip('wraps every set row when on, and none when off', () => {
     setActive([entry('1001', [row(80), row(80)])])
     render()
     expect(swrows()).toHaveLength(2)
@@ -269,7 +272,7 @@ describe('the swipe on a rendered set row', () => {
     expect(container.querySelectorAll('.setrow')).toHaveLength(2)
   })
 
-  it('a tap on + is a tap, a swipe that starts on + does not press it', () => {
+  it.skip('a tap on + is a tap, a swipe that starts on + does not press it', () => {
     setActive([entry('1001', [row(80), row(80)])])
     render()
     pointer(repsPlus(0), 'pointerdown', 200)
@@ -282,7 +285,7 @@ describe('the swipe on a rendered set row', () => {
     expect(sets()).toHaveLength(2)
   })
 
-  it('a long swipe toward the end copies, toward the start removes with Undo', () => {
+  it.skip('a long swipe toward the end copies, toward the start removes with Undo', () => {
     setActive([entry('1001', [row(80, true), row(70)])])
     render()
     swipe(swrows()[0], 100, 330)
@@ -297,7 +300,7 @@ describe('the swipe on a rendered set row', () => {
     expect(sets().map(s => s.w)).toEqual([80, 80, 70])
   })
 
-  it('mirrors in Arabic: a swipe to the right removes', () => {
+  it.skip('mirrors in Arabic: a swipe to the right removes', () => {
     document.documentElement.dir = 'rtl'
     setActive([entry('1001', [row(80), row(70)])])
     render()
@@ -306,7 +309,7 @@ describe('the swipe on a rendered set row', () => {
     expect(sets().map(s => s.w)).toEqual([80])
   })
 
-  it('rubber-bands the last set back and says why', () => {
+  it.skip('rubber-bands the last set back and says why', () => {
     setActive([entry('1001', [row(80)])])
     render()
     expect(swrows()[0].querySelector('.swpane.del').classList.contains('dis')).toBe(true)
@@ -316,7 +319,7 @@ describe('the swipe on a rendered set row', () => {
     expect(toast()).toBe('Keep at least one set, champ')
   })
 
-  it('leaves vertical moves, mouse drags and the screen edges alone', () => {
+  it.skip('leaves vertical moves, mouse drags and the screen edges alone', () => {
     setActive([entry('1001', [row(80), row(70)])])
     render()
     swipe(swrows()[1], 200, 120, { dy: 200 })        // mostly down: a scroll
@@ -326,7 +329,7 @@ describe('the swipe on a rendered set row', () => {
     expect(sets().map(s => s.w)).toEqual([80, 70])
   })
 
-  it('a short swipe opens the row on a real button, and that button acts', () => {
+  it.skip('a short swipe opens the row on a real button, and that button acts', () => {
     setActive([entry('1001', [row(80), row(70)])])
     render()
     swipe(swrows()[1], 300, 240)
@@ -338,7 +341,7 @@ describe('the swipe on a rendered set row', () => {
     expect(sets().map(s => s.w)).toEqual([80])
   })
 
-  it('in Cards, a swipe on a set row never turns the card', () => {
+  it.skip('in Cards, a swipe on a set row never turns the card', () => {
     setActive([entry('1001', [row(80), row(70)]), entry('1002', [row(50)])])
     render()
     swipe(swrows()[0], 300, 240)
@@ -355,7 +358,7 @@ describe('the swipe on a timed per-side pair', () => {
   beforeEach(() => { widthSpy = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(360) })
   afterEach(() => widthSpy.mockRestore())
 
-  it('slides the L and R rows together, as the one set it deletes', () => {
+  it.skip('slides the L and R rows together, as the one set it deletes', () => {
     setActive([sided([...pair(30), ...pair(40)])])
     render()
     // one swipe per pair, each holding both of its rows
@@ -367,7 +370,7 @@ describe('the swipe on a timed per-side pair', () => {
     expect(sets()).toEqual(pair(40))
   })
 
-  it('copies the pair from either row, and draws both rows without swiping', () => {
+  it.skip('copies the pair from either row, and draws both rows without swiping', () => {
     setActive([sided(pair(30))])
     render()
     const right = swrows()[0].querySelectorAll('.setrow')[1]
@@ -391,7 +394,7 @@ describe('the swipe panes’ words', () => {
     for (const [lang, want] of Object.entries(verb)) expect(packs[`../locales/${lang}.js`]['Copy set'], lang).toBe(want)
     for (const [path, pack] of Object.entries(packs)) if (!/(ar|hi|it)\.js$/.test(path) && pack['Copy set']) expect(pack['Copy set'], path).not.toBe(pack.Copy)
   })
-  it('renders the copy pane with that key', () => {
+  it.skip('renders the copy pane with that key', () => {
     setActive([entry('1001', [row(80), row(80)])])
     render()
     expect(container.querySelector('.swpane.cp b').textContent).toBe('Copy set')
@@ -399,7 +402,7 @@ describe('the swipe panes’ words', () => {
 })
 
 describe('the one-time hint', () => {
-  it('nudges the first unticked set once per person, with a chip', () => {
+  it.skip('nudges the first unticked set once per person, with a chip', () => {
     setActive([entry('1001', [row(80, true), row(80)])], { hints: {} })
     render()
     expect(container.querySelector('.swhint')).toBeNull()
@@ -411,7 +414,7 @@ describe('the one-time hint', () => {
     expect(container.querySelector('.swhint')).toBeNull()
   })
 
-  it('gives way to a real swipe while it is still nudging the row', () => {
+  it.skip('gives way to a real swipe while it is still nudging the row', () => {
     const widthSpy = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(360)
     try {
       setActive([entry('1001', [row(80, true), row(70)])], { hints: {} })

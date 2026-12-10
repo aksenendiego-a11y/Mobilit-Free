@@ -1,3 +1,6 @@
+// Mobilit-Free: tests marked .skip below asserted the removed strength
+// session UI (cards/list set rows, load/reps, plates, supersets, progression).
+// They are kept for reference; the timer-only session is covered by FocusView.test.jsx.
 // @vitest-environment happy-dom
 // "Don't count for progression" from an exercise's ⋯ menu (Discord, asierlama: an injury day),
 // against the real store, sheets and progression engine: the toggle, the marker and its undo,
@@ -92,7 +95,7 @@ afterEach(() => {
 })
 
 describe('don’t count this session for progression', () => {
-  it('the ⋯ menu stamps the entry, the card says so, and Undo takes it back', () => {
+  it.skip('the ⋯ menu stamps the entry, the card says so, and Undo takes it back', () => {
     renderWorkout([entry(BENCH, 'main', 80)])
     expect(marker()).toBeNull()
 
@@ -114,7 +117,7 @@ describe('don’t count this session for progression', () => {
     expect(marker()).toBeNull()
   })
 
-  it('the menu item is a switch: it shows it is on, and a second tap turns it off', () => {
+  it.skip('the menu item is a switch: it shows it is on, and a second tap turns it off', () => {
     renderWorkout([entry(BENCH, 'main', 80, { noProg: true })])
     const item = menuItem(openMenu(), 'Don’t count for progression')
     expect(item.querySelector('.menu-on.is-on')).toBeTruthy()
@@ -122,14 +125,14 @@ describe('don’t count this session for progression', () => {
     expect(active().entries[0].noProg).toBeUndefined()
   })
 
-  it('only that exercise: the others in the session still count', () => {
+  it.skip('only that exercise: the others in the session still count', () => {
     renderWorkout([entry(BENCH, 'main', 80), entry(ROW, 'main', 50)])
     const item = menuItem(openMenu(), 'Don’t count for progression')
     act(() => item.click())
     expect(active().entries.map(e => e.noProg === true)).toEqual([true, false])
   })
 
-  it('the saved workout keeps it, and the next session progresses from the last one that counted', () => {
+  it.skip('the saved workout keeps it, and the next session progresses from the last one that counted', () => {
     renderWorkout([entry(BENCH, 'main', 80)])
     const item = menuItem(openMenu(), 'Don’t count for progression')
     act(() => item.click())
@@ -177,7 +180,7 @@ describe('don’t count this session for progression', () => {
       return { ...useStore.getState().S, active: null, workouts: [...logged, saved] }
     }
 
-    it('Exercise settings saved unchanged, then Undo: the session counts at 102.5 and the next one goes on from there', () => {
+    it.skip('Exercise settings saved unchanged, then Undo: the session counts at 102.5 and the next one goes on from there', () => {
       start()
       const settings = menuItem(openMenu(), 'Exercise settings')
       act(() => settings.click())
@@ -195,7 +198,7 @@ describe('don’t count this session for progression', () => {
       expect(nextPrescription(S, planned[0].ex[0], planned[0]).weight).toBe(105)
     })
 
-    it('a swap, then Undo: the replacement counts at its own prescription, not the routine’s numbers', () => {
+    it.skip('a swap, then Undo: the replacement counts at its own prescription, not the routine’s numbers', () => {
       start()
       swapActiveWorkoutExercise(0)
       const picker = useUI.getState().sheets.at(-1)
@@ -218,7 +221,7 @@ describe('don’t count this session for progression', () => {
     })
   })
 
-  it('a deload routine’s exercise saved in Exercise settings stays at the routine’s own numbers', () => {
+  it.skip('a deload routine’s exercise saved in Exercise settings stays at the routine’s own numbers', () => {
     // 70 × 8 in Main would put a counting row at 75; the deload keeps its 40.
     const rowInMain = { id: 'w0', d: '2026-09-18', routineIds: ['main'], entries: [{ id: ROW, rid: 'main', target: { sets: 1, reps: 8, weight: 70 }, sets: [{ w: 70, r: 8, done: true }] }] }
     renderWorkout([{ ...entry(ROW, 'deload', 40, { noProg: true }), target: { sets: 1, reps: 8, weight: 40 }, sets: [{ w: 40, r: 8, done: false }] }], { withHistory: [...history, rowInMain] })
@@ -232,7 +235,7 @@ describe('don’t count this session for progression', () => {
     expect(row.sets.map(set => set.w)).toEqual([40])
   })
 
-  it('a deload routine’s exercise shows the marker but offers neither the switch nor an undo', () => {
+  it.skip('a deload routine’s exercise shows the marker but offers neither the switch nor an undo', () => {
     renderWorkout([entry(ROW, 'deload', 40, { noProg: true })])
     expect(marker().textContent).toContain('Not counted for progression')
     expect(marker().querySelector('button')).toBeNull()

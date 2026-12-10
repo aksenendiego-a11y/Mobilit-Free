@@ -125,9 +125,6 @@ const PUSH = 'Push notifications'
 // The words people use for each module (its row on Settings → Modules).
 const MODULE_KW = {
   community: 'community library share shared server people upload others copy import',
-  effort: 'effort rir rpe reps in reserve rating difficulty hard',
-  plates: 'plates plate math calculator barbell load warm-up warmup ramp automatic',
-  strength: 'strength level standards beginner intermediate advanced elite',
   videos: 'form video film record camera technique set',
   watch: 'watch apple watch wear os zepp amazfit garmin wrist',
   checkin: 'check in check-in qr code membership card barcode nfc sticker gym',

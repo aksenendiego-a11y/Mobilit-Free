@@ -21,13 +21,11 @@
 // Pure: no imports, so lib/ helpers such as history.js effortOf can use it without a cycle.
 
 /* `title` and `desc` are English keys, translated where they are shown. Order is the page's. */
+// Mobilit-Free fork: the strength modules (effort RIR/RPE, plates/warm-ups, strength levels)
+// were removed with the rest of the weightlifting surface. Their ids stay known below so a
+// profile that had them on reads as off everywhere (isOn), never resurrecting load/reps UI.
+export const REMOVED_MODULES = new Set(['effort', 'plates', 'strength'])
 export const MODULES = [
-  { id: 'effort', group: 'training', icon: 'gauge', tint: 'var(--purple)', title: 'Effort',
-    desc: 'Rate each set in RIR or RPE, and see in Stats how hard you really push.' },
-  { id: 'plates', group: 'training', icon: 'plate', tint: 'var(--orange)', title: 'Plates and warm-ups',
-    desc: 'The plates to load under every set, and warm-ups that build themselves.' },
-  { id: 'strength', group: 'training', icon: 'medal', tint: 'var(--yellow)', title: 'Strength levels',
-    desc: 'Beginner to Elite for your main lifts, measured against your body weight.' },
   { id: 'videos', group: 'training', icon: 'camera', tint: 'var(--teal)', title: 'Form videos',
     desc: 'Film a set and watch it back right under the row.' },
   { id: 'watch', group: 'training', icon: 'watch', tint: 'var(--grey)', title: 'Watch',
@@ -57,10 +55,10 @@ export const GROUPS = [
 ]
 
 /* The presets, smallest first. Each names the modules it turns on; every other one is off. */
-const TRAINING = ['effort', 'watch'] // Mobilit-Free fork: 'plates' (plate math / warm-ups) off by default
+const TRAINING = ['watch']
 export const PRESETS = [
   { id: 'training', title: 'Just training', desc: 'Log, plan, progress. Nothing else on the screen.', on: TRAINING },
-  { id: 'body', title: 'Training and body', desc: 'Plus weigh-ins, measurements, photos and your health apps.', on: [...TRAINING, 'body', 'health'] }, // Mobilit-Free fork: 'strength' (strength levels / 1RM) off by default
+  { id: 'body', title: 'Training and body', desc: 'Plus weigh-ins, measurements, photos and your health apps.', on: [...TRAINING, 'body', 'health'] },
   { id: 'all', title: 'Everything', desc: 'Streaks, the Coach, the lot.', on: MODULE_IDS },
 ]
 export const PRESET = Object.fromEntries(PRESETS.map(p => [p.id, p]))
@@ -73,10 +71,11 @@ const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v)
 let unavailable = new Set()
 export function setUnavailableModules(ids) { unavailable = new Set(Array.isArray(ids) ? ids : []) }
 /** Whether this build has module `id` at all. */
-export const moduleBuilt = id => !unavailable.has(id)
+export const moduleBuilt = id => !unavailable.has(id) && !REMOVED_MODULES.has(id)
 
 /** Whether module `id` is on for this profile. Unknown ids are on (a newer client's module). */
 export function isOn(S, id) {
+  if (REMOVED_MODULES.has(id)) return false
   if (unavailable.has(id)) return false
   const v = isMap(S?.modules) ? S.modules[id] : undefined
   if (typeof v === 'boolean') return v

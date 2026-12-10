@@ -267,6 +267,16 @@ describe('Watch on YouTube', () => {
     expect(youtubeSearchUrl({ id: 'c', n: 'Zercher  carry & 3/4 #1 ü', custom: true }))
       .toBe('https://www.youtube.com/results?search_query=Zercher+carry+%26+3%2F4+%231+%C3%BC+form')
   })
+  it('searches the name in the current language, without the English in parentheses', () => {
+    const ex = { id: '1051', n: 'cat stretch' }
+    expect(youtubeSearchUrl(ex, 'alongamento do gato (cat stretch)'))
+      .toBe('https://www.youtube.com/results?search_query=alongamento+do+gato')
+    expect(youtubeSearchUrl(ex, 'alongamento do gato'))
+      .toBe('https://www.youtube.com/results?search_query=alongamento+do+gato')
+    // Shown name is the English one: the old query, "form" included.
+    expect(youtubeSearchUrl(ex, 'cat stretch'))
+      .toBe('https://www.youtube.com/results?search_query=cat+stretch+form')
+  })
   it('nothing for an exercise without a name or one that is missing', () => {
     expect(youtubeSearchUrl({ id: 'x', n: '  ' })).toBeNull()
     expect(youtubeSearchUrl(null)).toBeNull()

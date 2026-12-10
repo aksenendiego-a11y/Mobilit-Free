@@ -50,11 +50,13 @@ describe('modules', () => {
   it('Just training keeps the training tools and drops the rest', () => {
     const s = {}
     applyPreset(s, 'training')
-    expect(isOn(s, 'effort')).toBe(true)
     expect(isOn(s, 'watch')).toBe(true)
-    // Mobilit-Free fork: plate math is off by default in 'Just training'.
-    expect(isOn(s, 'plates')).toBe(false)
-    expect(isOn(s, 'strength')).toBe(false)
+    // Mobilit-Free fork: strength modules are removed, off whatever the profile says.
+    for (const id of ['effort', 'plates', 'strength']) {
+      expect(isOn(s, id)).toBe(false)
+      expect(isOn({ modules: { [id]: true } }, id)).toBe(false)
+      expect(MODULE_IDS).not.toContain(id)
+    }
     for (const id of ['body', 'health', 'motivation', 'coach', 'checkin']) expect(isOn(s, id)).toBe(false)
   })
 
@@ -70,7 +72,7 @@ describe('modules', () => {
   })
 
   it('names what a change switches off', () => {
-    expect(turnedOff({}, presetModules('training')).sort()).toEqual(['body', 'checkin', 'coach', 'community', 'health', 'integrations', 'motivation', 'plates', 'strength', 'videos'])
+    expect(turnedOff({}, presetModules('training')).sort()).toEqual(['body', 'checkin', 'coach', 'community', 'health', 'integrations', 'motivation', 'videos'])
     expect(turnedOff({ modules: { body: false } }, { body: false, coach: false })).toEqual(['coach'])
   })
 })

@@ -8,7 +8,6 @@ import { EXDB, BODYPARTS, allExercises, byCategories, byEquipment, togglePick, w
 import { MUSCLE_NAME } from '../lib/muscles.js'
 import { activeProfile, exAvailable } from '../lib/equipment.js'
 import { NotHereButton } from '../components/MachinePicker.jsx'
-import { bestWeightFor } from '../lib/history.js'
 import { fmtNum, exCount, exerciseNameText } from '../lib/format.js'
 import { t, tn, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { said } from '../lib/a11y-name.js'
@@ -23,6 +22,8 @@ import { useAutoMore } from '../lib/use-auto-more.js'
 import { isFav, sortFavouritesFirst, sortYoursFirst, usageOf } from '../lib/favourites.js'
 import { libraryOn } from '../lib/shared-api.js'
 import { isOn } from '../lib/modules.js'
+import { youtubeSearchUrl } from '../lib/youtube.js'
+import { openExternal } from '../components/CustomMedia.jsx'
 
 export default function Library() {
   const nav = useNavigate()
@@ -81,16 +82,17 @@ export default function Library() {
     ? similarExercises(allExercises(S).filter(e => (!bp || e.bp === bp) && (!profile || showAll || exAvailable(S, e))), q, f, f.length ? 12 : 30)
     : []
   const row = e => {
-    const best = bestWeightFor(S, e.id)
+    const yt = youtubeSearchUrl(e, exerciseNameFor(e))
     // The row is not a button: its name is, stretched over the row (.tap-main), with Add to my plan
     // a sibling above it (card dismiss pass), so neither tap can land on the other.
     return <div key={e.id} className="item tap-host">
       <Thumb ex={e} />
       <button type="button" className="grow item-open tap-main" aria-haspopup="dialog" onClick={() => exerciseDetailSheet(e)}><span className={`tt ${exerciseNameClass(e)}`}>{isFav(S, e.id) && <Icon name="starFill" className="fav-star" />}{exerciseNameFor(e)}</span><span className="ss capitalize">{t(MUSCLE_NAME[e.tg] || e.tg || e.bp)} · {t(e.eq)}</span></button>
-      {best > 0 && <span className="tag acc">{fmtNum(best)}</span>}
       {/* "Not at my gym" (#923): this machine off the active gym's list, with Undo. */}
       {profile && !showAll && <NotHereButton profile={profile} ex={e} />}
       {/* a quiet trailing button (P7): the accent stays on the one action of the screen */}
+      {yt && <button type="button" className="iconbtn lib-yt" aria-label={t('Watch on YouTube') + ': ' + said(exerciseNameText(e))} title={t('Watch on YouTube')}
+        onClick={() => openExternal(yt)}><Icon name="play" /></button>}
       <button type="button" className="iconbtn lib-add" aria-label={t('Add “{0}” to my plan', said(exerciseNameText(e)))} title={t('Add to my plan')}
         onClick={() => addToRoutineSheet(e)}><Icon name="plus" /></button>
     </div>

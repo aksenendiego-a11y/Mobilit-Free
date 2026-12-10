@@ -23,13 +23,20 @@ export function youtubeLinks(notes = '') {
     .map(url => [youtubeId(url), url]).filter(([id]) => id)).values()]
 }
 
-// "Watch on YouTube" on every exercise: a plain search for the exercise's English catalogue name
+// "Watch on YouTube" on every exercise: a plain search for the exercise name as shown in the
+// current language (callers pass exerciseNameFor(ex)); without one, the English catalogue name
 // plus "form" (a custom exercise searches its own name). No API, no key, nothing embedded: the
 // address is only built here, and only opened after a tap (in the YouTube app where the phone
 // has it). Null when there is no name to search for.
-export function youtubeSearchUrl(ex) {
+export function youtubeSearchUrl(ex, localizedName) {
   if (!ex || ex.missing || offlineBuild()) return null
-  const name = String(ex?.n || '').replace(/\s+/g, ' ').trim().slice(0, 100)
+  const english = String(ex?.n || '').replace(/\s+/g, ' ').trim()
+  // The shown name may carry the English in parentheses and RTL isolates; neither is query text.
+  let shown = String(localizedName || '').replace(/[\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim()
+  if (english && shown.endsWith('(' + english + ')')) shown = shown.slice(0, -(english.length + 2)).trim()
+  const localized = shown && shown.toLowerCase() !== english.toLowerCase()
+  const name = (localized ? shown : english).slice(0, 100)
   if (!name) return null
-  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(name + ' form').replace(/%20/g, '+')
+  const query = localized ? name : name + ' form'
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query).replace(/%20/g, '+')
 }

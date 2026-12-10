@@ -4434,6 +4434,7 @@ export const PT_BR_OVERRIDES = {
   "rounds": "rodadas",
   "Longest hold": "Isometria mais longa",
   "Top speed": "Velocidade máxima",
+  "Streaks, challenges, badges and recaps.": "Sequências, desafios, medalhas e resumos.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

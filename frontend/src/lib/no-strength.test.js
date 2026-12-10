@@ -11,7 +11,7 @@ const ctx = { user: null, mobile: false, android: false, demo: false, wakeOK: tr
 
 describe('no strength training functions', () => {
   it('strength modules are gone and cannot be switched back on', () => {
-    for (const id of ['effort', 'plates', 'strength']) {
+    for (const id of ['effort', 'plates', 'strength', 'coach']) {
       expect(MODULE_IDS).not.toContain(id)
       expect(isOn({ modules: { [id]: true } }, id)).toBe(false)
     }

@@ -6024,4 +6024,5 @@ export default {
   "rounds": "rodadas",
   "Longest hold": "Isometria mais longa",
   "Top speed": "Velocidade máxima",
+  "Streaks, challenges, badges and recaps.": "Sequências, desafios, medalhas e resumos.",
 }

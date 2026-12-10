@@ -6026,4 +6026,5 @@ export default {
   "rounds": "rounds",
   "Longest hold": "Longest hold",
   "Top speed": "Top speed",
+  "Streaks, challenges, badges and recaps.": "Streaks, challenges, badges and recaps.",
 }

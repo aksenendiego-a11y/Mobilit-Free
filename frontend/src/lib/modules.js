@@ -24,7 +24,7 @@
 // Mobilit-Free fork: the strength modules (effort RIR/RPE, plates/warm-ups, strength levels)
 // were removed with the rest of the weightlifting surface. Their ids stay known below so a
 // profile that had them on reads as off everywhere (isOn), never resurrecting load/reps UI.
-export const REMOVED_MODULES = new Set(['effort', 'plates', 'strength'])
+export const REMOVED_MODULES = new Set(['effort', 'plates', 'strength', 'coach'])
 export const MODULES = [
   { id: 'videos', group: 'training', icon: 'camera', tint: 'var(--teal)', title: 'Form videos',
     desc: 'Film a set and watch it back right under the row.' },
@@ -38,8 +38,6 @@ export const MODULES = [
     desc: 'Apple Health or Health Connect, heart rate and recovery tips.' },
   { id: 'motivation', group: 'extras', icon: 'flame', tint: 'var(--orange)', title: 'Motivation',
     desc: 'Streaks, challenges, badges, recaps and your year in openGym.' },
-  { id: 'coach', group: 'extras', icon: 'sparkles', tint: 'var(--green)', title: 'AI Coach',
-    desc: 'Reviews your training and suggests changes. You still say yes or no.' },
   { id: 'integrations', group: 'extras', icon: 'webhook', tint: 'var(--indigo)', title: 'Integrations',
     desc: 'Webhooks for Home Assistant and friends, and the MCP server.' },
   { id: 'community', group: 'extras', icon: 'globe', tint: 'var(--blue)', title: 'Community',
@@ -59,7 +57,7 @@ const TRAINING = ['watch']
 export const PRESETS = [
   { id: 'training', title: 'Just training', desc: 'Log, plan, progress. Nothing else on the screen.', on: TRAINING },
   { id: 'body', title: 'Training and body', desc: 'Plus weigh-ins, measurements, photos and your health apps.', on: [...TRAINING, 'body', 'health'] },
-  { id: 'all', title: 'Everything', desc: 'Streaks, the Coach, the lot.', on: MODULE_IDS },
+  { id: 'all', title: 'Everything', desc: 'Streaks, challenges, badges and recaps.', on: MODULE_IDS },
 ]
 export const PRESET = Object.fromEntries(PRESETS.map(p => [p.id, p]))
 

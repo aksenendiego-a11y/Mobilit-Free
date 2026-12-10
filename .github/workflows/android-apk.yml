@@ -41,14 +41,14 @@ jobs:
       - name: Name the APK for download
         run: |
           apk=$(ls frontend/android/app/build/outputs/apk/sideload/debug/*.apk | head -n 1)
-          cp "$apk" mobilit-free-debug.apk
-          ls -lh mobilit-free-debug.apk
-          echo "### Mobilit-Free debug APK" >> "$GITHUB_STEP_SUMMARY"
-          echo "- file: mobilit-free-debug.apk ($(numfmt --to=iec "$(stat -c %s mobilit-free-debug.apk)"))" >> "$GITHUB_STEP_SUMMARY"
+          cp "$apk" free-mobility-debug.apk
+          ls -lh free-mobility-debug.apk
+          echo "### Free Mobility debug APK" >> "$GITHUB_STEP_SUMMARY"
+          echo "- file: free-mobility-debug.apk ($(numfmt --to=iec "$(stat -c %s free-mobility-debug.apk)"))" >> "$GITHUB_STEP_SUMMARY"
           echo "- debug-signed, no exercise media (placeholders)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
-          name: mobilit-free-debug-apk
-          path: mobilit-free-debug.apk
+          name: free-mobility-debug-apk
+          path: free-mobility-debug.apk
           retention-days: 30
           if-no-files-found: error

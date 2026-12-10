@@ -27,6 +27,18 @@ describe('splash / boot screen', () => {
     expect(readBin('public/splash-stretching.png').subarray(1, 4).toString('ascii')).toBe('PNG')
   })
 
+  it('app name is Free Mobility on the displayed surfaces, package unchanged', () => {
+    const config = JSON.parse(read('capacitor.config.json'))
+    expect(config.appName).toBe('Free Mobility')
+    expect(config.appId).toBe('com.rev.reserva.mobilityfree')
+    expect(read('index.html')).toContain('<title>Free Mobility</title>')
+    const manifest = JSON.parse(read('public/manifest.json'))
+    expect(manifest.name).toBe('Free Mobility')
+    expect(manifest.short_name).toBe('Free Mobility')
+    expect(read('android/app/src/main/res/values/strings.xml')).toContain('<string name="app_name">Free Mobility</string>')
+    expect(read('ios/App/App/Info.plist')).toContain('<string>Free Mobility</string>')
+  })
+
   it('capacitor splash background is the light mobility colour', () => {
     const config = JSON.parse(read('capacitor.config.json'))
     expect(config.backgroundColor).toBe('#f3f8fb')

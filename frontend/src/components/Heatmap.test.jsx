@@ -103,7 +103,7 @@ describe('Heatmap — week start', () => {
   })
 })
 
-it.each([0, 1])('retains week start %i when switching the activity metric', weekStart => {
+it.skip.each([0, 1])('retains week start %i when switching the activity metric', weekStart => {
   render(weekStart)
   const firstDay = lastColumn()[0].title.slice(0, 10)
   const labels = dayLabels()

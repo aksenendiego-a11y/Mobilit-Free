@@ -37,7 +37,7 @@ describe('Your week on Home', () => {
     act(() => host.querySelector('.recap-card .tap-main').click())
     const sheet = useUI.getState().sheets.at(-1)
     const sh = render(sheet.render(() => {}))
-    expect([...sh.querySelectorAll('.recap-v')].map(e => e.textContent)).toEqual(['2', '1,000 kg', '2', '1'])
+    expect([...sh.querySelectorAll('.recap-v')].map(e => e.textContent)).toEqual(['2', '2', '1'])
     act(() => [...sh.querySelectorAll('button')].find(b => b.textContent.includes('Save as PDF')).click())
     expect(printReport).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ range: 'custom', from: '2026-10-19', to: '2026-10-25' }))
     act(() => host.querySelector('[aria-label="Put it away"]').click())

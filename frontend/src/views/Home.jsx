@@ -20,7 +20,6 @@ import QueueRow from '../components/QueueRow.jsx'
 import MiniBodyMap from '../components/MiniBodyMap.jsx'
 import { queueOf, queueView, weekTally, pinState } from '../lib/queue.js'
 import { workoutsLeft } from '../lib/week-left.js'
-import { WeeklySetsHomeLine } from '../components/WeeklySets.jsx'
 import { RecapHomeCard } from '../components/Recap.jsx'
 import { scheduleModeOf } from '../lib/rotation.js'
 import { useConnectionTrouble } from '../components/SyncBanner.jsx'
@@ -30,9 +29,7 @@ import { glyphOf } from '../lib/glyphs.js'
 import { dayNoteOf } from '../lib/day-notes.js'
 import { weighInAt } from '../lib/bodyweight.js'
 import WeightRate from '../components/WeightRate.jsx'
-import { programmeChip } from '../lib/programmes.js'
 import { WrappedHomeCard } from '../components/WrappedEntry.jsx'
-import { DeloadCard } from '../components/DeloadCard.jsx'
 import RecoveryHint from '../components/RecoveryHint.jsx'
 import { FastingLine } from '../components/SisterApps.jsx'
 import { ChallengesCard } from '../components/Challenges.jsx'
@@ -141,7 +138,6 @@ export default function Home() {
   }
   // A chip on the coach week's progress row starts that one routine, in any order. A session
   // already in progress wins, as on the today row — starting another would overwrite it.
-  const progChip = programmeChip(S)
   const onQueueStart = id => { if (S.active) nav('/workout'); else startOrPreview([id]) }
   // A weekday trained separately (#908): each of its sessions gets a row of its own below, with
   // its own Start and its own Done. Only while nothing runs; a running one is the row above.
@@ -162,7 +158,6 @@ export default function Home() {
 
     <div className="card">
       {/* A running programme (lib/programmes.js) wrote this week's plan: where it stands, one tap from its screen. */}
-      {progChip && <button type="button" className="chip ichip prog-chip" onClick={() => nav('/plan/programmes')}><Icon name="calendar" /><span>{progChip}</span></button>}
       {/* A coach week runs by order, not by weekday, so its progress row stands in for the
           seven dots (components/QueueRow.jsx). The today row below stays as it is: the queue's
           next session reaches it through effectiveRoutineIds like any planned routine. */}
@@ -272,7 +267,6 @@ export default function Home() {
       // What has rested and what is still recovering, kindly (lib/recovery-hint.js).
       { id: 'recovery', node: on('health') && <RecoveryHint S={S} /> },
       // A deload week now or next, or a lighter week suggested (lib/deload-cycle.js).
-      { id: 'deload', node: <DeloadCard S={S} /> },
       // This month's three challenges and how far you are (lib/challenges.js).
       { id: 'challenges', node: <ChallengesCard S={S} /> },
       // Jump to the gym check-in cards (QR membership codes). Shown here as a quick tap on
@@ -330,10 +324,9 @@ export default function Home() {
       {/* Settings → Look & Home → Weekly sets on Home (lib/muscle-targets.js): the muscle with
           the most room this week, one tap from the Stats card. */}
       {/* Straight to Stats → Lifts, where the card is, not to the top of Overview (P5 deep link). */}
-      {S.homeMuscleSets === true && <WeeklySetsHomeLine S={S} onOpen={() => nav('/stats?section=lifts')} />}
     </div>
       // Motivation off: no streak card, but the weekly sets line it carried keeps a card of its own.
-      : S.homeMuscleSets === true && <div className="card wsets-solo"><WeeklySetsHomeLine S={S} onOpen={() => nav('/stats?section=lifts')} /></div> },
+      : null },
     ]} />
     <CustomizeLink page="home" />
   </div>

@@ -1,4 +1,3 @@
-import { laddersSheet } from '../components/Ladders.jsx'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useUI } from '../store/useUI.js'
 import { useNavigate } from 'react-router-dom'
@@ -103,8 +102,6 @@ export default function Library() {
       <div className="row lib-hdr-btns" style={{ gap: 6 }}>
         {community && <Button size="sm" variant="tinted" icon="globe" onClick={() => nav('/community')}>{t('Community')}</Button>}
         <Button size="sm" variant="tinted" icon="figureStrength" onClick={() => nav('/muscles')}>{t('By muscle')}</Button>
-        {/* Bodyweight skill chains, easiest to hardest (components/Ladders.jsx). */}
-        <Button size="sm" variant="tinted" icon="stairs" onClick={laddersSheet} data-ladders>{t('Ladders')}</Button>
       </div>
       <div className="sub lib-count">{t('{0} mobility, stretching, yoga and Pilates exercises', EXDB.length + ownCount)}</div>
     </div>

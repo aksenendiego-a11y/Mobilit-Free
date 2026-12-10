@@ -149,10 +149,7 @@ export const effortOf = S => {
 // without an effort cell, so the column asks only about the sets that count.
 export const warmupEffortOn = S => S?.warmupEffort !== false
 // The "(RIR 2)" / "(RPE 8)" tail on a set summary, empty when nothing was logged.
-const effortTail = s => {
-  const k = s.rir != null ? 'rir' : s.rpe != null ? 'rpe' : null
-  return k ? ` (${EFFORT[k].hd} ${fmtNum(s[k])})` : ''
-}
+const effortTail = () => '' // Mobilit-Free fork: effort (RIR/RPE) removed from summaries
 
 // One-line summary of a logged set. `cfg` carries the mode when the caller has it (a routine
 // entry or a workout entry); passing an id alone keeps the old body-part behaviour.
@@ -193,9 +190,10 @@ function setLabelText(id, s, cfg, speedUnit, wUnit) {
   // the history, the text export and the set menu all read it from here.
   const fail = isFailureSet(s) ? ' ' + t('F') : ''
   const amount = w => fmtNum(w) + (wUnit ? ' ' + wUnit : '')
-  if (mode === 'time') return fmtSec(s.sec) + (s.w > 0 ? ` · ${amount(s.w)}` : '') + fail
+  if (mode === 'time') return fmtSec(s.sec)
   // A carry or a sled (Reddit, #1011): the distance, then the load, "40 m · 32".
-  if (mode === 'distance') return fmtMetres(s.m) + (s.w > 0 ? ` · ${amount(s.w)}` : '') + fail
+  if (mode === 'distance') return fmtMetres(s.m)
+  if (mode === 'reps') return s.sec > 0 ? fmtSec(s.sec) : '✓'
   const bw = isBw(c)
   // A dumbbell weight that says what it means (lib/dumbbells.js, issue #474) says it here too:
   // "20 each × 8" is one 20 in each hand, "40 total × 8" both together. Spaced like the "+10 × 12"
@@ -257,7 +255,7 @@ function setLabelText(id, s, cfg, speedUnit, wUnit) {
 // Cardio starts at a pace that fits what it is (lib/cardio-kind.js): a walk at 5 km/h, a run at 8.
 // With the profile's state `S` it is a round number in the unit that profile reads (3 mph).
 export function defaultConfig(id, mode, S) {
-  const m = mode || (isHold(id) ? 'time' : isDistanceEx(id) ? 'distance' : modeOf({ id }))
+  const m = mode === 'cardio' || mode === 'distance' ? mode : 'time' // Mobilit-Free fork: exercises are timed
   if (m === 'cardio') {
     const ex = exerciseOf(id)
     return { sets: 1, min: 20, speed: cardioStartSpeed(ex?.n, ex?.eq, speedUnitOf(S)) }
@@ -267,7 +265,7 @@ export function defaultConfig(id, mode, S) {
   const bw = isBodyweightEq(id) ? { bodyweight: true } : {}
   if (m === 'time') return { sets: 3, sec: 45, weight: 0, mode: 'time', ...bw }
   if (m === 'distance') return { sets: 3, m: 20, weight: 0, mode: 'distance', ...bw }
-  return { sets: 3, reps: 10, weight: 0, mode: 'reps', ...bw }
+  return { sets: 3, sec: 45, weight: 0, mode: 'time', ...bw }
 }
 // How `id` was logged last time, for the next time it is picked: `time` when its work sets were
 // all timed holds (no reps, a time), `side` when they were all per side. Read from the sets, not
@@ -329,10 +327,7 @@ function setsRepsText(cfg) {
   if (mode === 'cardio') return `${n} × ${cfg.min || 20} min`
   if (mode === 'time') return `${n} × ${fmtSec(cfg.sec || 45)}`
   if (mode === 'distance') return `${n} × ${fmtMetres(cfg.m || 20)}`
-  if (isPyramid(cfg)) return pyramidLabel(cfg.pyramid)
-  // Triple progression's set range reads as a range too: "3–5 × 8–12".
-  const sets = cfg.setsMax > n ? `${n}–${cfg.setsMax}` : n
-  return `${sets} × ${repsOf(cfg)}`
+  return `${n} × ${fmtSec(cfg.sec || 45)}` // Mobilit-Free fork: rounds × time, never reps
 }
 
 // One-line summary of a planned exercise ("3 × 10 · 60 kg"), shared by the routine editor
@@ -343,19 +338,9 @@ export function exLine(cfg, unit, speedUnit) {
 function exLineText(cfg, unit, speedUnit) {
   const mode = modeOf(cfg)
   const n = cfg.sets || 1
-  // Added weight reads as added: "+10 kg" on a dip belt, "60 kg" on a barbell.
-  // Back-off sets read as the sequence they open at: "3 × 6 · 26 → 24 → 22 kg".
-  const backoff = mode === 'reps' && cfg.weight > 0 ? backoffStepOf(cfg, unit) : 0
-  const load = !cfg.weight ? ''
-    : backoff ? ' · ' + ltrRun((isBw(cfg) ? '+' : '') + backoffWeights(cfg.weight, n, backoff).map(fmtNum).join(' → ') + ' ' + unit)
-      : ' · ' + ltrRun((isBw(cfg) ? '+' : '') + fmtNum(cfg.weight) + ' ' + unit)
   if (mode === 'cardio') return `${n} × ${cfg.min || 20} min @ ${fmtSpeed(cfg.speed || 8, speedUnit)}` + (hasIncline(cfg) ? ' · ' + t('{0}% incline', fmtNum(Number(cfg.incline))) : '') + (hasLevel(cfg) ? ' · ' + t('Level {0}', fmtNum(Number(cfg.level))) : '')
-  // A timed hold has no rep count to spell a split out of ("8/side" below) — "per side" says it
-  // happens twice, once each side (buildWorkSets), rather than trying to divide a duration.
-  if (mode === 'time' || mode === 'distance') return `${setsRepsOf(cfg)}${load}${isPerSide(cfg) ? ' · ' + t('per side') : ''}`
-  // This is the line with room for it, so the split is spelled out: "3 × 16 · 8/side".
-  const split = isPerSide(cfg) ? ' · ' + t('{0}/side', repsOf(cfg, v => fmtNum(sideReps(v)))) : ''
-  return `${setsRepsOf(cfg)}${load}${split}`
+  if (mode === 'distance') return `${setsRepsOf(cfg)}${isPerSide(cfg) ? ' · ' + t('per side') : ''}`
+  return `${setsRepsOf(cfg)}${isPerSide(cfg) ? ' · ' + t('per side') : ''}`
 }
 
 // Drop superset ids that no longer have an adjacent partner (after unlink/reorder/remove).

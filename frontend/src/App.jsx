@@ -109,8 +109,6 @@ const CheckIn = lazyView(() => import('./views/CheckIn.jsx'))
 const RoutineEdit = lazyView(() => import('./views/RoutineEdit.jsx'))
 const MobilityBuilder = lazyView(() => import('./views/MobilityBuilder.jsx'))
 const MobilityAssessment = lazyView(() => import('./views/MobilityAssessment.jsx'))
-const Programmes = lazyView(() => import('./views/Programmes.jsx'))
-const ProgrammeEdit = lazyView(() => import('./views/Programmes.jsx').then(m => ({ default: m.ProgrammeEdit })))
 const Stats = lazyView(() => import('./views/Stats.jsx'))
 const History = lazyView(() => import('./views/History.jsx'))
 const Library = lazyView(() => import('./views/Library.jsx'))
@@ -411,8 +409,6 @@ function Shell() {
       <Route path="/plan/r/:id" element={<RoutineEdit />} />
       <Route path="/mobility" element={<MobilityBuilder />} />
       <Route path="/mobility/assessment" element={<MobilityAssessment />} />
-      <Route path="/plan/programmes" element={<Programmes />} />
-      <Route path="/plan/prog/:id" element={<ProgrammeEdit />} />
       <Route path="/workout" element={<Workout />} />
       <Route path="/stats" element={<Stats />} />
       <Route path="/history" element={<History />} />

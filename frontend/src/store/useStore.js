@@ -276,7 +276,7 @@ export const DEF = {
   lastFrom: 'routine',
   // The rule of a reps exercise whose routine sets none (Settings → Fine-tuning, lib/progression.js
   // profileRule). Absent reads as 'linear' too, the way the app always behaved.
-  progDefault: 'linear',
+  progDefault: 'off',
   // Per-language choice for translated exercise names: whether the original English name is
   // shown in parentheses next to the translation. Map { '<lang>': boolean }; a missing key
   // (any profile written before this setting existed) reads as shown.

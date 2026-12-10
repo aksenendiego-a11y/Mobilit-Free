@@ -106,18 +106,11 @@ export const MAX_BW_SETS = 6
 // The profile's rule for a reps exercise whose routine sets none (Settings → Fine-tuning,
 // `S.progDefault`): linear, the way the app always behaved, unless the lifter picked another.
 // Someone who sets every weight by hand picks Off once instead of in every routine.
-export const profileRule = S => (POLICIES_FOR.reps.includes(S?.progDefault) ? S.progDefault : 'linear')
+export const profileRule = () => 'off' // Mobilit-Free fork: no load progression
 
 // The policy in force for one exercise: its own override, else the routine's default, else
 // the mode's default: for reps the profile's (`fallback`, profileRule above), linear without one.
-export function policyFor(cfg, routine, mode, fallback = 'linear') {
-  // Pyramid sets are never progressed: the lifter picks every set's weight (CONTEXT.md).
-  if (isPyramid(cfg)) return 'off'
-  const m = mode || modeOf(cfg || {})
-  const allowed = POLICIES_FOR[m] || ['off']
-  const pick = (cfg && cfg.prog) || (routine && routine.prog) || (m === 'reps' ? fallback || 'linear' : 'off')
-  return allowed.includes(pick) ? pick : 'off'
-}
+export function policyFor() { return 'off' } // Mobilit-Free fork: targets stay as set
 
 const round1 = v => Math.round(v * 10) / 10
 // The places a step needs: one at least, three at most. A 0.25 kg step lands on .25 and .75,

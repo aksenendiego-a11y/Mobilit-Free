@@ -22,8 +22,7 @@ const datesOf = r => fmtDateRange(r.from, r.to, true)
 function tilesOf(r, unit) {
   return [
     { label: tn('workout', 'workouts', r.workouts), value: fmtNum(r.workouts) },
-    { label: t('Volume'), value: fmtVol(r.volume, unit) },
-    { label: tn('new best', 'new bests', r.prs), value: fmtNum(r.prs) },
+    { label: tn('round', 'rounds', r.sets), value: fmtNum(r.sets) },
     { label: tn('week in a row', 'weeks in a row', r.streak), value: fmtNum(r.streak) },
   ]
 }
@@ -31,7 +30,7 @@ const topOf = r => (r.top ? t('Most work: {0}, {1} sets', t(r.top.name), fmtNum(
 
 /** One line for the Home card: "4 workouts · 12,300 kg · 2 new bests". */
 function lineOf(r, unit) {
-  return [tn('{0} workout', '{0} workouts', r.workouts), fmtVol(r.volume, unit), r.prs ? tn('{0} new best', '{0} new bests', r.prs) : null].filter(Boolean).join(' · ')
+  return [tn('{0} workout', '{0} workouts', r.workouts), tn('{0} round', '{0} rounds', r.sets)].join(' · ')
 }
 
 /** Home: the recap due today, or nothing. */

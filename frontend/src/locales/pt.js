@@ -6020,4 +6020,6 @@ export default {
   "Edit or delete the exercise from here.": "Edite ou exclua o exercício daqui.",
   "Reopens it: exercises and hold times. Nothing changes until you tap Save.": "Reabre: exercícios e tempos de sustentação. Nada muda até tocar em Salvar.",
   "Hip mobility, Morning stretch, Monday reset. Tap the name and type your own.": "Mobilidade de quadril, Alongamento da manhã, Reset de segunda. Toque no nome e digite o seu.",
+  "round": "rodada",
+  "rounds": "rodadas",
 }

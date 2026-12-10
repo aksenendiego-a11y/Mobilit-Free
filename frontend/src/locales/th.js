@@ -6031,4 +6031,6 @@ export default {
   "Edit or delete the exercise from here.": "Edit or delete the exercise from here.",
   "Reopens it: exercises and hold times. Nothing changes until you tap Save.": "Reopens it: exercises and hold times. Nothing changes until you tap Save.",
   "Hip mobility, Morning stretch, Monday reset. Tap the name and type your own.": "Hip mobility, Morning stretch, Monday reset. Tap the name and type your own.",
+  "round": "round",
+  "rounds": "rounds",
 }

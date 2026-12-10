@@ -99,7 +99,14 @@ export function buildPlannedEntry(stored, cfg, routine, opts) {
   return inExUnit(stored, cfg, (st, c) => planEntry(st, c, routine, opts))
 }
 
-function planEntry(stored, cfg, routine, { noProg = false } = {}) {
+function planEntry(stored, cfgIn, routine, { noProg = false } = {}) {
+  // Mobility only: a saved routine from the strength era opens as timed rounds.
+  // The saved routine itself is not rewritten; load/reps/intensifier/pyramid/bands
+  // and warm-up ramps simply do not enter the session.
+  const cfg = modeOf(cfgIn) === 'cardio' ? cfgIn : (() => {
+    const { reps, repsMin, repsMax, pyramid, pyramidRest, pyramidWeight, intensifier, bands, tempo, prog, inc, deloadFactor, restMin, backoff, lastToFailure, warmup, warmupRows, dbLoad, ...rest } = cfgIn
+    return { ...rest, mode: 'time', sec: cfgIn.sec || 45, weight: 0, warmupSets: 0 }
+  })()
   // What a dumbbell weight means for this exercise today (lib/dumbbells.js): the history it
   // progresses from is read in that meaning, so a switch from "40 total" to per bell opens at
   // 20, not at 40 a hand. Only a switch between the two explicit meanings converts anything.

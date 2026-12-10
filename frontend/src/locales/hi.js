@@ -6001,4 +6001,6 @@ export default {
   "A set of bands and a door to anchor them.": "बैंड का एक सेट और उन्हें बाँधने के लिए एक दरवाज़ा।",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "यह खुद एक्सरसाइज़ और पल के हिसाब से चलता है: लिफ़्ट में वज़न और रेप्स, होल्ड या आराम में घड़ी, एक्सरसाइज़ों के बीच आगे क्या है।",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

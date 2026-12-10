@@ -4411,6 +4411,8 @@ export const PT_BR_OVERRIDES = {
   'Android blocks unencrypted http:// connections from apps, so this phone can only reach an https:// endpoint. Put HTTPS in front of it (Tailscale or a reverse proxy), or choose “Use my self-hosted openGym”: your server can reach an http:// model on its own network.': 'O Android bloqueia conexões http:// não criptografadas feitas por aplicativos, então este celular só consegue acessar um endpoint https://. Coloque HTTPS na frente (Tailscale ou um proxy reverso), ou escolha “Usar meu openGym auto-hospedado”: seu servidor consegue acessar um modelo http:// na própria rede.',
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Acompanha sozinho o exercício e o momento: peso e reps em um levantamento, o relógio em uma isometria ou em um descanso, o que vem depois entre exercícios.",
   "Streaks, the Coach, the lot.": "Sequências, o Coach, tudo.",
+  "Pick one routine or more.": "Escolha uma rotina ou mais.",
+  "Note (optional)": "Nota (opcional)",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

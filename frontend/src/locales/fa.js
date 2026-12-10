@@ -5969,4 +5969,6 @@ export default {
   "A set of bands and a door to anchor them.": "یک دست کش و یک در برای بستنشان.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "خودش تمرین و لحظه را دنبال می‌کند: وزن و تکرار برای وزنه زدن، ساعت برای نگه‌داشتن یا استراحت، و بعدی بین تمرین‌ها.",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

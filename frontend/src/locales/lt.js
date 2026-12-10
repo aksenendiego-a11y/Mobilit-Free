@@ -6001,4 +6001,6 @@ export default {
   "A set of bands and a door to anchor them.": "Kelios gumos ir durys joms pritvirtinti.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Jis pats seka pratimą ir akimirką: svoris ir kartojimai kėlimui, laikrodis laikymui ar poilsiui, kas toliau tarp pratimų.",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

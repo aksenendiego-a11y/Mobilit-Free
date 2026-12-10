@@ -5937,4 +5937,6 @@ export default {
   "A set of bands and a door to anchor them.": "バンド一式と、固定するためのドア。",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "種目や場面に合わせて自動で切り替わります。挙上なら重量と回数、キープや休憩ならタイマー、種目の合間なら次の予定を表示します。",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

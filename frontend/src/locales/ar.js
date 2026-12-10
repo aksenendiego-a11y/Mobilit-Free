@@ -6056,4 +6056,6 @@ export default {
   "A set of bands and a door to anchor them.": "مجموعة أشرطة مقاومة وباب لتثبيتها.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "يتبع التمرين واللحظة من تلقاء نفسه: الوزن والتكرارات للرفع، والساعة للتثبيت أو الراحة، وما التالي بين التمارين.",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

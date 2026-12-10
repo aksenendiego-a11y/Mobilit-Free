@@ -6080,4 +6080,6 @@ export default {
   "A set of bands and a door to anchor them.": "এক সেট ব্যান্ড আর সেগুলো আটকানোর জন্য একটা দরজা।",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "এটি নিজেই ব্যায়াম আর মুহূর্ত বুঝে চলে: লিফটে ওজন আর রেপ, হোল্ড বা বিশ্রামে ঘড়ি, ব্যায়ামের মাঝে পরেরটা কী।",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

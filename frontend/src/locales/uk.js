@@ -5999,4 +5999,6 @@ export default {
   "A set of bands and a door to anchor them.": "Кілька гумок і двері, щоб їх закріпити.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Сам підлаштовується під вправу й момент: вага й повтори для підйому, годинник для утримання чи відпочинку, що далі між вправами.",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

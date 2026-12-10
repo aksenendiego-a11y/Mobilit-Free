@@ -6004,4 +6004,6 @@ export default {
   "A set of bands and a door to anchor them.": "Pár gumiszalag és egy ajtó, amihez rögzíted őket.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Magától követi a gyakorlatot és a pillanatot: súly és ismétlés emelésnél, az óra tartásnál vagy pihenőnél, mi jön a gyakorlatok között.",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

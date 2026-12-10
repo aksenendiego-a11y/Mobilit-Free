@@ -6001,4 +6001,6 @@ export default {
   "A set of bands and a door to anchor them.": "Unas bandas y una puerta para anclarlas.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Sigue solo el ejercicio y el momento: peso y reps en un levantamiento, el reloj en un isométrico o un descanso, lo que viene entre ejercicios.",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

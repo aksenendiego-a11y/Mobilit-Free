@@ -6002,4 +6002,6 @@ export default {
   "A set of bands and a door to anchor them.": "Bir set direnç bandı ve onları bağlayacak bir kapı.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Egzersizi ve anı kendisi takip eder: kaldırışta ağırlık ve tekrar, tutuşta ya da dinlenmede saat, egzersiz aralarında sıradaki.",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

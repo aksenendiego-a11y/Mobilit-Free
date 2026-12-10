@@ -6002,4 +6002,6 @@ export default {
   "A set of bands and a door to anchor them.": "밴드 한 세트와 고정할 문 하나.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "운동과 순간에 맞춰 알아서 바뀌어요: 리프트엔 무게와 횟수, 버티기나 휴식엔 시계, 운동 사이엔 다음 순서.",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

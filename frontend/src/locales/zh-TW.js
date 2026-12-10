@@ -5995,4 +5995,6 @@ export default {
   "A set of bands and a door to anchor them.": "一組彈力帶，加上一扇用來固定的門。",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "它會自己跟著動作和時刻變化：舉重時是重量和次數，支撐或休息時是計時，動作之間是下一步。",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

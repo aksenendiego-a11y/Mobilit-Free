@@ -6049,4 +6049,6 @@ export default {
   "A set of bands and a door to anchor them.": "Några gummiband och en dörr att fästa dem i.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Den följer övningen och stunden av sig själv: vikt och reps för ett lyft, klockan för en hållning eller vila, vad som kommer härnäst mellan övningarna.",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

@@ -6002,4 +6002,6 @@ export default {
   "A set of bands and a door to anchor them.": "Kilka gum i drzwi, żeby je zaczepić.",
   "It follows the exercise and the moment by itself: weight and reps for a lift, the clock for a hold or a rest, what’s next between exercises.": "Sam dopasowuje się do ćwiczenia i chwili: ciężar i powtórzenia przy podnoszeniu, zegar przy izometrii albo przerwie, co dalej między ćwiczeniami.",
   "Streaks, the Coach, the lot.": "Streaks, the Coach, the lot.",
+  "Pick one routine or more.": "Pick one routine or more.",
+  "Note (optional)": "Note (optional)",
 }

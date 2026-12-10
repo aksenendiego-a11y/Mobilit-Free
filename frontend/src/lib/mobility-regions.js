@@ -1,7 +1,7 @@
 // Mobility regions ("per body zones", Gowod-style): the joints/body areas a daily
 // mobility plan can target. Each region maps to the catalogue's own vocabulary —
 // target muscle (`tg`), main muscle (`mg`), secondary muscles (`sm`) and body
-// part (`bp`) — so the mapping stays true to the 1,009 retained exercises and
+// part (`bp`) — so the mapping stays true to the 291 test-catalogue exercises and
 // never names a removed strength exercise. Labels are pt-BR first: this fork's
 // users build mobility in Portuguese; `name` keeps the canonical English label.
 import { CATALOGUE } from './exercises.js'

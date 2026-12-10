@@ -158,8 +158,8 @@ const profileOf = S => ({
 const sampleRoutine = S => ({
   id: SAMPLE_ROUTINE_ID, name: t('Practice run'), emoji: 'barbell',
   ex: [
-    { id: '1051', sets: 2, mode: 'time', sec: 30, weight: 0 },
-    { id: '1943', sets: 2, mode: 'time', sec: 45, weight: 0 },
+    { id: '20090', sets: 2, mode: 'time', sec: 30, weight: 0 },
+    { id: '20174', sets: 2, mode: 'time', sec: 45, weight: 0 },
   ],
 })
 // The data tutorial's pretend workout (today, so it heads History) and a weigh-in to go with it.
@@ -170,8 +170,8 @@ function addSamples(s) {
     id: SAMPLE_WORKOUT_ID, name: t('Practice session'), d, start: now - 70 * 60000, end: now - 15 * 60000,
     note: t('Felt strong. Probably the coffee.'),
     entries: [
-      { id: '1051', sets: [{ sec: 30, done: true }, { sec: 30, done: true }] },
-      { id: '1943', sets: [{ sec: 45, done: true }, { sec: 45, done: true }] },
+      { id: '20090', sets: [{ sec: 30, done: true }, { sec: 30, done: true }] },
+      { id: '20174', sets: [{ sec: 45, done: true }, { sec: 45, done: true }] },
     ],
   }]
   if (!(s.bodyweight || []).some(b => b.d === d)) {

@@ -21,38 +21,38 @@
       "name": "Reset",
       "exercises": [
         {
-          "id": "1053",
+          "id": "20090",
           "sets": 2,
           "sec": 30,
           "rest": 15,
           "note": "Each side."
         },
         {
-          "id": "4553",
+          "id": "20129",
           "sets": 2,
-          "reps": 8,
-          "rest": 30
+          "rest": 30,
+          "sec": 30
         },
         {
-          "id": "1428",
+          "id": "20204",
           "sets": 2,
-          "reps": 10,
-          "rest": 15
+          "rest": 15,
+          "sec": 30
         },
         {
-          "id": "2329",
+          "id": "20013",
           "sets": 2,
-          "reps": 10,
-          "rest": 30
+          "rest": 30,
+          "sec": 30
         },
         {
-          "id": "1604",
+          "id": "20044",
           "sets": 2,
-          "reps": 8,
-          "rest": 30
+          "rest": 30,
+          "sec": 30
         },
         {
-          "id": "0945",
+          "id": "20174",
           "sets": 2,
           "sec": 30,
           "rest": 20

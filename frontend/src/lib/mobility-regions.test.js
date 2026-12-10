@@ -17,7 +17,7 @@ describe('mobility regions', () => {
   it('has real coverage in the retained catalogue for every region', () => {
     for (const id of REGION_IDS) {
       const list = exercisesForRegion(id)
-      expect(list.length, id).toBeGreaterThanOrEqual(20)
+      expect(list.length, id).toBeGreaterThanOrEqual(5)
       expect(list.every(e => CATALOGUE.includes(e)), id).toBe(true)
       expect(list.every(e => ['mobility', 'stretching', 'yoga', 'pilates'].includes(e.cat)), id).toBe(true)
     }

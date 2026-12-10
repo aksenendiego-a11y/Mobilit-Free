@@ -6006,7 +6006,7 @@ export default {
   "Mobility time": "Mobility time",
   "Focus area": "Focus area",
   "No mobility time yet.": "No mobility time yet.",
-  "{0} mobility, stretching, yoga and Pilates exercises": "{0} mobility, stretching, yoga and Pilates exercises",
+  "{0} mobility and stretching exercises": "{0} mobility and stretching exercises",
 
   'Android blocks unencrypted http:// connections from apps, so this phone can only reach an https:// endpoint. Put HTTPS in front of it (Tailscale or a reverse proxy), or choose “Use my self-hosted openGym”: your server can reach an http:// model on its own network.': 'Android bloquea las conexiones http:// sin cifrar desde las apps, así que este teléfono solo puede llegar a un endpoint https://. Pon HTTPS delante (Tailscale o un proxy inverso), o elige «Usar mi openGym autoalojado»: tu servidor sí puede llegar a un modelo http:// en su propia red.',
   'combat': 'combate',

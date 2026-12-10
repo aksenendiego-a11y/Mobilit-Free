@@ -6007,7 +6007,7 @@ export default {
   "Mobility time": "Mobility time",
   "Focus area": "Focus area",
   "No mobility time yet.": "No mobility time yet.",
-  "{0} mobility, stretching, yoga and Pilates exercises": "{0} mobility, stretching, yoga and Pilates exercises",
+  "{0} mobility and stretching exercises": "{0} mobility and stretching exercises",
 
   'Android blocks unencrypted http:// connections from apps, so this phone can only reach an https:// endpoint. Put HTTPS in front of it (Tailscale or a reverse proxy), or choose “Use my self-hosted openGym”: your server can reach an http:// model on its own network.': 'Android는 앱의 암호화되지 않은 http:// 연결을 차단하므로 이 휴대폰은 https:// 엔드포인트에만 연결할 수 있습니다. 앞단에 HTTPS를 두거나(Tailscale 또는 리버스 프록시) “내 자체 호스팅 openGym 사용”을 선택하세요. 서버는 자체 네트워크의 http:// 모델에 연결할 수 있습니다.',
   'combat': '격투기',

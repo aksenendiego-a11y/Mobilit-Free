@@ -38,32 +38,32 @@ export function assessmentLevelLabel(level, lang) {
 // retained catalogue exercise that demonstrates the test movement.
 export const ASSESSMENT_AREAS = [
   {
-    id: 'ombro', name: 'Shoulders', pt: 'Ombro', regions: ['ombro', 'escapular'], test: '11796',
+    id: 'ombro', name: 'Shoulders', pt: 'Ombro', regions: ['ombro', 'escapular'], test: '20108',
     instructions: 'Standing, reach one hand up your back from below and the other over your shoulder, and try to touch the fingertips of both hands.',
     instructionsPt: 'Em pé, leve uma mão por trás das costas, por baixo, e a outra por cima do ombro, e tente encostar os dedos das duas mãos.',
   },
   {
-    id: 'overhead', name: 'Overhead', pt: 'Acima da cabeça', regions: ['ombro', 'toracica'], test: '4394',
+    id: 'overhead', name: 'Overhead', pt: 'Acima da cabeça', regions: ['ombro', 'toracica'], test: '20040',
     instructions: 'With your back to a wall, heels, lower back and head touching it, raise both straight arms overhead until your hands touch the wall, without arching your lower back.',
     instructionsPt: 'De costas para a parede, calcanhares, lombar e cabeça encostados nela, levante os dois braços esticados até encostar as mãos na parede, sem arquear a lombar.',
   },
   {
-    id: 'quadril', name: 'Hips', pt: 'Quadril', regions: ['quadril'], test: '3500',
+    id: 'quadril', name: 'Hips', pt: 'Quadril', regions: ['quadril'], test: '20008',
     instructions: 'Squat as low as you can, heels on the floor and chest up, and hold for 5 seconds.',
     instructionsPt: 'Agache o máximo que conseguir, com os calcanhares no chão e o peito para cima, e segure 5 segundos.',
   },
   {
-    id: 'cadeia', name: 'Posterior chain', pt: 'Cadeia posterior', regions: ['lombar', 'quadril'], test: '3212',
+    id: 'cadeia', name: 'Posterior chain', pt: 'Cadeia posterior', regions: ['lombar', 'quadril'], test: '20231',
     instructions: 'Standing with straight legs, fold forward and try to touch the floor with your fingertips.',
     instructionsPt: 'Em pé, com as pernas esticadas, dobre o tronco para a frente e tente tocar o chão com as pontas dos dedos.',
   },
   {
-    id: 'tornozelo', name: 'Ankles', pt: 'Tornozelo', regions: ['tornozelo', 'panturrilha'], test: '2761',
+    id: 'tornozelo', name: 'Ankles', pt: 'Tornozelo', regions: ['tornozelo', 'panturrilha'], test: '20044',
     instructions: 'Facing a wall, foot about 10 cm from it, drive your knee to the wall without lifting your heel off the floor.',
     instructionsPt: 'De frente para a parede, com o pé a cerca de 10 cm dela, leve o joelho até a parede sem tirar o calcanhar do chão.',
   },
   {
-    id: 'toracica', name: 'Thoracic spine', pt: 'Torácica', regions: ['toracica', 'escapular'], test: '8052',
+    id: 'toracica', name: 'Thoracic spine', pt: 'Torácica', regions: ['toracica', 'escapular'], test: '20248',
     instructions: 'On all fours, one hand behind your head, rotate that elbow up as far as you can without moving your hips.',
     instructionsPt: 'De quatro apoios, com uma mão atrás da cabeça, gire o cotovelo para cima o máximo que conseguir, sem mexer o quadril.',
   },

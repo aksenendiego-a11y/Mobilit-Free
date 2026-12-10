@@ -89,9 +89,15 @@ export function build(opts, root = ROOT) {
   }
   const names = loadNames(path.join(root, 'catalogue'), [...allIds])
 
-  // The licensed stills: 180 px, only the ones these pages show, and the notice beside them.
-  for (const id of allIds) fs.copyFileSync(path.join(root, 'catalogue/media/still', id + '.webp'), path.join(out, 'media', id + '.webp'))
-  fs.copyFileSync(path.join(root, 'catalogue/media/NOTICE.md'), path.join(out, 'media/NOTICE.md'))
+  // Exercise stills, only the ones these pages show, and the notice beside them.
+  // The test catalogue has no media (placeholders in the app), so missing stills are skipped.
+  let stills = 0
+  for (const id of allIds) {
+    const src = path.join(root, 'catalogue/media/still', id + '.webp')
+    if (fs.existsSync(src)) { fs.copyFileSync(src, path.join(out, 'media', id + '.webp')); stills++ }
+  }
+  if (stills && fs.existsSync(path.join(root, 'catalogue/media/NOTICE.md')))
+    fs.copyFileSync(path.join(root, 'catalogue/media/NOTICE.md'), path.join(out, 'media/NOTICE.md'))
 
   // Module imports carry the same stamp as the pages' own links, so a new build is never half cached.
   for (const f of assetFiles) {

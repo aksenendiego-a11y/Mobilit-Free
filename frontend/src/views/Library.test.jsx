@@ -119,24 +119,24 @@ describe('Library header count', () => {
   afterEach(() => _setLangState('en', {}, null, null))
 
   it('shows only the catalogue while you have no exercises of your own', () => {
-    expect(sub(render())).toBe(`${EXDB.length} mobility, stretching, yoga and Pilates exercises`)
+    expect(sub(render())).toBe(`${EXDB.length} mobility and stretching exercises`)
   })
 
   it('adds "+ 1 of your own" for a single custom exercise', () => {
     mocks.S.customEx = own(1)
-    expect(sub(render())).toBe(`${EXDB.length + 1} mobility, stretching, yoga and Pilates exercises`)
+    expect(sub(render())).toBe(`${EXDB.length + 1} mobility and stretching exercises`)
   })
 
   it('adds the count for several custom exercises', () => {
     mocks.S.customEx = own(5)
-    expect(sub(render())).toBe(`${EXDB.length + 5} mobility, stretching, yoga and Pilates exercises`)
+    expect(sub(render())).toBe(`${EXDB.length + 5} mobility and stretching exercises`)
   })
 
   it('shows the count line in the chosen language', async () => {
     const { default: ru } = await import('../locales/ru.js')
     _setLangState('ru', ru, null, null)
     mocks.S.customEx = own(5)
-    expect(sub(render())).toBe(ru['{0} mobility, stretching, yoga and Pilates exercises'].replace('{0}', String(EXDB.length + 5)))
+    expect(sub(render())).toBe(ru['{0} mobility and stretching exercises'].replace('{0}', String(EXDB.length + 5)))
   })
 
   it('keeps the subtitle on one line on wider screens, clipping with an ellipsis', () => {
@@ -166,15 +166,15 @@ describe('Library similar exercises', () => {
 
   it('offers what comes close instead of "No match" when nothing matches exactly', () => {
     const host = render()
-    search(host, 'dumbbell curl qwxz')
+    search(host, 'pigeon qwxz')
     expect(label(host)).toBe('No exact match. These come close:')
     expect(host.textContent).not.toContain('No match')
-    expect(names(host).slice(0, 5).some(n => /dumbbell.*curl/.test(n))).toBe(true)
+    expect(names(host).slice(0, 5).some(n => /pigeon/.test(n))).toBe(true)
   })
 
   it('lists similar ones under a short result list, without repeating a result', () => {
     const host = render()
-    search(host, 'jefferson curl') // Mobilit-Free fork: 'face pull' has no retained exercise, so nothing matches at all; the jefferson curls are a short exact list
+    search(host, 'hamstring stretch') // short exact list in the test catalogue
     expect(label(host)).toBe('Similar exercises')
     const all = names(host)
     expect(new Set(all).size).toBe(all.length)
@@ -209,7 +209,8 @@ describe('Library gym filter while searching', () => {
     homeOnlyDumbbells()
     const host = render()
     expect(line(host)).toBeUndefined()
-    search(host, 'dumbbell curl')
+    mocks.S.equipProfiles = [{ id: 'home', name: 'Home', equipment: ['band'], accV: 1 }]
+    search(host, 'banded pigeon')
     expect(names(host).length).toBeGreaterThan(0)
     expect(line(host)).toBeUndefined()
   })
@@ -228,15 +229,15 @@ describe('Library filters, several picks', () => {
     const root = createRoot(sh); mounted.push(root)
     act(() => root.render(sheet.render(() => {})))
     const chip = text => [...sh.querySelectorAll('.chip')].find(b => b.textContent.trim() === text)
-    act(() => { chip('dumbbell').click() })
-    act(() => { chip('cable').click() })
-    expect(chip('dumbbell').getAttribute('aria-pressed')).toBe('true')
-    expect(chip('cable').getAttribute('aria-pressed')).toBe('true')
+    act(() => { chip('band').click() })
+    act(() => { chip('roller').click() })
+    expect(chip('band').getAttribute('aria-pressed')).toBe('true')
+    expect(chip('roller').getAttribute('aria-pressed')).toBe('true')
     const clears = () => [...host.querySelectorAll('.lib-filters .chip.on.ichip:not(.lib-fbtn)')].map(b => b.getAttribute('aria-label'))
-    expect(clears()).toEqual(['Clear: dumbbell', 'Clear: cable'])
-    const eqs = new Set([...host.querySelectorAll('.item .ss')].slice(1).map(x => x.textContent.split(' · ').at(-1)))
-    expect([...eqs].sort()).toEqual(['cable', 'dumbbell'])
+    expect(clears()).toEqual(['Clear: band', 'Clear: roller'])
+    // Subtitles show the Portuguese muscle labels now; the filtered names carry the kit.
+    expect(names(host).every(n => /band|roller/i.test(n))).toBe(true)
     act(() => { host.querySelector('.lib-filters .chip.on.ichip:not(.lib-fbtn)').click() })
-    expect(clears()).toEqual(['Clear: cable'])
+    expect(clears()).toEqual(['Clear: roller'])
   })
 })

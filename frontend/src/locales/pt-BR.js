@@ -4417,7 +4417,7 @@ export const PT_BR_OVERRIDES = {
   "Mobility time": "Tempo de mobilidade",
   "Focus area": "Área de foco",
   "No mobility time yet.": "Ainda sem tempo de mobilidade.",
-  "{0} mobility, stretching, yoga and Pilates exercises": "{0} exercícios de mobilidade, alongamento, yoga e pilates",
+  "{0} mobility and stretching exercises": "{0} exercícios de mobilidade e alongamento",
 
   "A set of bands and a door to anchor them.": "Um jogo de elásticos e uma porta para prendê-los.",
   'Android blocks unencrypted http:// connections from apps, so this phone can only reach an https:// endpoint. Put HTTPS in front of it (Tailscale or a reverse proxy), or choose “Use my self-hosted openGym”: your server can reach an http:// model on its own network.': 'O Android bloqueia conexões http:// não criptografadas feitas por aplicativos, então este celular só consegue acessar um endpoint https://. Coloque HTTPS na frente (Tailscale ou um proxy reverso), ou escolha “Usar meu openGym auto-hospedado”: seu servidor consegue acessar um modelo http:// na própria rede.',

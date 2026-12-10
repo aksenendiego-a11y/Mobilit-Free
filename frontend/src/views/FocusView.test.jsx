@@ -12,8 +12,8 @@ vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})) }))
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const clone = value => JSON.parse(JSON.stringify(value))
-const CAT = '1051' // cat stretch, a retained mobility exercise
-const PIGEON = '1943'
+const CAT = '20090' // cat and cow, a retained mobility exercise
+const PIGEON = '20174'
 
 let root, container, sheetRoot, sheetContainer
 

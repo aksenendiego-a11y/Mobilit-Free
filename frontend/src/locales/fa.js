@@ -5974,7 +5974,7 @@ export default {
   "Mobility time": "Mobility time",
   "Focus area": "Focus area",
   "No mobility time yet.": "No mobility time yet.",
-  "{0} mobility, stretching, yoga and Pilates exercises": "{0} mobility, stretching, yoga and Pilates exercises",
+  "{0} mobility and stretching exercises": "{0} mobility and stretching exercises",
 
   "Android blocks unencrypted http:// connections from apps, so this phone can only reach an https:// endpoint. Put HTTPS in front of it (Tailscale or a reverse proxy), or choose “Use my self-hosted openGym”: your server can reach an http:// model on its own network.": "اندروید اتصال رمزگذاری‌نشده http:// از داخل برنامه‌ها را مسدود می‌کند؛ بنابراین این گوشی فقط به نشانی https:// متصل می‌شود. با Tailscale یا یک پراکسی معکوس، HTTPS را فعال کنید یا «استفاده از openGym روی سرور شخصی» را انتخاب کنید؛ سرور شما می‌تواند به مدل http:// در شبکه خودش متصل شود.",
   "combat": "رزمی",

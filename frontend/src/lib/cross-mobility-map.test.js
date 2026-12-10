@@ -135,10 +135,10 @@ describe('cross mobility map', () => {
   })
 
   it('picks the best exercise for the movement\'s most-demanded region', () => {
-    expect(bestExerciseForMovement(crossMovementById('snatch'))).toEqual({ region: 'ombro', exerciseId: '4394' })
-    expect(bestExerciseForMovement(crossMovementById('deadlift'))).toEqual({ region: 'quadril', exerciseId: '1511' })
-    expect(bestExerciseForMovement(crossMovementById('thruster'))).toEqual({ region: 'quadril', exerciseId: '2988' })
-    expect(bestExerciseForMovement(crossMovementById('bench-press'))).toEqual({ region: 'ombro', exerciseId: '1271' })
+    expect(bestExerciseForMovement(crossMovementById('snatch'))).toEqual({ region: 'ombro', exerciseId: '20040' })
+    expect(bestExerciseForMovement(crossMovementById('deadlift'))).toEqual({ region: 'quadril', exerciseId: '20129' })
+    expect(bestExerciseForMovement(crossMovementById('thruster'))).toEqual({ region: 'quadril', exerciseId: '20008' })
+    expect(bestExerciseForMovement(crossMovementById('bench-press'))).toEqual({ region: 'ombro', exerciseId: '20013' })
     expect(bestExerciseForMovement(null)).toBeNull()
   })
 
@@ -146,8 +146,8 @@ describe('cross mobility map', () => {
     // Snatch ranks quadril 4th, deadlift ranks it 1st: the deadlift's
     // hamstring stretch wins for quadril, not the snatch's pigeon stretch.
     const best = bestExercisesForMovements([crossMovementById('snatch'), crossMovementById('deadlift')])
-    expect(best.quadril).toBe('1511')
-    expect(best.ombro).toBe('4394')
-    expect(best.lombar).toBe('1051')
+    expect(best.quadril).toBe('20129')
+    expect(best.ombro).toBe('20040')
+    expect(best.lombar).toBe('20090')
   })
 })

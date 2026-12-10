@@ -6006,7 +6006,7 @@ export default {
   "Mobility time": "Mobility time",
   "Focus area": "Focus area",
   "No mobility time yet.": "No mobility time yet.",
-  "{0} mobility, stretching, yoga and Pilates exercises": "{0} mobility, stretching, yoga and Pilates exercises",
+  "{0} mobility and stretching exercises": "{0} mobility and stretching exercises",
 
   "Android blocks unencrypted http:// connections from apps, so this phone can only reach an https:// endpoint. Put HTTPS in front of it (Tailscale or a reverse proxy), or choose “Use my self-hosted openGym”: your server can reach an http:// model on its own network.": "„Android“ blokuoja nešifruotas http:// jungtis iš programų, todėl šis telefonas gali pasiekti tik https:// galinę tašką. Prie URL pridėkite HTTPS (naudojant „Tailscale“ arba atvirkštinį proxy), arba pasirinkite „Naudoti mano savarankiškai valdomą openGym“: jūsų serveris gali pasiekti http:// modelį savo vidiniame tinkle.",
   "combat": "kovos",

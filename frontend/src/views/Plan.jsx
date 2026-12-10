@@ -497,6 +497,7 @@ function Routines({ S, update, nav }) {
         : <span />}
       <div className="row" style={{ gap: 8 }}>
         <Button size="sm" variant="tinted" icon="sparkles" data-tour="plan-mobility" onClick={() => nav('/mobility')}>{t('Build mobility')}</Button>
+        <Button size="sm" variant="tinted" onClick={() => nav('/mobility?mode=weekly')}>{t('Weekly plan')}</Button>
         <Button size="sm" variant="tinted" icon="plus" data-tour="plan-new" onClick={addRoutine}>{t('New routine')}</Button>
       </div>
     </div>

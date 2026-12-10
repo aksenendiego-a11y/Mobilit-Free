@@ -104,6 +104,10 @@ export const DEF = {
   // per assessment, newest last — { id, date, createdAt, scores, overall }.
   // Older profiles have no key; readers default to [].
   mobilityAssessments: [],
+  // The generated weekly mobility plan (lib/mobility-weekly.js): the whole
+  // week as plain data, or null before one is generated. Regenerating
+  // replaces it; older profiles have no key and readers default to null.
+  mobilityWeeklyPlan: null,
   // A note per day off (#261): { [iso]: { tag, text, _ts } } (lib/day-notes.js). A noted day is
   // excused from the missed-day nudge; each day merges on its own stamp (lib/sync-merge.js).
   dayNotes: {},

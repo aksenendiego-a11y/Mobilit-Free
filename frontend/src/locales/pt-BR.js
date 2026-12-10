@@ -4401,6 +4401,20 @@ export const PT_BR_OVERRIDES = {
   "See my assessment": "Ver minha avaliação",
   "Prioritizing your lowest-scored areas.": "Priorizando suas áreas com menor score.",
 
+  // --- Weekly mobility plan ("Plano semanal") ---
+  "Weekly plan": "Plano semanal",
+  "Training days": "Dias de treino",
+  "Pick the days you will do mobility. The other days are rest.": "Escolha os dias em que você vai fazer mobilidade. Os outros dias são de descanso.",
+  "Pick at least one day.": "Escolha pelo menos um dia.",
+  "Generate week": "Gerar a semana",
+  "Regenerate week": "Regenerar a semana",
+  "Week of {0}": "Semana de {0}",
+  "Rest day": "Dia de descanso",
+  "Pending": "Pendente",
+  "Focus: {0}": "Foco: {0}",
+  "No weekly plan yet. Pick your days and minutes, then generate the week.": "Ainda sem plano semanal. Escolha os dias e os minutos e gere a semana.",
+  "The eleven regions are spread over your training days, weakest areas first. Exercises do not repeat within the week.": "As onze regiões são distribuídas pelos seus dias de treino, áreas mais fracas primeiro. Os exercícios não se repetem dentro da semana.",
+
   "Move and recover": "Mova-se e recupere-se",
   "Mobility time": "Tempo de mobilidade",
   "Focus area": "Área de foco",

@@ -15,6 +15,8 @@ import { REGIONS, regionById, regionLabel } from '../lib/mobility-regions.js'
 import { CROSS_MOVEMENTS, crossMovementLabel, resolveCrossMovement } from '../lib/cross-mobility-map.js'
 import { buildMobilityPlan, buildCrossPlan, planToRoutine, MOBILITY_DURATIONS } from '../lib/mobility-planner.js'
 import { latestAssessment, scoreBand, scoreBandLabel } from '../lib/mobility-assessment.js'
+import { buildWeeklyPlan, isWeeklyPlan, weeklyDayStatus, WEEK_ORDER, DEFAULT_WEEKDAYS } from '../lib/mobility-weekly.js'
+import { DAYN, fmtDate, todayISO } from '../lib/format.js'
 import { Button, Section, Segmented, TextField } from '../components/ui.jsx'
 import { startOrPreview } from '../components/StartSheets.jsx'
 
@@ -26,7 +28,11 @@ export default function MobilityBuilder() {
   const update = useStore(s => s.update)
   const assessment = latestAssessment(S.mobilityAssessments || [])
   const [params] = useSearchParams()
-  const [mode, setMode] = useState(params.get('mode') === 'cross' ? 'cross' : 'daily')
+  const weeklyPlan = isWeeklyPlan(S.mobilityWeeklyPlan) ? S.mobilityWeeklyPlan : null
+  const [mode, setMode] = useState(['cross', 'weekly'].includes(params.get('mode')) ? params.get('mode') : 'daily')
+  const [weekdays, setWeekdays] = useState(weeklyPlan?.weekdays?.length ? weeklyPlan.weekdays : DEFAULT_WEEKDAYS)
+  const [weeklyMinutes, setWeeklyMinutes] = useState(weeklyPlan?.minutes || 10)
+  const [savedDays, setSavedDays] = useState({})
   const [regions, setRegions] = useState(['quadril', 'ombro'])
   const [minutes, setMinutes] = useState(10)
   const [phase, setPhase] = useState(params.get('phase') === 'post' ? 'post' : 'pre')
@@ -78,6 +84,32 @@ export default function MobilityBuilder() {
     if (startAfter) startOrPreview([routine.id])
   }
 
+  const generateWeek = () => {
+    setError('')
+    if (!weekdays.length) { setError(t('Pick at least one day.')); return }
+    const week = buildWeeklyPlan({
+      weekdays, minutes: weeklyMinutes, assessment,
+      workouts: S.workouts || [], seed: Date.now() % 2147483647,
+    })
+    if (!week) { setError(t('Pick at least one day.')); return }
+    // Regenerating replaces the stored week explicitly; the old one is
+    // not merged into the new one.
+    update(s => { s.mobilityWeeklyPlan = week })
+    setSavedDays({})
+  }
+
+  const saveDay = (day, startAfter) => {
+    if (savedDays[day.dateIso]) {
+      if (startAfter) startOrPreview([savedDays[day.dateIso]])
+      return
+    }
+    const routine = planToRoutine(day, `${t('Weekly plan')} — ${t(DAYN[day.weekday])}`)
+    if (!routine) return
+    update(s => { s.routines.push(routine) })
+    setSavedDays(prev => ({ ...prev, [day.dateIso]: routine.id }))
+    if (startAfter) startOrPreview([routine.id])
+  }
+
   const planRegions = useMemo(() => plan ? [...new Set(plan.items.map(i => i.region))] : [], [plan])
 
   // 131 movements is too many chips to scan: filter the list by name, pt
@@ -108,9 +140,68 @@ export default function MobilityBuilder() {
     <Section title={t('What to build')}>
       <Segmented options={[
         { value: 'daily', label: t('Daily mobility') },
+        { value: 'weekly', label: t('Weekly plan') },
         { value: 'cross', label: t('Cross workout') },
       ]} value={mode} onChange={v => { setMode(v); setPlan(null); setSavedId(null); setError('') }} />
     </Section>
+
+
+    {mode === 'weekly' && <>
+      <Section title={t('Training days')} footer={t('Pick the days you will do mobility. The other days are rest.')}>
+        <div className="chips-row">
+          {WEEK_ORDER.map(d => <button key={d} type="button" className={'chip' + (weekdays.includes(d) ? ' on' : '')}
+            aria-pressed={weekdays.includes(d)} onClick={() => toggle(weekdays, setWeekdays, d)}>
+            {t(DAYN[d])}</button>)}
+        </div>
+      </Section>
+      <Section title={t('Duration')}>
+        <Segmented options={MOBILITY_DURATIONS.map(m => ({ value: m, label: `${m} min` }))} value={weeklyMinutes} onChange={setWeeklyMinutes} />
+      </Section>
+      {error && <p className="intg-problem" role="alert">{error}</p>}
+      <Button variant="primary" icon="plus" onClick={generateWeek}>
+        {weeklyPlan ? t('Regenerate week') : t('Generate week')}
+      </Button>
+      <Section title={t('Your week')}
+        footer={t('The eleven regions are spread over your training days, weakest areas first. Exercises do not repeat within the week.')}>
+        {!weeklyPlan && <p className="sub">{t('No weekly plan yet. Pick your days and minutes, then generate the week.')}</p>}
+        {weeklyPlan && <>
+          <p className="sub">{t('Week of {0}', fmtDate(weeklyPlan.weekStartIso))}</p>
+          {weeklyPlan.assessmentId && <p className="sub">{t('Prioritizing your lowest-scored areas.')}</p>}
+          {weeklyPlan.days.map(day => {
+            const status = weeklyDayStatus(day, S.workouts || [], todayISO())
+            const statusLabel = { rest: t('Rest day'), done: t('Done'), today: t('Today'), pending: t('Pending'), missed: t('Missed') }[status]
+            return <div key={day.dateIso} className="weekly-day">
+              <div className="row between">
+                <span className="tt">{t(DAYN[day.weekday])} · {fmtDate(day.dateIso)}</span>
+                <span className="tag">{statusLabel}</span>
+              </div>
+              {day.rest
+                ? <p className="sub">{t('Rest day')}</p>
+                : <>
+                  <p className="sub">{t('Focus: {0}', day.regions.map(id => regionLabel(regionById(id), lang)).join(', '))} · {day.minutes} min</p>
+                  <div className="list">
+                    {day.items.map((item, i) => {
+                      const ex = EXIDX[item.id]
+                      if (!ex) return null
+                      return <div key={item.id + i} className="item">
+                        <span className="grow"><span className="tt">{exerciseNameFor(ex)}</span>
+                          <span className="ss">{regionLabel(regionById(item.region), lang)}</span></span>
+                        <span className="tag">{fmtSec(item.sec)}</span>
+                      </div>
+                    })}
+                  </div>
+                  <div className="row" style={{ marginTop: 10 }}>
+                    <Button variant="primary" aria-label={`${t('Start')} — ${t(DAYN[day.weekday])}`} onClick={() => saveDay(day, true)}>{t('Start')}</Button>
+                    {savedDays[day.dateIso]
+                      ? <Button variant="tinted" onClick={() => nav('/plan/r/' + savedDays[day.dateIso])}>{t('Open in Plan')}</Button>
+                      : <Button variant="tinted" aria-label={`${t('Save as routine')} — ${t(DAYN[day.weekday])}`} onClick={() => saveDay(day, false)}>{t('Save as routine')}</Button>}
+                  </div>
+                </>}
+            </div>
+          })}
+        </>}
+      </Section>
+    </>}
 
     {mode === 'daily' ? <Section title={t('Body regions')} footer={t('Pick one or more regions.')}>
       <div className="chips-row">
@@ -118,7 +209,7 @@ export default function MobilityBuilder() {
           aria-pressed={regions.includes(r.id)} onClick={() => toggle(regions, setRegions, r.id)}>
           {regionLabel(r, lang)}</button>)}
       </div>
-    </Section> : <>
+    </Section> : mode === 'cross' ? <>
       <Section title={t('Cross movements')} footer={t('Pick from the list, or type a movement and add it.')}>
         <div className="row" style={{ marginBottom: 10 }}>
           <TextField value={query} onChange={e => setQuery(e.target.value)} placeholder={t('Search movements…')} />
@@ -141,8 +232,9 @@ export default function MobilityBuilder() {
           { value: 'post', label: t('After the WOD') },
         ]} value={phase} onChange={setPhase} />
       </Section>
-    </>}
+    </> : null}
 
+    {mode !== 'weekly' && <>
     <Section title={t('Duration')}>
       <Segmented options={MOBILITY_DURATIONS.map(m => ({ value: m, label: `${m} min` }))} value={minutes} onChange={setMinutes} />
     </Section>
@@ -173,6 +265,7 @@ export default function MobilityBuilder() {
           <Button variant="tinted" onClick={() => save(false)}>{t('Save as routine')}</Button>
           <Button variant="primary" onClick={() => save(true)}>{t('Save and start')}</Button>
         </div>}
+    </>}
     </>}
   </div>
 }

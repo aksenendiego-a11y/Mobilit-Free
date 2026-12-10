@@ -5991,6 +5991,18 @@ export default {
   "See my assessment": "Ver a minha avaliação",
   "Prioritizing your lowest-scored areas.": "A priorizar as tuas áreas com pior score.",
 
+  // --- Weekly mobility plan ("Plano semanal") ---
+  "Weekly plan": "Plano semanal",
+  "Training days": "Dias de treino",
+  "Pick the days you will do mobility. The other days are rest.": "Escolhe os dias em que vais fazer mobilidade. Os outros dias são de descanso.",
+  "Pick at least one day.": "Escolhe pelo menos um dia.",
+  "Generate week": "Gerar a semana",
+  "Regenerate week": "Regenerar a semana",
+  "Pending": "Pendente",
+  "Focus: {0}": "Foco: {0}",
+  "No weekly plan yet. Pick your days and minutes, then generate the week.": "Ainda sem plano semanal. Escolhe os dias e os minutos e gera a semana.",
+  "The eleven regions are spread over your training days, weakest areas first. Exercises do not repeat within the week.": "As onze regiões são distribuídas pelos teus dias de treino, áreas mais fracas primeiro. Os exercícios não se repetem dentro da semana.",
+
   "Move and recover": "Mexe-te e recupera",
   "Mobility time": "Tempo de mobilidade",
   "Focus area": "Área de foco",

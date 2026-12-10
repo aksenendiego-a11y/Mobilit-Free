@@ -4895,6 +4895,9 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .mobility-page .seg{border-radius:16px;padding:4px;background:var(--surface-2)}
 .mobility-page .seg button{min-height:44px;border-radius:12px;font-weight:600}
 .mobility-page .item{border-radius:20px}
+.weekly-day{margin-top:14px;padding:16px;border-radius:20px;background:var(--surface-2)}
+.weekly-day:first-of-type{margin-top:10px}
+.weekly-day .tt{font-weight:650}
 .assessment-score{display:flex;align-items:center;gap:18px}
 .assessment-score .score-ring{width:112px;height:112px;color:#fff;background:radial-gradient(circle at center,var(--mobility-blue) 0 58%,transparent 59%),conic-gradient(var(--mobility-teal) calc(var(--score)*1%),var(--surface-3) 0)}
 .assessment-areas{display:grid;gap:10px;margin-top:16px}

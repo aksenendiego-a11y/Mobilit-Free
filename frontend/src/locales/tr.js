@@ -5991,6 +5991,18 @@ export default {
   "See my assessment": "See my assessment",
   "Prioritizing your lowest-scored areas.": "Prioritizing your lowest-scored areas.",
 
+  // --- Weekly mobility plan ("Plano semanal") ---
+  "Weekly plan": "Weekly plan",
+  "Training days": "Training days",
+  "Pick the days you will do mobility. The other days are rest.": "Pick the days you will do mobility. The other days are rest.",
+  "Pick at least one day.": "Pick at least one day.",
+  "Generate week": "Generate week",
+  "Regenerate week": "Regenerate week",
+  "Pending": "Pending",
+  "Focus: {0}": "Focus: {0}",
+  "No weekly plan yet. Pick your days and minutes, then generate the week.": "No weekly plan yet. Pick your days and minutes, then generate the week.",
+  "The eleven regions are spread over your training days, weakest areas first. Exercises do not repeat within the week.": "The eleven regions are spread over your training days, weakest areas first. Exercises do not repeat within the week.",
+
   "Move and recover": "Move and recover",
   "Mobility time": "Mobility time",
   "Focus area": "Focus area",

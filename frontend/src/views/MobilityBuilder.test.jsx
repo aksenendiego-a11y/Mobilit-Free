@@ -134,4 +134,58 @@ describe('MobilityBuilder view', () => {
     expect(page.textContent).toContain('Cross movements')
     expect(button('After the WOD').getAttribute('aria-selected') ?? button('After the WOD').className).toBeTruthy()
   })
+
+  it('generates a weekly plan, persists it, and shows rest days', () => {
+    click('Weekly plan')
+    expect(page.textContent).toContain('No weekly plan yet')
+    click('Generate week')
+    expect(mocks.S.mobilityWeeklyPlan?.kind).toBe('weekly')
+    expect(mocks.S.mobilityWeeklyPlan.days).toHaveLength(7)
+    expect(mocks.S.mobilityWeeklyPlan.days.filter(d => d.rest)).toHaveLength(4)
+    expect(page.textContent).toContain('Your week')
+    expect(page.textContent).toContain('Rest day')
+    expect(page.textContent).toContain('Monday')
+    expect(page.textContent).toContain('Sunday')
+    const ids = mocks.S.mobilityWeeklyPlan.days.flatMap(d => d.items.map(i => i.id))
+    expect(new Set(ids).size).toBe(ids.length)
+    // The stored week is what a reopened screen shows.
+    act(() => root.unmount())
+    root = createRoot(page)
+    act(() => root.render(<MobilityBuilder />))
+    click('Weekly plan')
+    expect(page.textContent).toContain('Your week')
+    expect(page.textContent).not.toContain('No weekly plan yet')
+  })
+
+  it('starts and saves a weekly day as a routine, and regenerates explicitly', () => {
+    click('Weekly plan')
+    click('Generate week')
+    const firstId = mocks.S.mobilityWeeklyPlan.id
+    click('Start')
+    expect(mocks.S.routines).toHaveLength(1)
+    expect(mocks.S.routines[0].name).toContain('Weekly plan')
+    expect(mocks.startOrPreview).toHaveBeenCalledWith([mocks.S.routines[0].id])
+    click('Regenerate week')
+    expect(mocks.S.mobilityWeeklyPlan.id).not.toBe(firstId)
+    expect(mocks.S.mobilityWeeklyPlan.days).toHaveLength(7)
+  })
+
+  it('refuses a weekly plan with no training day picked', () => {
+    click('Weekly plan')
+    click('Monday')
+    click('Wednesday')
+    click('Friday')
+    click('Generate week')
+    expect(page.textContent).toContain('Pick at least one day.')
+    expect(mocks.S.mobilityWeeklyPlan).toBeUndefined()
+  })
+
+  it('opens in weekly mode from the Plan shortcut params', () => {
+    act(() => root.unmount())
+    mocks.params = new URLSearchParams('mode=weekly')
+    root = createRoot(page)
+    act(() => root.render(<MobilityBuilder />))
+    expect(page.textContent).toContain('Training days')
+    expect(page.textContent).toContain('Generate week')
+  })
 })

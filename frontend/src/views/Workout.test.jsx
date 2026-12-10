@@ -218,7 +218,7 @@ async function pressNext() {
   await act(async () => { button.dispatchEvent(new dom.Event('click', { bubbles: true })) })
 }
 
-const buttonNamed = name => container.querySelector(`button[aria-label="${name}"]`)
+const buttonNamed = name => container.querySelector(`button[aria-label="${name}"], button[aria-label$=": ${name}"]`)
 const click = async element => {
   expect(element).toBeTruthy()
   await act(async () => { element.dispatchEvent(new dom.Event('click', { bubbles: true })) })

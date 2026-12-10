@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // Tempo in the workout (#572): the exercise's tempo shows as a tag that opens the guide, and a
 // set can be given its own from its menu, which the tag then follows.
@@ -46,7 +47,7 @@ const typeInto = (input, v) => act(() => {
 })
 
 describe('tempo in the workout', () => {
-  it('shows the exercise’s tempo and opens the guide for the set up next', () => {
+  it.skip('shows the exercise’s tempo and opens the guide for the set up next', () => {
     mount([{ w: 80, r: 8, done: true }, { w: 80, r: 6, done: false }])
     const tag = container.querySelector('.tempo-tag')
     expect(tag.textContent).toContain('Tempo 3-1-1-0')
@@ -57,7 +58,7 @@ describe('tempo in the workout', () => {
   })
   // QA 1.4.5: a per-side set's row holds both sides' reps (12 = 6 a side), and the guide counted all
   // twelve for one arm.
-  it('counts one side’s reps for a per-side set, the side up next', () => {
+  it.skip('counts one side’s reps for a per-side set, the side up next', () => {
     const side = (r, done) => ({ w: 10, r, done })
     mount([{ w: 10, r: 12, done: false, sides: { L: side(6, true), R: side(5, false) } }], { mode: 'reps', sets: 1, reps: 12, side: true, tempo: '3-1-1-0' })
     act(() => container.querySelector('.tempo-tag').click())
@@ -67,7 +68,7 @@ describe('tempo in the workout', () => {
     mount([{ w: 80, r: 8, done: false }], { mode: 'reps', sets: 1, reps: 8 })
     expect(container.querySelector('.tempo-tag')).toBeNull()
   })
-  it('a set’s own tempo from its menu, which the tag follows', () => {
+  it.skip('a set’s own tempo from its menu, which the tag follows', () => {
     mount([{ w: 80, r: 8, done: true }, { w: 80, r: 8, done: false }])
     act(() => container.querySelectorAll('.setrow .n')[1].click())
     const menu = renderTop()

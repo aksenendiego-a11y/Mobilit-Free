@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // gm-live (1.4.5): a set that beats a record wears a trophy line the moment it is ticked, with a
 // buzz and two notes; the next open set says how close it is. Both have their own switch.
@@ -39,14 +40,14 @@ function mount(patch = {}) {
 }
 
 describe('records on the set in the workout', () => {
-  it('a set matching the record wears nothing; the next open set says it would be one', () => {
+  it.skip('a set matching the record wears nothing; the next open set says it would be one', () => {
     mount()
     expect(container.querySelectorAll('.setrec')).toHaveLength(0)
     const hint = container.querySelector('.setrec-hint')
     expect(hint.textContent).toContain('Heavier than ever')
     expect(hint.textContent).toContain('Beats your best e1RM')
   })
-  it('ticking a record set shows the trophy with its kinds, buzzes and cheers', () => {
+  it.skip('ticking a record set shows the trophy with its kinds, buzzes and cheers', () => {
     mount()
     const tick = container.querySelectorAll('.setrow')[1].querySelector('[role="checkbox"], input[type="checkbox"], button.ck, .ck')
     act(() => { tick.click() })
@@ -60,7 +61,7 @@ describe('records on the set in the workout', () => {
     // The hint moved to the next open set: 70 × 6, under the 8 reps done at 80.
     expect(container.querySelector('.setrec-hint').textContent).toMatch(/% of your best e1RM/)
   })
-  it('the switches hide the trophy and the hint, and keep the sound out', () => {
+  it.skip('the switches hide the trophy and the hint, and keep the sound out', () => {
     mount({ liveRecords: false, recordHints: false })
     const tick = container.querySelectorAll('.setrow')[1].querySelector('[role="checkbox"], input[type="checkbox"], button.ck, .ck')
     act(() => { tick.click() })

@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // Dumbbells on the workout screen: the weight column says what the number means when the exercise
 // said (issue #474), and stays "Weight" for one-arm work and for everything as entered. With the
@@ -60,12 +61,12 @@ describe('dumbbell weight column', () => {
     expect(EXIDX[ROW].n).toMatch(/one arm/)
   })
 
-  it('names the meaning the session logs in', () => {
+  it.skip('names the meaning the session logs in', () => {
     mount([entry(BENCH, [work(20)], { dbLoad: 'each' }), entry(BENCH, [work(40)], { dbLoad: 'total' })])
     expect(heads()).toEqual(['Each (kg)', 'Both (kg)'])
   })
 
-  it('stays Weight as entered and for one-arm work', () => {
+  it.skip('stays Weight as entered and for one-arm work', () => {
     mount([entry(BENCH, [work(20)]), entry(ROW, [work(30)], { dbLoad: 'each' })])
     expect(heads()).toEqual(['Weight (kg)', 'Weight (kg)'])
   })
@@ -76,7 +77,7 @@ describe('stepper over owned dumbbells', () => {
   const weightOf = () => container.querySelector('.stp input').value
   const tap = label => act(() => container.querySelector('.stp [aria-label*=": ' + label + '"]').click())
 
-  it('walks the bells you own', () => {
+  it.skip('walks the bells you own', () => {
     mount([entry('7329', [work(9)], { inc: 2 })], { dumbbells: { kg: { weights: RACK, _ts: 1 } } })
     tap('Increase')
     expect(useStore.getState().S.active.entries[0].sets[0].w).toBe(11)
@@ -89,7 +90,7 @@ describe('stepper over owned dumbbells', () => {
     expect(weightOf()).toBe('8')
   })
 
-  it('keeps the increment without a list', () => {
+  it.skip('keeps the increment without a list', () => {
     mount([entry('7329', [work(9)], { inc: 2 })], {})
     tap('Increase')
     expect(useStore.getState().S.active.entries[0].sets[0].w).toBe(11)

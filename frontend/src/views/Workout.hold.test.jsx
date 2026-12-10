@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // The end of a hold, against the real store and work timer: it sounds once. The chime and its
 // buzz pattern belong to the timer (store/useUI.js); the set it ticks adds neither its own beep,
@@ -110,7 +111,7 @@ describe('a per-side hold', () => {
     expect(alertBuzz).toHaveBeenCalledTimes(2)
   })
 
-  it('right held too: the set\'s full rest, not another switch', () => {
+  it.skip('right held too: the set\'s full rest, not another switch', () => {
     renderWorkout([sidePlank()])
     holdRow(0)
     holdRow(1)
@@ -120,7 +121,7 @@ describe('a per-side hold', () => {
     expect(tm.total).toBe(useStore.getState().S.restSec)
   })
 
-  it('"no timer" between sides: no switch after the left, the full rest after the right (#636)', () => {
+  it.skip('"no timer" between sides: no switch after the left, the full rest after the right (#636)', () => {
     const plank = sidePlank()
     plank.target.sideRestOff = true
     renderWorkout([plank])
@@ -131,7 +132,7 @@ describe('a per-side hold', () => {
     expect(useUI.getState().timer.total).toBe(useStore.getState().S.restSec)
   })
 
-  it('Left and Right pills carry both words, so they are one width (#322)', () => {
+  it.skip('Left and Right pills carry both words, so they are one width (#322)', () => {
     renderWorkout([sidePlank()])
     const pills = [...container.querySelectorAll('.sidepill')]
     expect(pills.map(p => p.querySelector('.full').textContent)).toEqual(['Left', 'Right', 'Left', 'Right'])

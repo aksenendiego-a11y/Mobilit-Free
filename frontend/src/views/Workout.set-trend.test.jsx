@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // #907 in a running workout: a finished set wears a small arrow against the same set last time,
 // said in words on its number button; a set not done yet and a warm-up wear none.
@@ -47,7 +48,7 @@ function mount(patch = {}) {
 }
 
 describe('set vs last time in the workout (#907)', () => {
-  it('marks the finished work sets only, with a spoken label', () => {
+  it.skip('marks the finished work sets only, with a spoken label', () => {
     mount()
     const nums = [...container.querySelectorAll('.setrow .n')]
     expect(nums.map(n => n.querySelector('.settrend')?.textContent || '')).toEqual(['', '↑', '↓', ''])

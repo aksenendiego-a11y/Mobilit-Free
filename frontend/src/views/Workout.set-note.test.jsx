@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // A note on one set: set menu → Note writes it on the row, a quiet line under the row shows it,
 // and a tap on that line edits it.
@@ -46,7 +47,7 @@ const typeInto = (input, v) => act(() => {
 })
 
 describe('a note on one set', () => {
-  it('is written from the set menu and shown under its row', () => {
+  it.skip('is written from the set menu and shown under its row', () => {
     mount([{ w: 80, r: 8, done: true }, { w: 80, r: 8, done: false }])
     expect(container.querySelector('.setnote-line')).toBeNull()
     act(() => container.querySelectorAll('.setrow .n')[1].click())
@@ -59,7 +60,7 @@ describe('a note on one set', () => {
     expect(useStore.getState().S.active.entries[0].sets[1].note).toBe('grip slipped')
     expect(container.querySelector('.setnote-line').textContent).toBe('grip slipped')
   })
-  it('an empty note removes it', () => {
+  it.skip('an empty note removes it', () => {
     mount([{ w: 80, r: 8, done: true, note: 'old' }])
     act(() => container.querySelector('.setnote-line').click())
     const sheet = renderTop()

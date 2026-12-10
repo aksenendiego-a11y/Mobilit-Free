@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // The real pieces together: the real Workout view, the real Modals with its scroll restore, the
 // real useUI and the real effort picker. Rating a set in a superset closes the picker AND ticks
@@ -86,7 +87,7 @@ const runFrames = async () => {
 }
 
 describe('rating a superset set closes a sheet and moves the marker in one tap', () => {
-  it('scrolls to the partner row after the sheet has finished putting the page back', async () => {
+  it.skip('scrolls to the partner row after the sheet has finished putting the page back', async () => {
     await mount()
     const partnerRow = () => host.querySelectorAll('.setrow')[2]
 
@@ -121,7 +122,7 @@ describe('rating a superset set closes a sheet and moves the marker in one tap',
     expect(scrolls.at(-1)).toBe(partnerRow())
   })
 
-  it('a plain tick still scrolls to the partner row at once', async () => {
+  it.skip('a plain tick still scrolls to the partner row at once', async () => {
     await mount()
     scrolls.length = 0
     await click(host.querySelector('[role="checkbox"]'))

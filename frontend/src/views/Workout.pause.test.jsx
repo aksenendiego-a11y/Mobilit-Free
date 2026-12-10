@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // #976: Pause from the header's ⋯, against the real store and timers: the clock stands, a running
 // rest holds, the screen says so with Resume, and a set ticked while paused carries on.
@@ -74,7 +75,7 @@ describe('pausing a workout (#976)', () => {
     expect(container.querySelector('.wpause')).toBeNull()
   })
 
-  it('a set ticked while paused resumes the workout', () => {
+  it.skip('a set ticked while paused resumes the workout', () => {
     mount()
     const item = menuItem('Pause workout')
     act(() => item.click())

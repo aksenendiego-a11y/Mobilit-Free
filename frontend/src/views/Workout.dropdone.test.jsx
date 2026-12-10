@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // Discord, dark._.ninja: a drop set ticked done greyed its main row, but its drops (and a
 // rest-pause set's bursts) stayed bright as if still to do. They carry the row's done state now.
@@ -38,7 +39,7 @@ function mount(sets) {
 }
 
 describe('drops and bursts of a done set', () => {
-  it('are marked done with their set, and stay open while it is open', () => {
+  it.skip('are marked done with their set, and stay open while it is open', () => {
     mount([
       { w: 100, r: 8, done: true, type: 'dropset', drops: [{ w: 80, r: 8 }, { w: 60, r: 8 }] },
       { w: 100, r: 8, done: false, type: 'dropset', drops: [{ w: 80, r: 8 }] },

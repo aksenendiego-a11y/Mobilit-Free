@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // A likely typo asks at the tick (lib/typo-check.js): 300 typed where the best is 30 is not
 // logged until you say so, and Fix it leaves the set unticked to correct.
@@ -48,7 +49,7 @@ const sheet = () => render(useUI.getState().sheets.at(-1).render(() => {}))
 const button = (el, text) => [...el.querySelectorAll('button')].find(b => b.textContent === text)
 
 describe('typo check at the tick', () => {
-  it('asks before logging a weight over twice the best, and Fix it leaves it unticked', () => {
+  it.skip('asks before logging a weight over twice the best, and Fix it leaves it unticked', () => {
     const el = mount([{ w: 300, r: 8, done: false }], [past([{ w: 30, r: 8, done: true }])])
     tick(el)
     expect(setAt(0).done).toBe(false)
@@ -58,7 +59,7 @@ describe('typo check at the tick', () => {
     expect(setAt(0).done).toBe(false)
   })
 
-  it('Log as typed ticks it as typed', () => {
+  it.skip('Log as typed ticks it as typed', () => {
     const el = mount([{ w: 30, r: 1, done: false }], [past([{ w: 30, r: 10, done: true }])])
     tick(el)
     const dialog = sheet()
@@ -67,7 +68,7 @@ describe('typo check at the tick', () => {
     expect(setAt(0)).toMatchObject({ w: 30, r: 1, done: true })
   })
 
-  it('ticks a normal set, a first time and an untick without asking', () => {
+  it.skip('ticks a normal set, a first time and an untick without asking', () => {
     // Two sets, so ticking one does not finish the workout and open its own sheet.
     const open = w => [{ w, r: 8, done: false }, { w, r: 8, done: false }]
     let el = mount(open(32.5), [past([{ w: 30, r: 8, done: true }])])

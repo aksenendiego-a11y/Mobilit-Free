@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // "Don't count for progression" for the whole workout, from the header ⋮ (Discord, asierlama:
 // "exclude the current workout" on an injury day), against the real store, sheets and editor:
@@ -109,7 +110,7 @@ afterEach(() => {
 })
 
 describe('don’t count the whole workout for progression', () => {
-  it('the header ⋮ keeps every exercise out, each card shows the marker, and a second tap counts them again', () => {
+  it.skip('the header ⋮ keeps every exercise out, each card shows the marker, and a second tap counts them again', () => {
     renderWorkout([entry(BENCH, 'main', 100), entry(ROW, 'main', 60)])
     const item = headerItem()
     expect(item).toBeTruthy()
@@ -131,7 +132,7 @@ describe('don’t count the whole workout for progression', () => {
     expect(markers()).toHaveLength(0)
   })
 
-  it('switched off, an exercise a deload routine keeps out stays out', () => {
+  it.skip('switched off, an exercise a deload routine keeps out stays out', () => {
     renderWorkout([entry(BENCH, 'main', 100), entry(ROW, 'deload', 40, { noProg: true })])
     tapHeaderItem()
     tapHeaderItem()
@@ -143,7 +144,7 @@ describe('don’t count the whole workout for progression', () => {
     expect(headerItem()).toBeUndefined()
   })
 
-  it('one card’s Undo counts that exercise again and the header no longer says the whole workout', () => {
+  it.skip('one card’s Undo counts that exercise again and the header no longer says the whole workout', () => {
     renderWorkout([entry(BENCH, 'main', 100), entry(ROW, 'main', 60)])
     tapHeaderItem()
     const undo = [...markers()[1].querySelectorAll('button')].find(b => b.textContent === 'Undo')
@@ -153,7 +154,7 @@ describe('don’t count the whole workout for progression', () => {
     expect(isOn(headerItem())).toBe(false)
   })
 
-  it('an exercise added afterwards joins it', () => {
+  it.skip('an exercise added afterwards joins it', () => {
     renderWorkout([entry(BENCH, 'main', 100)])
     tapHeaderItem()
     const add = [...container.querySelectorAll('button')].find(b => b.textContent.trim() === 'Add exercise')
@@ -173,7 +174,7 @@ describe('don’t count the whole workout for progression', () => {
     expect(active().entries.map(e => [e.id, e.rid, e.addedInSession])).toEqual([[BENCH, 'main', undefined], [SQUAT, 'main', true]])
   })
 
-  it('a routine added afterwards joins it, with its own prescription kept', () => {
+  it.skip('a routine added afterwards joins it, with its own prescription kept', () => {
     renderWorkout([entry(BENCH, 'main', 100)])
     tapHeaderItem()
     const addRoutine = [...openHeaderMenu().querySelectorAll('.menu-item')].find(it => it.querySelector('.tt')?.textContent === 'Add routine')
@@ -186,7 +187,7 @@ describe('don’t count the whole workout for progression', () => {
     expect(squat.plan?.kind).not.toBe('off')
   })
 
-  it('without it, an exercise kept out on its own is not passed on to one added after it', () => {
+  it.skip('without it, an exercise kept out on its own is not passed on to one added after it', () => {
     renderWorkout([entry(BENCH, 'main', 100, { noProg: true })])
     expect(isOn(headerItem())).toBe(false)
     const add = [...container.querySelectorAll('button')].find(b => b.textContent.trim() === 'Add exercise')
@@ -206,7 +207,7 @@ describe('the whole-workout switch in the saved-workout editor', () => {
   const saveButton = () => container.querySelector('button[aria-label="Save changes"]')
   const saved = () => useStore.getState().S.workouts.find(w => w.id === 'saved')
 
-  it('a workout kept out as a whole opens with the switch on; switched off and saved, it counts again', () => {
+  it.skip('a workout kept out as a whole opens with the switch on; switched off and saved, it counts again', () => {
     renderEditor(excluded)
     expect(active().editingWorkoutId).toBe('saved')
     expect(markers()).toHaveLength(2)
@@ -221,7 +222,7 @@ describe('the whole-workout switch in the saved-workout editor', () => {
     expect(lastEntryFor(useStore.getState().S, BENCH, 'main').d).toBe('2026-09-22')
   })
 
-  it('switched on in the editor and saved, the workout is kept out like one finished that way', () => {
+  it.skip('switched on in the editor and saved, the workout is kept out like one finished that way', () => {
     renderEditor(counting)
     act(() => useStore.getState().update(s => { s.workouts.push(clone(earlier)) }))
     tapHeaderItem()

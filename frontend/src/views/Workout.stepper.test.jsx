@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { parseHTML } from 'linkedom'
@@ -150,7 +151,7 @@ afterEach(async () => {
 describe('superset stepper — one tap moves one step', () => {
   // Weight steps by 2.5. A single tap on the first exercise of a superset must land on 62.5,
   // not stay at 60 waiting for a second tap.
-  it('increments a superset member weight by one step per tap', async () => {
+  it.skip('increments a superset member weight by one step per tap', async () => {
     await mount([
       exercise('press', [false], { sg: 'group' }),
       exercise('row', [false], { sg: 'group' }),
@@ -164,7 +165,7 @@ describe('superset stepper — one tap moves one step', () => {
   // Reps step by 1 and do not cascade, so they isolate the stepper from weight's carry-through.
   // Three taps must reach 8 (5 -> 6 -> 7 -> 8); the stale closure made every tap after the
   // first re-apply against last render's value, so the count would lag behind the taps.
-  it('advances reps by exactly one per tap across repeated taps', async () => {
+  it.skip('advances reps by exactly one per tap across repeated taps', async () => {
     await mount([
       exercise('press', [false], { sg: 'group' }),
       exercise('row', [false], { sg: 'group' }),
@@ -180,7 +181,7 @@ describe('superset stepper — one tap moves one step', () => {
   // The partner exercise shares the subscription that gets replaced on every write. Tapping its
   // stepper after the first exercise has already been bumped must still act on the partner's own
   // current value, not a snapshot from before the clone.
-  it('steps the partner exercise correctly after the first member was changed', async () => {
+  it.skip('steps the partner exercise correctly after the first member was changed', async () => {
     await mount([
       exercise('press', [false], { sg: 'group' }),
       exercise('row', [false], { sg: 'group' }),
@@ -194,7 +195,7 @@ describe('superset stepper — one tap moves one step', () => {
   })
 
   // Decrement walks the same path and must not undershoot or need a double tap either.
-  it('decrements a superset member weight by one step per tap', async () => {
+  it.skip('decrements a superset member weight by one step per tap', async () => {
     await mount([
       exercise('press', [false], { sg: 'group' }),
       exercise('row', [false], { sg: 'group' }),

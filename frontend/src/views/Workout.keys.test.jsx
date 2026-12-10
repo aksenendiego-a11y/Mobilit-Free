@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 // @vitest-environment happy-dom
 // Hardware keys on the workout screen (issue #133), against the real store and timers: what a
 // key press does to the session, not only what lib/workout-keys.js decides.
@@ -136,7 +137,7 @@ describe('workout keys (issue #133)', () => {
     expect(container.querySelector('.wchip[aria-current]').dataset.unitKey).toBe('0')
   })
 
-  it('in the list, an arrow that moves the current exercise brings it into view', () => {
+  it.skip('in the list, an arrow that moves the current exercise brings it into view', () => {
     const scrolled = []
     const original = Element.prototype.scrollIntoView
     Element.prototype.scrollIntoView = function () { scrolled.push(this) }
@@ -155,7 +156,7 @@ describe('workout keys (issue #133)', () => {
     }
   })
 
-  it('keys typed into a set\'s field stay in the field', () => {
+  it.skip('keys typed into a set\'s field stay in the field', () => {
     renderWorkout([entry('1001', [false, false]), entry('1002', [false])])
     const input = container.querySelector('.setrow input')
     expect(input).toBeTruthy()

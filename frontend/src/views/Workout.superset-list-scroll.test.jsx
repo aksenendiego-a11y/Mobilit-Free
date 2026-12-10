@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength session UI.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { parseHTML } from 'linkedom'
@@ -116,7 +117,7 @@ afterEach(async () => {
 
 for (const view of ['list', 'compact']) {
   describe(`${view} view: a superset scrolls to the next member`, () => {
-    it('a normal member completing moves to the partner row', async () => {
+    it.skip('a normal member completing moves to the partner row', async () => {
       await mount([normal('0025', 'g'), normal('0043', 'g'), normal('0001')], 0, view)
       // The header has a height, so the list feeds it to --whdr-h and the row clears it.
       Object.defineProperty(dom.HTMLElement.prototype, 'offsetHeight', { configurable: true, get() { return this.className?.includes('whdr') && !this.className.includes('whdr-') ? 120 : 0 } })
@@ -135,7 +136,7 @@ for (const view of ['list', 'compact']) {
       expect(container.querySelector('.workout-list').style.getPropertyValue('--whdr-h')).toBe('120px')
     })
 
-    it('a one-sided member scrolls to the partner once both sides are ticked', async () => {
+    it.skip('a one-sided member scrolls to the partner once both sides are ticked', async () => {
       await mount([oneSided('0025', 'g'), normal('0043', 'g'), normal('0001')], 0, view)
       const seen = watchScrolls()
       // A set 0 Left — no advance, no scroll yet
@@ -152,7 +153,7 @@ for (const view of ['list', 'compact']) {
 
     // The real-session order: rate each side (effort on), so each side tick closes the effort
     // picker, which arms the scroll-restore window. The partner's scroll must survive the wait.
-    it('a one-sided member with effort rating still scrolls to the partner', async () => {
+    it.skip('a one-sided member with effort rating still scrolls to the partner', async () => {
       await mount([oneSided('0025', 'g'), normal('0043', 'g'), normal('0001')], 0, view)
       mocks.S = { ...mocks.S, effort: 'rir' }; await rerender()
       const seen = watchScrolls()

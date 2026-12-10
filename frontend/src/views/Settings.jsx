@@ -610,85 +610,28 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       {/* Warm-ups that build themselves from the work weight (#156, lib/warmup-ramp.js). Off by
           default, so nothing changes until someone asks; an exercise can still pick Auto, its own
           rows or none in its settings, and one with its own number of ramp sets keeps them. */}
-      {on('plates') && <Section title={t('Warm-ups')} footer={t('Built from your work weight and rounded to this gym’s plates and dumbbells. An exercise can pick its own in its settings.')}>
-        <SelectRow icon="sunrise" iconTint="var(--orange)" title={t('Automatic warm-ups')}
-          value={warmupAutoOf(S)} onChange={v => update(s => { s.warmupAuto = v })}
-          options={[
-            { value: 'off', label: t('Off'), subtitle: t('Only the warm-ups you plan yourself.') },
-            { value: 'compounds', label: t('Compound lifts'), subtitle: t('Squats, presses, rows and friends get a ramp. Curls and raises start cold.') },
-            { value: 'all', label: t('Every loaded lift'), subtitle: t('Heavy lifts get more rungs, light ones one or none.') },
-          ]} />
-      </Section>}
       <Section title={t('Rest')} footer={t('Each exercise can have its own rest too. Set it in the exercise settings of a routine.')}>
         {restRow}
-        {warmupRestRow}
         {nextRestRow}
-        {restPauseRow}
       </Section>
       <Section title={t('Logging')}>
         {/* Two names for the same judgement, so the column asks in the scale you already think in.
             The (i) sits before the control: you read it on the way to the choice, not after it. */}
-        {on('effort') && <Row icon="gauge" iconTint="var(--purple)" title={t('Effort per set')}>
-          <button className="helpbtn" aria-label={t('What are RIR and RPE?')} onClick={effortHelpSheet}><Icon name="info" /></button>
-          <Segmented className="seg-inline"
-            options={[{ value: 'none', label: t('Off') }, { value: 'rir', label: t('RIR') }, { value: 'rpe', label: t('RPE') }]}
-            value={effortOf(S)} onChange={v => update(s => { s.effort = v; delete s.showRir })} />
-        </Row>}
         {/* Off: warm-up rows lose their effort cell, in every layout and Focus (#1374). */}
-        {effortOf(S) !== 'none' && <Row icon="sunrise" iconTint="var(--orange)" title={t('Rate warm-ups too')}
-          subtitle={t('Off keeps RIR or RPE for the sets that count.')}>
-          <Switch aria-label={t('Rate warm-ups too')} checked={warmupEffortOn(S)} onChange={v => update(s => { s.warmupEffort = v })} />
-        </Row>}
         {/* The line under each exercise that the rows are held against (#173). Tapping the line in
             a workout switches it too; this is where the choice can be found without knowing that. */}
-        <SelectRow icon="history" iconTint="var(--blue)" title={t('Shown under each exercise')}
-          value={S.logRef === 'best' ? 'best' : 'last'} onChange={v => update(s => { s.logRef = v })}
-          options={[
-            { value: 'last', label: t('Last time'), subtitle: t('What you did the last time, in that routine.') },
-            { value: 'best', label: t('Best set'), subtitle: t('Your heaviest set of the exercise, from any workout.') },
-          ]} />
         {/* Each finished set against the same set last time (#907, lib/set-trend.js), in the
             workout and in History. On unless switched off. */}
-        <Row icon="arrowUp" iconTint="var(--green)" title={t('Compare sets with last time')}
-          subtitle={t('A small ↑, = or ↓ on each set you finish, in the workout and in History.')}>
-          <Switch aria-label={t('Compare sets with last time')} checked={S.setTrend !== false} onChange={v => update(s => { s.setTrend = v })} />
-        </Row>
         {/* Records on the set (lib/set-records.js): the trophy the moment a set beats a record, the
             same mark in History, and the quiet line before a set. All on unless switched off. */}
-        <Row icon="trophy" iconTint="var(--yellow)" title={t('Record trophies')}
-          subtitle={t('A trophy and a buzz the moment a set beats a record, and the same mark in History.')}>
-          <Switch aria-label={t('Record trophies')} checked={S.liveRecords !== false} onChange={v => update(s => { s.liveRecords = v })} />
-        </Row>
-        {S.liveRecords !== false && <Row icon="bell" iconTint="var(--orange)" title={t('Cheer on a record')}
-          subtitle={t('Two happy notes after the tick, when sounds are on.')}>
-          <Switch aria-label={t('Cheer on a record')} checked={S.recordSound !== false} onChange={v => update(s => { s.recordSound = v })} />
-        </Row>}
-        <Row icon="target" iconTint="var(--blue)" title={t('How close to a record')}
-          subtitle={t('Under the next set: its share of your best e1RM and the reps a record needs.')}>
-          <Switch aria-label={t('How close to a record')} checked={S.recordHints !== false} onChange={v => update(s => { s.recordHints = v })} />
-        </Row>
         {/* QOL Q10: 2 × 8 instead of 3 × 10 for everything you add (lib/history.js newExDefaultsOf). */}
-        <Row icon="plus" iconTint="var(--green)" title={t('New exercises start with')} value={newExLine(S)} accessory="chevron"
-          onClick={() => useUI.getState().openSheet(close => <NewExDefaultsSheet close={close} />)} />
         {/* #1423: one warm-up ramp of your own instead of the built-in one (lib/warmup-ramp.js rampOf). */}
-        {on('plates') && <Row icon="sunrise" iconTint="var(--orange)" title={t('Your warm-up ramp')} value={rampLine(S)} accessory="chevron"
-          onClick={() => useUI.getState().openSheet(close => <WarmupRampSheet close={close} />)} />}
         {/* One exercise at a time (cards with Prev/Next), the whole session stacked as a
             scrollable list, or that list stripped to just names and set rows (compact). Legacy or
             unknown values read as cards. The workout's ⋯ menu can override it for one session. */}
-        <Row icon="layout" iconTint="var(--blue)" title={t('Layout')}>
-          <Segmented className="seg-inline"
-            options={[{ value: 'cards', label: t('Cards') }, { value: 'list', label: t('List') }, { value: 'compact', label: t('Compact') }, { value: 'focus', label: t('Focus') }]}
-            value={layout} onChange={v => update(s => { s.workoutView = v })} />
-        </Row>
         {/* The saved side of the Layout menu's "Collapse completed exercises" (#241): on here, every
             session starts with it, and the menu still flips it for one session. Setting it here
             also drops a running session's own choice, so the switch does what it says right away. */}
-        <Row icon="minimize" iconTint="var(--teal)" title={t('Collapse completed exercises')}
-          subtitle={t('In List and Compact, a finished exercise folds into one line.')}>
-          <Switch aria-label={t('Collapse completed exercises')} checked={!!S.collapseCompleted}
-            onChange={v => update(s => { s.collapseCompleted = v; if (s.active) delete s.active.collapseCompleted })} />
-        </Row>
         {/* Its counterpart for Cards and Focus (#523): Prev, Next and the swipe jump over an
             exercise whose every set is done. */}
         <Row icon="skipForward" iconTint="var(--teal)" title={t('Skip completed exercises')}
@@ -787,31 +730,15 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           {/* The rule of every reps exercise whose routine sets none (lib/progression.js
               profileRule). Absent reads as linear, the way the app always behaved. A routine's or
               an exercise's own rule still wins. */}
-          <SelectRow icon="chartLine" iconTint="var(--blue)" title={t('Default progression')}
-            value={profileRule(S)} onChange={v => update(s => { s.progDefault = v })}
-            options={POLICIES_FOR.reps.map(p => ({ value: p, label: t(POLICY_NAME[p]), subtitle: t(POLICY_DESC[p]) }))} />
           {/* A deload week every N weeks without a programme, and the suggestion (lib/deload-cycle.js). */}
-          <DeloadRows />
           {/* Whose reps a planned session opens with (lib/session-start.js). The plan's by default:
               the routine is what you said you would do, and history and progression decide the
               weight. The other choice is the old behaviour, reps carried over from last time, and
               the weight too for an exercise with progression off. Absent (an older profile) reads
               as the plan. */}
-          <SelectRow icon="clipboard" iconTint="var(--green)" title={t('Planned sessions start from')}
-            value={S.startFrom === 'last' ? 'last' : 'plan'} onChange={v => update(s => { s.startFrom = v })}
-            options={[
-              { value: 'plan', label: t('Your plan'), subtitle: t('The routine’s sets and reps. Your history decides the weight.') },
-              { value: 'last', label: t('Your last session'), subtitle: t('The reps you logged last time in that routine, carried over, and any warm-ups you set up yourself. With progression off, the weight too.') },
-            ]} />
           {/* Where "last time" is read from (lib/history.js lastAcrossRoutines, #770): the routine's
               own last session by default (#216), so a heavy and a light day keep their numbers.
               'any' reads the exercise's newest session wherever it was. Absent reads as the routine. */}
-          <SelectRow icon="history" iconTint="var(--indigo)" title={t('Last time means')}
-            value={S.lastFrom === 'any' ? 'any' : 'routine'} onChange={v => update(s => { s.lastFrom = v })}
-            options={[
-              { value: 'routine', label: t('This routine'), subtitle: t('Your last session of the exercise in the same routine. Heavy day and light day stay apart.') },
-              { value: 'any', label: t('Any workout'), subtitle: t('The last time you did the exercise, whichever routine it was in.') },
-            ]} />
           <Row icon="stopwatch" iconTint="var(--orange)" title={t('Keep timing after target')}
             subtitle={t('Timed sets continue up to 15 extra minutes. Tap Done to log the actual duration.')}>
             <Switch aria-label={t('Keep timing after target')} checked={!!S.timedSetOvertime}
@@ -828,12 +755,6 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {/* The lean workout screen keeps the sets and one "more" button per exercise; each switch
             brings one of the old always-visible button groups back for people who liked them. */}
         <Section title={t('Buttons on the workout screen')} footer={t('Everything hidden here stays one tap away: the ⋯ button of an exercise and the number of a set.')}>
-          <Row icon="plusCircle" iconTint="var(--green)" title={t('Weight and reps buttons')} subtitle={t('Off: tap the number and type it')}>
-            <Switch checked={wc.steppers} onChange={v => setWc('steppers', v)} />
-          </Row>
-          <Row icon="bolt" iconTint="var(--orange)" title={t('Drop and burst shortcuts on every set')}>
-            <Switch checked={wc.setShortcuts} onChange={v => setWc('setShortcuts', v)} />
-          </Row>
           {/* Swipe actions (v1.3.11): not a button, but the same question of what a set row does. The
               one switch covers Plan's lists too; the stored key keeps its old name, swipeSets. */}
           <Row icon="swap" iconTint="var(--indigo)" title={t('Swipe actions')} subtitle={t('Sets, routines and the loop: left removes, right copies')}>
@@ -845,12 +766,6 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             <Switch aria-label={t('Exercise chips at the top')} checked={wc.exerciseChips} onChange={v => setWc('exerciseChips', v)} />
           </Row>
           {/* The live session's body (#670): at the end of the chip row, or in the header without it. */}
-          <Row icon="figureStrength" iconTint="var(--orange)" title={t('Muscle map at the top')} subtitle={t('A tiny body that lights up as you tick sets. Tap it for the details.')}>
-            <Switch aria-label={t('Muscle map at the top')} checked={wc.muscleMap} onChange={v => setWc('muscleMap', v)} />
-          </Row>
-          <Row icon="link" iconTint="var(--blue)" title={t('Superset buttons in the exercise header')}>
-            <Switch checked={wc.pairButtons} onChange={v => setWc('pairButtons', v)} />
-          </Row>
           <Row icon="swap" iconTint="var(--teal)" title={t('Move, swap and remove buttons below the exercise')}>
             <Switch checked={wc.exerciseButtons} onChange={v => setWc('exerciseButtons', v)} />
           </Row>
@@ -970,7 +885,6 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       </Section>
       <Section>
         {/* The target range of weekly sets for each main muscle (lib/muscle-targets.js). */}
-        <Row icon="slider" iconTint="var(--teal)" title={t('Weekly sets per muscle')} subtitle={t('The range each muscle aims for')} accessory="chevron" onClick={muscleTargetsSheet} />
         <Row icon="clipboard" iconTint="var(--green)" title={t('Load starter plan')} accessory="chevron" onClick={starterPlanSheet} />
       </Section>
     </>,
@@ -1005,36 +919,9 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {/* Display only: one decimal reads fine for plate-loadable numbers, two for anyone whose
             per-side figure lands on .25 or .75, or who loads microplates (issue #139). Nothing is
             stored or rounded differently; lib/format.js fmtNum just prints what is already there. */}
-        <Row icon="ruler" iconTint="var(--teal)" title={t('Weight decimals')} subtitle={t('How precisely weights are shown.')}>
-          <Segmented className="seg-inline"
-            options={[{ value: 1, label: t('0.5') }, { value: 2, label: t('0.25') }]}
-            value={S.wdec === 2 ? 2 : 1} onChange={v => update(s => { s.wdec = v })} />
-        </Row>
         {/* One step for every exercise (lib/weight-step.js): Automatic is each lift's own default
             (2.5 kg, 5 for the legs). Kept per unit, like the plates. An exercise's own Step still
             wins; "Apply to all exercises" clears those after asking, naming how many change. */}
-        <SelectRow icon="steps" iconTint="var(--teal)" title={t('Weight step')} sheetTitle={t('Weight step')}
-          value={profileStep(S) ?? 0}
-          onChange={v => update(s => { s.wstep = { ...(s.wstep || {}), [S.unit === 'lb' ? 'lb' : 'kg']: v > 0 ? v : 0 } })}
-          options={[{ value: 0, label: t('Automatic'), subtitle: t('Each lift steps by its usual amount, a bigger one for legs.') },
-            ...STEPS[S.unit === 'lb' ? 'lb' : 'kg'].map(v => ({ value: v, label: fmtStepLabel(v, S.unit) }))]} />
-        {(() => {
-          const step = profileStep(S)
-          const n = step ? stepOverrides(S, step) : 0
-          if (!n) return null
-          return <Row icon="repeat" iconTint="var(--teal)" title={t('Apply to all exercises')}
-            subtitle={tn('{0} exercise has a step of its own.', '{0} exercises have a step of their own.', n)} accessory="chevron"
-            onClick={() => confirmSheet({
-              title: t('Use {0} for every exercise?', fmtStepLabel(step, S.unit)),
-              message: tn('{0} exercise in your routines changes to it. You can still give any of them its own step later.',
-                '{0} exercises in your routines change to it. You can still give any of them its own step later.', n),
-              confirmText: t('Apply to all'),
-              onConfirm: () => {
-                update(s => { Object.assign(s, applyStepToAll(s)) })
-                toast(tn('{0} exercise now steps by {1}.', '{0} exercises now step by {1}.', n, fmtStepLabel(step, S.unit)))
-              },
-            })} />
-        })()}
         {/* Cardio speed (Discord "miles per hour"). Unlike the weight unit this converts nothing:
             speeds stay stored in km/h and only what is shown and typed follows it (lib/speed.js).
             Until chosen it follows the weight unit, so a profile in pounds already reads mph. */}
@@ -1045,35 +932,12 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         </Row>
         {/* Which formula turns a set into an estimated 1RM (Discord, #155): the exercise page,
             the 1RM chart and records all follow it. Formula names are people, not words. */}
-        <SelectRow icon="chart" iconTint="var(--teal)" title={t('1RM formula')}
-          value={formulaOf(S)} onChange={v => update(s => { s.oneRmFormula = v })}
-          options={[
-            { value: 'epley', label: 'Epley', subtitle: t('The common one. A bit generous at higher reps.') },
-            { value: 'brzycki', label: 'Brzycki', subtitle: t('More conservative above five reps.') },
-            { value: 'lombardi', label: 'Lombardi', subtitle: t('Generous, especially at high reps.') },
-            { value: 'oconner', label: FORMULA_NAMES.oconner, subtitle: t('The most conservative of the classics.') },
-            { value: 'mayhew', label: 'Mayhew' },
-            { value: 'wathan', label: 'Wathan' },
-            { value: 'lander', label: 'Lander' },
-            { value: 'weighted', label: t('Blend of all'), subtitle: t('Averages seven formulas and reads your RIR when you log it.') },
-          ]} />
         {/* Gross volume for people comparing with other apps (#719). Off is the app's own rule,
             work sets only; on, every screen that shows a volume counts done warm-ups too
             (lib/history.js sessionVolume). Records and progression never read warm-ups. */}
-        <Row icon="sunrise" iconTint="var(--teal)" title={t('Count warm-ups in volume')}
-          subtitle={t('Handy when you compare with another app. Records ignore warm-ups either way.')}>
-          <Switch aria-label={t('Count warm-ups in volume')} checked={S.volumeWarmups === true}
-            onChange={v => update(s => { s.volumeWarmups = v })} />
-        </Row>
         {/* #794: a pull-up session otherwise reads 0 kg. On, volume adds the nearest weigh-in times
             the lift's share (lib/bw-load.js); records and progression keep the logged load. */}
-        <Row icon="scale" iconTint="var(--teal)" title={t('Count body weight in bodyweight lifts')}
-          subtitle={t('Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.')}>
-          <Switch aria-label={t('Count body weight in bodyweight lifts')} checked={S.volumeBodyweight === true}
-            onChange={v => update(s => { s.volumeBodyweight = v })} />
-        </Row>
         {/* Sex and year of birth, read only by the strength levels (lib/strength-level.js). */}
-        {on('strength') && <Row icon="person" iconTint="var(--teal)" title={t('About you')} subtitle={t('For your strength levels')} accessory="chevron" onClick={aboutYouSheet} />}
         {/* #859: a day can hold several weigh-ins. Which one is the day's number for the chart, the
             trend, the goal line, widgets, Wrapped and the Coach (lib/weigh-ins.js). Morning is the
             default: it is the weight worth comparing from one day to the next. */}
@@ -1192,10 +1056,6 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         </Row>}
         <WrappedBodyRow S={S} update={update} />
         {/* This week's sets for the muscle with the most room, under the streak (components/WeeklySets.jsx). */}
-        <Row icon="figureStrength" iconTint="var(--teal)" title={t('Weekly sets on Home')}
-          subtitle={t('The muscle with the most room left this week, under your streak.')}>
-          <Switch aria-label={t('Weekly sets on Home')} checked={S.homeMuscleSets === true} onChange={v => update(s => { s.homeMuscleSets = v })} />
-        </Row>
         {on('motivation') && <Row icon="target" iconTint="var(--orange)" title={t('Monthly challenges')}
           subtitle={t('Three goals a month on Home, sized to how you train.')}>
           <Switch aria-label={t('Monthly challenges')} checked={S.monthlyChallenges !== false} onChange={v => update(s => { s.monthlyChallenges = v; if (v) s.challengesHidden = null })} />
@@ -1982,21 +1842,10 @@ function EquipmentCard({ S, update }) {
       options={[...(gym ? [] : [{ value: '', label: t('Pick a gym') }]), ...profiles.map(p => ({ value: p.id, label: gymLabel(p) }))]} />
   </Section>}
   <Section title={gym ? t('Equipment at {0}', gymLabel(gym)) : t('Equipment')} footer={t('Filters the exercise library and picker, and flags routine exercises that need something you don’t have in the active profile.')}>
-    <Row icon="plate" iconTint="var(--orange)" title={t('Plates')} subtitle={plateSummary} accessory="chevron" onClick={() => plateInventorySheet()} />
-    <Row icon="dumbbell" iconTint="var(--teal)" title={t('Dumbbells')} subtitle={dumbbellSummary} accessory="chevron" onClick={() => dumbbellInventorySheet()} />
-    <Row icon="barbell" iconTint="var(--blue)" title={t('Your bars')} subtitle={barSummary} accessory="chevron" onClick={() => barDefaultsSheet()} />
     {/* Resistance bands (lib/bands.js, Reddit): your own, lightest first, picked per set. */}
-    <Row icon="kettlebell" iconTint="var(--pink)" title={t('Resistance bands')} accessory="chevron" onClick={() => bandsSheet()}
-      subtitle={bandsOf(S).length ? bandsOf(S).map(b => b.name).join(' · ') : t('None yet. Add yours to log a set by its colour.')} />
     {/* Flat or adjustable (1.4.5): incline and decline work needs a bench that tilts. With a
         profile filtering, it is that gym's bench; without one, a switch of its own like the
         dumbbells' (lib/equipment.js benchKindOf). */}
-    <SelectRow icon="bench" iconTint="var(--purple)" title={t('Bench')} sheetTitle={t('Bench')} value={benchKindOf(S)} onChange={setBench}
-      options={[
-        { value: 'adjustable', label: t('Adjustable'), subtitle: t('Flat, incline and decline. Everything goes.') },
-        { value: 'flat', label: t('Flat only'), subtitle: t('No incline or decline work in the library or the Coach’s picks.') },
-        { value: 'none', label: t('No bench'), subtitle: t('Bench work stays out of the library until you get one.') },
-      ]} />
     {profiles.length > 0 && <Row icon="kettlebell" iconTint="var(--acc)" title={t('Filter by equipment')}>
       <Switch checked={!!S.equipFilterOn} onChange={v => update(s => { s.equipFilterOn = v })} />
     </Row>}

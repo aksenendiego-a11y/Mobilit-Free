@@ -1,32 +1,21 @@
 import { registerPlugin } from '@capacitor/core'
 
-// The boot screen in index.html: markup and CSS only, so the web image's CSP needs no new hash.
-// It goes once the app can draw, or on a script error before that, so it never lifts forever.
-// Never mid-move: the stretching figure first finishes rising (about 0.7 s), and once it is
-// swaying it leaves when the sway is back at rest, not halfway through a lean.
-const BUILT_MS = 700, SWAY_DELAY_MS = 750, SWAY_MS = 1250
-
-export function bootWait(t, reduced) {
-  if (reduced || !Number.isFinite(t)) return 0
-  if (t < SWAY_DELAY_MS) return Math.max(0, BUILT_MS - t)
-  return (SWAY_MS - ((t - SWAY_DELAY_MS) % SWAY_MS)) % SWAY_MS
+// The boot screen in index.html: the user's stretching-silhouette GIF on the light
+// background, markup and CSS only, so the web image's CSP needs no new hash. It goes
+// the moment the app can draw, or on a script error before that, so it never lifts
+// forever and never adds a wait of its own.
+export function bootWait() {
+  return 0
 }
 
 export function hideBoot(e) {
   const b = document.getElementById('boot')
   if (!b || b.dataset.leaving) return
   b.dataset.leaving = '1'
-  let wait = 0
-  if (!(e instanceof Event)) {
-    try {
-      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-      wait = bootWait(Number(b.querySelector('.fig')?.getAnimations?.()[0]?.currentTime), reduced)
-    } catch { wait = 0 }
-  }
   setTimeout(() => {
     b.className = 'out'
     setTimeout(() => b.remove(), 260)
-  }, wait)
+  }, bootWait())
 }
 
 // The phone's own launch screen stays up until the page has painted the boot screen, so the

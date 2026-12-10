@@ -1,24 +1,30 @@
-// The loading screens show the stretching silhouette on the light mobility
-// background, never the old openGym dumbbell on dark. Guards every surface:
-// web boot (index.html), Capacitor config, Android launch theme + system
-// splash icon, and the splash art source.
-import { readFileSync } from 'node:fs'
+// The loading screens show the user's own stretching-silhouette GIF on the
+// light mobility background, never the old openGym dumbbell on dark and never
+// the interim stick figure. Guards every surface: web boot (index.html),
+// Capacitor config, Android launch theme + system splash icon, and the art
+// source in resources/.
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 const FRONTEND = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const read = p => readFileSync(join(FRONTEND, p), 'utf8')
+const readBin = p => readFileSync(join(FRONTEND, p))
 
 describe('splash / boot screen', () => {
-  it('web boot draws the stretching figure, not a barbell', () => {
+  it('web boot shows the animated stretching GIF, with a still frame for reduced motion', () => {
     const html = read('index.html')
     const boot = html.match(/<div id="boot"[\s\S]*?<\/div>/)[0]
-    expect(boot).toContain('class="fig"')
-    expect(boot).toContain('#2478c8')
-    expect(boot).toContain('#0e93a8')
-    expect(html).not.toMatch(/boot-plate|boot-bar|class="db"/)
+    expect(boot).toContain('src="splash-stretching.gif"')
+    expect(boot).toContain('src="splash-stretching.png"')
+    expect(html).toContain('prefers-reduced-motion')
     expect(html).toContain('#f3f8fb')
+    // No dumbbell/barbell, and no interim stick-figure SVG.
+    expect(html).not.toMatch(/boot-plate|boot-bar|class="db"|class="fig"|boot-sway/)
+    const gif = readBin('public/splash-stretching.gif')
+    expect(gif.subarray(0, 6).toString('ascii')).toBe('GIF89a')
+    expect(readBin('public/splash-stretching.png').subarray(1, 4).toString('ascii')).toBe('PNG')
   })
 
   it('capacitor splash background is the light mobility colour', () => {
@@ -31,16 +37,18 @@ describe('splash / boot screen', () => {
     const styles = read('android/app/src/main/res/values/styles.xml')
     expect(styles).toContain('windowSplashScreenBackground">#FFF3F8FB')
     expect(styles).toContain('@drawable/splash_icon')
-    const icon = read('android/app/src/main/res/drawable/splash_icon.xml')
-    expect(icon).toContain('#2478C8')
-    expect(icon).toContain('#0E93A8')
+    // The Android 12+ icon is a still frame of the user's GIF (native splash
+    // cannot animate), not the old vector stick figure.
+    expect(existsSync(join(FRONTEND, 'android/app/src/main/res/drawable/splash_icon.xml'))).toBe(false)
+    const icon = readBin('android/app/src/main/res/drawable-nodpi/splash_icon.png')
+    expect(icon.subarray(1, 4).toString('ascii')).toBe('PNG')
   })
 
-  it('splash art source is the original silhouette on light background', () => {
-    const svg = read('resources/splash.svg')
-    expect(svg).toContain('fill="#f3f8fb"')
-    expect(svg).toContain('stroke="#2478c8"')
-    expect(svg).toContain('stroke="#0e93a8"')
-    expect(svg.toLowerCase()).not.toContain('opengym')
+  it('splash art source is the user GIF, with no orphan stick-figure SVG', () => {
+    expect(existsSync(join(FRONTEND, 'resources/splash.svg'))).toBe(false)
+    const gif = readBin('resources/splash-stretching.gif')
+    expect(gif.subarray(0, 6).toString('ascii')).toBe('GIF89a')
+    expect(gif.equals(readBin('public/splash-stretching.gif'))).toBe(true)
+    expect(existsSync(join(FRONTEND, 'resources/splash-stretching-frame.png'))).toBe(true)
   })
 })

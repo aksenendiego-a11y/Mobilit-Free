@@ -78,45 +78,28 @@
 </head>
 <body>
 <!-- The boot screen: painted with the HTML, before any script runs, so the gap between the
-     native splash and the first real screen is the stretching silhouette (resources/splash.svg,
-     drawn for this fork) instead of a black page. Same light blue/teal as the native splash.
-     lib/boot.js takes it away the moment the app can draw, so it never adds a wait. -->
+     native splash and the first real screen is the user's own stretching-silhouette GIF
+     (public/splash-stretching.gif, source in resources/) on the light background instead of
+     a black page. lib/boot.js takes it away the moment the app can draw, so it never adds
+     a wait. Reduced motion gets a still frame of the same art. -->
 <style>
   #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:linear-gradient(160deg,#f3f8fb,#e3f1f8);transition:opacity .22s ease-out}
   #boot.out{opacity:0;pointer-events:none}
-  #boot svg{width:150px;height:auto;overflow:visible}
-  #boot .fig{transform-box:fill-box;transform-origin:50% 92%;animation:boot-sway 1.25s ease-in-out .75s infinite}
-  #boot .rise{animation:boot-rise .7s cubic-bezier(.3,.7,.4,1) both}
-  #boot ellipse{fill:#2478c8;opacity:.12;transform-box:fill-box;transform-origin:center;animation:boot-shadow 1.25s ease-in-out .75s infinite}
-  @keyframes boot-rise{from{transform:translateY(14px);opacity:0}}
-  @keyframes boot-sway{50%{transform:rotate(-2.4deg)}}
-  @keyframes boot-shadow{50%{transform:scaleX(.92);opacity:.08}}
+  #boot img{width:min(72vw,340px);height:auto}
+  #boot .still{display:none}
   #boot.fail{place-items:center;padding:24px}
   #boot.fail div{max-width:340px;font:15px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#102a3a;text-align:center}
   #boot.fail .h{font-size:19px;font-weight:600;margin:0 0 8px}
   #boot.fail code{display:block;margin:14px 0 18px;padding:10px;border-radius:10px;background:#fff;color:#527084;font-size:12px;text-align:left;word-break:break-word;-webkit-user-select:text;user-select:text}
   #boot.fail button{font:inherit;font-weight:600;color:#fff;background:#2478c8;border:0;border-radius:12px;min-height:44px;padding:0 28px}
   @media (prefers-reduced-motion:reduce){
-    #boot .rise,#boot ellipse{animation:none}
-    #boot .fig{animation:boot-breathe 1.6s ease-in-out infinite}
-    @keyframes boot-breathe{50%{opacity:.55}}
+    #boot .anim{display:none}
+    #boot .still{display:block;width:min(72vw,340px)}
   }
 </style>
 <div id="boot" aria-hidden="true">
-  <svg viewBox="0 0 512 512">
-    <circle cx="256" cy="252" r="172" fill="#e3f1f8"/>
-    <ellipse cx="256" cy="438" rx="128" ry="12"/>
-    <g class="rise"><g class="fig">
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M252 278 L206 428" stroke="#2478c8" stroke-width="36"/>
-        <path d="M262 278 L316 428" stroke="#2478c8" stroke-width="36"/>
-        <path d="M256 282 L292 172" stroke="#2478c8" stroke-width="46"/>
-        <path d="M292 182 L338 286" stroke="#2478c8" stroke-width="27"/>
-        <path d="M292 172 C268 112 226 82 176 76" stroke="#0e93a8" stroke-width="27"/>
-      </g>
-      <circle cx="306" cy="132" r="31" fill="#2478c8"/>
-    </g></g>
-  </svg>
+  <img class="anim" src="splash-stretching.gif" alt="" width="510" height="338">
+  <img class="still" src="splash-stretching.png" alt="" width="304" height="197">
 </div>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>

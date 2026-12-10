@@ -349,18 +349,10 @@ export default function LiveWidgetSettings () {
     </Section>
 
     <Section title={t('During a set')} footer={<>{ownNote && <>{ownNote} </>}{t('Log set is always there. These join it when they make sense, as many as the screen has room for.')}</>}>
-      <Opt id="adjust" icon="slider" tint="var(--blue)" title={t('Weight and reps')} note={notes.adjust}
-        sub={android ? t('Less weight and More weight in the notification. They take both free places, so the other buttons step aside.') : t('− and + on the weight and the reps, and a tap to rate the effort.')}
-        checked={G.buttons.adjust} onChange={sw('buttons', 'adjust')} />
       <Opt id="nextEx" icon="skipForward" tint="var(--indigo, var(--blue))" title={t('Next exercise')} note={notes.nextEx} sub={t('For when someone took your machine.')}
         checked={G.buttons.nextEx} onChange={sw('buttons', 'nextEx')} />
       <Opt id="pause" icon="pause" tint="var(--grey)" title={t('Pause')} note={notes.pause} sub={t('Pauses the whole workout, clock and all.')}
         checked={G.buttons.pause} onChange={sw('buttons', 'pause')} />
-      {effortOn && <Opt id="effort" icon="gauge" tint="var(--purple)" title={effortWord ? t('Effort ({0})', effortWord) : t('Effort')} name={t('Effort')} note={notes.effort}
-        sub={t('How hard the last set was, until you rate this one.')} checked={G.show.effort} onChange={sw('show', 'effort')} />}
-      {recordHintsOn(S) && <Opt id="record" icon="trophy" tint="var(--yellow)" title={t('Record hints')} note={notes.record}
-        sub={android ? t('“2 more reps for a record”, on the Home Screen widget.') : t('“2 more reps for a record”, in the detailed look.')}
-        checked={G.show.record} onChange={sw('show', 'record')} />}
       <Opt id="picture" icon="image" tint="var(--teal)" title={t('Exercise picture')} note={notes.picture} sub={t('A small still. Never an animation.')}
         checked={G.show.picture} onChange={sw('show', 'picture')} />
     </Section>

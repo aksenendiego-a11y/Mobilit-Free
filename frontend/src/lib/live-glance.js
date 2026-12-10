@@ -148,13 +148,10 @@ export const isDefaultGlance = G => JSON.stringify(normalizeGlance(G)) === JSON.
 /** The kind of set `s` of entry `e`: lift, band, hold, cardio or carry. */
 export function kindOf (e, s) {
   const cfg = { ...(e?.target || {}), id: e?.id }
-  let mode = 'reps'
-  try { mode = modeOf(cfg) } catch { mode = 'reps' }
-  if (mode === 'time') return 'hold'
+  let mode = 'time'
+  try { mode = modeOf(cfg) } catch { mode = 'time' }
   if (mode === 'cardio') return 'cardio'
-  if (mode === 'distance') return 'carry'
-  if (setBandsOf(s).length && !(Number(s?.w) > 0)) return 'band'
-  return 'lift'
+  return 'hold'
 }
 
 /** A set whose big line is just weight × reps, so − and + on a surface can rewrite it in place. */
@@ -166,13 +163,8 @@ export function plainLift (e, s) {
 
 /** The details a set of `kind` shows, in order: Customise's choice, or the defaults from `show`. */
 export function detailsFor (G, kind) {
-  const own = G.kinds[kind]?.d
-  if (own) return own
-  const out = []
-  if (G.show.effort && (kind === 'lift' || kind === 'band')) out.push('effort')
-  out.push('partner')
-  if (G.show.record && (kind === 'lift' || kind === 'band')) out.push('record')
-  return out
+  const own = (G.kinds[kind]?.d || []).filter(k => k === 'partner')
+  return own.length ? own : ['partner']
 }
 
 /**
@@ -180,24 +172,8 @@ export function detailsFor (G, kind) {
  * `bw` the exercise carries no load of its own: − + change the reps then.
  */
 export function workButtons (G, kind, { bw = false } = {}) {
-  const own = G.kinds[kind]?.b
-  let list
-  if (own) list = own
-  else {
-    list = []
-    // "Weight and reps": both for a loaded lift (until 1.4.5 TestFlight 67 only the weight, so the
-    // reps of a barbell set could not be changed anywhere), the reps for a body-weight one, and
-    // the effort button beside them when effort is shown (one tap steps RIR or RPE along). On
-    // iOS a − + pair sits beside its number and costs no button room (glanceView `steps`).
-    if (G.buttons.adjust) {
-      if (kind === 'lift') list.push(...(bw ? ['rDown', 'rUp'] : ['wDown', 'wUp', 'rDown', 'rUp']))
-      else if (kind === 'band') list.push('rDown', 'rUp')
-      else if (kind === 'carry') list.push('wDown', 'wUp')
-      if (G.show.effort && (kind === 'lift' || kind === 'band')) list.push('effort')
-    }
-    if (G.buttons.nextEx) list.push('next')
-    if (G.buttons.pause) list.push('pause')
-  }
+  const own = (G.kinds[kind]?.b || []).filter(k => k === 'next' || k === 'pause')
+  const list = own.length ? own : [...(G.buttons.nextEx ? ['next'] : []), ...(G.buttons.pause ? ['pause'] : [])]
   return byPriority(['log', ...list])
 }
 
@@ -243,7 +219,6 @@ const FIELD = { wDown: 'w', wUp: 'w', rDown: 'r', rUp: 'r', effort: 'e' }
 export function bigOf (set) {
   if (!set) return ''
   const tv = set.tv || {}
-  if (!set.kd && !set.bg && tv.weight && tv.reps) return `${tv.weight} × ${tv.reps}`
   return set.bg || set.target || ''
 }
 
@@ -251,7 +226,6 @@ export function bigOf (set) {
 export function shortOf (set) {
   if (!set) return ''
   const tv = set.tv || {}
-  if (!set.kd && !set.sh && tv.weight && tv.reps) return `${String(tv.weight).replace(/\s*[a-z]+$/i, '')}×${tv.reps}`
   return set.sh || ''
 }
 

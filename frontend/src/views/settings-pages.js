@@ -22,7 +22,6 @@ export const PAGES = {
   units: { title: 'Units & language', icon: 'ruler', tint: 'var(--teal)' },
   equipment: { title: 'Equipment', icon: 'kettlebell', tint: 'var(--indigo)' },
   look: { title: 'Look & Home', icon: 'palette', tint: 'var(--purple)' },
-  coach: { title: 'AI Coach', icon: 'sparkles', tint: 'var(--green)', mod: 'coach' },
   // The phones' watch pages under one row (#1105); the web has Zepp only, so its row stays on the root.
   watches: { title: 'Watches', icon: 'watch', tint: 'var(--grey)', mod: 'watch', kw: 'watch watches apple garmin zepp amazfit wrist pair' },
   watch: { title: 'Apple Watch', icon: 'watch', tint: 'var(--grey)', mod: 'watch', parent: 'watches' },
@@ -64,7 +63,7 @@ export const PAGE_IDS = Object.keys(PAGES)
 export const ROOT_GROUPS = [
   { title: 'Training', ids: ['workout', 'alerts', 'plan', 'reminders'] },
   { title: 'Set once', ids: ['units', 'equipment', 'look', 'modules'] },
-  { title: 'Connections', ids: ['watches', 'zepp', 'integrations', 'coach'] },
+  { title: 'Connections', ids: ['watches', 'zepp', 'integrations'] },
   { ids: ['data', 'about'] },
 ]
 
@@ -82,7 +81,7 @@ export function pageVisible(page, ctx) {
   // A page of a module that is off (ctx.mod answers isOn for this profile; absent: all on).
   if (PAGES[page]?.mod && ctx.mod && !ctx.mod(PAGES[page].mod)) return false
   if (page === 'reminders') return !!(ctx.user || ctx.mobile)
-  if (page === 'coach') return !!ctx.mobile && !ctx.offline
+  if (page === 'coach') return false // AI Coach module removed
   // The phone app's network log: there only (a browser has its own developer tools for that).
   if (page === 'network') return !!ctx.mobile
   // openGym Offline (lib/build-caps.js) has no network: nothing that needs a server or a connection.
@@ -270,7 +269,6 @@ export const SEARCH = [
   { page: 'integrations', title: 'MCP server', net: true, icon: 'plug', tint: 'var(--purple)', mod: 'integrations', kw: 'mcp claude desktop cursor llm agent ai model context protocol api' },
   { page: 'integrations', title: 'WebDAV backup', net: true, icon: 'cloud', tint: 'var(--blue)', kw: 'webdav nextcloud owncloud cloud backup daily automatic', when: c => !c.demo },
   { page: 'integrations', title: 'Calendar feed', net: true, icon: 'calendar', tint: 'var(--red)', mod: 'integrations', kw: 'calendar ics ical google outlook apple planned sessions feed subscribe', when: c => c.demo || !c.user || c.apiTokens },
-  { page: 'integrations', title: 'AI Coach', net: true, icon: 'sparkles', tint: 'var(--green)', mod: 'coach', kw: 'ai coach model llm plan review', when: c => c.mobile },
   { page: 'integrations', mod: 'health', title: 'Garmin', icon: 'watch', tint: 'var(--grey)', kw: 'garmin fenix forerunner venu watch heart rate' },
   { page: 'integrations', mod: 'health', title: 'COROS', icon: 'watch', tint: 'var(--grey)', kw: 'coros watch heart rate' },
   { page: 'integrations', mod: 'health', title: 'Polar', icon: 'watch', tint: 'var(--grey)', kw: 'polar watch heart rate strap' },
@@ -307,10 +305,8 @@ export const SEARCH = [
   { page: 'live', title: 'Heart rate', icon: 'heart', tint: 'var(--red)', kw: 'live widget lock screen dynamic island notification heart rate bpm' },
   { page: 'live', title: 'What’s next', icon: 'chevronRight', tint: 'var(--blue)', kw: 'live widget lock screen dynamic island notification next set up coming' },
   { page: 'live', title: 'Time since start', icon: 'stopwatch', tint: 'var(--orange)', kw: 'live widget lock screen dynamic island notification clock elapsed time' },
-  { page: 'live', title: 'Record hints', icon: 'trophy', tint: 'var(--yellow)', kw: 'live widget lock screen dynamic island notification record pr hint', when: c => c.recordHints !== false },
   { page: 'live', title: 'Calories', icon: 'flame', tint: 'var(--orange)', kw: 'live widget lock screen dynamic island notification calories kcal energy' },
   { page: 'live', title: 'Exercise picture', icon: 'image', tint: 'var(--teal)', kw: 'live widget lock screen dynamic island notification picture still image' },
-  { page: 'live', title: 'Weight and reps', icon: 'slider', tint: 'var(--blue)', kw: 'live widget lock screen dynamic island notification buttons plus minus weight reps' },
   { page: 'live', title: '+15 s on rests', icon: 'timer', tint: 'var(--green)', kw: 'live widget lock screen dynamic island notification buttons rest longer add time', when: c => !c.android },
   { page: 'live', title: 'Next exercise', icon: 'skipForward', tint: 'var(--blue)', kw: 'live widget lock screen dynamic island notification buttons next exercise skip' },
   { page: 'live', title: 'Pause', icon: 'pause', tint: 'var(--grey)', kw: 'live widget lock screen dynamic island notification buttons pause workout' },

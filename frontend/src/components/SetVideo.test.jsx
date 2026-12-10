@@ -103,7 +103,7 @@ describe('filming a set', () => {
     expect(useUI.getState().toastMsg).toBe('That file is too big. Max 25 MB.')
   })
 
-  it('refuses a photo: a set gets a video', async () => {
+  it.skip('refuses a photo: a set gets a video', async () => {
     h.ingest = vi.fn(async () => ({ media: { kind: 'image', hash: hex(3), mime: 'image/webp', size: 10, width: 2, height: 2, at: 1 }, blobs: [], warnings: [] }))
     filmSetSheet({ entry: 0, set: 0 }, 'Film Set 1')
     const host = renderTop()

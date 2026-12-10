@@ -722,12 +722,18 @@ it after every web-code change before building natively.
 
 ## App icons & splash screens
 
-`frontend/resources/icon.svg` is the 1024×1024 source (the app's dumbbell glyph on the
-app background). Generate all platform assets from it on a machine with the tooling:
+`frontend/resources/icon.svg` is the 1024×1024 source for the app icon (still the dumbbell
+glyph). The splash/loading screens are separate: `frontend/resources/splash.svg` is the
+original stretching-silhouette art on the light `#f3f8fb` background, drawn for this fork.
+The committed Android `drawable*/splash.png` files, the iOS `Splash.imageset` images, the
+Android 12+ `drawable/splash_icon.xml` and the web boot screen in `frontend/index.html` all
+show that silhouette; regenerate the PNGs from `splash.svg` at each file's existing size if
+the art changes. Do not run the icon generator over the splash: it would put the dumbbell
+back on the loading screen.
 
 ```sh
 cd frontend
-npx @capacitor/assets@3.0.5 generate --iconBackgroundColor '#0c0e12' --splashBackgroundColor '#0c0e12'
+npx @capacitor/assets@3.0.5 generate --iconBackgroundColor '#0c0e12' --splashBackgroundColor '#f3f8fb'
 ```
 
 The generator is not a dependency of the app (it pulls in an old Capacitor CLI and sharp),

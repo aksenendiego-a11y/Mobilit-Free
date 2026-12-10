@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { DENSITIES, IOS_SIZE, PREVIEW, ROOT, draw, files, pngInfo, scene } from './app-icons.mjs'
+import { DENSITIES, IOS_SIZE, PREVIEW, ROOT, draw, files, pngInfo } from './app-icons.mjs'
 import { APP_ICON_VARIANTS } from '../src/lib/app-icon-variants.js'
 
 const read = rel => readFileSync(join(ROOT, rel), 'utf8')
@@ -39,6 +39,30 @@ describe('generated icon files', () => {
       expect(read(`${RES}/mipmap-anydpi-v26/ic_launcher_${v.id}.xml`)).toContain(`@mipmap/ic_launcher_${v.id}_foreground`)
       expect(read(`${RES}/values/app_icons.xml`)).toContain(`<color name="ic_launcher_${v.id}_background">${v.bg}</color>`)
     }
+  })
+
+  it('default icon is the stretching silhouette everywhere, with no dumbbell source left', () => {
+    const def = APP_ICON_VARIANTS.find(v => v.id === 'default')
+    expect(def).toMatchObject({ bg: '#f3f8fb', fg: '#000000' })
+    expect(pngInfo(readFileSync(join(ROOT, 'public/icon-512.png')))).toEqual({ width: 512, height: 512, alpha: false })
+    expect(pngInfo(readFileSync(join(ROOT, 'public/icon-180.png')))).toEqual({ width: 180, height: 180, alpha: false })
+    expect(pngInfo(readFileSync(join(ROOT, 'public/badge-96.png')))).toEqual({ width: 96, height: 96, alpha: true })
+    expect(pngInfo(readFileSync(join(ROOT, 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png'))))
+      .toEqual({ width: IOS_SIZE, height: IOS_SIZE, alpha: false })
+    for (const [dpi, f] of Object.entries(DENSITIES)) {
+      const png = name => pngInfo(readFileSync(join(ROOT, `${RES}/mipmap-${dpi}/${name}.png`)))
+      expect(png('ic_launcher')).toMatchObject({ width: Math.round(48 * f), alpha: false })
+      expect(png('ic_launcher_round')).toMatchObject({ width: Math.round(48 * f), alpha: true })
+      expect(png('ic_launcher_foreground')).toMatchObject({ width: Math.round(108 * f) })
+      expect(png('ic_launcher_background')).toMatchObject({ width: Math.round(108 * f) })
+    }
+    // The dumbbell sources are gone; the silhouette source is what the generator draws from.
+    expect(existsSync(join(ROOT, 'resources/icon.svg'))).toBe(false)
+    expect(existsSync(join(ROOT, 'resources/icons/sky.svg'))).toBe(false)
+    expect(existsSync(join(ROOT, 'resources/icon-silhouette.png'))).toBe(true)
+    expect(existsSync(join(ROOT, `${RES}/drawable/ic_launcher_monochrome.xml`))).toBe(false)
+    expect(pngInfo(readFileSync(join(ROOT, `${RES}/drawable-nodpi/ic_launcher_monochrome.png`))))
+      .toEqual({ width: 432, height: 432, alpha: true })
   })
 
   it('match a fresh draw (the small ones; --check compares them all)', () => {

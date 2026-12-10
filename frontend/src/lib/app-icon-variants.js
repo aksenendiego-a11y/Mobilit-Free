@@ -3,11 +3,11 @@
 // the same ids, so the picker can never offer an icon the native projects do not have.
 //
 // `name` is the English key the row passes to t(). `ios` is the AppIcon set in the asset catalog
-// (null: the primary icon) and `android` the activity-alias in AndroidManifest.xml. `art` is a
-// hand-made SVG the script renders instead of the glyph; `bg`/`fg` are then just its main colours.
+// (null: the primary icon) and `android` the activity-alias in AndroidManifest.xml. `bg`/`fg` tint the owner's
+// stretching silhouette (resources/icon-silhouette.png) per variant.
 export const APP_ICON_VARIANTS = [
-  { id: 'default', name: 'Original', bg: '#0c0e12', fg: '#a3e635', ios: null, android: 'IconDefault' },
-  { id: 'light', name: 'Light', bg: '#ffffff', fg: '#65a30d', ios: 'AppIcon-Light', android: 'IconLight' },
+  { id: 'default', name: 'Original', bg: '#f3f8fb', fg: '#000000', ios: null, android: 'IconDefault' },
+  { id: 'light', name: 'Light', bg: '#ffffff', fg: '#2478c8', ios: 'AppIcon-Light', android: 'IconLight' },
   { id: 'mono', name: 'Mono', bg: '#0c0e12', fg: '#f2f2f7', ios: 'AppIcon-Mono', android: 'IconMono' },
   { id: 'neon', name: 'Green', bg: '#a3e635', fg: '#0c0e12', ios: 'AppIcon-Neon', android: 'IconNeon' },
   { id: 'sky', name: 'Blue', bg: '#0a84ff', fg: '#ffffff', ios: 'AppIcon-Sky', android: 'IconSky' },

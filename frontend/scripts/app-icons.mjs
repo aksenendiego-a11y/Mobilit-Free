@@ -1,27 +1,30 @@
 #!/usr/bin/env node
-/* The alternate home-screen icons (Settings → Look & Home → App icon), drawn from
- * src/lib/app-icon-variants.js and the dumbbell in resources/icon.svg.
+/* The home-screen icons (default + Settings → Look & Home → App icon alternates), drawn from
+ * src/lib/app-icon-variants.js and the owner's stretching silhouette in
+ * resources/icon-silhouette.png (1024x1024, black figure on transparency, padded so round and
+ * adaptive masks never cut head or feet). resources/icon.png is the same art composed as the
+ * default icon (black on the light #f3f8fb background).
  *
- * The glyph is five rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for the
- * edges) and writes the PNGs with node:zlib: no sharp or resvg to install, and the same bytes on
- * every machine, which the test checks. A variant with `art` is a hand-made SVG instead, drawn
- * by the small renderer below (rect, circle, line, polyline, polygon, one radial gradient).
- * Written per variant:
- *   resources/icons/<id>.svg                                  the source (the glyph ones only)
+ * No sharp or resvg to install: this decodes the one source PNG itself (node:zlib inflate +
+ * unfilter), averages its alpha over each output pixel (integral image), tints it per variant
+ * and writes PNGs with node:zlib — the same bytes on every machine, which the test checks.
+ * Written:
  *   public/app-icons/<id>.png                                 112 px preview for the settings row
- *   ios/App/App/Assets.xcassets/AppIcon-<Name>.appiconset/    1024 px, opaque (Apple refuses alpha)
- *   android/app/src/main/res/mipmap-<dpi>/ic_launcher_<id>{,_round,_foreground}.png
- *   android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_<id>{,_round}.xml
- *   android/app/src/main/res/values/app_icons.xml             the adaptive icons' background colours
- *   android/app/src/main/res/drawable/ic_launcher_monochrome.xml  the glyph alone, for Android 13's
- *                                                             themed icons (Material You, #311); every
- *                                                             adaptive icon names it, the default too
- * The default icon keeps the files @capacitor/assets made for it (docs/MOBILE.md); only its
- * preview comes from here.
+ *   public/icon-180.png, public/icon-512.png                  PWA / favicon / apple-touch-icon
+ *   public/badge-96.png                                       notification badge (silhouette alone)
+ *   ios/.../AppIcon.appiconset + Watch AppIcon                1024 px, opaque (Apple refuses alpha)
+ *   ios/.../AppIcon-<Name>.appiconset/                        1024 px alternates, opaque
+ *   android/.../mipmap-<dpi>/ic_launcher{,_round,_foreground,_background}.png   default
+ *   android/.../mipmap-<dpi>/ic_launcher_<id>{,_round,_foreground}.png          alternates
+ *   android/.../mipmap-anydpi-v26/ic_launcher_<id>{,_round}.xml
+ *   android/.../values/app_icons.xml                          adaptive background colours
+ *   android/.../drawable-nodpi/ic_launcher_monochrome.png     silhouette alone, for Android 13's
+ *                                                             themed icons; every adaptive icon
+ *                                                             names it, the default too
  *
  * Usage: node scripts/app-icons.mjs            write everything
  *        node scripts/app-icons.mjs --check    exit 1 when a committed file differs from a fresh draw */
-import { deflateSync } from 'node:zlib'
+import { deflateSync, inflateSync } from 'node:zlib'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -35,162 +38,116 @@ export const DENSITIES = { ldpi: 0.75, mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, 
 export const PREVIEW = 112
 export const IOS_SIZE = 1024
 
-/** The glyph's rectangles, in the 512 grid of resources/icon.svg: one source for every icon. */
-export function glyph(svg = readFileSync(join(ROOT, 'resources/icon.svg'), 'utf8')) {
-  const g = svg.match(/<g[^>]*>([\s\S]*?)<\/g>/)?.[1] || ''
-  return [...g.matchAll(/<rect\s+x="(\d+)"\s+y="(\d+)"\s+width="(\d+)"\s+height="(\d+)"/g)]
-    .map(m => m.slice(1, 5).map(Number))
-}
-
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
 
-/** One icon `size` px square: the background, the glyph on it, optionally cut to a circle. */
-export function draw(v, size, { round = false, rects = glyph() } = {}) {
-  if (v.art) return drawArt(readFileSync(join(ROOT, v.art), 'utf8'), size, { round })
-  const k = size <= 256 ? 8 : 4
+// --- the source silhouette: decode resources/icon-silhouette.png (8-bit RGBA) once ---
+let maskCache = null
+export function silhouette() {
+  if (maskCache) return maskCache
+  const buf = readFileSync(join(ROOT, 'resources/icon-silhouette.png'))
+  const width = buf.readUInt32BE(16), height = buf.readUInt32BE(20)
+  const bitDepth = buf[24], colorType = buf[25]
+  if (bitDepth !== 8 || colorType !== 6) throw new Error('icon-silhouette.png must be 8-bit RGBA')
+  const idat = []
+  for (let o = 8; o < buf.length;) {
+    const len = buf.readUInt32BE(o), type = buf.toString('ascii', o + 4, o + 8)
+    if (type === 'IDAT') idat.push(buf.subarray(o + 8, o + 8 + len))
+    o += 12 + len
+  }
+  const raw = inflateSync(Buffer.concat(idat))
+  const bpp = 4, stride = width * bpp
+  const alpha = new Uint8Array(width * height)
+  let prev = new Uint8Array(stride)
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)]
+    const row = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1))
+    const out = new Uint8Array(stride)
+    for (let x = 0; x < stride; x++) {
+      const a = x >= bpp ? out[x - bpp] : 0, b = prev[x], c = x >= bpp ? prev[x - bpp] : 0
+      let v = row[x]
+      if (filter === 1) v += a
+      else if (filter === 2) v += b
+      else if (filter === 3) v += (a + b) >> 1
+      else if (filter === 4) {
+        const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c)
+        v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c
+      } else if (filter !== 0) throw new Error(`icon-silhouette.png: PNG filter ${filter}`)
+      out[x] = v & 0xff
+    }
+    for (let x = 0; x < width; x++) alpha[y * width + x] = out[x * bpp + 3]
+    prev = out
+  }
+  // Integral image, so each output pixel's coverage is one box average of the source.
+  const integral = new Float64Array((width + 1) * (height + 1))
+  for (let y = 0; y < height; y++) {
+    let run = 0
+    for (let x = 0; x < width; x++) {
+      run += alpha[y * width + x]
+      integral[(y + 1) * (width + 1) + x + 1] = integral[y * (width + 1) + x + 1] + run
+    }
+  }
+  maskCache = { width, height, alpha, integral }
+  return maskCache
+}
+
+/** Integral image at a fractional point (bilinear), so box averages have no rounding grid. */
+function integralAt(x, y) {
+  const { width, height, integral } = silhouette()
+  const cx = Math.max(0, Math.min(width, x)), cy = Math.max(0, Math.min(height, y))
+  const x0 = Math.floor(cx), y0 = Math.floor(cy)
+  const x1 = Math.min(width, x0 + 1), y1 = Math.min(height, y0 + 1)
+  const fx = cx - x0, fy = cy - y0, w = width + 1
+  const top = integral[y0 * w + x0] * (1 - fx) + integral[y0 * w + x1] * fx
+  const bottom = integral[y1 * w + x0] * (1 - fx) + integral[y1 * w + x1] * fx
+  return top * (1 - fy) + bottom * fy
+}
+
+/** Mean silhouette alpha (0..1) over a source-space rectangle; outside the canvas counts as 0. */
+function coverage(x0, y0, x1, y1) {
+  const sum = integralAt(x1, y1) - integralAt(x0, y1) - integralAt(x1, y0) + integralAt(x0, y0)
+  return Math.max(0, Math.min(1, sum / 255 / Math.max(1, (x1 - x0) * (y1 - y0))))
+}
+
+/**
+ * One icon `size` px square: the variant background, the silhouette tinted `fg` on it.
+ * `round` cuts it to a circle with alpha at the edge (Android round); `transparent` leaves
+ * the background out entirely (badge, themed icon); `scale` shrinks the figure toward the
+ * centre (the themed icon, whose layer is not inset by the adaptive-icon XML).
+ */
+export function draw(v, size, { round = false, transparent = false, scale = 1 } = {}) {
+  const { width } = silhouette()
   const bg = rgb(v.bg), fg = rgb(v.fg)
-  const ch = round ? 4 : 3
+  const ch = round || transparent ? 4 : 3
   const out = Buffer.alloc(size * size * ch)
-  const scale = 512 / size
-  // Per sample row, the glyph's spans across it: the inner loop then only compares numbers.
-  const spans = []
-  for (let s = 0; s < size * k; s++) {
-    const gy = (s + 0.5) / k * scale
-    spans.push(rects.filter(([, ry, , rh]) => gy >= ry && gy < ry + rh).map(([rx, , rw]) => [rx, rx + rw]))
-  }
+  const unit = width / size / scale
+  const origin = width / 2 - (size / 2) * unit
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    let inside = 0, on = 0
-    for (let sy = 0; sy < k; sy++) {
-      const py = y + (sy + 0.5) / k
-      const row = spans[y * k + sy]
-      for (let sx = 0; sx < k; sx++) {
-        const px = x + (sx + 0.5) / k
-        if (round) {
-          const dx = px - size / 2, dy = py - size / 2
-          if (dx * dx + dy * dy > (size / 2) * (size / 2)) continue
-        }
-        inside++
-        const gx = px * scale
-        for (const [a, b] of row) if (gx >= a && gx < b) { on++; break }
-      }
-    }
+    const a = coverage(origin + x * unit, origin + y * unit, origin + (x + 1) * unit, origin + (y + 1) * unit)
     const o = (y * size + x) * ch
-    const a = inside ? on / inside : 0
+    if (transparent) {
+      out[o] = fg[0]; out[o + 1] = fg[1]; out[o + 2] = fg[2]; out[o + 3] = Math.round(255 * a)
+      continue
+    }
     for (let c = 0; c < 3; c++) out[o + c] = Math.round(bg[c] + (fg[c] - bg[c]) * a)
-    if (round) out[o + 3] = Math.round(255 * inside / (k * k))
-  }
-  return png(size, size, out, ch)
-}
-
-// --- the hand-made icons: a renderer for the little SVG they are allowed to use ---
-// Painted back to front like SVG: each sample takes the colour of the topmost shape covering it.
-// Strokes are capsules (round caps and joins), polygons fill even-odd, and a fill may be the one
-// userSpaceOnUse radialGradient with two stops. Coordinates in the 512 viewBox.
-
-const num = (a, k, d = 0) => (a[k] === undefined ? d : Number(a[k]))
-const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]))
-const pts = s => s.trim().split(/[\s,]+/).map(Number).reduce((o, n, i) => (i % 2 ? o[o.length - 1].push(n) : o.push([n]), o), [])
-
-/** The SVG as a list of shapes, each { hit(x, y), color(x, y), box }: what drawArt paints. */
-export function scene(svg) {
-  const grads = {}
-  for (const m of svg.matchAll(/<radialGradient\b([^>]*)>([\s\S]*?)<\/radialGradient>/g)) {
-    const a = attrs(m[1])
-    const stops = [...m[2].matchAll(/<stop\b([^>]*)\/>/g)].map(s => attrs(s[1]))
-    grads[a.id] = { cx: num(a, 'cx'), cy: num(a, 'cy'), r: num(a, 'r'), c0: rgb(stops[0]['stop-color']), c1: rgb(stops[stops.length - 1]['stop-color']) }
-  }
-  const paint = f => {
-    const g = /^url\(#(.+)\)$/.exec(f)
-    if (!g) { const c = rgb(f); return () => c }
-    const { cx, cy, r, c0, c1 } = grads[g[1]]
-    return (x, y) => {
-      const t = Math.min(1, Math.hypot(x - cx, y - cy) / r)
-      return [0, 1, 2].map(i => c0[i] + (c1[i] - c0[i]) * t)
-    }
-  }
-  const body = svg.replace(/<defs>[\s\S]*?<\/defs>/g, '').replace(/<!--[\s\S]*?-->/g, '')
-  const stack = [{}]
-  const shapes = []
-  for (const m of body.matchAll(/<(\/?)(\w+)\b([^>]*?)(\/?)>/g)) {
-    const [, close, name, raw, self] = m
-    if (name === 'svg') continue
-    if (name === 'g') { close ? stack.pop() : stack.push({ ...stack[stack.length - 1], ...attrs(raw) }); continue }
-    if (close) continue
-    const a = { ...stack[stack.length - 1], ...attrs(raw) }
-    if (!self) throw new Error(`app icon art: <${name}> must close itself`)
-    if (name === 'rect') {
-      const x = num(a, 'x'), y = num(a, 'y'), w = num(a, 'width'), h = num(a, 'height')
-      shapes.push({ box: [x, y, x + w, y + h], hit: (px, py) => px >= x && px < x + w && py >= y && py < y + h, color: paint(a.fill) })
-    } else if (name === 'circle') {
-      const cx = num(a, 'cx'), cy = num(a, 'cy'), r = num(a, 'r')
-      shapes.push({ box: [cx - r, cy - r, cx + r, cy + r], hit: (px, py) => (px - cx) ** 2 + (py - cy) ** 2 <= r * r, color: paint(a.fill) })
-    } else if (name === 'line' || name === 'polyline') {
-      const p = name === 'line' ? [[num(a, 'x1'), num(a, 'y1')], [num(a, 'x2'), num(a, 'y2')]] : pts(a.points)
-      const hw = num(a, 'stroke-width', 1) / 2
-      const segs = p.slice(1).map((q, i) => [p[i], q])
-      const xs = p.map(q => q[0]), ys = p.map(q => q[1])
-      shapes.push({
-        box: [Math.min(...xs) - hw, Math.min(...ys) - hw, Math.max(...xs) + hw, Math.max(...ys) + hw],
-        hit: (px, py) => segs.some(([[x1, y1], [x2, y2]]) => {
-          const dx = x2 - x1, dy = y2 - y1
-          const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy || 1)))
-          return (px - x1 - t * dx) ** 2 + (py - y1 - t * dy) ** 2 <= hw * hw
-        }),
-        color: paint(a.stroke),
-      })
-    } else if (name === 'polygon') {
-      const p = pts(a.points)
-      const xs = p.map(q => q[0]), ys = p.map(q => q[1])
-      shapes.push({
-        box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
-        hit: (px, py) => {
-          let inside = false
-          for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-            const [xi, yi] = p[i], [xj, yj] = p[j]
-            if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) inside = !inside
-          }
-          return inside
-        },
-        color: paint(a.fill),
-      })
-    } else throw new Error(`app icon art: no <${name}> in the renderer`)
-  }
-  return shapes.reverse()   // topmost first
-}
-
-/** A hand-made icon `size` px square, 4x4 samples per pixel: opaque (iOS, Android square and
- *  adaptive layer), or cut to a circle with alpha at the edge (Android round). */
-export function drawArt(svg, size, { round = false } = {}) {
-  const shapes = scene(svg)
-  const k = 4, scale = 512 / size
-  const ch = round ? 4 : 3
-  const out = Buffer.alloc(size * size * ch)
-  for (let y = 0; y < size; y++) {
-    // Only the shapes this pixel row can touch.
-    const y0 = y * scale, y1 = (y + 1) * scale
-    const row = shapes.filter(s => s.box[1] <= y1 && s.box[3] >= y0)
-    for (let x = 0; x < size; x++) {
-      const x0 = x * scale, x1 = (x + 1) * scale
-      const here = row.filter(s => s.box[0] <= x1 && s.box[2] >= x0)
-      const sum = [0, 0, 0]
+    if (round) {
+      // Circle coverage by 4x4 samples, for a clean edge.
       let inside = 0
-      for (let sy = 0; sy < k; sy++) for (let sx = 0; sx < k; sx++) {
-        if (round) {
-          const dx = x + (sx + 0.5) / k - size / 2, dy = y + (sy + 0.5) / k - size / 2
-          if (dx * dx + dy * dy > (size / 2) * (size / 2)) continue
-        }
-        inside++
-        const px = (x + (sx + 0.5) / k) * scale, py = (y + (sy + 0.5) / k) * scale
-        const s = here.find(sh => sh.hit(px, py))
-        const c = s ? s.color(px, py) : [0, 0, 0]
-        sum[0] += c[0]; sum[1] += c[1]; sum[2] += c[2]
+      for (let sy = 0; sy < 4; sy++) for (let sx = 0; sx < 4; sx++) {
+        const dx = x + (sx + 0.5) / 4 - size / 2, dy = y + (sy + 0.5) / 4 - size / 2
+        if (dx * dx + dy * dy <= (size / 2) * (size / 2)) inside++
       }
-      const o = (y * size + x) * ch
-      for (let c = 0; c < 3; c++) out[o + c] = inside ? Math.round(sum[c] / inside) : 0
-      if (round) out[o + 3] = Math.round(255 * inside / (k * k))
+      out[o + 3] = Math.round(255 * inside / 16)
     }
   }
   return png(size, size, out, ch)
+}
+
+/** A solid square in the variant background (the default adaptive icon's background layer). */
+export function drawBackground(v, size) {
+  const bg = rgb(v.bg)
+  const out = Buffer.alloc(size * size * 3)
+  for (let i = 0; i < size * size; i++) { out[i * 3] = bg[0]; out[i * 3 + 1] = bg[1]; out[i * 3 + 2] = bg[2] }
+  return png(size, size, out, 3)
 }
 
 // --- PNG, the bare minimum: IHDR, one IDAT, IEND; filter 0 on every row ---
@@ -220,15 +177,6 @@ export function pngInfo(buf) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), alpha: buf[25] === 6 || buf[25] === 4 }
 }
 
-const svgOf = (v, rects) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
-  <!-- openGym app icon "${v.id}", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
-  <rect width="512" height="512" fill="${v.bg}"/>
-  <g fill="${v.fg}">
-${rects.map(([x, y, w, h]) => `    <rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('\n')}
-  </g>
-</svg>
-`
-
 // The same layers as the default icon's (mipmap-anydpi-v26/ic_launcher.xml): the whole square icon
 // as the foreground, inset to the 72 dp the launcher's mask shows, so every variant sits exactly
 // where the original does. The colour behind it only shows where a launcher moves the layers.
@@ -241,25 +189,6 @@ const adaptive = id => `<?xml version="1.0" encoding="utf-8"?>
     </foreground>
     <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>
-`
-
-// Android 13 and up tint this with the wallpaper's colours when themed icons are on (#311): only
-// its shape counts. The glyph's rectangles in the 512 grid, placed in the 108 dp layer the way the
-// foregrounds above are (inset 16.7%: 512 units across the middle 72 dp, so a 768 unit viewport
-// with 128 units of margin), so the themed icon is the same size as the coloured one.
-export const monochrome = rects => `<?xml version="1.0" encoding="utf-8"?>
-<!-- Written by scripts/app-icons.mjs: the glyph of resources/icon.svg, for themed icons. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="768"
-    android:viewportHeight="768">
-    <group android:translateX="128" android:translateY="128">
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:pathData="${rects.map(([x, y, w, h]) => `M${x},${y}h${w}v${h}h${-w}z`).join('')}" />
-    </group>
-</vector>
 `
 
 const iosContents = `{
@@ -279,26 +208,41 @@ const iosContents = `{
 `
 
 /** Every file this script owns, as [path relative to frontend/, () => contents]: drawn on demand. */
-export function files(rects = glyph()) {
+export function files() {
   const out = []
   const colors = []
+  const def = APP_ICON_VARIANTS.find(v => v.id === 'default')
+  // Default icon everywhere it lives: PWA/favicon, badge, iOS + Watch, Android mipmaps.
+  out.push(['public/icon-180.png', () => draw(def, 180)])
+  out.push(['public/icon-512.png', () => draw(def, 512)])
+  out.push(['public/badge-96.png', () => draw(def, 96, { transparent: true })])
+  out.push(['ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png', () => draw(def, IOS_SIZE)])
+  out.push(['ios/App/Watch/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png', () => draw(def, IOS_SIZE)])
+  for (const [dpi, f] of Object.entries(DENSITIES)) {
+    out.push([`${RES}/mipmap-${dpi}/ic_launcher.png`, () => draw(def, Math.round(48 * f))])
+    out.push([`${RES}/mipmap-${dpi}/ic_launcher_round.png`, () => draw(def, Math.round(48 * f), { round: true })])
+    out.push([`${RES}/mipmap-${dpi}/ic_launcher_foreground.png`, () => draw(def, Math.round(108 * f))])
+    out.push([`${RES}/mipmap-${dpi}/ic_launcher_background.png`, () => drawBackground(def, Math.round(108 * f))])
+  }
   for (const v of APP_ICON_VARIANTS) {
-    out.push([`public/app-icons/${v.id}.png`, () => draw(v, PREVIEW, { rects })])
+    out.push([`public/app-icons/${v.id}.png`, () => draw(v, PREVIEW)])
     if (v.id === 'default') continue
-    if (!v.art) out.push([`resources/icons/${v.id}.svg`, () => svgOf(v, rects)])
     const set = `ios/App/App/Assets.xcassets/${v.ios}.appiconset`
     out.push([`${set}/Contents.json`, () => iosContents])
-    out.push([`${set}/icon-1024.png`, () => draw(v, IOS_SIZE, { rects })])
+    out.push([`${set}/icon-1024.png`, () => draw(v, IOS_SIZE)])
     for (const [dpi, f] of Object.entries(DENSITIES)) {
-      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}.png`, () => draw(v, Math.round(48 * f), { rects })])
-      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}_round.png`, () => draw(v, Math.round(48 * f), { rects, round: true })])
-      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}_foreground.png`, () => draw(v, Math.round(108 * f), { rects })])
+      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}.png`, () => draw(v, Math.round(48 * f))])
+      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}_round.png`, () => draw(v, Math.round(48 * f), { round: true })])
+      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}_foreground.png`, () => draw(v, Math.round(108 * f))])
     }
     out.push([`${RES}/mipmap-anydpi-v26/ic_launcher_${v.id}.xml`, () => adaptive(v.id)])
     out.push([`${RES}/mipmap-anydpi-v26/ic_launcher_${v.id}_round.xml`, () => adaptive(v.id)])
     colors.push(`    <color name="ic_launcher_${v.id}_background">${v.bg}</color>`)
   }
-  out.push([`${RES}/drawable/ic_launcher_monochrome.xml`, () => monochrome(rects)])
+  // Android 13 themed icons: the silhouette alone in white, shrunk to the 72 dp the mask
+  // shows (this layer gets no inset from the adaptive-icon XML).
+  out.push([`${RES}/drawable-nodpi/ic_launcher_monochrome.png`,
+    () => draw({ bg: '#000000', fg: '#ffffff' }, 432, { transparent: true, scale: 72 / 108 })])
   out.push([`${RES}/values/app_icons.xml`, () => `<?xml version="1.0" encoding="utf-8"?>
 <!-- Written by scripts/app-icons.mjs: behind each alternate launcher icon. -->
 <resources>
@@ -322,6 +266,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     mkdirSync(dirname(p), { recursive: true })
     writeFileSync(p, buf)
   }
-  if (bad.length) { console.error('app icons out of date (run node scripts/app-icons.mjs):\n  ' + bad.join('\n  ')); process.exit(1) }
-  console.log(check ? 'app icons up to date' : 'app icons written')
+  if (check) {
+    if (bad.length) { console.error('app icons out of date (run node scripts/app-icons.mjs):\n  ' + bad.join('\n  ')); process.exit(1) }
+    console.log('app icons up to date')
+  } else console.log(`app icons written (${files().length} files)`)
 }

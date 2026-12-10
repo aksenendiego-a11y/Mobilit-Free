@@ -722,8 +722,14 @@ it after every web-code change before building natively.
 
 ## App icons & splash screens
 
-`frontend/resources/icon.svg` is the 1024×1024 source for the app icon (still the dumbbell
-glyph, awaiting the owner's replacement art). The splash/loading screens are separate:
+The app icon is the owner's stretching silhouette: `frontend/resources/icon-silhouette.png`
+is the 1024×1024 source (black figure on transparency, padded for round/adaptive masks) and
+`frontend/resources/icon.png` the same art composed as the default icon (black on `#f3f8fb`).
+`node scripts/app-icons.mjs` draws every icon from that source — default and alternate
+variants, Android mipmaps/adaptive/monochrome, iOS AppIcon sets, PWA icons and the badge —
+and `--check` verifies the committed files. Do not run `@capacitor/assets` over the icons or
+splash: there is no dumbbell source left for it to use, and it would overwrite this art.
+The splash/loading screens are separate:
 `frontend/resources/splash-stretching.gif` is the owner's stretching-silhouette animation
 (black silhouette, transparent background), shown on the light `#f3f8fb` background. The web
 boot screen in `frontend/index.html` plays that GIF (copied to
@@ -732,28 +738,14 @@ reduced motion). Native splash screens cannot animate a GIF, so the committed An
 `drawable*/splash.png` files, the iOS `Splash.imageset` images and the Android 12+
 `drawable-nodpi/splash_icon.png` are stills composed from one frame of the GIF
 (`frontend/resources/splash-stretching-frame.png`) on `#f3f8fb`, at each file's existing
-size. Regenerate those PNGs from the frame if the art changes. Do not run the icon generator
-over the splash: it would put the dumbbell back on the loading screen.
+size. Regenerate those PNGs from the frame if the art changes.
 
-```sh
-cd frontend
-npx @capacitor/assets@3.0.5 generate --iconBackgroundColor '#0c0e12' --splashBackgroundColor '#f3f8fb'
-```
-
-The generator is not a dependency of the app (it pulls in an old Capacitor CLI and sharp),
-so `npx` fetches it for that one run.
-
-(If the generator won't take the SVG directly, export it to `resources/icon.png` at
-1024×1024 first; any image tool can do it.)
-
-The alternate icons people can pick in Settings → Look & Home → App icon are not made by that
-generator. `node scripts/app-icons.mjs` draws them from the list in
-`src/lib/app-icon-variants.js` and the glyph in `resources/icon.svg`, with no dependencies: the
-SVG per icon in `resources/icons/`, an `AppIcon-<Name>` set (1024 px, opaque) per icon in the iOS
-asset catalog, the Android launcher, round and adaptive layers per density, and the previews in
-`public/app-icons/`. An icon with `art` is a hand-made SVG in `resources/icons/`
-instead, which the script renders; it may use only rect, circle, line, polyline, polygon and one
-two-stop radialGradient. `--check` says whether the committed files still match. A new icon also
+The alternate icons people can pick in Settings → Look & Home → App icon are the same
+silhouette tinted per variant. `node scripts/app-icons.mjs` draws them (and the default icon)
+from the list in `src/lib/app-icon-variants.js` and `resources/icon-silhouette.png`, with no
+dependencies: an `AppIcon-<Name>` set (1024 px, opaque) per icon in the iOS asset catalog, the
+Android launcher, round and adaptive layers per density, and the previews in
+`public/app-icons/`. `--check` says whether the committed files still match. A new icon also
 needs its activity-alias in `AndroidManifest.xml`, its name in `AppIcons.java` and
 `AppIconPlugin.swift`, and its set in `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`;
 `scripts/app-icons.test.mjs` fails until all of them agree.

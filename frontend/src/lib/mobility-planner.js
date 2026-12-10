@@ -59,7 +59,7 @@ const clampMinutes = m => Math.min(30, Math.max(5, Math.round(m || 10)))
 // that the flow varies, few enough that each hold is worth doing. The hold
 // is a round 5 s number and the total is exact: 5 min → 5 × 60 s;
 // 10 min → 10 × 60 s; 15 min → 12 × 75 s; 20 min → 12 × 100 s.
-function slotsFor(minutes) {
+export function slotsFor(minutes) {
   const totalSec = clampMinutes(minutes) * 60
   const count = Math.min(12, Math.max(4, Math.round(totalSec / 60)))
   const sec = Math.round(totalSec / count / 5) * 5
@@ -76,12 +76,12 @@ function slotsFor(minutes) {
 // proportion to the weights instead — the assessment's worst areas get more
 // of the plan's time — each region still getting at least one pick when
 // there are picks to spare, in seeded order and never repeated.
-export function pickForRegions(regions, count, phase, seed, list = CATALOGUE, weights = null, preferred = null) {
+export function pickForRegions(regions, count, phase, seed, list = CATALOGUE, weights = null, preferred = null, exclude = null) {
   const order = PHASE_CATEGORIES[phase] || PHASE_CATEGORIES.daily
   const pools = regions.map(id => {
     const region = regionById(id)
     if (!region) return []
-    const cands = exercisesForRegion(id, list)
+    const cands = exercisesForRegion(id, list).filter(e => !exclude?.has(e.id))
     const byCat = cat => shuffled(cands.filter(e => e.cat === cat), seed + id.length)
     const pool = order.flatMap(byCat)
     const pick = preferred?.[id]

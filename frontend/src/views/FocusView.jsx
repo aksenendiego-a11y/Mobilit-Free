@@ -133,7 +133,7 @@ export default function FocusView({
       <div data-testid="focus-set" data-tour="set" className={'focus-set' + (set.done ? ' complete' : '') + (locked ? ' locked' : '')}>
         <div className="focus-timed">
           <strong>{t('{0}s hold', sec)}</strong>
-          <Button icon="play" aria-label={t('Start set')} disabled={readOnly || busy}
+          <Button icon="play" aria-label={`${exerciseNameFor(ex)}: ${t('Start set')}`} disabled={readOnly || busy}
             onClick={() => onStartTimed(setIdx, onProgress)}>{t('Start')}</Button>
         </div>
       </div>

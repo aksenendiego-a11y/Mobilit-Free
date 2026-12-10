@@ -62,7 +62,7 @@ describe('Focus workout view (mobility: exercise + timer only)', () => {
     mount({ id: CAT, target: { sets: 1, sec: 30, mode: 'time' }, sets: [{ sec: 30, done: false }] })
     expect(container.querySelector('[data-testid="focus-view"]')).toBeTruthy()
     expect(container.textContent).toContain('30s hold')
-    expect(container.querySelector('button[aria-label="Start set"]')).toBeTruthy()
+    expect(container.querySelector('button[aria-label*=": Start set"]')).toBeTruthy()
     // No weightlifting inputs anywhere on the guided session.
     expect(container.querySelector('[aria-label="load"], [aria-label="reps"]')).toBeNull()
     expect(container.textContent).not.toMatch(/Load|Reps|RPE|RIR|plate/i)
@@ -70,7 +70,7 @@ describe('Focus workout view (mobility: exercise + timer only)', () => {
 
   it('a reps-mode entry from an old routine still gets a timer, not load/reps fields', () => {
     mount({ id: CAT, target: { sets: 1, reps: 10, weight: 20 }, sets: [{ w: 20, r: 10, done: false }] })
-    expect(container.querySelector('button[aria-label="Start set"]')).toBeTruthy()
+    expect(container.querySelector('button[aria-label*=": Start set"]')).toBeTruthy()
     expect(container.querySelector('[aria-label="load"], [aria-label="reps"]')).toBeNull()
   })
 

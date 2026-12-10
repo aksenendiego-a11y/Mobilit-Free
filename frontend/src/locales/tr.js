@@ -1355,9 +1355,6 @@ export default {
   'Pairing code': 'Eşleştirme kodu',
   'Connecting…': 'Bağlanıyor…',
   'Connect': 'Bağlan',
-  'How do you want to use openGym?': "openGym'i nasıl kullanmak istersin?",
-  'Use on this device': 'Bu cihazda kullan',
-  'Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.': 'Yerel, her şeyi bu telefonda tutar. Bağlanmak ise kendi openGym sunucunla eşitler. Bunu sonra Ayarlar’dan değiştirebilirsin.',
 
   // --- workout notes and planned warm-ups ---
   '{0} (done)': '{0} (tamamlandı)',
@@ -2468,7 +2465,6 @@ export default {
 
   // v1.4.0 additions
   'Cloudflare Access': 'Cloudflare Access',
-  'Connection settings': 'Bağlantı ayarları',
   'Enter both the Client ID and the Client Secret': 'Hem Client ID’yi hem Client Secret’ı gir',
   'Exercise drawings': 'Egzersiz çizimleri',
   'Only if your server is behind Cloudflare Access: the service token this phone sends with every request to it. Kept in this phone’s secure storage.': 'Yalnızca sunucun Cloudflare Access arkasındaysa: bu telefonun her isteğe eklediği servis jetonu. Telefonun güvenli depolamasında tutulur.',
@@ -5414,7 +5410,6 @@ export default {
   "{1} is still recovering, so it sits this one out.": "{1} hâlâ toparlanıyor, bu sefer kenarda oturuyor.",
   "And it stays that way: openGym Offline has no internet permission, so Android blocks anything it might try.": "Ve öyle kalacak: openGym Offline'ın internet izni yok, Android denediği her şeyi engeller.",
   "Any of the sounds on your phone.": "Telefonundaki seslerden herhangi biri.",
-  "Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.": "Arada bir Ayarlar, Veriler ve yedek bölümünden yedek al. Telefonundaki bir dosya, var olan tek kopya.",
   "Closing the app resets the count; the log never leaves the phone.": "Uygulamayı kapatmak sayacı sıfırlar; kayıt telefondan asla çıkmaz.",
   "Counting since {0}, when the app started. Closing the app resets it; the log never leaves the phone.": "Uygulamanın başladığı {0} saatinden beri sayılıyor. Kapatınca sıfırlanır; kayıt telefondan asla çıkmaz.",
   "Each reminder can sound different, so you know which one it is before you look.": "Her hatırlatıcı farklı çalabilir, böylece bakmadan hangisi olduğunu bilirsin.",
@@ -5446,7 +5441,6 @@ export default {
   "Who this app talked to since you opened it.": "Bu uygulamanın, açtığından beri kiminle konuştuğu.",
   "Workout days and the nudge when one slips by.": "Antrenman günleri ve biri kaçınca gelen dürtme.",
   "Workout reminders": "Antrenman hatırlatıcıları",
-  "openGym Offline has no internet permission. Your training stays on this phone, full stop.": "openGym Offline'ın internet izni yok. Antrenmanın bu telefonda kalır, nokta.",
   "openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.": "openGym Offline asla güncelleme aramaz, arayamaz. Yeni sürümler bunu nereden aldıysan oradadır.",
   "openGym Offline, no internet permission": "openGym Offline, internet izni yok",
   "openGym Offline: on this phone, and only here": "openGym Offline: bu telefonda ve yalnızca burada",

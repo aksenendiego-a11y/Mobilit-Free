@@ -309,7 +309,6 @@ export const PT_BR_OVERRIDES = {
   // --- openGym Offline, network log, reminder sounds, motion and text size (gm-android-146) ---
   "And it stays that way: openGym Offline has no internet permission, so Android blocks anything it might try.": "E vai continuar assim: o openGym Offline não tem permissão de internet, então o Android bloqueia tudo o que ele tentar.",
   "Any of the sounds on your phone.": "Qualquer som do seu celular.",
-  "Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.": "Faça um backup de vez em quando em Configurações, Dados e backup. Um arquivo no seu celular é a única cópia que existe.",
   "Closing the app resets the count; the log never leaves the phone.": "Fechar o app zera a contagem; o histórico nunca sai do celular.",
   "Counting since {0}, when the app started. Closing the app resets it; the log never leaves the phone.": "Contando desde {0}, quando o app abriu. Fechar o app zera tudo; o histórico nunca sai do celular.",
   "Each reminder can sound different, so you know which one it is before you look.": "Cada lembrete pode ter seu próprio som, para você saber qual é antes de olhar.",
@@ -341,7 +340,6 @@ export const PT_BR_OVERRIDES = {
   "Who this app talked to since you opened it.": "Com quem este app falou desde que você o abriu.",
   "Workout days and the nudge when one slips by.": "Os dias de treino e o empurrãozinho quando um escapa.",
   "Workout reminders": "Lembretes de treino",
-  "openGym Offline has no internet permission. Your training stays on this phone, full stop.": "O openGym Offline não tem permissão de internet. Seu treino fica neste celular, e ponto.",
   "openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.": "O openGym Offline nunca procura atualizações, ele não consegue. As novas versões vêm de onde você baixou esta.",
   "openGym Offline, no internet permission": "openGym Offline, sem permissão de internet",
   "openGym Offline: on this phone, and only here": "openGym Offline: neste celular, e só aqui",
@@ -1441,8 +1439,6 @@ export const PT_BR_OVERRIDES = {
   'Could not connect': 'Não foi possível conectar',
   'Connecting…': 'Conectando…',
   'Connect': 'Conectar',
-  'How do you want to use openGym?': 'Como você quer usar o openGym?',
-  'Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.': 'Local mantém tudo neste celular. Conectar sincroniza com o seu próprio servidor openGym. Dá para mudar depois em Configurações.',
   'Every set becomes a drop-set: after the main set, {0} drop(s) with no rest, each about {1}% lighter.': 'Cada série vira um drop set: depois da série principal, {0} drop(s) sem descanso, cada um cerca de {1}% mais leve.',
   'Every set becomes rest-pause: {0} reps to start, then {1} more split into short bursts, {2}s rest before each, roughly halving each time.': 'Cada série vira rest-pause: {0} repetições para começar, depois mais {1} divididas em mini-séries curtas, com {2}s de descanso antes de cada uma, caindo cerca de metade a cada vez.',
 
@@ -2259,7 +2255,6 @@ export const PT_BR_OVERRIDES = {
   'The first set goes up when every set reaches its reps, and the rest follow it.': 'A primeira série sobe quando todas as séries atingem suas repetições, e as demais acompanham.',
 
   // v1.4.0 additions
-  'Connection settings': 'Configurações de conexão',
   'Enter both the Client ID and the Client Secret': 'Informe o Client ID e o Client Secret',
   'Only if your server is behind Cloudflare Access: the service token this phone sends with every request to it. Kept in this phone’s secure storage.': 'Só se o seu servidor estiver atrás do Cloudflare Access: o token de serviço que este celular envia a cada requisição. Fica guardado no armazenamento seguro do celular.',
   'Where an exercise is drawn on both figures. Your workouts stay exactly as they are.': 'Qual figura mostra o exercício quando ele está desenhado nas duas. Seus treinos ficam exatamente como estão.',

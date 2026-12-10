@@ -1207,9 +1207,6 @@ export default {
   'reps': 'ism.',
   'Workout done': 'Edzés kész',
   '{0} (done)': '{0} (kész)',
-  'Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.': 'A helyi mód mindent ezen a telefonon tart. A csatlakozás helyette a saját openGym szervereddel szinkronizál. Később a Beállításokban válthatsz.',
-  'Use on this device': 'Használat ezen az eszközön',
-  'How do you want to use openGym?': 'Hogyan szeretnéd használni az openGym-et?',
   'Connect': 'Csatlakozás',
   'Connecting…': 'Csatlakozás…',
   'Pairing code': 'Párosítási kód',
@@ -2471,7 +2468,6 @@ export default {
 
   // v1.4.0 additions
   'Cloudflare Access': 'Cloudflare Access',
-  'Connection settings': 'Kapcsolati beállítások',
   'Enter both the Client ID and the Client Secret': 'Add meg a Client ID-t és a Client Secretet is',
   'Exercise drawings': 'Gyakorlatrajzok',
   'Only if your server is behind Cloudflare Access: the service token this phone sends with every request to it. Kept in this phone’s secure storage.': 'Csak ha a szervered Cloudflare Access mögött van: az a szolgáltatási token, amelyet ez a telefon minden kéréssel elküld. A telefon biztonságos tárhelyén marad.',
@@ -5417,7 +5413,6 @@ export default {
   "{1} is still recovering, so it sits this one out.": "{1} még regenerálódik, így most kimarad.",
   "And it stays that way: openGym Offline has no internet permission, so Android blocks anything it might try.": "És ez így is marad: az openGym Offline-nak nincs internetengedélye, így az Android mindent letilt, amivel próbálkozna.",
   "Any of the sounds on your phone.": "Bármelyik hang a telefonodon.",
-  "Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.": "Időnként ments a Beállítások, Adatok és mentés alatt. Egy fájl a telefonodon az egyetlen másolat.",
   "Closing the app resets the count; the log never leaves the phone.": "Az app bezárása nullázza a számlálót; a napló sosem hagyja el a telefont.",
   "Counting since {0}, when the app started. Closing the app resets it; the log never leaves the phone.": "Számolva {0} óta, amikor az app elindult. Bezárva nullázódik; a napló sosem hagyja el a telefont.",
   "Each reminder can sound different, so you know which one it is before you look.": "Minden emlékeztető szólhat másként, így már ránézés előtt tudod, melyik az.",
@@ -5449,7 +5444,6 @@ export default {
   "Who this app talked to since you opened it.": "Kivel beszélt ez az app, mióta megnyitottad.",
   "Workout days and the nudge when one slips by.": "Edzésnapok és a kis noszogatás, ha egy kimarad.",
   "Workout reminders": "Edzésemlékeztetők",
-  "openGym Offline has no internet permission. Your training stays on this phone, full stop.": "Az openGym Offline-nak nincs internetengedélye. Az edzésed ezen a telefonon marad, pont.",
   "openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.": "Az openGym Offline sosem keres frissítést, nem is tud. Új verzió ott lesz, ahonnan ezt szerezted.",
   "openGym Offline, no internet permission": "openGym Offline, internetengedély nélkül",
   "openGym Offline: on this phone, and only here": "openGym Offline: ezen a telefonon, és csak itt",

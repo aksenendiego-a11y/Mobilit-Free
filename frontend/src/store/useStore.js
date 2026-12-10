@@ -352,8 +352,12 @@ const detectedLang = () => {
 // merged under a saved copy it would claim that every existing profile never chose.
 export function freshState() {
   const s = clone(DEF)
-  s.lang = detectedLang()
-  s.langAuto = true
+  // Free Mobility opens in Brazilian Portuguese for a new profile. It is a
+  // concrete default (not langAuto), so a device/browser language or an old
+  // first-screen pick cannot put the first launch back in English; Settings
+  // -> Language can still change it at any time.
+  s.lang = 'pt-BR'
+  s.langAuto = false
   s.weighIn = false
   // Exercise animations: Small (v1.3.11), a thumbnail beside the exercise name that a tap opens,
   // so the first set is on screen without scrolling. DEF stays 'full' for a profile saved before.
@@ -2227,74 +2231,35 @@ export const useStore = create((set, get) => {
       // device was paired to a server ("connect to my server" mode, lib/remote.js), in which
       // case it behaves exactly like the signed-in web flow below, straight from here.
       if (MOBILE) {
+        // Free Mobility is local-only: no first-launch choice and no own-server
+        // connection. A device paired by an older build falls back to local
+        // here, without contacting that server; the copy already on this
+        // phone (localStorage and/or the durable file mirror) is kept as-is.
         const remote = await loadRemote()
-        // Before the first request: a server behind Cloudflare Access answers nothing without it.
-        await loadCfAccess({ pairedBase: remote?.mode === 'remote' ? remote.base : '' })
         set({ coachLocal: coachDeviceSettings(await loadCoachDevice()) })
-        if (remote?.mode === 'remote') {
-          setRemoteAuth(remote.base, remote.token)
-          setPairedBase(remote.base || null)
-          setSync({ server: pairedBase })
-          await restoreFromMirror(remote)
-          try {
-            const me = await api('/api/me')   // also catches a token revoked elsewhere (sign out everywhere)
-            if (!me.user?.id) throw Object.assign(new Error('no user'), { status: 200, code: 'bad-response' })
-            // A token past half its life comes back renewed: kept, it never runs out on a phone
-            // that is used at all.
-            if (typeof me.token === 'string' && me.token) await renewToken(remote, me.token)
-            get().setUser(me.user)
-            // The paired server's /api/config, the same one the web boot reads: without it the
-            // phone never learned whether the server offers the Coach and told everyone "your
-            // server has no Coach enabled" — with the admin looking at a green test.
-            await get().loadConfig()
-            // Closed with the pairing's question still open: asked again, and nothing is pulled
-            // or pushed until it is answered — this copy may still be the one from before pairing.
-            if (adoptOwed()) {
-              syncReminder(get().S)
-              finishBoot()
-              // The adoption applies what the pull would have (its stash included); the reminder
-              // then follows the copy it settled on.
-              get().resumeAdoption().then(() => syncReminder(get().S))
-              return
-            }
-            await get().pullState()
-            if (!get().sync.lastError) await applyStash()   // only once the server really answered
-          } catch (e) {
-            // Whatever the answer — no network, a server error, a token the server no longer
-            // accepts — the pairing, this copy and the account all stay, and what is owed stays
-            // owed. A refused token used to unpair the phone on the spot while it went on showing
-            // the account: every change after that "synced" into the app's own files (see
-            // lib/api.js) and was gone on the next Disconnect. Now the screens say the server
-            // refuses this phone, and pairing it again merges what it kept.
-            get().setUser(remote.user || get().user)
-            failed(e, { pending: owes() })
-          }
-          syncReminder(get().S)
-          finishBoot()
-          return
-        }
+        if (remote?.mode === 'remote') await forgetRemote()
+        else if (!remote) await chooseLocal()
+        setRemoteAuth('', null)
+        setPairedBase(null)
         const saved = await nativeLoad()
         const S = get().S
         if (saved && (!hasData(S) || (saved._ts || 0) >= (S._ts || 0))) {
           persist(sanitizeAccent(Object.assign(clone(DEF), saved)), false, false)
         } else if (hasData(S)) {
-          nativePersist(true)   // first run after an update from a file-less version: seed the mirror
+          nativePersist(true)
         }
-        if (get().user) {
-          // A phone that lost its pairing to a refused token under an earlier version: that boot
-          // dropped the pairing file — address and token with it — but not the account, and every
-          // push since "landed" on the WebView's own asset server. No other path leaves an
-          // account in local mode (Disconnect and "keep it on this phone" both leave none), so
-          // this is that phone. What it holds stays owed, and the screens say it has to be paired
-          // again; the address is gone, so pairing asks for it.
-          markOwed(true)
-          failed({ status: 0, code: 'not-paired' }, { pending: true })
-        } else get().setGuest(true)
+        // Drop any account left by an older paired build without wiping its
+        // local copy: from here it is simply this phone's data.
+        if (get().user) get().setUser(null)
+        try {
+          localStorage.removeItem('gym_owner')
+          localStorage.removeItem('gym_owner_name')
+        } catch { /* storage unavailable; the in-memory guest state below stands */ }
+        forgetSync()
+        get().setGuest(true)
+        setSync({ server: null, auth: false, offline: false, lastError: null, pending: false, held: false })
         syncReminder(get().S)
-        // Only a genuinely first launch — nothing chosen yet and nothing to lose either — offers
-        // the choice. Picking local (even with no data yet) persists that choice below and this
-        // never asks again.
-        finishBoot({ needsMobileOnboarding: !remote && !hasData(get().S) })
+        finishBoot({ needsMobileOnboarding: false, permSteps: false })
         return
       }
       // Demo build (GitHub Pages): no backend at all — seed once, stay in guest mode.

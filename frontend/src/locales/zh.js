@@ -1355,9 +1355,6 @@ export default {
   'Pairing code': '配对码',
   'Connecting…': '连接中…',
   'Connect': '连接',
-  'How do you want to use openGym?': '你想如何使用 openGym？',
-  'Use on this device': '在此设备上使用',
-  'Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.': '本地模式会把所有内容保留在这部手机上。连接则会改为与你自己的 openGym 服务器同步。之后可以在设置中更改。',
 
   // --- workout notes and planned warm-ups ---
   '{0} (done)': '{0}（已完成）',
@@ -2468,7 +2465,6 @@ export default {
 
   // v1.4.0 additions
   'Cloudflare Access': 'Cloudflare Access',
-  'Connection settings': '连接设置',
   'Enter both the Client ID and the Client Secret': '请同时填写 Client ID 和 Client Secret',
   'Exercise drawings': '动作图示',
   'Only if your server is behind Cloudflare Access: the service token this phone sends with every request to it. Kept in this phone’s secure storage.': '仅当你的服务器位于 Cloudflare Access 之后才需要：这部手机会在每个请求中附带的服务令牌。保存在这部手机的安全存储中。',
@@ -5414,7 +5410,6 @@ export default {
   "{1} is still recovering, so it sits this one out.": "{1} 还在恢复中，这次先歇着。",
   "And it stays that way: openGym Offline has no internet permission, so Android blocks anything it might try.": "而且会一直这样：openGym Offline 没有联网权限，Android 会拦下它的任何尝试。",
   "Any of the sounds on your phone.": "手机上的任意一个声音。",
-  "Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.": "时不时在 设置 › 数据与备份 里备份一下。手机上的那个文件就是唯一的副本。",
   "Closing the app resets the count; the log never leaves the phone.": "关闭应用会清零计数；记录从不离开手机。",
   "Counting since {0}, when the app started. Closing the app resets it; the log never leaves the phone.": "从 {0} 应用启动时开始计数。关闭应用会清零；记录从不离开手机。",
   "Each reminder can sound different, so you know which one it is before you look.": "每种提醒都可以有自己的声音，不用看就知道是哪个。",
@@ -5446,7 +5441,6 @@ export default {
   "Who this app talked to since you opened it.": "自打开以来，这个应用和谁通信过。",
   "Workout days and the nudge when one slips by.": "训练日，以及错过一次时的小提醒。",
   "Workout reminders": "训练提醒",
-  "openGym Offline has no internet permission. Your training stays on this phone, full stop.": "openGym Offline 没有联网权限。你的训练留在这部手机上，就这样。",
   "openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.": "openGym Offline 从不检查更新，它做不到。新版本在你获得这个版本的地方。",
   "openGym Offline, no internet permission": "openGym Offline，无联网权限",
   "openGym Offline: on this phone, and only here": "openGym Offline：在这部手机上，仅此而已",

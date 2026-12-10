@@ -1374,9 +1374,6 @@ export default {
   'Pairing code': 'Parkopplingskod',
   'Connecting…': 'Ansluter…',
   'Connect': 'Anslut',
-  'How do you want to use openGym?': 'Hur vill du använda openGym?',
-  'Use on this device': 'Använd på den här enheten',
-  'Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.': 'Lokalt läge sparar allt på den här telefonen. Anslutning synkar med din egen openGym-server i stället. Du kan byta senare i Inställningar.',
 
   // --- workout notes and planned warm-ups ---
   '{0} (done)': '{0} (klar)',
@@ -2489,7 +2486,6 @@ export default {
 
   // v1.4.0 additions
   'Cloudflare Access': 'Cloudflare Access',
-  'Connection settings': 'Anslutningsinställningar',
   'Enter both the Client ID and the Client Secret': 'Ange både Client ID och Client Secret',
   'Exercise drawings': 'Övningsritningar',
   'Only if your server is behind Cloudflare Access: the service token this phone sends with every request to it. Kept in this phone’s secure storage.': 'Bara om din server ligger bakom Cloudflare Access: tjänstetoken som telefonen skickar med varje förfrågan dit. Sparas i telefonens säkra lagring.',
@@ -5461,7 +5457,6 @@ export default {
   "{1} is still recovering, so it sits this one out.": "{1} återhämtar sig fortfarande, så den står över den här gången.",
   "And it stays that way: openGym Offline has no internet permission, so Android blocks anything it might try.": "Och så förblir det: openGym Offline har ingen internetbehörighet, så Android blockerar allt den skulle försöka.",
   "Any of the sounds on your phone.": "Vilket ljud som helst på din telefon.",
-  "Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.": "Säkerhetskopiera då och då i Inställningar, Data och säkerhetskopia. En fil på telefonen är den enda kopian som finns.",
   "Closing the app resets the count; the log never leaves the phone.": "Att stänga appen nollställer räkningen; loggen lämnar aldrig telefonen.",
   "Counting since {0}, when the app started. Closing the app resets it; the log never leaves the phone.": "Räknat sedan {0}, när appen startade. Att stänga den nollställer; loggen lämnar aldrig telefonen.",
   "Each reminder can sound different, so you know which one it is before you look.": "Varje påminnelse kan låta olika, så du vet vilken det är innan du tittar.",
@@ -5493,7 +5488,6 @@ export default {
   "Who this app talked to since you opened it.": "Vem den här appen pratat med sedan du öppnade den.",
   "Workout days and the nudge when one slips by.": "Träningsdagar och knuffen när en glider förbi.",
   "Workout reminders": "Träningspåminnelser",
-  "openGym Offline has no internet permission. Your training stays on this phone, full stop.": "openGym Offline har ingen internetbehörighet. Din träning stannar på den här telefonen, punkt.",
   "openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.": "openGym Offline letar aldrig efter uppdateringar, den kan inte. Nya versioner finns där du fick den här.",
   "openGym Offline, no internet permission": "openGym Offline, utan internetbehörighet",
   "openGym Offline: on this phone, and only here": "openGym Offline: på den här telefonen, och bara här",

@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
 
-/* A paired phone whose server stops accepting it (Discord report, v1.3.8): a token expired or
+/* LEGACY paired-server behaviour, skipped since Free Mobility became local-only:
+   boot no longer contacts a paired server (see the local-only describe at the end).
+   A paired phone whose server stops accepting it (Discord report, v1.3.8): a token expired or
    revoked by "sign out everywhere", a secret that did not survive a migration, a proxy in front
    refusing the Bearer header. It used to unpair itself silently on the next cold start while it
    went on showing the account; every change after that "synced" into Capacitor's own asset
@@ -158,7 +160,7 @@ afterEach(async () => {
   vi.useRealTimers()
 })
 
-describe('boot when the server refuses the pairing token', () => {
+describe.skip('boot when the server refuses the pairing token', () => {
   it('keeps the pairing, the account and the data, and says the server refuses this phone', async () => {
     pairedPhone()
     h.server = refusing
@@ -245,7 +247,7 @@ describe('boot when the server refuses the pairing token', () => {
   })
 })
 
-describe('a phone an earlier version already unpaired', () => {
+describe.skip('a phone an earlier version already unpaired', () => {
   const week = () => ({ ...clone(SERVER_STATE), _ts: 3000, _rev: undefined, restSec: 60, routines: [routine('push', 15), routine('new-plan', 8)], workouts: [workout('w1', '2026-09-10'), workout('w-week', '2026-09-18')] })
 
   it('is recognised at boot: its data is owed, nothing goes to the app\'s own asset server, and it asks to be paired again', async () => {
@@ -303,7 +305,7 @@ describe('a phone an earlier version already unpaired', () => {
   })
 })
 
-describe('Disconnect anyway keeps the owed changes for the next pairing', () => {
+describe.skip('Disconnect anyway keeps the owed changes for the next pairing', () => {
   it('stashes them in storage and in a file, wipes the phone, and merges them back when paired to the same server and account', async () => {
     pairedPhone()
     h.server = refusing
@@ -371,7 +373,7 @@ describe('Disconnect anyway keeps the owed changes for the next pairing', () => 
   })
 })
 
-describe('another account paired on a phone that still owes the first', () => {
+describe.skip('another account paired on a phone that still owes the first', () => {
   it('keeps the first account\'s changes aside under its own server, and gives them back when it pairs again', async () => {
     pairedPhone()
     h.server = refusing
@@ -407,7 +409,7 @@ describe('another account paired on a phone that still owes the first', () => {
   })
 })
 
-describe('remote-mode boot and the durable file mirror', () => {
+describe.skip('remote-mode boot and the durable file mirror', () => {
   it('with localStorage gone, a change only the mirror holds is merged with the server copy and pushed', async () => {
     const mirror = { ...clone(SERVER_STATE), _ts: 5000, workouts: [workout('w1', '2026-09-10'), workout('w2', '2026-09-20')] }
     delete mirror._rev
@@ -451,7 +453,7 @@ describe('remote-mode boot and the durable file mirror', () => {
    a start in between found the file "newer", took the copy it held, and pushed it over the
    server's with a baseRev that matched. Here the app is killed straight after each of those, or
    the file cannot be written at all, and the next cold start puts nothing back. */
-describe('the file mirror never brings back a copy that is not this account\'s latest', () => {
+describe.skip('the file mirror never brings back a copy that is not this account\'s latest', () => {
   const BEA = { id: 'u2', name: 'bea' }
   // Bea's account on the same server: her own document, and the pairing code that is hers.
   const beaServer = () => {
@@ -560,7 +562,7 @@ describe('the file mirror never brings back a copy that is not this account\'s l
   })
 })
 
-describe('a token the server renews', () => {
+describe.skip('a token the server renews', () => {
   it('is saved to the pairing file at boot and carried by every request after it', async () => {
     pairedPhone()
     const srv = serverWith(SERVER_STATE)
@@ -585,7 +587,7 @@ describe('a token the server renews', () => {
   })
 })
 
-describe('a request that never answers', () => {
+describe.skip('a request that never answers', () => {
   it('gives up after its timeout: the change stays owed, the phone says it is offline, and the next push goes out', async () => {
     pairedPhone()
     const srv = serverWith(SERVER_STATE)
@@ -606,7 +608,7 @@ describe('a request that never answers', () => {
   })
 })
 
-describe('the first-start permission steps (views/PermissionSteps.jsx)', () => {
+describe.skip('the first-start permission steps (views/PermissionSteps.jsx)', () => {
   const firstLaunch = async () => {
     h.files.clear(); localStorage.clear()
     const useStore = await freshStore()
@@ -631,5 +633,38 @@ describe('the first-start permission steps (views/PermissionSteps.jsx)', () => {
     await useStore.getState().connectToServer('gym.example.com', 'ABCD2345', vi.fn(async () => false))
     expect(useStore.getState().needsMobileOnboarding).toBe(false)
     expect(useStore.getState().permSteps).toBe(true)
+  })
+})
+
+describe('Free Mobility local-only boot', () => {
+  it('a genuine first launch goes straight in, local and in pt-BR, with no onboarding', async () => {
+    h.files.clear(); localStorage.clear()
+    const useStore = await freshStore()
+    await useStore.getState().boot()
+    const st = useStore.getState()
+    expect(st.ready).toBe(true)
+    expect(st.needsMobileOnboarding).toBe(false)
+    expect(st.permSteps).toBe(false)
+    expect(st.user).toBeNull()
+    expect(st.isGuest()).toBe(true)
+    expect(st.S.lang).toBe('pt-BR')
+    expect(readFile('opengym-remote.json')).toEqual({ mode: 'local' })
+    expect(serverCalls()).toEqual([])
+  })
+
+  it('a phone paired by an older build falls back to local, keeps its data and never calls the server', async () => {
+    pairedPhone()
+    serverWith(SERVER_STATE)
+    const useStore = await freshStore()
+    await useStore.getState().boot()
+    const st = useStore.getState()
+    expect(st.ready).toBe(true)
+    expect(st.needsMobileOnboarding).toBe(false)
+    expect(st.user).toBeNull()
+    expect(st.isGuest()).toBe(true)
+    expect(ids(st.S.workouts)).toEqual(['w1'])
+    expect(readFile('opengym-remote.json')).toEqual({ mode: 'local' })
+    expect(serverCalls()).toEqual([])
+    expect(st.sync.server).toBeNull()
   })
 })

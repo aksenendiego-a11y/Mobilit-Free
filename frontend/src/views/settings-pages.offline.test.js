@@ -21,7 +21,7 @@ describe('Settings in openGym Offline', () => {
 
   it('finds no row that would need the network', () => {
     const titles = (q, c) => searchSettings(q, c, tr).map(h => h.title)
-    expect(titles('connect to my server', phone)).toContain('Connect to my server')
+    expect(titles('connect to my server', phone)).not.toContain('Connect to my server') // Free Mobility is local-only
     expect(titles('connect to my server', offline)).not.toContain('Connect to my server')
     expect(titles('hevy', offline)).not.toContain('Import from Hevy')
     expect(titles('hevy', offline)).not.toContain('Hevy')

@@ -1355,9 +1355,6 @@ export default {
   'Pairing code': 'पेयरिंग कोड',
   'Connecting…': 'कनेक्ट हो रहा है…',
   'Connect': 'कनेक्ट करें',
-  'How do you want to use openGym?': 'आप openGym का उपयोग कैसे करना चाहते हैं?',
-  'Use on this device': 'इस डिवाइस पर उपयोग करें',
-  'Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.': 'लोकल सब कुछ इसी फ़ोन पर रखता है। कनेक्ट करने पर आपके अपने openGym सर्वर से सिंक होता है। इसे बाद में सेटिंग्स में बदल सकते हैं।',
 
   // --- workout notes and planned warm-ups ---
   '{0} (done)': '{0} (पूरा)',
@@ -2468,7 +2465,6 @@ export default {
 
   // v1.4.0 additions
   'Cloudflare Access': 'Cloudflare Access',
-  'Connection settings': 'कनेक्शन सेटिंग्स',
   'Enter both the Client ID and the Client Secret': 'Client ID और Client Secret दोनों दर्ज करें',
   'Exercise drawings': 'एक्सरसाइज़ ड्रॉइंग',
   'Only if your server is behind Cloudflare Access: the service token this phone sends with every request to it. Kept in this phone’s secure storage.': 'सिर्फ़ तब जब आपका सर्वर Cloudflare Access के पीछे हो: वह सर्विस टोकन जो यह फ़ोन हर रिक्वेस्ट के साथ भेजता है। यह फ़ोन की सुरक्षित स्टोरेज में रखा जाता है।',
@@ -5414,7 +5410,6 @@ export default {
   "{1} is still recovering, so it sits this one out.": "{1} अभी रिकवर हो रही है, इसलिए इस बार यह आराम करेगी।",
   "And it stays that way: openGym Offline has no internet permission, so Android blocks anything it might try.": "और ऐसा ही रहेगा: openGym Offline के पास इंटरनेट की अनुमति नहीं है, तो Android उसकी हर कोशिश रोक देता है।",
   "Any of the sounds on your phone.": "आपके फ़ोन की कोई भी आवाज़।",
-  "Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.": "समय-समय पर सेटिंग्स, डेटा और बैकअप में बैकअप लें। फ़ोन पर रखी फ़ाइल ही इकलौती कॉपी है।",
   "Closing the app resets the count; the log never leaves the phone.": "ऐप बंद करने से गिनती शून्य हो जाती है; लॉग कभी फ़ोन से बाहर नहीं जाता।",
   "Counting since {0}, when the app started. Closing the app resets it; the log never leaves the phone.": "{0} से गिनती, जब ऐप शुरू हुआ। बंद करने पर शून्य; लॉग कभी फ़ोन से बाहर नहीं जाता।",
   "Each reminder can sound different, so you know which one it is before you look.": "हर रिमाइंडर की अलग आवाज़ हो सकती है, ताकि देखने से पहले ही पता चल जाए कौन सा है।",
@@ -5446,7 +5441,6 @@ export default {
   "Who this app talked to since you opened it.": "खोलने के बाद से इस ऐप ने किससे बात की।",
   "Workout days and the nudge when one slips by.": "वर्कआउट के दिन, और एक छूट जाने पर हल्का धक्का।",
   "Workout reminders": "वर्कआउट रिमाइंडर",
-  "openGym Offline has no internet permission. Your training stays on this phone, full stop.": "openGym Offline के पास इंटरनेट की अनुमति नहीं है। आपकी ट्रेनिंग इसी फ़ोन पर रहती है, बस।",
   "openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.": "openGym Offline कभी अपडेट नहीं खोजता, खोज ही नहीं सकता। नए वर्शन वहीं मिलेंगे जहाँ से यह मिला।",
   "openGym Offline, no internet permission": "openGym Offline, इंटरनेट अनुमति के बिना",
   "openGym Offline: on this phone, and only here": "openGym Offline: इसी फ़ोन पर, और सिर्फ़ यहीं",

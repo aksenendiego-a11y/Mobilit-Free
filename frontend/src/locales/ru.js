@@ -1335,9 +1335,6 @@ export default {
   'Pairing code': 'Код сопряжения',
   'Connecting…': 'Подключение…',
   'Connect': 'Подключить',
-  'How do you want to use openGym?': 'Как вы хотите использовать openGym?',
-  'Use on this device': 'Использовать на этом устройстве',
-  'Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.': 'Локальный режим хранит всё на этом телефоне. Подключение синхронизирует данные с вашим собственным сервером openGym. Изменить это можно позже в Настройках.',
 
   // --- workout notes and planned warm-ups ---
   '{0} (done)': '{0} (сделано)',
@@ -2472,7 +2469,6 @@ export default {
 
   // v1.4.0 additions
   'Cloudflare Access': 'Cloudflare Access',
-  'Connection settings': 'Настройки подключения',
   'Enter both the Client ID and the Client Secret': 'Введите и Client ID, и Client Secret',
   'Exercise drawings': 'Рисунки упражнений',
   'Only if your server is behind Cloudflare Access: the service token this phone sends with every request to it. Kept in this phone’s secure storage.': 'Только если ваш сервер стоит за Cloudflare Access: сервисный токен, который этот телефон отправляет с каждым запросом. Хранится в защищённом хранилище телефона.',
@@ -5418,7 +5414,6 @@ export default {
   "{1} is still recovering, so it sits this one out.": "{1} ещё восстанавливается, так что в этот раз отдыхает.",
   "And it stays that way: openGym Offline has no internet permission, so Android blocks anything it might try.": "Так и останется: у openGym Offline нет доступа к интернету, и Android блокирует всё, что он мог бы попробовать.",
   "Any of the sounds on your phone.": "Любой звук с твоего телефона.",
-  "Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.": "Время от времени делай копию в Настройки, Данные и копия. Файл на телефоне: единственная копия.",
   "Closing the app resets the count; the log never leaves the phone.": "Закрытие приложения обнуляет счётчик; журнал никогда не покидает телефон.",
   "Counting since {0}, when the app started. Closing the app resets it; the log never leaves the phone.": "Считаем с {0}, когда запустилось приложение. Закрытие обнуляет; журнал никогда не покидает телефон.",
   "Each reminder can sound different, so you know which one it is before you look.": "Каждое напоминание может звучать по-своему, и ты узнаешь его, ещё не глядя.",
@@ -5450,7 +5445,6 @@ export default {
   "Who this app talked to since you opened it.": "С кем это приложение общалось с момента открытия.",
   "Workout days and the nudge when one slips by.": "Дни тренировок и толчок, когда одна проскочила.",
   "Workout reminders": "Напоминания о тренировках",
-  "openGym Offline has no internet permission. Your training stays on this phone, full stop.": "У openGym Offline нет доступа к интернету. Твои тренировки остаются на этом телефоне, и точка.",
   "openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.": "openGym Offline никогда не ищет обновления, он не может. Новые версии там, откуда ты взял эту.",
   "openGym Offline, no internet permission": "openGym Offline, без доступа к интернету",
   "openGym Offline: on this phone, and only here": "openGym Offline: на этом телефоне, и только здесь",

@@ -1229,9 +1229,6 @@ export default {
   'Pairing code': 'รหัสจับคู่',
   'Connecting…': 'กำลังเชื่อมต่อ…',
   'Connect': 'เชื่อมต่อ',
-  'How do you want to use openGym?': 'คุณต้องการใช้งาน openGym แบบไหน?',
-  'Use on this device': 'ใช้งานบนอุปกรณ์นี้',
-  'Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.': 'แบบเก็บในเครื่องจะเก็บทุกอย่างไว้ในโทรศัพท์นี้ ส่วนการเชื่อมต่อจะซิงก์กับเซิร์ฟเวอร์ openGym ของคุณเองแทน เปลี่ยนภายหลังได้ในการตั้งค่า',
 
   // --- workout notes and planned warm-ups ---
   '{0} (done)': '{0} (เสร็จแล้ว)',
@@ -2479,7 +2476,6 @@ export default {
 
   // v1.4.0 additions
   'Cloudflare Access': 'Cloudflare Access',
-  'Connection settings': 'การตั้งค่าการเชื่อมต่อ',
   'Enter both the Client ID and the Client Secret': 'กรอกทั้ง Client ID และ Client Secret',
   'Exercise drawings': 'ภาพท่าออกกำลังกาย',
   'Only if your server is behind Cloudflare Access: the service token this phone sends with every request to it. Kept in this phone’s secure storage.': 'ใช้เฉพาะเมื่อเซิร์ฟเวอร์ของคุณอยู่หลัง Cloudflare Access: โทเค็นบริการที่โทรศัพท์เครื่องนี้ส่งไปพร้อมทุกคำขอ เก็บไว้ในที่เก็บข้อมูลที่ปลอดภัยของโทรศัพท์',
@@ -5425,7 +5421,6 @@ export default {
   "{1} is still recovering, so it sits this one out.": "{1} ยังฟื้นตัวอยู่ รอบนี้เลยขอนั่งพัก",
   "And it stays that way: openGym Offline has no internet permission, so Android blocks anything it might try.": "และจะเป็นแบบนี้ต่อไป: openGym Offline ไม่มีสิทธิ์ใช้อินเทอร์เน็ต Android จึงบล็อกทุกอย่างที่มันพยายาม",
   "Any of the sounds on your phone.": "เสียงใดก็ได้ในโทรศัพท์ของคุณ",
-  "Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.": "สำรองข้อมูลบ้างเป็นครั้งคราวใน การตั้งค่า, ข้อมูลและการสำรอง ไฟล์ในโทรศัพท์คือสำเนาเดียวที่มี",
   "Closing the app resets the count; the log never leaves the phone.": "ปิดแอปแล้วตัวนับจะเริ่มใหม่ บันทึกไม่เคยออกจากโทรศัพท์",
   "Counting since {0}, when the app started. Closing the app resets it; the log never leaves the phone.": "นับตั้งแต่ {0} ตอนแอปเริ่มทำงาน ปิดแอปแล้วเริ่มใหม่ บันทึกไม่เคยออกจากโทรศัพท์",
   "Each reminder can sound different, so you know which one it is before you look.": "การเตือนแต่ละแบบมีเสียงต่างกันได้ จะได้รู้ว่าอันไหนก่อนจะมอง",
@@ -5457,7 +5452,6 @@ export default {
   "Who this app talked to since you opened it.": "แอปนี้คุยกับใครบ้างตั้งแต่คุณเปิด",
   "Workout days and the nudge when one slips by.": "วันฝึก และการสะกิดเมื่อพลาดไปวันหนึ่ง",
   "Workout reminders": "การเตือนการฝึก",
-  "openGym Offline has no internet permission. Your training stays on this phone, full stop.": "openGym Offline ไม่มีสิทธิ์ใช้อินเทอร์เน็ต การฝึกของคุณอยู่ในโทรศัพท์นี้ จบ",
   "openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.": "openGym Offline ไม่เคยตรวจหาอัปเดต มันทำไม่ได้ เวอร์ชันใหม่อยู่ที่ที่คุณได้เวอร์ชันนี้มา",
   "openGym Offline, no internet permission": "openGym Offline ไม่มีสิทธิ์ใช้อินเทอร์เน็ต",
   "openGym Offline: on this phone, and only here": "openGym Offline: ในโทรศัพท์นี้ และที่นี่เท่านั้น",

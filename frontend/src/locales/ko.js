@@ -1355,9 +1355,6 @@ export default {
   'Pairing code': '페어링 코드',
   'Connecting…': '연결 중…',
   'Connect': '연결',
-  'How do you want to use openGym?': 'openGym을 어떻게 사용하시겠어요?',
-  'Use on this device': '이 기기에서 사용',
-  'Local keeps everything on this phone. Connecting syncs to your own openGym server instead. You can switch later in Settings.': '로컬 모드는 모든 것을 이 휴대폰에 보관합니다. 연결하면 대신 자신의 openGym 서버와 동기화됩니다. 나중에 설정에서 바꿀 수 있어요.',
 
   // --- workout notes and planned warm-ups ---
   '{0} (done)': '{0}(완료)',
@@ -2468,7 +2465,6 @@ export default {
 
   // v1.4.0 additions
   'Cloudflare Access': 'Cloudflare Access',
-  'Connection settings': '연결 설정',
   'Enter both the Client ID and the Client Secret': 'Client ID와 Client Secret을 둘 다 입력하세요',
   'Exercise drawings': '운동 그림',
   'Only if your server is behind Cloudflare Access: the service token this phone sends with every request to it. Kept in this phone’s secure storage.': '서버가 Cloudflare Access 뒤에 있을 때만 사용합니다: 이 휴대폰이 모든 요청과 함께 보내는 서비스 토큰입니다. 휴대폰의 보안 저장소에 보관됩니다.',
@@ -5414,7 +5410,6 @@ export default {
   "{1} is still recovering, so it sits this one out.": "{1}은(는) 아직 회복 중이라 이번엔 쉬어요.",
   "And it stays that way: openGym Offline has no internet permission, so Android blocks anything it might try.": "앞으로도 그렇습니다. openGym Offline에는 인터넷 권한이 없어서 Android가 모든 시도를 막아요.",
   "Any of the sounds on your phone.": "휴대폰에 있는 아무 소리나.",
-  "Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.": "가끔 설정, 데이터 및 백업에서 백업하세요. 휴대폰의 파일이 유일한 사본이에요.",
   "Closing the app resets the count; the log never leaves the phone.": "앱을 닫으면 횟수가 초기화돼요. 기록은 휴대폰 밖으로 나가지 않아요.",
   "Counting since {0}, when the app started. Closing the app resets it; the log never leaves the phone.": "앱이 시작된 {0}부터 세는 중. 닫으면 초기화돼요. 기록은 휴대폰 밖으로 나가지 않아요.",
   "Each reminder can sound different, so you know which one it is before you look.": "알림마다 소리를 다르게 해서 보기 전에 어떤 알림인지 알 수 있어요.",
@@ -5446,7 +5441,6 @@ export default {
   "Who this app talked to since you opened it.": "앱을 연 뒤로 이 앱이 누구와 통신했는지.",
   "Workout days and the nudge when one slips by.": "운동하는 날, 그리고 하루 놓쳤을 때의 콕 찌르기.",
   "Workout reminders": "운동 알림",
-  "openGym Offline has no internet permission. Your training stays on this phone, full stop.": "openGym Offline에는 인터넷 권한이 없어요. 운동 기록은 이 휴대폰에 남아요. 끝.",
   "openGym Offline never checks for updates, it can’t. New versions come from wherever you got this one.": "openGym Offline은 업데이트를 확인하지 않아요. 할 수가 없거든요. 새 버전은 이 앱을 받은 곳에 있어요.",
   "openGym Offline, no internet permission": "openGym Offline, 인터넷 권한 없음",
   "openGym Offline: on this phone, and only here": "openGym Offline: 이 휴대폰에만, 여기에만",

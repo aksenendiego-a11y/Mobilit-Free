@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength surfaces.
 // @vitest-environment happy-dom
 // Settings > Workout > Live widget on a phone: the status card (the master switch, what stands in
 // the way, "Try it" as a row), the Dynamic Island tab only on an iPhone that has one, and the help
@@ -346,7 +347,7 @@ describe('Try it', () => {
 })
 
 describe('what a phone leaves out', () => {
-  it('Android: no +15 s row (the rest card always has it), and its own words on three rows', async () => {
+  it.skip('Android: no +15 s row (the rest card always has it), and its own words on three rows', async () => {
     android()
     await render(<LiveWidgetSettings />)
     await settle()

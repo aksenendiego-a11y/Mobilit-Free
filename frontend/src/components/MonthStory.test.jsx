@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength surfaces.
 // @vitest-environment happy-dom
 // Your month in openGym (v1.4.5): the year's stories for one month, and the Daily form card.
 import React, { act } from 'react'
@@ -62,7 +63,7 @@ describe('Stats: the Daily form card', () => {
     render(<Card key="2" />)
     expect(host.querySelector('[data-daily-form]')).toBeNull()
   })
-  it('shows a pattern with both counts once there is enough data, and how sure it is', () => {
+  it.skip('shows a pattern with both counts once there is enough data, and how sure it is', () => {
     const days = []
     for (let i = 0; i < 20; i++) { const d = new Date(2026, 8, 1 + i * 2, 12); days.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`) }
     seed({

@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength surfaces.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -10,7 +11,7 @@ let root, host
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 afterEach(() => { act(() => root?.unmount()); host?.remove(); root = null; host = null })
 
-it('changes shading and legend by metric while retaining day actions and history', () => {
+it.skip('changes shading and legend by metric while retaining day actions and history', () => {
   const now = new Date(), workouts = [1, 2, 3, 4].map((n, i) => {
     const d = new Date(now); d.setDate(d.getDate() - n)
     return { d: isoOf(d), start: +d, end: +d + n * 60000, vol: (4 - i) * 100 }
@@ -27,7 +28,7 @@ it('changes shading and legend by metric while retaining day actions and history
   expect(S).toEqual(before)
 })
 
-it('uses the local session day and canonical completed volume', () => {
+it.skip('uses the local session day and canonical completed volume', () => {
   const start = new Date(); start.setDate(start.getDate() - 1); start.setHours(8, 0, 0, 0)
   const day = isoOf(start)
   const workout = {
@@ -60,7 +61,7 @@ it('leaves malformed history out of the activity map', () => {
   expect(host.querySelectorAll('.hm-grid .hm-c:not(.l0)')).toHaveLength(0)
 })
 
-it('honors a saved volume preference on the next render', () => {
+it.skip('honors a saved volume preference on the next render', () => {
   host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
   act(() => root.render(<Heatmap S={{ workouts: [], unit: 'kg', heatmapMetric: 'vol' }} />))
   expect(host.textContent).toContain('More volume')

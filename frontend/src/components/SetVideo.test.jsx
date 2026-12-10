@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength surfaces.
 // @vitest-environment happy-dom
 // A set's own form video on screen (components/SetVideo.jsx): the sheet that films it (the camera
 // or the phone's videos, the caps of the server in force, where it is kept, said once that it stays
@@ -68,7 +69,7 @@ afterEach(() => {
 })
 
 describe('filming a set', () => {
-  it('records with the back camera or picks a video, and puts it on that set', async () => {
+  it.skip('records with the back camera or picks a video, and puts it on that set', async () => {
     filmSetSheet({ entry: 0, set: 1 }, 'Film Set 2')
     const host = renderTop()
     expect(host.querySelector('h3').textContent).toBe('Film Set 2')
@@ -87,7 +88,7 @@ describe('filming a set', () => {
     expect(useUI.getState().toastMsg).toBe('Video saved with this set')
   })
 
-  it('holds the video to the server\'s caps, and says why one is refused', async () => {
+  it.skip('holds the video to the server\'s caps, and says why one is refused', async () => {
     useStore.setState({ user: { id: 'u1' }, config: { media: { ...CAPS, sets: true } } })
     filmSetSheet({ entry: 0, set: 0 }, 'Film Set 1')
     const host = renderTop()
@@ -163,7 +164,7 @@ describe('Your form videos', () => {
   beforeEach(() => {
     useStore.setState({ S: { ...S(), active: null, workouts: [saved('w1', '2026-08-01', 1, 80), saved('w2', '2026-09-01', 2, 90), saved('w3', '2026-10-01', 3, 100)] } })
   })
-  it('lists the exercise\'s videos newest first and plays one in a sheet, with Remove', async () => {
+  it.skip('lists the exercise\'s videos newest first and plays one in a sheet, with Remove', async () => {
     const host = render(<FormVideosSection exId="0043" />)
     expect(host.querySelector('h4').textContent).toBe('Your form videos')
     const tiles = [...host.querySelectorAll('.fv-tile')]

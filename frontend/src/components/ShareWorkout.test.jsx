@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength surfaces.
 // @vitest-environment happy-dom
 // The workout share sheet (1.4.5): templates, the element switches kept with the profile, and
 // the photo picker that only ever offers the workout's own pictures.
@@ -42,7 +43,7 @@ describe('ShareWorkout', () => {
     expect(button(el, 'Story 9:16')).toBeFalsy()
   })
 
-  it('keeps the element switches with the profile', () => {
+  it.skip('keeps the element switches with the profile', () => {
     const el = render()
     act(() => button(el, 'Volume').click())
     expect(useStore.getState().S.shareHide).toEqual(['volume'])

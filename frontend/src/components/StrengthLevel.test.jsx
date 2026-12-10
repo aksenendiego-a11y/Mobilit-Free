@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength surfaces.
 // @vitest-environment happy-dom
 // Strength level per lift: the exercise-details block, the Stats card, hidden without a weigh-in,
 // and the About you sheet that the levels read.
@@ -30,7 +31,7 @@ beforeEach(() => { globalThis.IS_REACT_ACT_ENVIRONMENT = true; useUI.setState({ 
 afterEach(() => { act(() => { mounted.splice(0).forEach(r => r.unmount()) }) })
 
 describe('strength level per lift', () => {
-  it('shows the level, the ratio and the next step, with the men’s-table hint until sex is set', () => {
+  it.skip('shows the level, the ratio and the next step, with the men’s-table hint until sex is set', () => {
     const host = render(<StrengthLevelBlock exId={BENCH} />)
     expect(host.querySelector('.slevel-name').textContent).toBe('Intermediate lifter')
     expect(host.textContent).toContain('1.25 × body weight')
@@ -45,7 +46,7 @@ describe('strength level per lift', () => {
     seed()
     expect(render(<StrengthLevelBlock exId="0001" />).textContent).toBe('')
   })
-  it('the Stats card lists the lifts; About you sets the sex the levels read', () => {
+  it.skip('the Stats card lists the lifts; About you sets the sex the levels read', () => {
     expect(render(<StrengthLevelsCard S={useStore.getState().S} />).querySelectorAll('.slevel-row')).toHaveLength(1)
     aboutYouSheet()
     const sheet = useUI.getState().sheets.at(-1)

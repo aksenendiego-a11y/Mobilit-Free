@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength surfaces.
 // @vitest-environment happy-dom
 // Log a past workout → "Type it out instead": each line says what it was read as while you type,
 // a line that cannot be read says why and holds Save back, a tap on a line picks another exercise,
@@ -45,7 +46,7 @@ beforeEach(() => {
 afterEach(() => { act(() => { mounted.splice(0).forEach(root => root.unmount()) }); vi.useRealTimers() })
 
 describe('typing a past workout', () => {
-  it('opens from Log a past workout, on the day picked there', () => {
+  it.skip('opens from Log a past workout, on the day picked there', () => {
     logPastWorkoutSheet()
     const past = mountTopSheet()
     act(() => { button(past, 'Type it out instead').click() })

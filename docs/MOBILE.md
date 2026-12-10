@@ -723,13 +723,17 @@ it after every web-code change before building natively.
 ## App icons & splash screens
 
 `frontend/resources/icon.svg` is the 1024×1024 source for the app icon (still the dumbbell
-glyph). The splash/loading screens are separate: `frontend/resources/splash.svg` is the
-original stretching-silhouette art on the light `#f3f8fb` background, drawn for this fork.
-The committed Android `drawable*/splash.png` files, the iOS `Splash.imageset` images, the
-Android 12+ `drawable/splash_icon.xml` and the web boot screen in `frontend/index.html` all
-show that silhouette; regenerate the PNGs from `splash.svg` at each file's existing size if
-the art changes. Do not run the icon generator over the splash: it would put the dumbbell
-back on the loading screen.
+glyph, awaiting the owner's replacement art). The splash/loading screens are separate:
+`frontend/resources/splash-stretching.gif` is the owner's stretching-silhouette animation
+(black silhouette, transparent background), shown on the light `#f3f8fb` background. The web
+boot screen in `frontend/index.html` plays that GIF (copied to
+`frontend/public/splash-stretching.gif`; a still frame, `splash-stretching.png`, is used with
+reduced motion). Native splash screens cannot animate a GIF, so the committed Android
+`drawable*/splash.png` files, the iOS `Splash.imageset` images and the Android 12+
+`drawable-nodpi/splash_icon.png` are stills composed from one frame of the GIF
+(`frontend/resources/splash-stretching-frame.png`) on `#f3f8fb`, at each file's existing
+size. Regenerate those PNGs from the frame if the art changes. Do not run the icon generator
+over the splash: it would put the dumbbell back on the loading screen.
 
 ```sh
 cd frontend

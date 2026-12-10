@@ -1,0 +1,22 @@
+{
+  "id": "20291",
+  "name": "wiper on roller",
+  "bodyPart": "upper legs",
+  "equipment": "roller",
+  "target": "hip flexors",
+  "secondaryMuscles": [
+    "hip flexors"
+  ],
+  "category": "mobility",
+  "hold": true,
+  "musclesPt": [
+    "Quadris"
+  ],
+  "description": "A mobility exercise for the hips. Move slowly, breathe steadily and stay in a comfortable range.",
+  "instructions": [
+    "Place the roller on a firm surface and support your weight with your hands or feet.",
+    "Move into the position slowly until you feel a gentle stretch or effort, never pain.",
+    "Hold or repeat the movement under control for the planned time, breathing steadily.",
+    "Return to the start slowly and repeat on the other side if the exercise is one-sided."
+  ]
+}

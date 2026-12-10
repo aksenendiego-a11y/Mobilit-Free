@@ -1,0 +1,22 @@
+{
+  "id": "20144",
+  "name": "kb ankle mobilization",
+  "bodyPart": "lower legs",
+  "equipment": "kettlebell",
+  "target": "calves",
+  "secondaryMuscles": [
+    "ankles"
+  ],
+  "category": "mobility",
+  "hold": true,
+  "musclesPt": [
+    "Tornozelos"
+  ],
+  "description": "A mobility exercise for the ankles. Move slowly, breathe steadily and stay in a comfortable range.",
+  "instructions": [
+    "Hold the kettlebell securely and keep the load light and controlled.",
+    "Move into the position slowly until you feel a gentle stretch or effort, never pain.",
+    "Hold or repeat the movement under control for the planned time, breathing steadily.",
+    "Return to the start slowly and repeat on the other side if the exercise is one-sided."
+  ]
+}

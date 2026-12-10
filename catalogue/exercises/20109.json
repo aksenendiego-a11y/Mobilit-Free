@@ -1,0 +1,22 @@
+{
+  "id": "20109",
+  "name": "fingers stretch",
+  "bodyPart": "lower arms",
+  "equipment": "body weight",
+  "target": "forearms",
+  "secondaryMuscles": [
+    "wrist flexors"
+  ],
+  "category": "stretching",
+  "hold": true,
+  "musclesPt": [
+    "Flexores"
+  ],
+  "description": "A stretching exercise for the wrist flexors. Move slowly, breathe steadily and stay in a comfortable range.",
+  "instructions": [
+    "Find a comfortable starting position with room to move.",
+    "Move into the position slowly until you feel a gentle stretch or effort, never pain.",
+    "Hold or repeat the movement under control for the planned time, breathing steadily.",
+    "Return to the start slowly and repeat on the other side if the exercise is one-sided."
+  ]
+}

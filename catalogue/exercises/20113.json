@@ -1,0 +1,26 @@
+{
+  "id": "20113",
+  "name": "forward lunges",
+  "bodyPart": "lower legs",
+  "equipment": "body weight",
+  "target": "calves",
+  "secondaryMuscles": [
+    "ankles",
+    "quadriceps",
+    "glutes"
+  ],
+  "category": "mobility",
+  "hold": true,
+  "musclesPt": [
+    "Tornozelos",
+    "Quadríceps",
+    "Glúteos"
+  ],
+  "description": "A mobility exercise for the ankles, quads, glutes. Move slowly, breathe steadily and stay in a comfortable range.",
+  "instructions": [
+    "Find a comfortable starting position with room to move.",
+    "Move into the position slowly until you feel a gentle stretch or effort, never pain.",
+    "Hold or repeat the movement under control for the planned time, breathing steadily.",
+    "Return to the start slowly and repeat on the other side if the exercise is one-sided."
+  ]
+}

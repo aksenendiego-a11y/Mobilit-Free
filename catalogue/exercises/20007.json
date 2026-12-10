@@ -1,0 +1,26 @@
+{
+  "id": "20007",
+  "name": "active cobra",
+  "bodyPart": "waist",
+  "equipment": "body weight",
+  "target": "abs",
+  "secondaryMuscles": [
+    "abdominals",
+    "traps",
+    "lower back"
+  ],
+  "category": "mobility",
+  "hold": true,
+  "musclesPt": [
+    "Abdominais",
+    "Trapézios",
+    "Músculos Lombares"
+  ],
+  "description": "A mobility exercise for the abdominals, traps, lower back. Move slowly, breathe steadily and stay in a comfortable range.",
+  "instructions": [
+    "Find a comfortable starting position with room to move.",
+    "Move into the position slowly until you feel a gentle stretch or effort, never pain.",
+    "Hold or repeat the movement under control for the planned time, breathing steadily.",
+    "Return to the start slowly and repeat on the other side if the exercise is one-sided."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "20058",
+  "name": "banded hip opener",
+  "bodyPart": "upper legs",
+  "equipment": "band",
+  "target": "hip flexors",
+  "secondaryMuscles": [
+    "hip flexors",
+    "adductors",
+    "glutes"
+  ],
+  "category": "mobility",
+  "hold": true,
+  "musclesPt": [
+    "Quadris",
+    "Adutores",
+    "Glúteos"
+  ],
+  "description": "A mobility exercise for the hips, adductors, glutes. Move slowly, breathe steadily and stay in a comfortable range.",
+  "instructions": [
+    "Set up the band so it gives gentle tension without pulling you off balance.",
+    "Move into the position slowly until you feel a gentle stretch or effort, never pain.",
+    "Hold or repeat the movement under control for the planned time, breathing steadily.",
+    "Return to the start slowly and repeat on the other side if the exercise is one-sided."
+  ]
+}

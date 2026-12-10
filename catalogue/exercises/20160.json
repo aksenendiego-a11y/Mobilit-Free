@@ -1,0 +1,24 @@
+{
+  "id": "20160",
+  "name": "manual triceps stretch",
+  "bodyPart": "upper arms",
+  "equipment": "body weight",
+  "target": "triceps",
+  "secondaryMuscles": [
+    "triceps",
+    "shoulders"
+  ],
+  "category": "stretching",
+  "hold": true,
+  "musclesPt": [
+    "Tríceps",
+    "Ombros"
+  ],
+  "description": "A stretching exercise for the triceps, shoulders. Move slowly, breathe steadily and stay in a comfortable range.",
+  "instructions": [
+    "Find a comfortable starting position with room to move.",
+    "Move into the position slowly until you feel a gentle stretch or effort, never pain.",
+    "Hold or repeat the movement under control for the planned time, breathing steadily.",
+    "Return to the start slowly and repeat on the other side if the exercise is one-sided."
+  ]
+}

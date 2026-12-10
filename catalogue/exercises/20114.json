@@ -1,0 +1,24 @@
+{
+  "id": "20114",
+  "name": "four legged t-opener",
+  "bodyPart": "back",
+  "equipment": "body weight",
+  "target": "traps",
+  "secondaryMuscles": [
+    "traps",
+    "chest"
+  ],
+  "category": "mobility",
+  "hold": true,
+  "musclesPt": [
+    "Trapézios",
+    "Peitorais"
+  ],
+  "description": "A mobility exercise for the traps, pectorals. Move slowly, breathe steadily and stay in a comfortable range.",
+  "instructions": [
+    "Find a comfortable starting position with room to move.",
+    "Move into the position slowly until you feel a gentle stretch or effort, never pain.",
+    "Hold or repeat the movement under control for the planned time, breathing steadily.",
+    "Return to the start slowly and repeat on the other side if the exercise is one-sided."
+  ]
+}

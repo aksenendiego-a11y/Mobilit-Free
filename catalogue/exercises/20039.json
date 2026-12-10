@@ -1,0 +1,28 @@
+{
+  "id": "20039",
+  "name": "alternating samson stretch",
+  "bodyPart": "upper legs",
+  "equipment": "body weight",
+  "target": "hip flexors",
+  "secondaryMuscles": [
+    "hip flexors",
+    "quadriceps",
+    "lats",
+    "obliques"
+  ],
+  "category": "stretching",
+  "hold": true,
+  "musclesPt": [
+    "Quadris",
+    "Quadríceps",
+    "Dorsais",
+    "Oblíquos"
+  ],
+  "description": "A stretching exercise for the hips, quads, lats, obliques. Move slowly, breathe steadily and stay in a comfortable range.",
+  "instructions": [
+    "Find a comfortable starting position with room to move.",
+    "Move into the position slowly until you feel a gentle stretch or effort, never pain.",
+    "Hold or repeat the movement under control for the planned time, breathing steadily.",
+    "Return to the start slowly and repeat on the other side if the exercise is one-sided."
+  ]
+}

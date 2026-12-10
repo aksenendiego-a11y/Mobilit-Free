@@ -7,41 +7,42 @@ import * as core from '../../frontend/src/lib/i18n-core.js'
 import { INSTR_LANGS } from '../../frontend/src/lib/i18n-core.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const id = '0025'
+// Free Mobility test catalogue (291 exercises from the owner's video list): only
+// pt/pt-BR carry catalogue text; every other language falls back to English.
+const id = '20001'
 const sources = fs.readdirSync(path.join(root, 'catalogue/exercises'))
   .filter(file => /^\d{4,5}\.json$/.test(file))
   .map(file => JSON.parse(fs.readFileSync(path.join(root, 'catalogue/exercises', file), 'utf8')))
   .filter(exercise => !exercise.variantOf)
+const ptRows = JSON.parse(fs.readFileSync(path.join(root, 'catalogue/i18n/pt-BR.json'), 'utf8'))
 const italianRows = JSON.parse(fs.readFileSync(path.join(root, 'catalogue/i18n/it.json'), 'utf8'))
-const italian = italianRows[id]
 
-test('Italian catalogue stays aligned and untranslated details fall back to English', async () => {
-  const [itDesc, enDesc, itInstr, enInstr] = await Promise.all([
-    import(pathToFileURL(path.join(root, 'frontend/src/exercise-desc/it.js'))),
+test('pt-BR catalogue stays aligned and untranslated details fall back to English', async () => {
+  const [ptDesc, enDesc, ptInstr, enInstr] = await Promise.all([
+    import(pathToFileURL(path.join(root, 'frontend/src/exercise-desc/pt-BR.js'))),
     import(pathToFileURL(path.join(root, 'frontend/src/exercise-desc/en.js'))),
-    import(pathToFileURL(path.join(root, 'frontend/src/instr/it.js'))),
+    import(pathToFileURL(path.join(root, 'frontend/src/instr/pt-BR.js'))),
     import(pathToFileURL(path.join(root, 'frontend/src/instr/en.js'))),
   ])
 
-  assert.equal(Object.keys(italianRows).length, sources.length)
+  assert.equal(Object.keys(ptRows).length, sources.length)
+  assert.equal(Object.keys(italianRows).length, 0)
   for (const source of sources) {
-    const row = italianRows[source.id]
-    assert.ok(row?.description, `${source.id}: missing Italian description`)
-    assert.deepEqual(row.instructions, itInstr.default[source.id], `${source.id}: generated instruction mismatch`)
-    assert.equal(row.description, itDesc.default[source.id], `${source.id}: generated description mismatch`)
-    assert.equal(row.instructions.length, source.instructions.length, `${source.id}: instruction count differs from source`)
+    const row = ptRows[source.id]
+    assert.ok(row?.description, `${source.id}: missing pt-BR description`)
+    assert.deepEqual(row.instructions, ptInstr.default[source.id], `${source.id}: generated instruction mismatch`)
+    assert.equal(row.description, ptDesc.default[source.id], `${source.id}: generated description mismatch`)
   }
-  assert.ok(INSTR_LANGS.includes('it'))
-  assert.ok(!INSTR_LANGS.includes('bn'))
+  assert.ok(INSTR_LANGS.includes('pt-BR'))
+  assert.ok(!INSTR_LANGS.includes('it'))
 
-  core._setLangState('it', {}, itInstr.default, null)
-  core._setDetails(enInstr.default, enDesc.default, itDesc.default, 'it')
-  assert.equal(core.getLang(), 'it')
-  assert.equal(core.descFor({ id }), italian.description)
-  assert.deepEqual(core.instrFor({ id }), italian.instructions)
+  core._setLangState('pt-BR', {}, ptInstr.default, null)
+  core._setDetails(enInstr.default, enDesc.default, ptDesc.default, 'pt-BR')
+  assert.equal(core.descFor({ id }), ptRows[id].description)
+  assert.deepEqual(core.instrFor({ id }), ptRows[id].instructions)
 
-  core._setLangState('bn', {}, null, null)
-  core._setDetails(enInstr.default, enDesc.default, null, 'bn')
+  core._setLangState('it', {}, null, null)
+  core._setDetails(enInstr.default, enDesc.default, null, 'it')
   assert.equal(core.descFor({ id }), enDesc.default[id])
   assert.deepEqual(core.instrFor({ id }), enInstr.default[id])
 

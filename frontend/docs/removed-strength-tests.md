@@ -90,3 +90,29 @@ Total: 6 files, 94 failures removed with them.
   rebranded `frontend/index.html` hash.
 - `frontend/src/lib/library-link.js` (earlier triage) — `libraryLinkFromUrl`
   no longer crashes on the empty default index URL.
+
+## Strength-function removal (2026-12-09/10, local, awaiting approval)
+
+The guided session became exercise + execution timer + YouTube search, and
+load/reps/plate/1RM/progression/Structural Balance/Coach surfaces were
+removed from the user experience. Tests that asserted those removed
+surfaces were handled as follows:
+
+- Deleted: `views/Tools.test.jsx`, `views/StructuralBalance.test.jsx`,
+  `views/Programmes.test.jsx`, and the Coach chat/intake test files
+  (`CoachChat.*.test.jsx`, `CoachIntake.test.jsx`) — the screens/routes
+  no longer exist.
+- Marked `.skip` with an explanatory header in each file: tests asserting
+  the cards/list/compact set-row session, load/reps steppers, plates,
+  dumbbells, supersets, tempo, effort/RIR/RPE, warm-up ramps, progression
+  policies, programmes/%1RM, deload, volume/PR/1RM stats and history,
+  strength settings rows, live-widget weight/reps buttons, and the typed
+  strength log. They are kept for reference; the timer-only session is
+  covered by `views/FocusView.test.jsx`, auto-holds by
+  `views/Workout.auto-holds.test.jsx`, YouTube search by
+  `lib/routine-link.test.js`, and the removal itself by
+  `lib/no-strength.test.js`.
+- Updated instead of skipped where the surface remains in mobility form:
+  settings search/pages, modules, recap (rounds, not volume/PRs), heatmap
+  (time only), stats exercise chart (hold time), exercise config
+  (rounds + seconds), history (timed sessions), share/start preview.

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+  <!-- Mobilit-Free splash: original silhouette of a person in a standing side
+       stretch, drawn for this fork. Light mobility palette, no third-party art. -->
+  <rect width="512" height="512" fill="#f3f8fb"/>
+  <circle cx="256" cy="252" r="172" fill="#e3f1f8"/>
+  <ellipse cx="256" cy="438" rx="128" ry="12" fill="#2478c8" opacity="0.14"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- legs, feet apart -->
+    <path d="M252 278 L206 428" stroke="#2478c8" stroke-width="36"/>
+    <path d="M262 278 L316 428" stroke="#2478c8" stroke-width="36"/>
+    <!-- torso leaning into the stretch -->
+    <path d="M256 282 L292 172" stroke="#2478c8" stroke-width="46"/>
+    <!-- lower arm reaching down the leg -->
+    <path d="M292 182 L338 286" stroke="#2478c8" stroke-width="27"/>
+    <!-- upper arm arcing overhead -->
+    <path d="M292 172 C268 112 226 82 176 76" stroke="#0e93a8" stroke-width="27"/>
+  </g>
+  <circle cx="306" cy="132" r="31" fill="#2478c8"/>
+</svg>

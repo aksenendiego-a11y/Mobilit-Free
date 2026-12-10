@@ -4413,6 +4413,23 @@ export const PT_BR_OVERRIDES = {
   "Streaks, the Coach, the lot.": "Sequências, o Coach, tudo.",
   "Pick one routine or more.": "Escolha uma rotina ou mais.",
   "Note (optional)": "Nota (opcional)",
+  "Today’s mobility session lives here. One tap and you’re moving. On a rest day it says so, no guilt trip.": "A sessão de mobilidade de hoje fica aqui. Um toque e você já está se movendo. Em dia de descanso, ele avisa, sem culpa.",
+  "Starter plans and sharing": "Planos iniciais e compartilhamento",
+  "Starter plans and sharing a plan with a friend live behind this button.": "Planos iniciais e o compartilhamento de um plano com um amigo ficam atrás deste botão.",
+  "This one is pretend, nothing gets saved. Each exercise has a timer: start it, hold, and move on.": "Esta é de mentira, nada é salvo. Cada exercício tem um timer: inicie, segure e avance.",
+  "Done with the hold? Tick it. Go on, try it.": "Terminou a sustentação? Marque. Vai, experimenta.",
+  "Swipe an exercise": "Deslize um exercício",
+  "Swipe sideways to copy or remove it.": "Deslize para o lado para copiar ou remover.",
+  "Notes, extra exercises and session settings live in here.": "Notas, exercícios extras e ajustes da sessão ficam aqui.",
+  "Finish saves the session. This practice one just quietly disappears.": "Concluir salva a sessão. Esta de prática só desaparece em silêncio.",
+  "Sessions, streaks and your mobility time. It fills up as you move.": "Sessões, sequências e seu tempo de mobilidade. Vai enchendo conforme você se move.",
+  "Exercise history": "Exercise history",
+  "Pick an exercise to see your past sessions and hold times.": "Escolha um exercício para ver suas sessões passadas e tempos de sustentação.",
+  "Tap one to set its rounds and seconds, or + to take the usual. Close the list when you’re done.": "Toque em um para definir rodadas e segundos, ou + para usar o padrão. Feche a lista quando terminar.",
+  "Tap an exercise any time to change its rounds or seconds. The arrows reorder it.": "Toque em um exercício a qualquer momento para mudar rodadas ou segundos. As setas reordenam.",
+  "Edit or delete the exercise from here.": "Edite ou exclua o exercício daqui.",
+  "Reopens it: exercises and hold times. Nothing changes until you tap Save.": "Reabre: exercícios e tempos de sustentação. Nada muda até tocar em Salvar.",
+  "Hip mobility, Morning stretch, Monday reset. Tap the name and type your own.": "Mobilidade de quadril, Alongamento da manhã, Reset de segunda. Toque no nome e digite o seu.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

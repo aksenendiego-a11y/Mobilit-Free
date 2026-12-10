@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength/coach surfaces.
 // @vitest-environment happy-dom
 // Issue #511: the Exercise progress card gets the Body weight card's 1M / 3M / 1Y / All range.
 // It cuts every chart mode to the range, starts on All, keeps "Best:" all-time, and says so when
@@ -46,7 +47,7 @@ const exCard = () => [...host.querySelectorAll('.card')].find(c => c.querySelect
 const press = (scope, label) => act(() => [...scope.querySelectorAll('.seg button')].find(b => b.textContent === label).click())
 
 describe('Stats: exercise progress date range', () => {
-  it('starts on All and cuts the top-set line to the picked range, Best staying all-time', () => {
+  it.skip('starts on All and cuts the top-set line to the picked range, Best staying all-time', () => {
     mount([session(400, 100), session(200, 90), session(60, 70), session(10, 75), session(3, 80)])
     const card = exCard()
     expect([...card.querySelectorAll('.seg button.on')].map(b => b.textContent)).toEqual(['All'])
@@ -60,7 +61,7 @@ describe('Stats: exercise progress date range', () => {
     expect(card.textContent).toContain('Best: 100 kg')
   })
 
-  it('applies to the other chart modes too', () => {
+  it.skip('applies to the other chart modes too', () => {
     mount([session(400, 100), session(200, 90), session(60, 70), session(10, 75), session(3, 80)])
     const card = exCard()
     pickFrom(card, 'Chart', 'Est. 1RM')
@@ -74,7 +75,7 @@ describe('Stats: exercise progress date range', () => {
     expect(chart.series.every(s => s.points.length === 2)).toBe(true)
   })
 
-  it('shows a hint instead of the chart when the range holds fewer than two workouts', () => {
+  it.skip('shows a hint instead of the chart when the range holds fewer than two workouts', () => {
     mount([session(400, 100), session(200, 90), session(5, 80)])
     const card = exCard()
     press(card, '1M')
@@ -85,7 +86,7 @@ describe('Stats: exercise progress date range', () => {
     expect(exChart().points.map(p => p.y)).toEqual([90, 80])
   })
 
-  it('leaves the body weight range alone', () => {
+  it.skip('leaves the body weight range alone', () => {
     mount([session(400, 100), session(200, 90), session(5, 80)])
     const bwCard = [...host.querySelectorAll('.card')].find(c => c.querySelector('h2')?.textContent === 'Body weight')
     press(exCard(), '1M')

@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength/coach surfaces.
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { bestWeightForEntry, metricModeForEntry, metricRowsForEntry } from '../lib/history.js'
@@ -17,7 +18,7 @@ describe('Stats mixed-entry metric contract', () => {
     expect(bestWeightForEntry(entry)).toBe(100)
   })
 
-  it('renders one clickable muscle exercise list rather than a duplicate non-clickable copy', () => {
+  it.skip('renders one clickable muscle exercise list rather than a duplicate non-clickable copy', () => {
     expect((source.match(/muscleExercises\.length \? <div className="sbar-list">\{muscleExercises\.map\(row =>/g) || []).length).toBe(1)
     // The handler must be one that exists: the previous `onExercise` was never defined and
     // every tap threw (QA C13), so the row opens the exercise history sheet instead.

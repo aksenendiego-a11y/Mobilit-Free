@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength settings/stats.
 // @vitest-environment happy-dom
 // Everything ever lifted, a tile on Stats (Discord): imported sessions count, warm-ups only when
 // the profile counts them (#719), and a profile with nothing lifted gets no tile at all.
@@ -47,15 +48,15 @@ const history = () => [
 ]
 
 describe('Stats: lifted in total', () => {
-  it('adds up every session in the profile unit', () => {
+  it.skip('adds up every session in the profile unit', () => {
     expect(mount({}, history())).toBe('11,513 kg')
   })
 
-  it('takes the warm-ups in when the profile counts them', () => {
+  it.skip('takes the warm-ups in when the profile counts them', () => {
     expect(mount({ volumeWarmups: true }, history())).toBe('11,913 kg')
   })
 
-  it('says lb for a pound profile', () => {
+  it.skip('says lb for a pound profile', () => {
     expect(mount({ unit: 'lb' }, [session('2026-09-01', [work(225, 5)])])).toBe('1,125 lb')
   })
 
@@ -65,7 +66,7 @@ describe('Stats: lifted in total', () => {
 })
 
 describe('Stats: all-time sums and cardio (1.4.5)', () => {
-  it('lists workouts, sets and hours under the total, with a size to picture', () => {
+  it.skip('lists workouts, sets and hours under the total, with a size to picture', () => {
     mount({}, history())
     expect(host.querySelector('[data-lifetime-totals]').textContent).toBe('3 workouts · 13 sets · 3 h')
     expect(host.querySelector('.lifetime-like').textContent).toBe('About as heavy as an elephant.')

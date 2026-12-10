@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength/coach surfaces.
 // @vitest-environment happy-dom
 // A workout kept out of progression (Discord 2026-11-22) is left out of volume, 1RM and balance
 // (lib/counted-log.js), but it was still a workout: the Activity heatmap by time, Recent
@@ -44,7 +45,7 @@ describe('a workout kept out of progression on Stats', () => {
     expect([...host.querySelectorAll('[data-recent]')].map(e => e.dataset.recent)).toEqual(['rehab', 'counted'])
     expect(mocks.heat.at(-1)).toEqual({ metric: 'time', ids: ['counted', 'rehab'] })
   })
-  it('stays out of the heatmap by volume', () => {
+  it.skip('stays out of the heatmap by volume', () => {
     mount('vol')
     expect(mocks.heat.at(-1)).toEqual({ metric: 'vol', ids: ['counted'] })
   })

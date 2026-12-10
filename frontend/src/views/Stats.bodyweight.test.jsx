@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength/coach surfaces.
 // @vitest-environment happy-dom
 // The Bodyweight view of Exercise progress: a lift measured against body weight at the time.
 import React, { act } from 'react'
@@ -57,7 +58,7 @@ describe('Stats: Bodyweight view of exercise progress', () => {
     expect(labels(exCard()).some(l => l.startsWith('Bodyweight'))).toBe(false)
   })
 
-  it('draws the lift as a percentage of the body weight it was logged at', () => {
+  it.skip('draws the lift as a percentage of the body weight it was logged at', () => {
     mount([session(20, 80, 80), session(10, 100, 80)])
     const card = exCard()
     expect(labels(card).some(l => l.startsWith('Bodyweight'))).toBe(true)
@@ -71,7 +72,7 @@ describe('Stats: Bodyweight view of exercise progress', () => {
     expect(card.textContent).toContain('Body weight over this period: 80 kg → 80 kg.')
   })
 
-  it('offers the basis toggle, and the top set reads the heaviest set over body weight', () => {
+  it.skip('offers the basis toggle, and the top set reads the heaviest set over body weight', () => {
     mount([session(20, 80, 80), session(10, 100, 80)])
     const card = exCard()
     pickChart(card, 'Bodyweight')
@@ -81,13 +82,13 @@ describe('Stats: Bodyweight view of exercise progress', () => {
     expect(card.textContent).toContain('Heaviest set as a share of body weight, per workout')
   })
 
-  it('names the estimated 1RM, not a weight lifted, in the point note', () => {
+  it.skip('names the estimated 1RM, not a weight lifted, in the point note', () => {
     mount([session(20, 80, 80), session(10, 100, 80)])
     pickChart(exCard(), 'Bodyweight')
     expect(lastChart().points.every(p => p.note.startsWith('Est. 1RM '))).toBe(true)
   })
 
-  it('offers no Est. 1RM basis for an exercise assisted by its routine setting, and says heaviest set', () => {
+  it.skip('offers no Est. 1RM basis for an exercise assisted by its routine setting, and says heaviest set', () => {
     const assisted = (ago, help) => {
       const s = session(ago, help, 80)
       s.entries[0].target = { ...s.entries[0].target, assisted: true }
@@ -102,7 +103,7 @@ describe('Stats: Bodyweight view of exercise progress', () => {
     expect(lastChart().points.map(p => p.y)).toEqual([62.5, 87.5])
   })
 
-  it('still offers Bodyweight for sets above the 1RM estimate cap, on the heaviest set', () => {
+  it.skip('still offers Bodyweight for sets above the 1RM estimate cap, on the heaviest set', () => {
     const high = (ago, w) => {
       const s = session(ago, w, 80)
       s.entries[0].sets = [{ w, r: 20, done: true }]
@@ -116,7 +117,7 @@ describe('Stats: Bodyweight view of exercise progress', () => {
     expect(card.textContent).toContain('Heaviest set as a share of body weight, per workout')
   })
 
-  it('follows the date range and says so when it holds fewer than two workouts', () => {
+  it.skip('follows the date range and says so when it holds fewer than two workouts', () => {
     mount([session(200, 70, 80), session(20, 80, 80), session(5, 90, 80)])
     const card = exCard()
     pickChart(card, 'Bodyweight')

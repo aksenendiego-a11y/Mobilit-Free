@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength settings/stats.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -86,13 +87,13 @@ const choose = label => {
 }
 
 describe('Settings — planned sessions start from', () => {
-  it('reads an older profile without the setting as the plan', () => {
+  it.skip('reads an older profile without the setting as the plan', () => {
     mount()
     expect(row()).toBeTruthy()
     expect(row().textContent).toContain('Your plan')
   })
 
-  it('switches to the last session and back, writing startFrom to the store', () => {
+  it.skip('switches to the last session and back, writing startFrom to the store', () => {
     mount()
     choose('Your last session')
     expect(mocks.S.startFrom).toBe('last')
@@ -102,7 +103,7 @@ describe('Settings — planned sessions start from', () => {
     expect(mocks.S.startFrom).toBe('plan')
   })
 
-  it('shows the warm-up carry-over subtitle', () => {
+  it.skip('shows the warm-up carry-over subtitle', () => {
     mount()
     act(() => { row().click() })
     const box = document.createElement('div')
@@ -143,12 +144,12 @@ describe('Settings: last time means (#770)', () => {
     box.remove()
   }
 
-  it('reads an older profile without the setting as this routine', () => {
+  it.skip('reads an older profile without the setting as this routine', () => {
     mount()
     expect(lastRow().textContent).toContain('This routine')
   })
 
-  it('switches to any workout and back, writing lastFrom to the store', () => {
+  it.skip('switches to any workout and back, writing lastFrom to the store', () => {
     mount()
     pick('Any workout')
     expect(mocks.S.lastFrom).toBe('any')

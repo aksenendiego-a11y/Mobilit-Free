@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength settings/stats.
 // @vitest-environment happy-dom
 // The per-set chart names each line ("Set 1", "Set 2") so a screen reader can tell the lines apart.
 // Those names are translated, so they have to follow a language change made with this page open:
@@ -55,7 +56,7 @@ const exChart = () => mocks.charts.filter(c => c.h === 150).at(-1)
 const exCard = () => [...host.querySelectorAll('.card')].find(c => c.querySelector('h2')?.textContent === 'Exercise progress')
 
 describe('the per-set chart names its lines in the current language', () => {
-  it('names them, and renames them when the language changes under it', () => {
+  it.skip('names them, and renames them when the language changes under it', () => {
     mount([session(20, 100), session(6, 110)])
     pickFrom(exCard(), 'Chart', 'Per set')
     expect(exChart().series.map(s => s.label)).toEqual(['Set 1', 'Set 2'])

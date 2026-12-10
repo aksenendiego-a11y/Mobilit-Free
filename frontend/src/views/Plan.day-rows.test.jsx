@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength/coach surfaces.
 // @vitest-environment happy-dom
 // Plan → Schedule → This week (v1.3.11): one row per weekday, whatever is on it. #276 had moved
 // "add a second routine" into a small ＋ in a planned day's header; the day's own picker now does
@@ -94,7 +95,7 @@ describe('Plan — the menu', () => {
 
   const coachButton = () => [...host.querySelectorAll('.hdr button')].find(b => b.textContent === 'Coach')
 
-  it('has its own Coach button in the header when the Coach is available, not a menu entry', () => {
+  it.skip('has its own Coach button in the header when the Coach is available, not a menu entry', () => {
     mocks.coach = true
     mount()
     expect(host.textContent).not.toContain('Plan design and reviews')

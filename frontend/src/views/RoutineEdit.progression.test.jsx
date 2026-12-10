@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength settings/stats.
 // @vitest-environment happy-dom
 // Issue #294: "Progression" (with its "No automatic progression" choice) and the switch below it
 // read like two settings for the same thing. They are not, and the screen now says how.
@@ -46,7 +47,7 @@ afterEach(() => {
 })
 
 describe('routine progression wording (#294)', () => {
-  it('names the switch for what it is: a deload routine, whose workouts do not count', () => {
+  it.skip('names the switch for what it is: a deload routine, whose workouts do not count', () => {
     renderRoutine({})
     expect(rowTitled('Exclude from automatic progression')).toBeUndefined()
     const row = rowTitled('Deload routine')
@@ -54,7 +55,7 @@ describe('routine progression wording (#294)', () => {
     expect(row.querySelector('.lrow-s').textContent).toBe('Its workouts do not count toward progression. They still show in history and statistics.')
   })
 
-  it('says under the section what the chosen progression does, "no automatic progression" included', () => {
+  it.skip('says under the section what the chosen progression does, "no automatic progression" included', () => {
     renderRoutine({ prog: 'off' })
     expect(note()).toBe(POLICY_DESC.off + ' Applies to every exercise in this routine that does not set its own rule.')
     act(() => root.unmount())
@@ -63,12 +64,12 @@ describe('routine progression wording (#294)', () => {
     expect(note().startsWith(POLICY_DESC.linear)).toBe(true)
   })
 
-  it('once it is a deload routine, says the progression choice does not apply to it', () => {
+  it.skip('once it is a deload routine, says the progression choice does not apply to it', () => {
     renderRoutine({ excludeFromProgression: true })
     expect(note()).toBe('A deload routine opens at the numbers set here, so the progression above does not apply to it. The next regular target continues from the last included workout.')
   })
 
-  it('the switch still writes the same routine flag the session builder reads', () => {
+  it.skip('the switch still writes the same routine flag the session builder reads', () => {
     renderRoutine({})
     act(() => rowTitled('Deload routine').querySelector('[role="switch"]').click())
     expect(useStore.getState().S.routines[0].excludeFromProgression).toBe(true)

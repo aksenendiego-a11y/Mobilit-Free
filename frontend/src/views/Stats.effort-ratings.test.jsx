@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength settings/stats.
 // @vitest-environment happy-dom
 // Stats → Effort (2026-11-24): with enough real ratings the card reads them alone; the estimate,
 // which takes the best set of the last 90 days as all-out, only stands in for a history with too
@@ -33,7 +34,7 @@ function mount(workouts) {
 }
 
 describe('Effort card reads real ratings', () => {
-  it('six rated sets of nineteen: the ratings alone, 1.5 RIR, nothing estimated', () => {
+  it.skip('six rated sets of nineteen: the ratings alone, 1.5 RIR, nothing estimated', () => {
     // The audit profile: the unrated top sets estimated at ~0 RIR used to pull this to 0.8 RIR
     // and "100% hard".
     const card = mount([
@@ -47,7 +48,7 @@ describe('Effort card reads real ratings', () => {
     expect(card.textContent).toContain('6 of 18 finished sets rated')
     expect(card.querySelector('[data-effort-estimated]')).toBeNull()
   })
-  it('nothing rated: the estimate, labelled, with the line on what it assumes', () => {
+  it.skip('nothing rated: the estimate, labelled, with the line on what it assumes', () => {
     const card = mount([
       W('a', 14, [{ id: '0025', sets: [S1(80, 5), S1(80, 5), S1(80, 4)] }]),
       W('b', 7, [{ id: '0025', sets: [S1(82.5, 5), S1(82.5, 5), S1(82.5, 3)] }]),

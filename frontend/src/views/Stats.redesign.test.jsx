@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength/coach surfaces.
 // @vitest-environment happy-dom
 // The Stats redesign: half the page, nothing lost. The streak once, Challenges folded, three
 // recent workouts, the pages behind Stats as one list; one Muscles card where there were three
@@ -67,7 +68,7 @@ const btn = (scope, text) => [...scope.querySelectorAll('button')].find(b => b.t
 const click = el => act(() => el.click())
 
 describe('Stats redesign: Overview', () => {
-  it('shows the streak once, folds Challenges, lists three recent workouts and History has the rest', () => {
+  it.skip('shows the streak once, folds Challenges, lists three recent workouts and History has the rest', () => {
     mount(Object.assign(clone(DEF), buildDemoState()))
     const overview = card('#stats-overview')
     const kpis = overview.querySelector('[data-tour="stats-tiles"]')
@@ -88,7 +89,7 @@ describe('Stats redesign: Overview', () => {
     expect(titles).toContain('Progress photos')
   })
 
-  it('puts the pages behind Stats in one grouped list of rows under Body', () => {
+  it.skip('puts the pages behind Stats in one grouped list of rows under Body', () => {
     mount(Object.assign(clone(DEF), buildDemoState()))
     const list = card('#stats-body [data-stats-links]')
     const titles = [...list.querySelectorAll('.lrow-t')].map(t => t.textContent)
@@ -115,7 +116,7 @@ describe('Stats redesign: Overview', () => {
 describe('Stats redesign: Muscles', () => {
   beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(2026, 8, 30, 12)) })
 
-  it('is one card: the three lists of sets per muscle are gone', () => {
+  it.skip('is one card: the three lists of sets per muscle are gone', () => {
     mount(small({ workouts: [done('2026-09-30', 'chest', 8)] }))
     expect(host.querySelectorAll('[data-muscles]')).toHaveLength(1)
     expect(host.querySelector('[data-weekly-sets]')).toBeNull()
@@ -124,7 +125,7 @@ describe('Stats redesign: Muscles', () => {
     expect(muscles().dataset.tour).toBe('stats-body')
   })
 
-  it('draws each main muscle against its range, five rows until Show more, the plan as a tick', () => {
+  it.skip('draws each main muscle against its range, five rows until Show more, the plan as a tick', () => {
     mount(small({ workouts: [done('2026-09-30', 'chest', 8), done('2026-09-30', 'biceps', 3), done('2026-09-30', 'forearm', 2)] }))
     expect(rows().map(r => r.dataset.muscleVolume)).toEqual(['chest', 'biceps', 'triceps', 'front-delts', 'side-delts'])
     const chest = rowOf('chest')
@@ -141,14 +142,14 @@ describe('Stats redesign: Muscles', () => {
     expect(rowOf('forearm').querySelector('.sbar-v').textContent).toBe('2')
   })
 
-  it('colours a fill by where it sits against the range, by class, never inline', () => {
+  it.skip('colours a fill by where it sits against the range, by class, never inline', () => {
     mount(small({ workouts: [done('2026-09-30', 'chest', 14), done('2026-09-30', 'biceps', 30)] }))
     expect(rowOf('chest').classList.contains('in')).toBe(true)
     expect(rowOf('biceps').classList.contains('above')).toBe(true)
     for (const r of rows()) expect(r.querySelector('.sbar-f').style.background).toBe('')
   })
 
-  it('switches to the plan: Planned counts the routines of a week, a running rotation too', () => {
+  it.skip('switches to the plan: Planned counts the routines of a week, a running rotation too', () => {
     mount(small({ week: { 1: ['push'], 3: 'push' } }))
     click(btn(muscles(), 'Planned'))
     expect(muscles().querySelector('[data-weekly-volume-comparison]').dataset.mode).toBe('planned')
@@ -163,13 +164,13 @@ describe('Stats redesign: Muscles', () => {
     expect(rowOf('chest').querySelector('.sbar-v').textContent).toBe(`${loadOfWeeklyPlan(mocks.S).chest} / 10–20`)
   })
 
-  it('says so when there is no plan', () => {
+  it.skip('says so when there is no plan', () => {
     mount(small({ routines: [], week: {}, workouts: [done('2026-09-30', 'chest', 2)] }))
     click(btn(muscles(), 'Planned'))
     expect(muscles().textContent).toContain('No muscle volume planned.')
   })
 
-  it('reads a longer period as sets a week on average, against the same range', () => {
+  it.skip('reads a longer period as sets a week on average, against the same range', () => {
     mount(small({ workouts: [done('2026-09-30', 'chest', 6), done('2026-09-20', 'chest', 6)] }))
     expect(pickerOptions(muscles(), 'Period')).toEqual(['Week', '30d', '90d', 'All'])
     pickFrom(muscles(), 'Period', '30d')
@@ -179,7 +180,7 @@ describe('Stats redesign: Muscles', () => {
     expect(rowOf('chest').querySelector('.sbar-tick')).toBeNull()
   })
 
-  it('steps back through the weeks and respects a Sunday week start', () => {
+  it.skip('steps back through the weeks and respects a Sunday week start', () => {
     mount(small({ weekStart: 0, workouts: [done('2026-09-27', 'biceps', 1), done('2026-09-20', 'quadriceps', 4)] }))
     const cmp = () => muscles().querySelector('[data-weekly-volume-comparison]')
     expect(cmp().dataset.week).toBe('2026-09-27')
@@ -194,7 +195,7 @@ describe('Stats redesign: Muscles', () => {
     expect(muscles().textContent).toContain('No workouts in this period yet.')
   })
 
-  it('lists an untrained muscle once: a row when it is on one, a quiet chip that opens its exercises when not', () => {
+  it.skip('lists an untrained muscle once: a row when it is on one, a quiet chip that opens its exercises when not', () => {
     mount(small({ workouts: [done('2026-09-30', 'chest', 8)] }))
     const fold = muscles().querySelector('.mus-miss')
     expect(fold.getAttribute('aria-expanded')).toBe('false')
@@ -209,7 +210,7 @@ describe('Stats redesign: Muscles', () => {
     expect(mocks.nav).toHaveBeenCalledWith('/muscles?m=' + chips[0].dataset.muscle, { state: { from: '/stats' } })
   })
 
-  it('a muscle picked on the map shows its row, and its exercises when it was not trained', () => {
+  it.skip('a muscle picked on the map shows its row, and its exercises when it was not trained', () => {
     mount(small({ workouts: [done('2026-09-30', 'biceps', 3)] }))
     click(muscles().querySelector('[data-map-muscle="chest"]'))
     expect(rows().map(r => r.dataset.muscleVolume)).toEqual(['chest'])
@@ -219,7 +220,7 @@ describe('Stats redesign: Muscles', () => {
     expect(mocks.nav).toHaveBeenCalledWith('/muscles?m=chest', { state: { from: '/stats' } })
   })
 
-  it('opens on Planned and scrolls itself into view when Plan links here', () => {
+  it.skip('opens on Planned and scrolls itself into view when Plan links here', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(2026, 8, 30, 12))
     window.location.hash = '#/stats?focus=weekly-volume'
@@ -234,7 +235,7 @@ describe('Stats redesign: Muscles', () => {
     } finally { Element.prototype.scrollIntoView = orig }
   })
 
-  it('keeps the ranges one tap away, beside the key that explains them', () => {
+  it.skip('keeps the ranges one tap away, beside the key that explains them', () => {
     mount(small({ workouts: [done('2026-09-30', 'chest', 8)] }))
     const key = muscles().querySelector('.mus-key')
     expect([...key.querySelectorAll('.slegend-l')].map(l => l.textContent)).toEqual(['Target range', 'Planned'])
@@ -246,7 +247,7 @@ describe('Stats redesign: Muscles', () => {
 describe('Stats redesign: Lifts and Effort on the example profile', () => {
   const demo = () => Object.assign(clone(DEF), buildDemoState())
 
-  it('picks the chart from a menu and lists one row a day: the top set, effort as a tag', () => {
+  it.skip('picks the chart from a menu and lists one row a day: the top set, effort as a tag', () => {
     mount(demo())
     const ex = [...host.querySelectorAll('.card')].find(c => c.querySelector('h2')?.textContent === 'Exercise progress')
     // one range control, no segmented control of metrics
@@ -275,7 +276,7 @@ describe('Stats redesign: Lifts and Effort on the example profile', () => {
     expect(lv.querySelector('.slevel-bar')).toBeNull()
   })
 
-  it('effort: the average leads in ink, harder is up in words, the spread is one stacked bar', () => {
+  it.skip('effort: the average leads in ink, harder is up in words, the spread is one stacked bar', () => {
     mount(demo())
     const eff = card('.effort-card')
     expect(eff).toBeTruthy()

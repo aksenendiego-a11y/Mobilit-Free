@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength settings/stats.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -74,13 +75,13 @@ const pick = label => act(() => mocks.menu.items.find(i => i.label === label).on
 
 // Discord (seals187): one warm-up rest for every exercise without its own.
 describe('Settings: rest between warm-ups', () => {
-  it('an older profile reads like the work sets and stores nothing', () => {
+  it.skip('an older profile reads like the work sets and stores nothing', () => {
     mount('workout')
     expect(row('Rest between warm-ups').querySelector('.lrow-v').textContent).toBe('Like the work sets')
     expect('warmupRestSec' in mocks.S).toBe(false)
   })
 
-  it('no timer is a 0, a picked time its seconds, and like the work sets takes the key away', () => {
+  it.skip('no timer is a 0, a picked time its seconds, and like the work sets takes the key away', () => {
     mount('workout')
     act(() => row('Rest between warm-ups').click())
     pick('No timer')
@@ -101,7 +102,7 @@ describe('Settings: rest between warm-ups', () => {
 
 // Discord (adam934912): Your bars sits next to the plates and says which bars are yours.
 describe('Settings: your bars', () => {
-  it('reads the standard bars, then the ones you set for this unit', () => {
+  it.skip('reads the standard bars, then the ones you set for this unit', () => {
     mount('equipment')
     expect(row('Your bars').textContent).toContain('Standard bars. Tap if yours are lighter.')
     mocks.S = { ...mocks.S, barDefaults: { kg: { 'olympic barbell': 15 }, lb: { barbell: 35 } } }

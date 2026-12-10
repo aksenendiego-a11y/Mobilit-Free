@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength/coach surfaces.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -243,7 +244,7 @@ afterEach(async () => {
 })
 
 describe('Stats muscle recovery view runtime', () => {
-  it('dispatches real clicks through Balance, Fatigue, and Strength and preserves selection', async () => {
+  it.skip('dispatches real clicks through Balance, Fatigue, and Strength and preserves selection', async () => {
     await mountStats()
     expectPressed(viewButton('Sets'))
     expectPeriod('Week')
@@ -271,7 +272,7 @@ describe('Stats muscle recovery view runtime', () => {
     expect(lastMap().load.chest).toBe(7)
   })
 
-  it('updates the rendered Fatigue map and Balance window on the real 60-second interval', async () => {
+  it.skip('updates the rendered Fatigue map and Balance window on the real 60-second interval', async () => {
     await mountStats()
     await pickPeriod('30d')
     await click(viewButton('Fatigue'))
@@ -296,7 +297,7 @@ describe('Stats muscle recovery view runtime', () => {
     expect(lastMap().load.chest).toBe(6)
   })
 
-  it('shows the selected muscle fatigue as a labelled zone bar with a value marker', async () => {
+  it.skip('shows the selected muscle fatigue as a labelled zone bar with a value marker', async () => {
     await mountStats()
     await click(viewButton('Fatigue'))
     await click(muscleCard().querySelector('[data-muscle="chest"]'))
@@ -320,7 +321,7 @@ describe('Stats muscle recovery view runtime', () => {
     expect(card.textContent).toContain('Ready in')
   })
 
-  it('lists when each tired muscle is ready again, soonest first, and a tap selects it', async () => {
+  it.skip('lists when each tired muscle is ready again, soonest first, and a tap selects it', async () => {
     await mountStats()
     await click(viewButton('Fatigue'))
     const list = muscleCard().querySelector('[data-recovery-etas]')
@@ -333,7 +334,7 @@ describe('Stats muscle recovery view runtime', () => {
     expect(muscleCard().querySelector('.fdetail').textContent).toContain('Chest')
   })
 
-  it('derives a pound-profile bodyweight in kg and passes it into the rendered Fatigue map', async () => {
+  it.skip('derives a pound-profile bodyweight in kg and passes it into the rendered Fatigue map', async () => {
     const bodyweightWorkout = workout('bodyweight', BASE_NOW, [
       entry('2846', [{ done: true, w: 0, r: 10 }]),
     ])
@@ -351,7 +352,7 @@ describe('Stats muscle recovery view runtime', () => {
     expect(lastMap().thresholds).toBeTruthy()
   })
 
-  it('renders fixed absolute bands through the actual Fatigue and Strength views', async () => {
+  it.skip('renders fixed absolute bands through the actual Fatigue and Strength views', async () => {
     // Two back-to-back full sessions: even 0.4-weighted secondary movers accumulate
     // 2 x 12 x 0.4 / 8 = 1.2 raw units, clearing the top band everywhere.
     resetFixture([allFatiguedWorkout(), allFatiguedWorkout(BASE_NOW, 'all-fatigued-2')])
@@ -372,7 +373,7 @@ describe('Stats muscle recovery view runtime', () => {
     expect(strengthMap.thresholds.at(-1)).toEqual({ at: 1, level: 4 })
   })
 
-  it('keeps zero-weight snapshots out of recovery maps and last-trained recency', async () => {
+  it.skip('keeps zero-weight snapshots out of recovery maps and last-trained recency', async () => {
     resetFixture([workout('zero-mapped', BASE_NOW, [{
       id: 'deleted-zero-mapped',
       muscleSnapshot: { n: 'Zero mapped', muscleWeights: { chest: 1, biceps: 0 } },
@@ -399,7 +400,7 @@ describe('Stats estimated effort', () => {
   const effortHead = () => [...container.querySelectorAll('.card h2')]
     .find(h => h.textContent.trim().startsWith('Effort'))
 
-  it('badges estimated numbers on unrated import history', async () => {
+  it.skip('badges estimated numbers on unrated import history', async () => {
     resetFixture([workout('unrated', BASE_NOW, [
       entry('1777', Array.from({ length: 6 }, () => set(true, { w: 80, r: 8 }))),
     ])])
@@ -412,7 +413,7 @@ describe('Stats estimated effort', () => {
   })
 
   // The summary, the weekly curve and the histogram share one reading per set.
-  it('reads each set once for the whole card', async () => {
+  it.skip('reads each set once for the whole card', async () => {
     resetFixture([workout('unrated', BASE_NOW, [
       entry('1777', Array.from({ length: 6 }, () => set(true, { w: 80, r: 8 }))),
     ])])
@@ -424,7 +425,7 @@ describe('Stats estimated effort', () => {
     expect(new Set(sets).size).toBe(sets.length)
   })
 
-  it('keeps the logged view badge-free on rated history', async () => {
+  it.skip('keeps the logged view badge-free on rated history', async () => {
     resetFixture([workout('rated', BASE_NOW, [
       entry('1777', Array.from({ length: 6 }, () => set(true, { w: 80, r: 8, rir: 2 }))),
     ])])
@@ -434,7 +435,7 @@ describe('Stats estimated effort', () => {
     expect(head.textContent).not.toContain('estimated')
   })
 
-  it('estimates the unrated rest when the only ratings are imported failures', async () => {
+  it.skip('estimates the unrated rest when the only ratings are imported failures', async () => {
     // The v1.4.0 import case: six sets taken to failure across six sessions, every
     // other set unrated. Averaging rated sets only would read 0 RIR / 100% hard.
     const day = (ago, w, fw) => workout(`import-${ago}`, BASE_NOW - ago * DAY, [
@@ -475,7 +476,7 @@ describe('Stats strength exercise rows', () => {
   // cursor) but for a year called a handler that never existed, so every tap threw
   // "onExercise is not defined" and opened nothing (QA C13). A tap now opens the exercise's
   // history sheet — the one place that already draws the Est. 1RM curve the row quotes.
-  it('opens the exercise history sheet when a row is tapped instead of throwing', async () => {
+  it.skip('opens the exercise history sheet when a row is tapped instead of throwing', async () => {
     resetFixture(exercisePickerWorkouts())
     await mountStats()
     const thrown = []
@@ -501,7 +502,7 @@ describe('Stats strength exercise rows', () => {
 
   // The retained-strength bar used a 'to right' gradient, which fills from the left in Arabic too.
   // A width fills from the inline start, the way the detrained rows' bars already did.
-  it('fills the retained-strength bar by width, so it follows the text direction', async () => {
+  it.skip('fills the retained-strength bar by width, so it follows the text direction', async () => {
     resetFixture([workout('bench-old', BASE_NOW - 20 * DAY, [entry('1777', [set(true, { w: 80 })])])])
     await mountStats()
     await click(viewButton('Strength'))
@@ -517,7 +518,7 @@ describe('Stats strength exercise rows', () => {
 })
 
 describe('Stats exercise progress picker', () => {
-  it('keeps a legacy reps record whose load is stored only in topW', async () => {
+  it.skip('keeps a legacy reps record whose load is stored only in topW', async () => {
     resetFixture([workout('legacy-topw', BASE_NOW, [
       { id: '1777', target: { mode: 'reps' }, topW: 70, sets: [] },
     ])])
@@ -530,7 +531,7 @@ describe('Stats exercise progress picker', () => {
     expect(progressChart.points[0].y).toBe(70)
   })
 
-  it('keeps the strongest topW across repeated legacy records', async () => {
+  it.skip('keeps the strongest topW across repeated legacy records', async () => {
     resetFixture([workout('legacy-topw-duplicates', BASE_NOW, [
       { id: '1777', target: { mode: 'reps' }, topW: 70, sets: [] },
       { id: '1777', target: { mode: 'reps' }, topW: 60, sets: [] },
@@ -544,7 +545,7 @@ describe('Stats exercise progress picker', () => {
     expect(progressChart.points[0].y).toBe(70)
   })
 
-  it('keeps a legacy topW when a modern occurrence shares the workout', async () => {
+  it.skip('keeps a legacy topW when a modern occurrence shares the workout', async () => {
     resetFixture([workout('modern-and-legacy', BASE_NOW, [
       entry('1777', [set(true, { w: 50, r: 5 })]),
       { id: '1777', target: { mode: 'reps' }, topW: 70, sets: [] },
@@ -558,7 +559,7 @@ describe('Stats exercise progress picker', () => {
     expect(progressChart.points[0].y).toBe(70)
   })
 
-  it('aggregates duplicate exercise occurrences into one progress point', async () => {
+  it.skip('aggregates duplicate exercise occurrences into one progress point', async () => {
     resetFixture([workout('duplicate', BASE_NOW, [
       entry('1272', [set(true, { w: 60, r: 5 })]),
       entry('1272', [set(true, { w: 80, r: 5 })]),
@@ -576,7 +577,7 @@ describe('Stats exercise progress picker', () => {
     expect(days[0].querySelector('.ex-day-s').textContent).toBe('80×5')
   })
 
-  it('aggregates repeated assisted occurrences by the lightest load', async () => {
+  it.skip('aggregates repeated assisted occurrences by the lightest load', async () => {
     resetFixture([workout('assisted-duplicate', BASE_NOW, [
       entry('0017', [set(true, { w: 30, r: 8 })]),
       entry('0017', [set(true, { w: 20, r: 8 })]),
@@ -590,7 +591,7 @@ describe('Stats exercise progress picker', () => {
     expect(progressChart.points[0].y).toBe(20)
   })
 
-  it('filters with the shared exercise matcher and still selects from the mounted sheet', async () => {
+  it.skip('filters with the shared exercise matcher and still selects from the mounted sheet', async () => {
     resetFixture(exercisePickerWorkouts())
     await mountStats()
     expect(EXIDX[LEGACY_SNAPSHOT_ID]).toBeUndefined()

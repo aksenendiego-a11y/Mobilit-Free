@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength settings/stats.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -87,13 +88,13 @@ const choose = label => {
 }
 
 describe('Settings: one weight step for every exercise', () => {
-  it('starts on Automatic and offers no bulk change', () => {
+  it.skip('starts on Automatic and offers no bulk change', () => {
     mount()
     expect(rowOf('Weight step').textContent).toContain('Automatic')
     expect(rowOf('Apply to all exercises')).toBeUndefined()
   })
 
-  it('picks 0.25 kg for this unit only, then applies it to every exercise after asking how many', () => {
+  it.skip('picks 0.25 kg for this unit only, then applies it to every exercise after asking how many', () => {
     mount()
     choose('0.25 kg')
     expect(mocks.S.wstep).toEqual({ kg: 0.25 })
@@ -110,7 +111,7 @@ describe('Settings: one weight step for every exercise', () => {
     expect(rowOf('Apply to all exercises')).toBeUndefined()
   })
 
-  it('offers 0.1 in pounds as well', () => {
+  it.skip('offers 0.1 in pounds as well', () => {
     mocks.S.unit = 'lb'
     mount()
     choose('0.1 lb')

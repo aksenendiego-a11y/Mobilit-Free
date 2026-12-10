@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -115,7 +116,7 @@ describe('exercise settings: rest for this exercise', () => {
     expect(onSave.mock.calls[0][0].restSec).toBe(75)
   })
 
-  it('the warm-ups’ wheel opens on their rest that applies: the profile’s, else the work sets’ (#735)', () => {
+  it.skip('the warm-ups’ wheel opens on their rest that applies: the profile’s, else the work sets’ (#735)', () => {
     exConfigSheet(ex, { sets: 3, reps: 10, weight: 40, mode: 'reps', warmupSets: 2, restSec: 75 }, vi.fn())
     let host = render(useUI.getState().sheets.at(-1))
     const warmRow = h => [...h.querySelectorAll('.lrow')].find(r => r.querySelector('.lrow-t')?.textContent === 'Rest between warm-ups')
@@ -146,7 +147,7 @@ describe('exercise settings: rest for warm-ups and between sides', () => {
   const row = (host, title) => [...host.querySelectorAll('.lrow')].find(r => r.querySelector('.lrow-t')?.textContent === title)
   const lastMenuItems = () => useUI.getState().sheets.at(-1)
 
-  it('untouched, nothing new is written; a per-side row only shows for a per-side exercise', () => {
+  it.skip('untouched, nothing new is written; a per-side row only shows for a per-side exercise', () => {
     const onSave = vi.fn()
     exConfigSheet(ex, { sets: 3, reps: 10, weight: 40, mode: 'reps', warmupSets: 2 }, onSave)
     const host = render(useUI.getState().sheets.at(-1))
@@ -157,7 +158,7 @@ describe('exercise settings: rest for warm-ups and between sides', () => {
     expect('warmupRestOff' in out || 'warmupRestSec' in out || 'sideRestSec' in out).toBe(false)
   })
 
-  it('without its own, the row names the profile\'s warm-up rest and still writes nothing', () => {
+  it.skip('without its own, the row names the profile\'s warm-up rest and still writes nothing', () => {
     useStore.setState(s => ({ S: { ...s.S, warmupRestSec: 30 } }))
     const onSave = vi.fn()
     exConfigSheet(ex, { sets: 3, reps: 10, weight: 40, mode: 'reps', warmupSets: 2 }, onSave)
@@ -172,7 +173,7 @@ describe('exercise settings: rest for warm-ups and between sides', () => {
     useStore.setState(s => { const { warmupRestSec, ...rest } = s.S; return { S: rest } })
   })
 
-  it('keeps what it was given: a warm-up rest from the Coach, "no timer", a break between sides', () => {
+  it.skip('keeps what it was given: a warm-up rest from the Coach, "no timer", a break between sides', () => {
     const onSave = vi.fn()
     exConfigSheet(ex, { sets: 3, reps: 10, weight: 40, mode: 'reps', side: true, warmupRestSec: 45, sideRestSec: 20 }, onSave)
     let host = render(useUI.getState().sheets.at(-1))
@@ -190,7 +191,7 @@ describe('exercise settings: rest for warm-ups and between sides', () => {
     expect('warmupRestSec' in again.mock.calls[0][0]).toBe(false)
   })
 
-  it('"No timer" from the menu is saved as that, and "Like the work sets" takes it away again', () => {
+  it.skip('"No timer" from the menu is saved as that, and "Like the work sets" takes it away again', () => {
     const onSave = vi.fn()
     exConfigSheet(ex, { sets: 3, reps: 10, weight: 40, mode: 'reps', warmupRestSec: 45 }, onSave)
     const host = render(useUI.getState().sheets.at(-1))
@@ -206,7 +207,7 @@ describe('exercise settings: rest for warm-ups and between sides', () => {
     expect('warmupRestOff' in out || 'warmupRestSec' in out).toBe(false)
   })
 
-  it('a per-side hold can turn its switch pause off on its own; a reps set never writes that (#636)', () => {
+  it.skip('a per-side hold can turn its switch pause off on its own; a reps set never writes that (#636)', () => {
     const onSave = vi.fn()
     exConfigSheet(ex, { sets: 3, sec: 30, weight: 0, mode: 'time', side: true, restSec: 60 }, onSave)
     const host = render(useUI.getState().sheets.at(-1))

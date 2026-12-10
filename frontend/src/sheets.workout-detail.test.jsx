@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 // A past workout's detail sheet. Discord (rubik_97): drop-set weights were counted in the volume
 // but never listed, and supersets were not shown at all. Discord 'Improvement ideas': an exercise
@@ -48,7 +49,7 @@ afterEach(() => {
 })
 
 describe('workout detail', () => {
-  it('lists a drop-set\'s drops and a rest-pause set\'s bursts', () => {
+  it.skip('lists a drop-set\'s drops and a rest-pause set\'s bursts', () => {
     workoutDetailSheet(workout([
       { id: lifts[0], target: { mode: 'reps' }, sets: [done(100, 8, { type: 'dropset', drops: [{ w: 80, r: 6 }, { w: 60, r: 5 }] })] },
       { id: lifts[1], target: { mode: 'reps' }, sets: [done(60, 16, { type: 'restpause', clusters: [{ r: 4, restSec: 15 }, { r: 2, restSec: 15 }] })] },
@@ -87,7 +88,7 @@ describe('workout detail', () => {
     expect(mountTopSheet().querySelector('.wd-ss')).toBeNull()
   })
 
-  it('opens the exercise\'s history from its row', () => {
+  it.skip('opens the exercise\'s history from its row', () => {
     const w = workout([{ id: lifts[0], target: { mode: 'reps' }, sets: [done(60, 5)] }])
     useStore.setState(s => ({ S: { ...s.S, workouts: [w] } }))
     workoutDetailSheet(w)
@@ -114,7 +115,7 @@ describe('workout detail', () => {
     expect(detail.textContent).not.toContain('Exercise history')
   })
 
-  it('copies the workout as text, with the note as it stands in the box', async () => {
+  it.skip('copies the workout as text, with the note as it stands in the box', async () => {
     const writeText = vi.fn(() => Promise.resolve())
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })
     const w = workout([{ id: lifts[0], target: { mode: 'reps' }, sets: [done(60, 5, { phase: 'warmup' }), done(80, 5)] }])

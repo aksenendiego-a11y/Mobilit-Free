@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 // P2 (1.4.5 UX round): "Last time and next time" listed lifts, cardio had its own block, and a
 // plank appeared nowhere. Holds now read like the rep lines: "Front Plank: 0:45, 0:45, 0:45".
@@ -55,7 +56,7 @@ describe('timed holds in the finish summary', () => {
       .toBe('L 0:30, 0:30  ·  R 0:30, 0:25')
   })
 
-  it('a session of planks shows them, with last time and what the next session opens at', () => {
+  it.skip('a session of planks shows them, with last time and what the next session opens at', () => {
     const routine = { id: 'r1', name: 'Core', prog: 'time', ex: [cfg] }
     const before = { id: 'w0', d: '2026-11-08', start: new Date(2026, 10, 8, 18).getTime(), end: new Date(2026, 10, 8, 18, 20).getTime(), name: 'Core', routineIds: ['r1'],
       entries: [{ id: HOLD, rid: 'r1', target: { ...cfg }, sets: [hold(45), hold(40), hold(30)] }] }

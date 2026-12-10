@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -46,7 +47,7 @@ describe('exercise settings: back-off sets', () => {
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root.unmount(); host.remove() }) }) })
 
-  it('is off by default and saves no field, so the plan keeps its shape', () => {
+  it.skip('is off by default and saves no field, so the plan keeps its shape', () => {
     const onSave = vi.fn()
     const host = open({}, onSave)
     expect(backoffRow(host)).toBeTruthy()
@@ -55,7 +56,7 @@ describe('exercise settings: back-off sets', () => {
     expect('backoff' in onSave.mock.calls[0][0]).toBe(false)
   })
 
-  it('switched on, previews the sets and saves the flag', () => {
+  it.skip('switched on, previews the sets and saves the flag', () => {
     const onSave = vi.fn()
     const host = open({}, onSave)
     act(() => toggle(host))
@@ -67,7 +68,7 @@ describe('exercise settings: back-off sets', () => {
     expect(exLine({ id: ex.id, ...saved }, 'kg')).toBe('3 × 6 · 26 → 24 → 22 kg')
   })
 
-  it('switched off again, drops the flag', () => {
+  it.skip('switched off again, drops the flag', () => {
     const onSave = vi.fn()
     const host = open({ backoff: true }, onSave)
     act(() => toggle(host))

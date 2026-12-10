@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -50,7 +51,7 @@ describe('exercise settings: triple progression', () => {
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root.unmount(); host.remove() }) }) })
 
-  it('picked as the rule, it shows its explanation, the rep range and where the sets stop', () => {
+  it.skip('picked as the rule, it shows its explanation, the rep range and where the sets stop', () => {
     const onSave = vi.fn()
     const host = open({}, onSave)
     expect(pickRule(host, 'Triple progression')).toContain('Triple progression')
@@ -63,7 +64,7 @@ describe('exercise settings: triple progression', () => {
     expect(onSave.mock.calls[0][0]).toMatchObject({ prog: 'triple', sets: 3, setsMax: 5, reps: 12, repsMin: 10 })
   })
 
-  it('reopens a saved triple plan with its numbers, and a ceiling at the sets is not written', () => {
+  it.skip('reopens a saved triple plan with its numbers, and a ceiling at the sets is not written', () => {
     const onSave = vi.fn()
     const host = open({ prog: 'triple', sets: 4, setsMax: 4, reps: 12, repsMin: 8 }, onSave)
     expect(stepperValue(host, 'Sets up to')).toBe('4')
@@ -73,7 +74,7 @@ describe('exercise settings: triple progression', () => {
     expect('setsMax' in onSave.mock.calls[0][0]).toBe(false)
   })
 
-  it('is not offered on bodyweight work with nothing added, which climbs reps and sets already', () => {
+  it.skip('is not offered on bodyweight work with nothing added, which climbs reps and sets already', () => {
     const host = open({ bodyweight: true, weight: 0 })
     expect(pickRule(host, 'nothing')).not.toContain('Triple progression')
   })

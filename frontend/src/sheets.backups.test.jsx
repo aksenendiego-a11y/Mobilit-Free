@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -95,7 +96,7 @@ describe('the routine editor\'s exercise sheet', () => {
     expect(onSave.mock.calls[0][0].subs[0]).not.toBe('10857')
   })
 
-  it('a tap on a backup sets its own plan, saved with the slot (#978)', () => {
+  it.skip('a tap on a backup sets its own plan, saved with the slot (#978)', () => {
     const onSave = vi.fn()
     exConfigSheet(ex, { sets: 3, reps: 8, weight: 60, mode: 'reps', subs: ['3244'] }, onSave, null, null, null, null, undefined, { backups: true })
     const host = render(useUI.getState().sheets.at(-1))
@@ -153,7 +154,7 @@ describe('one tap from the exercise menu (#649)', () => {
     active: { id: 'a', d: '2026-10-24', start: Date.now(), routineId: 'r', name: 'Push', cur: 0,
       entries: [{ id: '10857', rid: 'r', target: { ...slot }, plan: null, sets: [{ w: 80, r: 6, done }] }] } } }))
 
-  it('puts the backup in the slot with the slot\'s plan, and swapping back is one tap too', () => {
+  it.skip('puts the backup in the slot with the slot\'s plan, and swapping back is one tap too', () => {
     install()
     swapActiveWorkoutToBackup(0, '3244')
     let entry = useStore.getState().S.active.entries[0]

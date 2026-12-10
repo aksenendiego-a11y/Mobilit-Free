@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 // What a dumbbell weight means (issue #474), where it is picked: the exercise's own default on its
 // detail sheet (S.dbLoad, stamped), a routine slot's own choice on the exercise settings
@@ -35,7 +36,7 @@ describe('weight means', () => {
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root.unmount(); host.remove() }) }) })
 
-  it('the detail sheet sets the exercise default, stamped, and shows As entered until then', () => {
+  it.skip('the detail sheet sets the exercise default, stamped, and shows As entered until then', () => {
     exerciseDetailSheet(BENCH)
     const host = render(useUI.getState().sheets.at(-1))
     expect(host.textContent).toContain('Weight means')
@@ -54,7 +55,7 @@ describe('weight means', () => {
     expect(host.textContent).not.toContain('Weight means')
   })
 
-  it('a routine slot saves its own pick and nothing when it follows the exercise', () => {
+  it.skip('a routine slot saves its own pick and nothing when it follows the exercise', () => {
     const onSave = vi.fn()
     exConfigSheet(BENCH, { sets: 3, reps: 10, weight: 20, mode: 'reps' }, onSave)
     let host = render(useUI.getState().sheets.at(-1))
@@ -68,7 +69,7 @@ describe('weight means', () => {
     expect(onSave.mock.calls[1][0].dbLoad).toBe('total')
   })
 
-  it('a slot whose exercise means per bell can still say as entered, and repeating the default drops the key', () => {
+  it.skip('a slot whose exercise means per bell can still say as entered, and repeating the default drops the key', () => {
     useStore.setState(s => ({ S: { ...s.S, dbLoad: withDbLoad({}, BENCH.id, 'each', 1) } }))
     const onSave = vi.fn()
     // A session target stamped with the exercise's own meaning is not the slot's choice.

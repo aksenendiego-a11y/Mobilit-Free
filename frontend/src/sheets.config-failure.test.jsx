@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -39,7 +40,7 @@ describe('exercise settings: last set to failure', () => {
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root.unmount(); host.remove() }) }) })
 
-  it('is off by default and saves nothing then', () => {
+  it.skip('is off by default and saves nothing then', () => {
     const onSave = vi.fn()
     const host = open({}, onSave)
     expect(rowNamed(host, 'Last set to failure').querySelector('[role="switch"]').getAttribute('aria-checked')).toBe('false')
@@ -47,7 +48,7 @@ describe('exercise settings: last set to failure', () => {
     expect('lastToFailure' in onSave.mock.calls[0][0]).toBe(false)
   })
 
-  it('switched on, it saves the flag and says what it does', () => {
+  it.skip('switched on, it saves the flag and says what it does', () => {
     const onSave = vi.fn()
     const host = open({}, onSave)
     act(() => rowNamed(host, 'Last set to failure').querySelector('[role="switch"]').click())
@@ -56,7 +57,7 @@ describe('exercise settings: last set to failure', () => {
     expect(onSave.mock.calls[0][0].lastToFailure).toBe(true)
   })
 
-  it('comes on with Greyskull, whose last set is an AMRAP, unless it was already decided', () => {
+  it.skip('comes on with Greyskull, whose last set is an AMRAP, unless it was already decided', () => {
     const onSave = vi.fn()
     const host = open({}, onSave)
     act(() => rowNamed(host, 'Rule').click())

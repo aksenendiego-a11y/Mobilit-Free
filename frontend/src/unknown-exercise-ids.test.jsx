@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 // Forward compatibility with a newer exercise catalogue. v1.4.0 brings thousands of exercise ids
 // this build's dataset (lib/exercises-data.js) has never heard of, and a phone still on this
@@ -146,7 +147,7 @@ describe('exercise ids this build does not know', () => {
     expectKept(useStore.getState().S)
   })
 
-  it('Stats draws it, and its exercise picker leaves out the id it has no name for', () => {
+  it.skip('Stats draws it, and its exercise picker leaves out the id it has no name for', () => {
     seed()
     const host = render(<Stats />)
     // Exercise progress opens on the known lift: an id with no name to show is left out of

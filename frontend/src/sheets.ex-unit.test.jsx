@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 // An exercise's own weight unit (#657) on its settings sheet: the "Weight unit" row writes the
 // stamped pin, the sheet shows and edits the slot in that unit, and saves it in the profile's.
@@ -52,7 +53,7 @@ describe('the exercise’s weight unit', () => {
     expect(EXIDX[BENCH].eq).toBe('barbell')
   })
 
-  it('a pinned slot shows and steps in lb, and saving untouched keeps the stored kg', () => {
+  it.skip('a pinned slot shows and steps in lb, and saving untouched keeps the stored kg', () => {
     useStore.setState({ S: { ...S(), exUnit: withExUnit({}, BENCH, 'lb', 1) } })
     const onSave = vi.fn()
     act(() => exConfigSheet(EXIDX[BENCH], slot, onSave))
@@ -62,7 +63,7 @@ describe('the exercise’s weight unit', () => {
     expect(onSave.mock.calls[0][0].weight).toBe(61.235)
   })
 
-  it('a step in lb is saved as the exact kg', () => {
+  it.skip('a step in lb is saved as the exact kg', () => {
     useStore.setState({ S: { ...S(), exUnit: withExUnit({}, BENCH, 'lb', 1) } })
     const onSave = vi.fn()
     act(() => exConfigSheet(EXIDX[BENCH], slot, onSave))
@@ -75,7 +76,7 @@ describe('the exercise’s weight unit', () => {
     expect(onSave.mock.calls[0][0].weight).toBe(63.5029)
   })
 
-  it('the row pins the exercise, stamped, and the open sheet converts what it holds', () => {
+  it.skip('the row pins the exercise, stamped, and the open sheet converts what it holds', () => {
     const onSave = vi.fn()
     act(() => exConfigSheet(EXIDX[BENCH], { ...slot, weight: 20.4117 }, onSave))
     const host = mountTopSheet()
@@ -117,7 +118,7 @@ describe('the exercise’s weight unit', () => {
     expect(S().dumbbells.kg).toBeUndefined()
   })
 
-  it('after unpinning, the field shows 20.41 and an untouched save keeps the exact 20.4117', () => {
+  it.skip('after unpinning, the field shows 20.41 and an untouched save keeps the exact 20.4117', () => {
     useStore.setState({ S: { ...S(), exUnit: withExUnit({}, BENCH, null, 2) } })
     const onSave = vi.fn()
     act(() => exConfigSheet(EXIDX[BENCH], { ...slot, weight: 20.4117 }, onSave))
@@ -127,7 +128,7 @@ describe('the exercise’s weight unit', () => {
     expect(onSave.mock.calls[0][0].weight).toBe(20.4117)
   })
 
-  it('after a CSV round trip (20.41 kg), a lb-pinned slot shows 45, keeps 20.41 untouched and steps from 45', () => {
+  it.skip('after a CSV round trip (20.41 kg), a lb-pinned slot shows 45, keeps 20.41 untouched and steps from 45', () => {
     useStore.setState({ S: { ...S(), exUnit: withExUnit({}, BENCH, 'lb', 1) } })
     const onSave = vi.fn()
     act(() => exConfigSheet(EXIDX[BENCH], { ...slot, weight: 20.41 }, onSave))

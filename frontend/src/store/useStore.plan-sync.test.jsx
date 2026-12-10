@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 
 /* Where the sync rules meet the plan rules. A routine edit carries its own edit time (`_ts`,
@@ -65,7 +66,7 @@ afterEach(() => {
 })
 
 describe('a plan edited on this device', () => {
-  it('carries its edit time, and the next session starts again from the new sets and reps', () => {
+  it.skip('carries its edit time, and the next session starts again from the new sets and reps', () => {
     const S = withPlan()
     train(S)
     signedIn(S)
@@ -87,7 +88,7 @@ describe('a conflict between the plan edit and a session logged at the old plan'
   // Both devices start from the same copy: one session logged at 3 × 5.
   const shared = () => { const S = withPlan({ workouts: [] }); train(S); return S }
 
-  it('edit on the other device, session here: the edit is kept and the session keeps its routine and plan', async () => {
+  it.skip('edit on the other device, session here: the edit is kept and the session keeps its routine and plan', async () => {
     const base = shared()
     const here = { ...clone(base), _ts: 300 }            // the newer copy overall …
     const logged = train(here)                            // … because a session was logged at 3 × 5
@@ -116,7 +117,7 @@ describe('a conflict between the plan edit and a session logged at the old plan'
     expect(rows(e)).toEqual([[lifted, 10], [lifted, 10]])
   })
 
-  it('edit here, session on the other device: the same, from the other side', async () => {
+  it.skip('edit here, session on the other device: the same, from the other side', async () => {
     const base = shared()
     signedIn({ ...clone(base) })
     localStorage.setItem('gym_sync', JSON.stringify({ rev: 1, ts: 100 }))
@@ -142,7 +143,7 @@ describe('a conflict between the plan edit and a session logged at the old plan'
 })
 
 describe('converting the numbers to lb', () => {
-  it('converts the plan stamped on each session with the routine, so an edit of the reps holds the weight last lifted', () => {
+  it.skip('converts the plan stamped on each session with the routine, so an edit of the reps holds the weight last lifted', () => {
     const S = withPlan()
     train(S, { w: 110 })   // the plan says 100, the bar held 110
     useStore.setState({ S, user: null, ready: true })

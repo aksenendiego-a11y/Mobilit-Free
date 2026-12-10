@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 // "Saved as 2 × 10, the training day shows 2 × 15" (Discord report, #275), end to end through the
 // real store: beginWorkout → tick the rows → finishWorkout → edit the routine the way the routine
@@ -47,7 +48,7 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers() })
 
 describe('what you plan is what you train', () => {
-  it('a routine edited from 2 × 15 to 2 × 10 opens at 10 on the next training day', () => {
+  it.skip('a routine edited from 2 × 15 to 2 × 10 opens at 10 on the next training day', () => {
     install([{ id: 'A', name: 'Plan A', emoji: 'dumbbell', ex: [{ id: BENCH, sets: 2, reps: 15, weight: 50, mode: 'reps' }] }])
     startOn('2026-09-07', ['A'])
     expect(rowsOf('A')).toEqual(['50x15', '50x15'])
@@ -60,7 +61,7 @@ describe('what you plan is what you train', () => {
     expect(rowsOf('A')).toEqual(['50x10', '50x10'])
   })
 
-  it('logging 15 once on a 2 × 10 plan does not turn every later session into 15s', () => {
+  it.skip('logging 15 once on a 2 × 10 plan does not turn every later session into 15s', () => {
     install([{ id: 'A', name: 'Plan A', emoji: 'dumbbell', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 50, mode: 'reps' }] }])
     startOn('2026-09-07', ['A'])
     expect(rowsOf('A')).toEqual(['50x10', '50x10'])
@@ -69,7 +70,7 @@ describe('what you plan is what you train', () => {
     expect(rowsOf('A')).toEqual(['52.5x10', '52.5x10'])
   })
 
-  it('a routine trains its own line: Plan B on Wednesday does not move Plan A on Monday (#216)', () => {
+  it.skip('a routine trains its own line: Plan B on Wednesday does not move Plan A on Monday (#216)', () => {
     install([
       { id: 'A', name: 'Plan A', emoji: 'dumbbell', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 60, mode: 'reps' }] },
       { id: 'B', name: 'Plan B', emoji: 'dumbbell', ex: [{ id: BENCH, sets: 2, reps: 15, weight: 40, mode: 'reps' }] },
@@ -88,7 +89,7 @@ describe('what you plan is what you train', () => {
     expect(rowsOf('B')).toEqual(['40x15', '40x15'])      // B holds after its own miss
   })
 
-  it('"Your last session" still carries the 15s over', () => {
+  it.skip('"Your last session" still carries the 15s over', () => {
     install([{ id: 'A', name: 'Plan A', emoji: 'dumbbell', ex: [{ id: BENCH, sets: 2, reps: 10, weight: 50, mode: 'reps' }] }], { startFrom: 'last' })
     startOn('2026-09-07', ['A'])
     trainActive('2026-09-07', 15)

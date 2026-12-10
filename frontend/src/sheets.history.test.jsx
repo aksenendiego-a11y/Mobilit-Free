@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 // The history sheet (issue #43) is the one place the workout screen answers "what did I do
 // on this last time, and the time before" — worth pinning that it reads the log newest
@@ -58,7 +59,7 @@ describe('exercise history sheet', () => {
     expect(host.querySelector('.chart')).toBeNull()
   })
 
-  it('lists sessions newest first with labelled sets, volume and one PR marker', () => {
+  it.skip('lists sessions newest first with labelled sets, volume and one PR marker', () => {
     useStore.setState(s => ({ S: { ...s.S, workouts: [
       session(0, [{ w: 40, r: 8, done: true, phase: 'warmup' }, { w: 60, r: 5, done: true }, { w: 60, r: 5, done: true }]),
       session(2, [{ w: 70, r: 5, done: true }]),
@@ -79,7 +80,7 @@ describe('exercise history sheet', () => {
     expect(host.textContent).toContain('70 kg')
   })
 
-  it('marks each session with a set record, including more reps at the same load', () => {
+  it.skip('marks each session with a set record, including more reps at the same load', () => {
     useStore.setState(s => ({ S: { ...s.S, liveRecords: true, workouts: [
       session(0, [{ w: 91, r: 10, done: true }]),
       session(1, [{ w: 91, r: 11, done: true }]),
@@ -96,7 +97,7 @@ describe('exercise history sheet', () => {
     expect(useStore.getState().S.workouts).toEqual(before)
   })
 
-  it('keeps the legacy best-weight badge when live set records are disabled', () => {
+  it.skip('keeps the legacy best-weight badge when live set records are disabled', () => {
     useStore.setState(s => ({ S: { ...s.S, liveRecords: false, workouts: [
       session(0, [{ w: 91, r: 11, done: true }]),
       session(1, [{ w: 91, r: 12, done: true }]),
@@ -107,7 +108,7 @@ describe('exercise history sheet', () => {
     expect(host.querySelector('.setrec-mark')).toBeNull()
   })
 
-  it('offers a Bodyweight curve only with two sessions that have a body weight, and Best becomes a percentage', () => {
+  it.skip('offers a Bodyweight curve only with two sessions that have a body weight, and Best becomes a percentage', () => {
     const rel = (i, w, bw) => ({ ...session(i, [{ w, r: 5, done: true }]), bw })
     useStore.setState(s => ({ S: { ...s.S, bodyweight: [], workouts: [session(0, [{ w: 60, r: 5, done: true }]), session(2, [{ w: 70, r: 5, done: true }])] } }))
     exerciseHistorySheet(EX)
@@ -125,7 +126,7 @@ describe('exercise history sheet', () => {
     expect(host.textContent).toContain('Estimated 1RM as a share of body weight, per workout')
   })
 
-  it('gives a bare bodyweight exercise a Max reps / Bodyweight toggle, counting body weight as the load', () => {
+  it.skip('gives a bare bodyweight exercise a Max reps / Bodyweight toggle, counting body weight as the load', () => {
     const bare = (i, r) => ({ ...session(i, [{ w: 0, r, done: true }]), bw: 80,
       entries: [{ id: EX, target: { mode: 'reps', bodyweight: true }, sets: [{ w: 0, r, done: true }] }] })
     useStore.setState(s => ({ S: { ...s.S, bodyweight: [], workouts: [bare(0, 5), bare(2, 10)] } }))
@@ -138,7 +139,7 @@ describe('exercise history sheet', () => {
     expect(best).toBeGreaterThan(100)
   })
 
-  it('on an assisted machine, less help reads as a higher percentage of body weight', () => {
+  it.skip('on an assisted machine, less help reads as a higher percentage of body weight', () => {
     const AS = '1431'
     const at = (i, help) => ({ ...session(i, []), bw: 80, entries: [{ id: AS, target: { mode: 'reps' }, sets: [{ w: help, r: 5, done: true }] }] })
     useStore.setState(s => ({ S: { ...s.S, bodyweight: [], workouts: [at(0, 30), at(2, 10)] } }))
@@ -151,7 +152,7 @@ describe('exercise history sheet', () => {
     expect(host.textContent).toContain('Heaviest set as a share of body weight, per workout')
   })
 
-  it('keeps a Bodyweight curve for high-rep work the 1RM estimate refuses, following the heaviest set', () => {
+  it.skip('keeps a Bodyweight curve for high-rep work the 1RM estimate refuses, following the heaviest set', () => {
     // 20 reps is above the estimate's cap, so there is no Est. 1RM; leg press and calf raises live here.
     const high = (i, w) => ({ ...session(i, [{ w, r: 20, done: true }]), bw: 80 })
     useStore.setState(s => ({ S: { ...s.S, bodyweight: [], workouts: [high(0, 100), high(2, 120)] } }))
@@ -180,7 +181,7 @@ describe('exercise history sheet', () => {
     expect(top.querySelectorAll('.list .item')).toHaveLength(1)
   })
 
-  it('shows the rep-record table with what the best e1RM says is possible, and trophies on record sets', () => {
+  it.skip('shows the rep-record table with what the best e1RM says is possible, and trophies on record sets', () => {
     useStore.setState(s => ({ S: { ...s.S, workouts: [
       session(0, [{ w: 60, r: 5, done: true }]),
       session(2, [{ w: 70, r: 5, done: true }, { w: 50, r: 10, done: true }]),

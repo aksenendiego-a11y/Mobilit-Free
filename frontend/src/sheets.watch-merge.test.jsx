@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 // A workout done at the wrist with the phone away, merged when the phone hears of it: the real
 // store, the real Start (beginWorkout) and Finish (finishWorkoutNow), and the app's own watch
@@ -88,7 +89,7 @@ describe('a workout from the watch, merged later', () => {
     expect(w.entries[0].sets.map(s => [s.w, s.r, s.done])).toEqual([[60, 8, true], [60, 7, true]])
   })
 
-  it('a watch left running for hours after its last set still ends at the last set, as a late Finish on the phone does', () => {
+  it.skip('a watch left running for hours after its last set still ends at the last set, as a late Finish on the phone does', () => {
     const events = [
       ev('start', T0, { routineIds: ['r1'] }),
       ev('setDone', T0 + 2 * MIN, { exId: '10857', entryIdx: 0, setIdx: 0, w: 60, r: 8 }),

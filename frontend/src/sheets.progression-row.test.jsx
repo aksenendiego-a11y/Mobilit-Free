@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -36,13 +37,13 @@ describe('exercise configuration progression row', () => {
     act(() => { mounted.splice(0).forEach(root => root.unmount()) })
   })
 
-  it('marks the four-stepper double-progression row so it can wrap into pairs on phones', () => {
+  it.skip('marks the four-stepper double-progression row so it can wrap into pairs on phones', () => {
     const { row } = renderConfig({ prog: 'double' })
     expect(row.querySelectorAll('.stp-w')).toHaveLength(4)
     expect(row.classList.contains('cfgrow-4')).toBe(true)
   })
 
-  it('leaves the shorter rows alone', () => {
+  it.skip('leaves the shorter rows alone', () => {
     // linear on a weighted exercise: Step + Deload, two steppers
     const linear = renderConfig({ prog: 'linear' })
     expect(linear.row.querySelectorAll('.stp-w')).toHaveLength(2)

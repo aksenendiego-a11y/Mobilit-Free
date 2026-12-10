@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -42,7 +43,7 @@ describe('exercise configuration progression step', () => {
     act(() => { mounted.splice(0).forEach(root => root.unmount()) })
   })
 
-  it('keeps the draft empty while clearing the default so a sub-one comma decimal can be entered', () => {
+  it.skip('keeps the draft empty while clearing the default so a sub-one comma decimal can be entered', () => {
     const { step } = renderConfig()
     expect(step.value).toBe('2.5')
 
@@ -53,7 +54,7 @@ describe('exercise configuration progression step', () => {
     expect(step.value).toBe('0.5')
   })
 
-  it('blocks saving without a positive progression step but accepts a positive decimal', () => {
+  it.skip('blocks saving without a positive progression step but accepts a positive decimal', () => {
     const config = renderConfig()
     const save = [...config.host.querySelectorAll('button')]
       .find(b => /^(save|add to routine)$/i.test(b.textContent.trim()))

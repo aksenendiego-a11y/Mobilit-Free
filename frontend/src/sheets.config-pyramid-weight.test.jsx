@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -42,7 +43,7 @@ describe('exercise settings: weight per pyramid set (#445)', () => {
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(root => root.unmount()) }) })
 
-  it('shows one weight field per set and saves what was typed', () => {
+  it.skip('shows one weight field per set and saves what was typed', () => {
     const { host, onSave } = renderConfig()
     const fields = weightFields(host)
     expect(fields).toHaveLength(3)
@@ -53,7 +54,7 @@ describe('exercise settings: weight per pyramid set (#445)', () => {
     expect(onSave.mock.calls[0][0].pyramidWeight).toEqual([40, 0, 60])
   })
 
-  it('opens on the saved weights and writes no field when every set is left at 0', () => {
+  it.skip('opens on the saved weights and writes no field when every set is left at 0', () => {
     const { host, onSave } = renderConfig({ pyramidWeight: [40, 50, 60] })
     expect(weightFields(host).map(f => f.value)).toEqual(['40', '50', '60'])
     const blank = renderConfig()

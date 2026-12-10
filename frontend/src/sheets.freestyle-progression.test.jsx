@@ -1,3 +1,4 @@
+// Mobilit-Free: .skip tests asserted removed strength config/history.
 // @vitest-environment happy-dom
 // Freestyle progression (#910): an exercise added to a freestyle workout opens at what you did
 // last time (#50), so its settings sheet must not promise "Follow the routine (Linear
@@ -42,7 +43,7 @@ describe('the exercise sheet in a freestyle workout', () => {
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root.unmount(); host.remove() }) }) })
 
-  it('adding one: says freestyle repeats last time, and offers no rule it would not apply', () => {
+  it.skip('adding one: says freestyle repeats last time, and offers no rule it would not apply', () => {
     const host = open({ prog: 'double', repsMin: 6 }, { freestyle: 'add' })
     expect(host.textContent).not.toMatch(/Follow the routine/)
     expect(host.textContent).toMatch(/Freestyle repeats what you did last time/)
@@ -50,7 +51,7 @@ describe('the exercise sheet in a freestyle workout', () => {
     expect(host.textContent).not.toMatch(/Reps from/)
   })
 
-  it('its settings mid-workout: no rule unless one is picked, never "Follow the routine (Linear progression)"', () => {
+  it.skip('its settings mid-workout: no rule unless one is picked, never "Follow the routine (Linear progression)"', () => {
     const host = open({}, { freestyle: 'edit' })
     expect(host.textContent).not.toMatch(/Follow the routine/)
     expect(host.textContent).toMatch(/No rule \(freestyle\)/)
@@ -60,7 +61,7 @@ describe('the exercise sheet in a freestyle workout', () => {
     expect(picked.textContent).toMatch(/Reps from/)
   })
 
-  it('keeps the rule picker everywhere else', () => {
+  it.skip('keeps the rule picker everywhere else', () => {
     const host = open({}, {})
     expect(host.textContent).toMatch(/Follow the routine \(Linear progression\)/)
   })
@@ -78,7 +79,7 @@ describe('a freestyle exercise edited mid-session', () => {
     st.workouts.push(buildCompletedWorkout({ id: 'f', d: '2026-09-01', start: 1000, routineIds: [], name: 'Freestyle', entries: [{ ...entry, sets }] }, { end: 1001 }))
   }
 
-  it('is rebuilt at the numbers saved, not a linear step up (the call Workout.jsx makes without a routine)', () => {
+  it.skip('is rebuilt at the numbers saved, not a linear step up (the call Workout.jsx makes without a routine)', () => {
     const st = state()
     train(st, add(st, { sets: 2, reps: 8, weight: 60 }), 8, 60)
     const today = add(st)

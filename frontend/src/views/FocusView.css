@@ -69,3 +69,6 @@
   .focus-extra{grid-template-columns:1fr 1fr}
   .focus-extra>span:first-child{grid-column:1/-1}
 }
+
+.focus-next{margin-top:10px;color:var(--label-2);font-size:var(--fs-caption)}
+.focus-card .media{margin-top:12px}

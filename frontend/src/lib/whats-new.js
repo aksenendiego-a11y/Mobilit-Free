@@ -18,6 +18,12 @@ const DAY_MS = 24 * 3600 * 1000
 /** The top changes of a version, as { icon, text } rows. Functions, so t() reads the language
  *  at the moment the sheet opens. */
 export const NOTES = {
+  '1.5.0': () => [
+    { icon: 'sparkles', text: t('New look: Sora type and a blue-to-teal gradient across the app.') },
+    { icon: 'gauge', text: t('Mobility assessment measured with the phone gyroscope, area by area.') },
+    { icon: 'play', text: t('Add your own video to each exercise, right above the session timer.') },
+    { icon: 'download', text: t('Updates now arrive inside the app, from Settings, About & updates.') },
+  ],
   '1.4.6': () => [
     { icon: 'dumbbell', text: t('Workouts open on the dumbbells you own. No more 30 kg when your rack stops at 28.') },
     { icon: 'pencil', text: t('Log a past workout by typing it out, the way it sits in your notes.') },

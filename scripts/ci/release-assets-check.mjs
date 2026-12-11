@@ -16,7 +16,7 @@
 import { appendFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
-const REPO = process.env.GITHUB_REPOSITORY || 'DuarteSantos8/openGym'
+const REPO = process.env.GITHUB_REPOSITORY || 'aksenendiego-a11y/Mobilit-Free'
 const HEX = /^[0-9a-f]{64}$/
 const kindOf = (name) => (/(^|[-_.])hd([-_.]|$)/i.test(name) ? 'hd' : /(^|[-_.])plus([-_.]|$)/i.test(name) ? 'plus' : 'standard')
 // The kinds a phone can be on that update themselves (frontend/src/lib/update.js, pickApk). The
@@ -38,7 +38,8 @@ export function problems(release, texts, previous = null) {
   const apks = release.assets.filter((a) => /\.apk$/i.test(a.name))
   if (!apks.length) return ['the release has no APK at all']
 
-  for (const kind of ['standard', 'plus', 'hd']) {
+  // Free Mobility ships one Standard APK; Plus/HD were upstream animation variants.
+  for (const kind of ['standard']) {
     if (!apks.some((a) => !OTHER.test(a.name) && kindOf(a.name) === kind)) out.push(`no ${kind} APK: phones on that kind cannot update`)
   }
 

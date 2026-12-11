@@ -4,6 +4,10 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "New look: Sora type and a blue-to-teal gradient across the app.": "Visual novo: fonte Sora e degradê azul para teal em todo o aplicativo.",
+  "Mobility assessment measured with the phone gyroscope, area by area.": "Avaliação de mobilidade medida com o giroscópio do celular, área por área.",
+  "Add your own video to each exercise, right above the session timer.": "Adicione seu próprio vídeo a cada exercício, logo acima do cronômetro da sessão.",
+  "Updates now arrive inside the app, from Settings, About & updates.": "As atualizações agora chegam dentro do aplicativo, em Configurações, Sobre e atualizações.",
   "Have a look": "Dar uma olhada",
   // --- What's new after an update, and the update nudge ---
   "New in {0}": "Novidades da {0}",

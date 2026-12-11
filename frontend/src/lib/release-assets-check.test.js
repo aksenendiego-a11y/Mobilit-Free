@@ -31,3 +31,10 @@ describe('the Wear OS APK renamed to watch only', () => {
     expect(OTHER.test('openGym-1.4.6.apk')).toBe(false)
   })
 })
+
+describe('a Free Mobility release', () => {
+  it('one Standard APK with its checksum and SHA256SUMS is complete', () => {
+    const rel = release('v1.5.0', ['FreeMobility-1.5.0.apk'])
+    expect(problems(rel, texts(rel))).toEqual([])
+  })
+})

@@ -13,9 +13,10 @@ import { logRequest } from './net-log.js'
 import { MOBILE } from './mobile.js'
 import { APK_VARIANTS, APK_VARIANT } from './apk-variant.js'
 
-// Which repository's releases update this build: openGym's own, unless the build names another —
-// a fork passes VITE_UPDATE_REPO=someone/openGym so its phones update from its own releases.
-export const updateRepo = (env = import.meta.env || {}) => env.VITE_UPDATE_REPO || 'DuarteSantos8/openGym'
+// Which repository's releases update this build: Free Mobility's own (Diego's Mobilit-Free),
+// unless the build names another via VITE_UPDATE_REPO. Never the upstream openGym releases:
+// this fork must not install another app over itself.
+export const updateRepo = (env = import.meta.env || {}) => env.VITE_UPDATE_REPO || 'aksenendiego-a11y/Mobilit-Free'
 const REPO = updateRepo()
 const LATEST_URL = `https://api.github.com/repos/${REPO}/releases/latest`
 export const RELEASES_PAGE = `https://github.com/${REPO}/releases/latest`

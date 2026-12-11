@@ -4,7 +4,7 @@
 // before posting. Nothing from the profile goes into it, only what the browser tells any website.
 // The repository the reports go to: a fork's own, the way lib/update.js picks where updates come
 // from (VITE_UPDATE_REPO). Read here rather than imported, so this stays a leaf module.
-const reportRepo = (env = import.meta.env || {}) => env.VITE_UPDATE_REPO || 'DuarteSantos8/openGym'
+const reportRepo = (env = import.meta.env || {}) => env.VITE_UPDATE_REPO || 'aksenendiego-a11y/Mobilit-Free'
 
 /** "Android 16" / "iOS 26.1" / "Windows" ..., read from a user agent string, or ''. */
 export function osOf(ua = '') {
@@ -36,7 +36,7 @@ export function browserOf(ua = '') {
  */
 export function environmentOf(ua, { app = false } = {}) {
   const os = osOf(ua)
-  if (app) return ['openGym app', os].filter(Boolean).join(' on ')
+  if (app) return ['Free Mobility app', os].filter(Boolean).join(' on ')
   return [browserOf(ua), os].filter(Boolean).join(' on ')
 }
 

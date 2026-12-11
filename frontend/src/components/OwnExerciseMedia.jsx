@@ -5,7 +5,7 @@ import { nameIn } from '../lib/a11y-name.js'
 import { exMediaOf, setExMedia, clearExMedia, setExMediaShow, serverTakesExMedia } from '../lib/ex-media.js'
 import { isCustomEx } from '../lib/exercises.js'
 import { useMediaPicker } from './CustomMediaField.jsx'
-import { CustomThumb } from './CustomMedia.jsx'
+import CustomMedia, { CustomThumb } from './CustomMedia.jsx'
 import { Row, Segmented, Button } from './ui.jsx'
 import Icon from './Icon.jsx'
 
@@ -63,4 +63,55 @@ export function OwnMediaFlip({ exId, showing }) {
     onClick={e => { e.stopPropagation(); update(s => { setExMediaShow(s, exId, toStock ? 'stock' : 'own') }) }}>
     <Icon name={toStock ? 'play' : 'camera'} />{toStock ? t('Animation') : t('Yours')}
   </button>
+}
+
+/**
+ * "My video for this exercise" in the guided session (approved preview,
+ * 2026-12-11): the space above the timer where the user adds the videos they
+ * are recording. Same store as the exercise page (lib/ex-media.js +
+ * lib/media-store.js: the app's own folder on the phone, IndexedDB in a
+ * browser), so the file persists per exercise across sessions — it is not a
+ * session-only attachment. Short clips loop muted and a tap pauses; longer
+ * ones play with the browser's controls (components/CustomMedia.jsx).
+ * Change and Remove act on this exercise only.
+ */
+export function GuidedOwnVideo({ ex }) {
+  const entry = useStore(s => s.S.exMedia?.[ex?.id])
+  const own = exMediaOf({ exMedia: { [ex?.id]: entry } }, ex?.id)
+  const update = useStore(s => s.update)
+  const user = useStore(s => s.user)
+  const config = useStore(s => s.config)
+  const { pick, busy, busyLabel, warning, note, showAdd, canAdd } = useMediaPicker()
+  const fileRef = useRef(null)
+  if (!ex || ex.missing || isCustomEx(ex)) return null
+  if (!serverTakesExMedia(user, config)) return null
+  const onFile = async ev => {
+    const file = ev.target.files && ev.target.files[0]
+    ev.target.value = ''
+    const got = await pick(file)
+    if (got) update(s => { setExMedia(s, ex.id, got) })
+  }
+  const m = own?.m
+  return <section className="my-video" aria-label={t('My video for this exercise')}>
+    <h3>{t('My video for this exercise')}</h3>
+    {!m && <div className="ss">{t('Add a video you recorded. It stays saved on this exercise.')}</div>}
+    {m
+      ? <CustomMedia ex={{ ...ex, custom: true, media: m, url: undefined }} />
+      : showAdd && <button type="button" className="my-video-empty" disabled={!canAdd || busy}
+          onClick={() => fileRef.current?.click()}>
+          <Icon name="camera" />{busy ? busyLabel : t('Add video')}
+        </button>}
+    {m && <div className="my-video-actions">
+      {showAdd && <Button variant="tinted" size="sm" icon={busy ? undefined : 'camera'} disabled={!canAdd || busy}
+        aria-label={nameIn(t('My video for this exercise'), t('Change'))} onClick={() => fileRef.current?.click()}>
+        {busy ? busyLabel : t('Change')}
+      </Button>}
+      <Button variant="ghost" size="sm" icon="trash" disabled={busy}
+        aria-label={nameIn(t('My video for this exercise'), t('Remove'))}
+        onClick={() => update(s => { clearExMedia(s, ex.id) })}>{t('Remove')}</Button>
+    </div>}
+    <input ref={fileRef} type="file" accept="video/*" hidden onChange={onFile} />
+    {warning && <div className="small dim cmf-note">{warning}</div>}
+    {note && <div className="small dim cmf-note">{note}</div>}
+  </section>
 }

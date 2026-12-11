@@ -16,6 +16,15 @@
       140–220ms on an ease-out curve. Nothing bounces or slides for decoration.
    ========================================================================== */
 
+/* Sora (SIL OFL 1.1, src/assets/fonts/OFL.txt), bundled locally so the phone
+   app never needs the network for its type. One variable file per subset. */
+@font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;
+  src:url('./assets/fonts/sora-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;
+  src:url('./assets/fonts/sora-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 /* ---------------------------------------------------------------- tokens -- */
 :root {
   /* surfaces — dark is the default */
@@ -62,7 +71,11 @@
 
   /* geometry */
   --r-sm:12px; --r:16px; --r-lg:22px; --r-xl:30px; --r-card:22px;
-  --pad:18px; --mobility-blue:#2478c8; --mobility-teal:#0e93a8; --mobility-soft:#e3f1f8; --card-shadow:0 12px 32px rgba(7,21,33,.28); --hero-shadow:0 18px 42px rgba(7,21,33,.34);
+  --pad:18px; --mobility-blue:#2478c8; --mobility-teal:#0e93a8;
+  /* The approved blue-to-teal gradient: fills carry white text on the deep
+     end (#176aa8, 5.9:1) and never on the teal alone; text uses --grad-ink. */
+  --grad:linear-gradient(135deg,#176aa8 0%,#2478c8 48%,#0e93a8 100%);
+  --grad-ink:linear-gradient(135deg,#63aef5,#35c8d7); --mobility-soft:#e3f1f8; --card-shadow:0 12px 32px rgba(7,21,33,.28); --hero-shadow:0 18px 42px rgba(7,21,33,.34);
   --icon-stroke:1.7;
 
   /* type scale (redesign 1.4.5, P1): the iPhone's text styles, in rem so a browser's text size
@@ -139,7 +152,7 @@
   --acc:var(--blue);
   --acc-2:#176aa8;
   --on-acc:#ffffff;
-  --mobility-blue:#2478c8; --mobility-teal:#0e93a8; --mobility-soft:#e3f1f8; --card-shadow:0 10px 30px rgba(16,55,80,.09); --hero-shadow:0 18px 42px rgba(36,120,200,.18);
+  --mobility-blue:#2478c8; --mobility-teal:#0e93a8; --grad-ink:linear-gradient(135deg,#176aa8,#0b7d92); --mobility-soft:#e3f1f8; --card-shadow:0 10px 30px rgba(16,55,80,.09); --hero-shadow:0 18px 42px rgba(36,120,200,.18);
 }
 
 /* The brand's own green, the logo's #a3e635 (1.4.5, the default for a new profile). Far lighter than
@@ -233,7 +246,7 @@ html{
 }
 body{
   background:var(--bg);background:radial-gradient(720px 420px at 85% -80px,color-mix(in srgb,var(--mobility-teal) 16%,transparent),transparent 68%),radial-gradient(680px 460px at -10% 0,color-mix(in srgb,var(--mobility-blue) 14%,transparent),transparent 70%),var(--bg);color:var(--label);
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;
+  font-family:'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
   font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--ls-body);
   min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;overflow-x:clip;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
@@ -4906,6 +4919,73 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .library-page .item .tt,.plan-page .item .tt{font-weight:600}
 .library-page .thumb-x{background:var(--mobility-soft);background:linear-gradient(145deg,var(--mobility-soft),color-mix(in srgb,var(--mobility-teal) 22%,var(--surface)));color:var(--mobility-blue)}
 :root[data-theme="dark"] .library-page .thumb-x,:root:not([data-theme="light"]) .library-page .thumb-x{background:linear-gradient(145deg,#17374d,#12485a);color:#8fd8f2}
+
+
+/* ------------------------------------------------- approved preview identity -- */
+/* Sora + blue-to-teal gradient on the existing layout (2026-12-11): page
+   titles and headline numbers take the gradient as text, filled controls the
+   gradient as fill. Contrast: --grad-ink's lightest stop on a card is
+   #0b7d92 in the light theme (4.6:1 on white) and #35c8d7 in the dark theme
+   (7.9:1 on the navy card); white on --grad's deep end is 5.9:1. */
+.hdr h1,.sp-title,.mobility-page .card h2{
+  background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.kpis .tile .v,.stats-sect-h{background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.primary{background:var(--grad);color:#fff}
+#tabbar button.start .cir{background:var(--grad);color:#fff}
+#tabbar button.on{color:var(--acc-ink)}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.tag.acc{background:var(--grad);color:#fff}
+/* The stretching silhouette (components/MobilitySilhouette.jsx): the owner's
+   artwork as a mask, painted with the gradient; .plain follows currentColor
+   (tab bar inactive), and the active tab paints it with the gradient. */
+.mobility-silhouette{
+  display:inline-block;flex:none;width:1.35em;height:1.45em;vertical-align:-.32em;
+  background:var(--grad);
+  -webkit-mask-image:var(--sil);mask-image:var(--sil);
+  -webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+}
+.mobility-silhouette.plain{background:currentColor}
+#tabbar .mobility-silhouette{width:1.55rem;height:1.66rem}
+#tabbar button.on .mobility-silhouette{background:var(--grad)}
+.thumb-x .mobility-silhouette{width:2rem;height:2.15rem}
+.ex-grid .item .thumb-x .mobility-silhouette{width:4.2rem;height:4.5rem}
+.exmedia-x .mobility-silhouette{width:7rem;height:7.5rem;opacity:.85}
+.mobility-shortcuts .mobility-silhouette{width:1.7rem;height:1.82rem;background:#fff}
+.mobility-eyebrow .mobility-silhouette{width:1.15rem;height:1.23rem;background:#fff}
+/* YouTube: only the white triangle in a red circle, no visible word. The
+   accessible name still says where it goes. */
+.yt-btn{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:#e62117;color:#fff;box-shadow:0 6px 16px rgba(230,33,23,.32);
+}
+.yt-btn .icn{font-size:1.15rem;--icon-stroke:2.2;margin-inline-start:2px}
+.yt-btn:active{transform:scale(var(--press-scale-sm))}
+.yt-btn.lg{width:56px;height:56px}
+.yt-btn.lg .icn{font-size:1.5rem}
+.lib-yt{width:44px;height:44px}
+/* Guided session: the user's own video for this exercise, above the timer. */
+.my-video{margin:12px 0;padding:14px;border-radius:20px;background:var(--surface-2)}
+.my-video h3{font-size:var(--fs-callout);font-weight:650;margin-bottom:4px}
+.my-video .ss{margin-bottom:10px}
+.my-video .exmedia{border-radius:16px;overflow:hidden}
+.my-video-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.my-video-empty{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:96px;border:1.5px dashed var(--sep);border-radius:16px;background:none;
+  color:var(--acc-ink);font:inherit;font-weight:600;cursor:pointer}
+.my-video-empty:active{transform:scale(var(--press-scale-card))}
+/* Settings root: gradient header card, same pages and routes underneath. */
+.settings-hero{margin:4px 0 16px;padding:20px;border-radius:26px;color:#fff;background:var(--grad);box-shadow:var(--hero-shadow)}
+.settings-hero h1{font-size:var(--fs-large);line-height:var(--lh-tight);font-weight:700;letter-spacing:var(--ls-large)}
+.settings-hero .sub{color:rgba(255,255,255,.9);margin-top:4px}
+.settings-hero .sp-search{margin:14px 0 0}
+.settings-hero .searchf{background:rgba(255,255,255,.18);border-radius:14px}
+.settings-hero .searchf .field{color:#fff;background:none}
+.settings-hero .searchf .field::placeholder{color:rgba(255,255,255,.88)}
+.settings-hero .searchf .lead,.settings-hero .searchf .clear{color:#fff}
 
 /* ---------------------------------------------------- translucency fallbacks -- */
 /* These two blocks must stay the LAST rules in this file. They reuse the plain selectors of the

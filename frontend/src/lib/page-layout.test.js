@@ -31,7 +31,7 @@ describe('page layout (Home and Stats, #1119)', () => {
   it('moves a card among its neighbours and stops at the edge', () => {
     const s = {}
     expect(moveCard(s, 'home', 'streak', -1)).toBe(true)
-    expect(arrange(s, 'home', ids('home')).slice(-2)).toEqual(['streak', 'bodyweight'])
+    expect(arrange(s, 'home', ids('home')).slice(-2)).toEqual(['streak', 'challenges'])
     expect(moveCard(s, 'home', 'recap', -1)).toBe(false)
   })
 
@@ -60,14 +60,11 @@ describe('page layout (Home and Stats, #1119)', () => {
     expect(layoutOf(s, 'home')).toEqual({ order: ['streak'], hidden: [], folded: [] })
   })
 
-  it('the old body weight switch and the layout are one setting', () => {
-    const s = { showWeightCard: false }
-    expect(cardState(s, 'home', 'bodyweight')).toBe('hidden')
-    setCardState(s, 'home', 'bodyweight', 'shown')
-    expect(s.showWeightCard).toBe(true)
-    setCardState(s, 'home', 'bodyweight', 'hidden')
-    expect(s.showWeightCard).toBe(false)
-    expect(layoutOf(s, 'home').hidden).toEqual(['bodyweight'])
+  it('the removed body-weight and check-in cards are ignored in a stored layout', () => {
+    const s = { showWeightCard: true, layout: { home: { order: ['bodyweight', 'checkin', 'streak'], hidden: ['bodyweight'] } } }
+    expect(ids('home')).not.toContain('bodyweight')
+    expect(ids('home')).not.toContain('checkin')
+    expect(layoutOf(s, 'home')).toEqual({ order: ['streak'], hidden: [], folded: [] })
   })
 
   it('a part of Stats with every card hidden is gone, and reset brings everything back', () => {
@@ -76,10 +73,10 @@ describe('page layout (Home and Stats, #1119)', () => {
     expect(groupHidden(s, 'stats', 'effort')).toBe(false)
     setCardState(s, 'stats', 'time', 'hidden')
     expect(groupHidden(s, 'stats', 'effort')).toBe(true)
-    setCardState(s, 'home', 'bodyweight', 'hidden')
+    setCardState(s, 'home', 'streak', 'hidden')
     resetLayout(s, 'stats'); resetLayout(s, 'home')
     expect(isCustom(s, 'stats')).toBe(false)
-    expect(s.showWeightCard).toBe(true)
+    expect(isCustom(s, 'home')).toBe(false)
     expect(arrange(s, 'stats', ids('stats'))).toEqual(ids('stats'))
   })
 })

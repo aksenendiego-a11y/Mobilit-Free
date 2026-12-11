@@ -663,12 +663,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <Switch aria-label={t('Preview before starting')} checked={S.previewStart === true}
             onChange={v => update(s => { if (v) s.previewStart = true; else delete s.previewStart })} />
         </Row>
-        {/* The quick weigh-in that opens on Start (sheets.jsx startFlow, issue #137); off skips
-            straight to the session. Home and Stats still log weight by hand. */}
-        {on('body') && <Row icon="scale" iconTint="var(--green)" title={t('Weigh in before workouts')}
-          subtitle={t('Asks for your body weight when a workout starts. Off starts the session straight away.')}>
-          <Switch checked={S.weighIn !== false} onChange={v => update(s => { s.weighIn = v })} />
-        </Row>}
+        {/* No weigh-in before workouts and no body-weight card switch: Free
+            Mobility is mobility, not weight loss (approved preview). */}
         {/* The daily-form check-in (v1.4.5, lib/daily-form.js): asked once on its own, then this. */}
         {on('health') && <Row icon="moon" iconTint="var(--indigo)" title={t('Daily check-in')}
           subtitle={t('Sleep, energy, soreness and stress in four taps before you train. On a rough day it offers to go lighter.')}>
@@ -1036,11 +1032,6 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         {/* Which cards Home and Stats show, folded or in which order (components/PageLayout.jsx, #1119). */}
         <Row icon="layout" iconTint="var(--blue)" title={t('Customize')} value={t('Home')} accessory="chevron" onClick={() => layoutSheet('home')} />
         <Row icon="layout" iconTint="var(--blue)" title={t('Customize')} value={t('Stats')} accessory="chevron" onClick={() => layoutSheet('stats')} />
-        {/* The Home summary is optional; hiding it leaves weight logging, history and Stats intact. */}
-        {on('body') && <Row icon="scale" iconTint="var(--green)" title={t('Body weight')}
-          subtitle={t('Show the body weight card on Home.')}>
-          <Switch checked={S.showWeightCard !== false} onChange={v => update(s => { s.showWeightCard = v })} />
-        </Row>}
         {/* A small card when a muscle is still recovering or has been left out a while
             (lib/recovery-hint.js). One at a time, and it can be put away for the day. */}
         {on('health') && <Row icon="figureStrength" iconTint="var(--green)" title={t('Recovery tips')}
@@ -1333,10 +1324,14 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
     <div className="sp-nav">
       <button className="sp-back" data-back="/home" onClick={home} aria-label={t('Home')}><Icon name="chevronLeft" /><span>{t('Home')}</span></button>
     </div>
-    <h1 className="sp-root-title">{t('Settings')}</h1>
-    <div className="sp-search">
-      <SearchField value={q} onChange={e => set(e.target.value)} onClear={() => set('')}
-        placeholder={t('Search…')} aria-label={t('Search settings')} inputMode="search" enterKeyHint="search" autoComplete="off" />
+    {/* Approved preview layout for Settings: gradient header with the search,
+        every page and function below exactly as before. */}
+    <div className="settings-hero">
+      <h1 className="sp-root-title" style={{ margin: 0 }}>{t('Settings')}</h1>
+      <div className="sp-search">
+        <SearchField value={q} onChange={e => set(e.target.value)} onClear={() => set('')}
+          placeholder={t('Search…')} aria-label={t('Search settings')} inputMode="search" enterKeyHint="search" autoComplete="off" />
+      </div>
     </div>
     {hits ? (hits.length ? <Section title={tn('{0} result', '{0} results', hits.length)}>
       {hits.slice(0, 40).map(h => (

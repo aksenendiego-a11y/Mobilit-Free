@@ -21,9 +21,9 @@ export const PAGES = {
     { id: 'recovery', label: 'Recovery tips', needs: 'health' },
     { id: 'deload', label: 'Deload week' },
     { id: 'challenges', label: 'Challenges' },
-    { id: 'checkin', label: 'Check in', needs: 'checkin' },
-    // Settings → Look & Home has had a switch for this card since v1.3: it stays the one truth.
-    { id: 'bodyweight', label: 'Body weight', legacy: 'showWeightCard', needs: 'body' },
+    // No check-in or body-weight card on Home: Free Mobility is mobility, not
+    // weight loss (approved preview, 2026-12-11). Stored layouts naming them
+    // are ignored by layoutOf, like any removed card.
     { id: 'streak', label: 'Streak' },
   ],
   stats: [
@@ -34,11 +34,10 @@ export const PAGES = {
     { id: 'cardio', label: 'Cardio', group: 'overview' },
     { id: 'activity', label: 'Activity', group: 'overview' },
     { id: 'recent', label: 'Recent workouts', group: 'overview' },
-    { id: 'bodyweight', label: 'Body weight', group: 'body', needs: 'body' },
     { id: 'progress', label: 'Exercise progress', group: 'lifts' },
     { id: 'muscles', label: 'Sets per muscle', group: 'lifts' },
     { id: 'time', label: 'Time per exercise', group: 'effort' },
-    // The list of pages behind Stats (Journal, Tools, …): under Body, or at the end of Lifts when
+    // The list of pages behind Stats (measurements, photos, …): under Body, or at the end of Lifts when
     // the Body module is off. Its rows can be switched off one by one too (STATS_LINKS).
     { id: 'links', label: 'More', group: S => (isOn(S, 'body') ? 'body' : 'lifts') },
   ],
@@ -52,7 +51,6 @@ export const groupOf = (c, S) => (typeof c?.group === 'function' ? c.group(S) : 
 export const STATS_LINKS = [
   { id: 'measurements', label: 'Body measurements', needs: 'body' },
   { id: 'photos', label: 'Progress photos', needs: 'body' },
-  { id: 'journal', label: 'Journal' },
   { id: 'month', label: 'Your month', needs: 'motivation' },
   { id: 'year', label: 'Your year', needs: 'motivation' },
 ]

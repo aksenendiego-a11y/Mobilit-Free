@@ -54,47 +54,12 @@ const bwCard = () => [...host.querySelectorAll('.card')].find(c => c.querySelect
 const tile = () => [...host.querySelectorAll('.tile')].find(c => c.textContent.includes('Weight 30d'))
 const press = label => act(() => [...bwCard().querySelectorAll('.seg button')].find(b => b.textContent === label).click())
 
-describe('Stats: body weight reads the weigh-in\'s own date', () => {
-  it('places imported weigh-ins on their own days, not on the import moment', () => {
+describe('Stats: no body weight surface', () => {
+  it('no Weight 30d tile and no body-weight card, even with imported weigh-ins', () => {
     mount(imported)
-    // nothing is dated inside the 3M default, so the chart is empty until All is picked
-    expect(bwChart().points).toEqual([])
-    press('All')
-    expect(bwChart().points.map(p => p.t)).toEqual(imported.map(b => noonOf(b.d)))
-    expect(bwChart().points.map(p => p.y)).toEqual(imported.map(b => b.w))
-    expect(bwChart().points.map(p => p.d)).toEqual(imported.map(b => b.d))
-  })
-
-  it('counts nothing in Weight 30d when no weigh-in is dated in the last 30 days', () => {
-    mount(imported)
-    expect(tile().querySelector('.v').textContent).toBe('–')
-  })
-
-  it('counts only the weigh-ins dated inside the window, however they were stamped', () => {
-    mount([...imported, { d: ago(5), w: 76.7, t: stamp }, { d: ago(0), w: 76.5, t: stamp }])
-    expect(tile().querySelector('.v').textContent).toBe(deltaTile(76.5 - 76.7))
-    press('1M')
-    expect(bwChart().points.map(p => p.d)).toEqual([ago(5), ago(0)])
-  })
-
-  it('a weigh-in corrected today stays outside the window, whatever its stamp says', () => {
-    // stampChange re-stamps `t` at Date.now() on every later edit too, so correcting a typo in
-    // a five-year-old entry leaves it carrying today's stamp; its own date keeps it out of the
-    // 30-day window instead of pulling the old weight in as a fresh measurement.
-    const corrected = { d: '2021-01-05', w: 90, t: Date.now() }   // edited a moment ago
-    mount([corrected, { d: ago(3), w: 76.7, t: stamp }, { d: ago(0), w: 76.5, t: stamp }])
-    expect(tile().querySelector('.v').textContent).toBe(deltaTile(76.5 - 76.7))
-    press('1M')
-    expect(bwChart().points.map(p => p.d)).toEqual([ago(3), ago(0)])
-  })
-
-  it('the ranges cut by date: a 2021-2022 import has no month and no year, and All still shows it all', () => {
-    mount(imported)
-    press('1M')
-    expect(bwChart().points).toEqual([])
-    press('1Y')
-    expect(bwChart().points).toEqual([])
-    press('All')
-    expect(bwChart().points).toHaveLength(5)
+    expect(host.textContent).not.toContain('Weight 30d')
+    expect(host.textContent).not.toContain('Body weight')
+    // Medidas corporais e Fotos de progresso stay in the More list.
+    expect(host.textContent).toContain('Body measurements')
   })
 })

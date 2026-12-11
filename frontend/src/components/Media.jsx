@@ -6,7 +6,8 @@ import { t, exerciseNameFor } from '../lib/i18n.js'
 import { nameIn } from '../lib/a11y-name.js'
 import { exerciseNameText } from '../lib/format.js'
 import Icon from './Icon.jsx'
-import CustomMedia, { CustomThumb, LinkCard } from './CustomMedia.jsx'
+import MobilitySilhouette from './MobilitySilhouette.jsx'
+import CustomMedia, { CustomThumb, LinkCard, openExternal } from './CustomMedia.jsx'
 import { youtubeId, youtubeLinks } from '../lib/youtube.js'
 import { useAnimSources } from './Animations.jsx'
 import { OwnMediaFlip } from './OwnExerciseMedia.jsx'
@@ -28,7 +29,8 @@ function useOwnMedia(ex) {
 export default function Media(p) {
   const size = useStore(s => s.S.gifSize)
   const custom = isCustomEx(p.ex)
-  const own = useOwnMedia(p.ex)
+  const ownAll = useOwnMedia(p.ex)
+  const own = p.hideOwn ? null : ownAll
   const links = youtubeLinks(p.notes).filter(url => !custom || youtubeId(url) !== youtubeId(p.ex?.url))
   // Yours or the animation, whichever the exercise shows first, with a switch on the picture.
   const flip = own && p.ex?.gif ? <OwnMediaFlip exId={p.ex.id} showing={own.show} /> : null
@@ -109,7 +111,7 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
   return (
     <div className={'exmedia' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id} onClick={onTap}>
       {failed === 'all'
-        ? <div className="exmedia-x"><Icon name="dumbbell" /></div>
+        ? <div className="exmedia-x"><MobilitySilhouette /></div>
         : hasClip
           // No poster: Android's WebView went back to it at every loop and stalled there (the
           // still below stands in while the clip loads, so nothing is lost without it).
@@ -223,7 +225,8 @@ export function autoplayClip(el) {
 // broken-image glyph in a list of them (#281). The failure is remembered per image, so a list
 // that re-renders does not ask again; a new exercise in the same slot tries its own.
 export function Thumb(p) {
-  const own = useOwnMedia(p.ex)
+  const ownAll = useOwnMedia(p.ex)
+  const own = p.hideOwn ? null : ownAll
   if (own && own.show === 'own') return <CustomThumb ex={{ custom: true, media: own.m }} />
   return isCustomEx(p.ex) ? <CustomThumb {...p} /> : <BuiltinThumb {...p} />
 }
@@ -231,6 +234,18 @@ function BuiltinThumb({ ex }) {
   const body = useStore(s => figureOf(s.S))
   const src = ex.img ? imgSrc(ex, body) : null
   const [broken, setBroken] = useState(null)
-  if (!src || broken === src) return <div className="thumb thumb-x"><Icon name="dumbbell" /></div>
+  if (!src || broken === src) return <div className="thumb thumb-x"><MobilitySilhouette /></div>
   return <img className="thumb" loading="lazy" decoding="async" draggable={false} src={src} alt="" onError={() => setBroken(src)} />
+}
+
+// The YouTube search button: only the white triangle in a red circle, no
+// visible word (approved preview). The accessible name and title still say
+// where it goes; the search itself is by exercise name only.
+export function YouTubeButton({ url, label, large = false, className = '' }) {
+  if (!url) return null
+  return <button type="button" className={'yt-btn' + (large ? ' lg' : '') + (className ? ' ' + className : '')}
+    aria-label={label || t('Watch on YouTube')} title={t('Watch on YouTube')}
+    onClick={e => { e.stopPropagation(); openExternal(url) }}>
+    <Icon name="play" />
+  </button>
 }

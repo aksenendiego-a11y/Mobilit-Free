@@ -84,13 +84,15 @@ describe('the connection dot on Home', () => {
 })
 
 // v1.3.11 icon sweep: one icon per concept. Every tab carries its name under the icon, Start is a
-// play button whether or not a session runs, and Exercises is the dumbbell (no more generic list).
+// play button whether or not a session runs, and Exercises is the stretching silhouette.
 describe('the tab icons and labels', () => {
   const icon = el => el.querySelector('svg')?.getAttribute('data-icon')
-  const label = el => el.querySelector('span:last-child').textContent
+  const label = el => el.querySelector(':scope > span:last-child').textContent
   it('labels every tab and uses one icon per concept', () => {
     act(() => { root.render(<TabBar onStart={() => {}} />) })
-    expect(tabs().map(icon)).toEqual(['house', 'calendar', 'play', 'chart', 'stretch'])
+    expect(tabs().map(icon)).toEqual(['house', 'calendar', 'play', 'chart', undefined])
+    // Exercises carries the owner's stretching silhouette, not a stroke icon.
+    expect(tabs()[4].querySelector('.mobility-silhouette')).toBeTruthy()
     expect(tabs().map(label)).toEqual(['Home', 'Plan', 'Start', 'Stats', 'Exercises'])
 
     act(() => { useStore.getState().update(s => { s.active = { id: 'a', entries: [], cur: 0 } }, false) })

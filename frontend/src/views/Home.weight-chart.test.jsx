@@ -1,7 +1,6 @@
 // @vitest-environment happy-dom
-// Issue #632 companion: the Home weight card draws the same bodyweight entries and must place
-// them by their own date too — the change stamp `t` (fresh for a whole imported history) is not
-// the day they were weighed.
+// The Home body-weight card is gone (mobility, not weight loss — approved
+// preview, 2026-12-11); imported weigh-ins stay in the data, off the screen.
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
@@ -35,17 +34,14 @@ const mountWith = bodyweight => {
 }
 
 describe('Home body-weight card points', () => {
-  it('places imported weigh-ins on their own days, not on the import moment', () => {
-    const stamp = Date.now()   // what the store's stampChange leaves on a fresh import
-    const imported = [
+  it('no body-weight card or chart on Home, even with imported weigh-ins', () => {
+    const stamp = Date.now()
+    mountWith([
       { d: '2021-01-05', w: 90, t: stamp },
       { d: '2021-06-05', w: 89, t: stamp },
       { d: '2022-12-01', w: 76.3, t: stamp },
-    ]
-    mountWith(imported)
-    const chart = mocks.charts.find(c => c.h === 130)   // the weight card's chart
-    expect(chart.points.map(p => p.t)).toEqual(imported.map(b => noonOf(b.d)))
-    expect(chart.points.map(p => p.y)).toEqual([90, 89, 76.3])
-    expect(chart.points.map(p => p.d)).toEqual(imported.map(b => b.d))
+    ])
+    expect(host.textContent).not.toContain('Body weight')
+    expect(mocks.charts.find(c => c.h === 130)).toBeUndefined()
   })
 })

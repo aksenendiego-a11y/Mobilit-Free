@@ -5,29 +5,29 @@ import { useStore } from './store/useStore.js'
 import { useUI } from './store/useUI.js'
 import { startFlow } from './sheets.jsx'
 
-// Start opens the quick weigh-in unless Settings → During a workout → "Weigh in before
-// workouts" is off (issue #137) — then the session begins at once, with no body weight on it.
+// Free Mobility never asks for a weigh-in before a workout (mobility, not
+// weight loss — approved preview, 2026-12-11): Start begins the session at
+// once, whatever a legacy profile stored in S.weighIn.
 
-describe('the weigh-in before a workout is a setting', () => {
+describe('no weigh-in before a workout', () => {
   beforeEach(() => {
     globalThis.IS_REACT_ACT_ENVIRONMENT = true
     useUI.setState({ sheets: [], toasts: [] })
     useStore.setState(s => ({ S: { ...s.S, active: null, routines: [], workouts: [], bodyweight: [], weighIn: true } }))
   })
 
-  it('on (the default): Start opens the weigh-in and the session waits for it', () => {
+  it('legacy weighIn on: Start begins the session at once, no sheet', () => {
     act(() => startFlow([]))
-    expect(useUI.getState().sheets).toHaveLength(1)
-    expect(useUI.getState().sheets[0].locked).toBe(true)   // the required weigh-in, not a plain sheet
-    expect(useStore.getState().S.active).toBeNull()
+    expect(useUI.getState().sheets).toHaveLength(0)
+    expect(useStore.getState().S.active).not.toBeNull()
+    expect(useStore.getState().S.active.bw).toBeNull()
   })
 
-  it('a profile written before the setting existed still asks', () => {
+  it('a profile written before the setting existed also starts at once', () => {
     useStore.setState(s => { const S = { ...s.S }; delete S.weighIn; return { S } })
     act(() => startFlow([]))
-    expect(useUI.getState().sheets).toHaveLength(1)
-    expect(useUI.getState().sheets[0].locked).toBe(true)
-    expect(useStore.getState().S.active).toBeNull()
+    expect(useUI.getState().sheets).toHaveLength(0)
+    expect(useStore.getState().S.active).not.toBeNull()
   })
 
   it('off: Start begins the session at once, with no sheet and no body weight', () => {

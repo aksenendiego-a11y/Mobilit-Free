@@ -29,18 +29,20 @@ const mountWith = showWeightCard => {
 }
 const weightHeading = () => [...host.querySelectorAll('.card-head-title')].find(el => el.textContent === 'Body weight')
 
+// Free Mobility is mobility, not weight loss (approved preview, 2026-12-11):
+// Home never shows a body-weight card, whatever a legacy profile stored.
 describe('Home body-weight card preference', () => {
-  it('shows the card for legacy profiles without the preference', () => {
+  it('never shows the card for legacy profiles without the preference', () => {
     mountWith(undefined)
-    expect(weightHeading()).toBeTruthy()
+    expect(weightHeading()).toBeFalsy()
   })
 
-  it('shows the card when enabled', () => {
+  it('never shows the card when the old preference enabled it', () => {
     mountWith(true)
-    expect(weightHeading()).toBeTruthy()
+    expect(weightHeading()).toBeFalsy()
   })
 
-  it('hides only the Home card when disabled', () => {
+  it('never shows the card when disabled', () => {
     mountWith(false)
     expect(weightHeading()).toBeFalsy()
   })

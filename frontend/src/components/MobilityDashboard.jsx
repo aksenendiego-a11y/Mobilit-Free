@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import Icon from './Icon.jsx'
+import MobilitySilhouette from './MobilitySilhouette.jsx'
 import { t, getLang } from '../lib/i18n.js'
 import { latestAssessment, scoreBand, scoreBandLabel, assessmentAreaLabel } from '../lib/mobility-assessment.js'
 import { mobilityTimeSummary, weakestAssessmentArea, formatMobilityMinutes } from '../lib/mobility-dashboard.js'
@@ -28,7 +29,7 @@ export default function MobilityDashboard({ S, planName = '', onPlan = null }) {
   return <section className="mobility-hero" aria-label={t('Your mobility profile')}>
     <div className="mobility-hero-top">
       <div className="mobility-hero-copy">
-        <div className="mobility-eyebrow"><Icon name="stretch" /> {t('Move and recover')}</div>
+        <div className="mobility-eyebrow"><MobilitySilhouette /> {t('Move and recover')}</div>
         <h2>{t('Your mobility profile')}</h2>
         <p>{assessment
           ? <>{t('Overall score')}: <strong>{score}</strong>{band ? <> · {band}</> : null}</>
@@ -75,16 +76,18 @@ export default function MobilityDashboard({ S, planName = '', onPlan = null }) {
 
     <div className="mobility-shortcuts">
       <button type="button" onClick={() => nav('/mobility?mode=daily')}>
-        <Icon name="stretch" /><span>{t('Daily mobility')}</span>
+        <MobilitySilhouette /><span>{t('Daily mobility')}</span>
       </button>
+      {/* Cross of the day: a barbell with plates, white like the stethoscope
+          so it reads on the gradient (the shortcuts sit on the hero). */}
       <button type="button" onClick={() => nav('/mobility?mode=cross&phase=pre')}>
-        <Icon name="play" /><span>{t('Before the WOD')}</span>
+        <Icon name="barbell" style={{ color: '#fff' }} /><span>{t('Before the WOD')}</span>
       </button>
       <button type="button" onClick={() => nav('/mobility?mode=cross&phase=post')}>
-        <Icon name="heart" /><span>{t('After the WOD')}</span>
+        <Icon name="barbell" style={{ color: '#fff' }} /><span>{t('After the WOD')}</span>
       </button>
       <button type="button" onClick={() => nav('/mobility/assessment')}>
-        <Icon name="target" /><span>{t('Mobility assessment')}</span>
+        <Icon name="stethoscope" style={{ color: '#fff' }} /><span>{t('Mobility assessment')}</span>
       </button>
     </div>
   </section>

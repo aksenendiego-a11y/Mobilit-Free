@@ -77,12 +77,26 @@ describe('Focus workout view (mobility: exercise + timer only)', () => {
   it('offers a YouTube search for the exercise, opened only on tap', () => {
     const open = vi.spyOn(window, 'open').mockImplementation(() => null)
     mount({ id: CAT, target: { sets: 1, sec: 30, mode: 'time' }, sets: [{ sec: 30, done: false }] })
-    const btn = [...container.querySelectorAll('button')].find(b => b.textContent.includes('Watch on YouTube'))
+    const btn = container.querySelector('button.yt-btn')
+    // Only the triangle in a red circle: no visible "YouTube" word on the button.
+    expect(btn.textContent).not.toContain('YouTube')
+    expect(btn.getAttribute('aria-label')).toContain('Watch on YouTube')
     expect(btn).toBeTruthy()
     expect(open).not.toHaveBeenCalled()
     act(() => btn.click())
     expect(open).toHaveBeenCalledWith(expect.stringContaining('youtube.com/results?search_query='), '_blank', 'noopener,noreferrer')
     open.mockRestore()
+  })
+
+  it('offers the "My video for this exercise" space above the timer', () => {
+    mount({ id: CAT, target: { sets: 1, sec: 30, mode: 'time' }, sets: [{ sec: 30, done: false }] })
+    const space = container.querySelector('.my-video')
+    expect(space).toBeTruthy()
+    expect(space.textContent).toContain('My video for this exercise')
+    expect(space.querySelector('input[type="file"][accept="video/*"]')).toBeTruthy()
+    // Above the timed set (the timer), below the exercise name.
+    const timed = container.querySelector('[data-testid="focus-set"]')
+    expect(space.compareDocumentPosition(timed) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('completes the round and shows the next exercise', () => {

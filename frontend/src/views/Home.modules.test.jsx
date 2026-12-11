@@ -35,10 +35,10 @@ const mountWith = (modules, extra = {}) => {
 const heads = () => [...host.querySelectorAll('.card-head-title')].map(el => el.textContent)
 
 describe('Home follows the modules', () => {
-  it('Everything: the weight card, the check-in and the streak are there', () => {
+  it('Everything: no weight or gym check-in card (mobility, not weight loss), the streak stays', () => {
     mountWith(undefined)
-    expect(heads()).toContain('Body weight')
-    expect(heads()).toContain('Check in')
+    expect(heads()).not.toContain('Body weight')
+    expect(heads()).not.toContain('Check in')
     expect(heads().some(h => /week streak/.test(h))).toBe(true)
   })
 
@@ -51,19 +51,19 @@ describe('Home follows the modules', () => {
     expect(host.querySelector('.week')).toBeTruthy()
   })
 
-  it('one module at a time, and back on brings it back', () => {
+  it('the removed cards stay gone whatever the modules say', () => {
     mountWith({ body: false })
     expect(heads()).not.toContain('Body weight')
-    expect(heads()).toContain('Check in')
-    mountWith({ body: true, checkin: false })
-    expect(heads()).toContain('Body weight')
+    expect(heads()).not.toContain('Check in')
+    mountWith({ body: true, checkin: true })
+    expect(heads()).not.toContain('Body weight')
     expect(heads()).not.toContain('Check in')
   })
 
-  it('the old check-in switch still hides its card until Modules decides', () => {
+  it('the old check-in switch no longer brings a card back', () => {
     mountWith(undefined, { checkIn: false })
     expect(heads()).not.toContain('Check in')
     mountWith({ checkin: true }, { checkIn: false })
-    expect(heads()).toContain('Check in')
+    expect(heads()).not.toContain('Check in')
   })
 })

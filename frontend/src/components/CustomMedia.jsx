@@ -30,6 +30,7 @@ import { fetchToStore, mayFetch } from '../lib/media-sync.js'
 import { prefetchAllowed } from '../lib/media-prefetch.js'
 import { LOOP_MAX_SEC } from '../lib/media-limits.js'
 import Icon from './Icon.jsx'
+import MobilitySilhouette from './MobilitySilhouette.jsx'
 import { youtubeId } from '../lib/youtube.js'
 import YouTubeVideo from './YouTubeVideo.jsx'
 
@@ -108,8 +109,8 @@ export function CustomThumb({ ex }) {
   if (poster.url && broken !== poster.url) {
     return <img className="thumb" loading="lazy" decoding="async" draggable={false} src={poster.url} alt="" onError={() => setBroken(poster.url)} />
   }
-  const icon = m?.kind === 'video' || (link && linkKind(link) === 'video') ? 'play' : link ? 'link' : 'dumbbell'
-  return <div className="thumb thumb-x"><Icon name={icon} /></div>
+  const icon = m?.kind === 'video' || (link && linkKind(link) === 'video') ? 'play' : link ? 'link' : null
+  return <div className="thumb thumb-x">{icon ? <Icon name={icon} /> : <MobilitySilhouette />}</div>
 }
 
 /* ------------------------------------------------------------------ links ---------------- */
@@ -184,9 +185,9 @@ export function MediaView({ m, cls = 'exmedia', name = '', still = false }) {
       : <CustomImage key={m.hash} m={m} cls={cls} name={name} zoom={false} />
 }
 
-// The tile that stands in for a file that is not here: a spinner-less dumbbell (nothing new to
+// The tile that stands in for a file that is not here: the mobility silhouette (nothing new to
 // translate), and a tap that asks again.
-const Tile = () => <div className="exmedia-x"><Icon name="dumbbell" /></div>
+const Tile = () => <div className="exmedia-x"><MobilitySilhouette /></div>
 
 // A tap on a photo that is here opens it full screen to pinch and drag (Discord); one that is not
 // asks for it again. `zoom` is off where the photo is already full screen (the viewers).

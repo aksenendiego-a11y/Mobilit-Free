@@ -10,9 +10,10 @@ import { NotHereButton } from '../components/MachinePicker.jsx'
 import { fmtNum, exCount, exerciseNameText } from '../lib/format.js'
 import { t, tn, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { said } from '../lib/a11y-name.js'
-import { Thumb } from '../components/Media.jsx'
+import { Thumb, YouTubeButton } from '../components/Media.jsx'
 import { exerciseDetailSheet, addToRoutineSheet, customExSheet } from '../sheets.jsx'
 import Icon from '../components/Icon.jsx'
+import MobilitySilhouette from '../components/MobilitySilhouette.jsx'
 import ExerciseViewToggle from '../components/ExerciseViewToggle.jsx'
 import GymHiddenLine from '../components/GymHiddenLine.jsx'
 import { Button } from '../components/ui.jsx'
@@ -22,7 +23,6 @@ import { isFav, sortFavouritesFirst, sortYoursFirst, usageOf } from '../lib/favo
 import { libraryOn } from '../lib/shared-api.js'
 import { isOn } from '../lib/modules.js'
 import { youtubeSearchUrl } from '../lib/youtube.js'
-import { openExternal } from '../components/CustomMedia.jsx'
 
 export default function Library() {
   const nav = useNavigate()
@@ -90,8 +90,7 @@ export default function Library() {
       {/* "Not at my gym" (#923): this machine off the active gym's list, with Undo. */}
       {profile && !showAll && <NotHereButton profile={profile} ex={e} />}
       {/* a quiet trailing button (P7): the accent stays on the one action of the screen */}
-      {yt && <button type="button" className="iconbtn lib-yt" aria-label={t('Watch on YouTube') + ': ' + said(exerciseNameText(e))} title={t('Watch on YouTube')}
-        onClick={() => openExternal(yt)}><Icon name="play" /></button>}
+      {yt && <YouTubeButton url={yt} className="lib-yt" label={t('Watch on YouTube') + ': ' + said(exerciseNameText(e))} />}
       <button type="button" className="iconbtn lib-add" aria-label={t('Add “{0}” to my plan', said(exerciseNameText(e)))} title={t('Add to my plan')}
         onClick={() => addToRoutineSheet(e)}><Icon name="plus" /></button>
     </div>
@@ -101,7 +100,7 @@ export default function Library() {
     <div className="hdr lib-hdr"><div><h1>{t('Exercises')}</h1></div>
       <div className="row lib-hdr-btns" style={{ gap: 6 }}>
         {community && <Button size="sm" variant="tinted" icon="globe" onClick={() => nav('/community')}>{t('Community')}</Button>}
-        <Button size="sm" variant="tinted" icon="figureStrength" onClick={() => nav('/muscles')}>{t('By muscle')}</Button>
+        <Button size="sm" variant="tinted" onClick={() => nav('/muscles')}><MobilitySilhouette />{t('By muscle')}</Button>
       </div>
       <div className="sub lib-count">{t('{0} mobility and stretching exercises', EXDB.length + ownCount)}</div>
     </div>

@@ -48,14 +48,10 @@ describe('Stats More list', () => {
     expect(links()).not.toContain('Tools')
     expect(links()).toContain('Structural balance')
   })
-  it('hides the whole list from Customize, and Body goes with it when its weight card is hidden too', () => {
+  it('hides the whole list from Customize, and Body goes with it (no weight card any more)', () => {
     const s = { workouts: [] }; setCardState(s, 'stats', 'links', 'hidden')
     mount({ layout: s.layout })
     expect(host.querySelector('[data-stats-links]')).toBeNull()
-    expect(host.querySelector('#stats-body')).toBeTruthy()
-    setCardState(s, 'stats', 'bodyweight', 'hidden')
-    act(() => root.unmount()); host.remove()
-    mount({ layout: s.layout })
     expect(host.querySelector('#stats-body')).toBeNull()
     expect([...host.querySelectorAll('.stats-index .seg button')].map(b => b.textContent)).not.toContain('Body')
   })

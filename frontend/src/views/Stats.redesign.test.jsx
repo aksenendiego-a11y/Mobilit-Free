@@ -300,7 +300,7 @@ describe('Stats: no control inside a control', () => {
     act(() => host.querySelector('[data-challenge-shelf] .card-fold')?.click())
     const sel = 'button, a[href], input, select, textarea, [role="button"], [role="link"], [tabindex]:not([tabindex="-1"])'
     const nested = [...host.querySelectorAll(sel)].filter(el => el.parentElement?.closest(sel)).map(el => el.outerHTML.slice(0, 80))
-    expect(host.querySelectorAll(sel).length).toBeGreaterThan(20)
+    expect(host.querySelectorAll(sel).length).toBeGreaterThan(12) // fewer since body weight and Journal left Stats (2026-12-11)
     expect(nested).toEqual([])
   })
 })

@@ -28,7 +28,7 @@ import { nameIn, said } from './lib/a11y-name.js'
 import { nav, closeThenNav, navToWorkout } from './lib/nav.js'
 import { buildStarterPlan, starterPlanDays, starterPlanOptions, AWAY_PLANS } from './lib/starter.js'
 import OwnExerciseMedia from './components/OwnExerciseMedia.jsx'
-import Media, { Thumb } from './components/Media.jsx'
+import Media, { Thumb, YouTubeButton } from './components/Media.jsx'
 import CustomMediaField from './components/CustomMediaField.jsx'
 import WorkoutMediaSection, { workoutMediaCount } from './components/WorkoutMedia.jsx'
 import { FormVideosSection } from './components/SetVideo.jsx'
@@ -1601,7 +1601,7 @@ function ExerciseDetail({ ex, close }) {
     {/* One line of text that wraps as a sentence: as a flex row, the last session became a
         separate column beside "Best: 105 kg" once it wrapped (design review 1.4.5). */}
     <Button variant="primary" icon="plus" style={{ margin: '10px 0 4px' }} onClick={() => addToRoutineSheet(ex)}>{t('Add to my plan')}</Button>
-    {youtubeSearchUrl(ex, exerciseNameFor(ex)) && <Button icon="play" style={{ marginTop: 4 }} onClick={() => openExternal(youtubeSearchUrl(ex, exerciseNameFor(ex)))}>{t('Watch on YouTube')}</Button>}
+    {youtubeSearchUrl(ex, exerciseNameFor(ex)) && <div style={{ display: 'flex', justifyContent: 'center', marginTop: 10 }}><YouTubeButton url={youtubeSearchUrl(ex, exerciseNameFor(ex))} large /></div>}
     {last && <Button icon="history" style={{ marginTop: 4 }} onClick={() => exerciseHistorySheet(ex.id)}>{t('History')}</Button>}
     <FormVideosSection exId={ex.id} />
     {/* A sticker on the machine that jumps to this exercise in a workout (components/Nfc.jsx). */}
@@ -3866,11 +3866,9 @@ export function startFlow(routineIds, opts = {}) {
   // The daily-form check-in comes first (v1.4.5, lib/daily-form.js): only when switched on
   // (Settings → Workout), never with the Health module off, once a day.
   if (!opts.checked && checkinMode(S(), todayISO())) { dailyCheckinSheet(routineIds, opts); return }
-  // The weigh-in is a setting (Settings → During a workout, issue #137): off goes straight
-  // into the session with no body weight on it, same as "Start without weighing in".
-  // Off in Settings → Workout, or with the Body module (Settings → Modules): straight into the session.
-  if (S().weighIn === false || !isOn(S(), 'body')) { beginWorkout(routineIds, null, opts); return }
-  bwSheet({ required: true, onDone: bw => beginWorkout(routineIds, bw, opts) })
+  // No weigh-in before a session: Free Mobility is mobility, not weight loss
+  // (approved preview, 2026-12-11). Straight into the session.
+  beginWorkout(routineIds, null, opts)
 }
 function dailyCheckinSheet(routineIds, opts) {
   const st = S()
@@ -3930,8 +3928,7 @@ export function beginWorkout(routineIds, bw, { id = null, start = null, lead = n
 }
 
 // "Repeat today" (#58): a saved workout's exercises as a new freestyle session dated today, each
-// seeded from what that workout logged (lib/session-repeat.js). The weigh-in asks first, the
-// way starting any workout does.
+// seeded from what that workout logged (lib/session-repeat.js).
 export function repeatWorkout(w, close) {
   const st = S()
   if (st.active) { toast(t('Finish the current workout first.')); return }
@@ -3951,9 +3948,7 @@ export function repeatWorkout(w, close) {
     autoGymHere()
     if (skipped) toast(tn('{0} exercise no longer exists and was left out.', '{0} exercises no longer exist and were left out.', skipped))
   }
-  if (st.weighIn === false) { go(null); return }
-  if (close) close()
-  bwSheet({ required: true, onDone: go })
+  go(null)
 }
 
 // A built session (components/SessionBuilder.jsx, lib/session-builder.js) as a freestyle workout
@@ -3977,9 +3972,7 @@ export function startBuiltSession(cfgs, name, close) {
     if (close) closeThenNav(close, '/workout'); else navToWorkout()
     autoGymHere()
   }
-  if (st.weighIn === false || !isOn(st, 'body')) { go(null); return }
-  if (close) close()
-  bwSheet({ required: true, onDone: go })
+  go(null)
 }
 
 /* ============================ log a past workout ============================ */

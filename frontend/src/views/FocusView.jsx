@@ -8,7 +8,8 @@ import { lastEntryFor, pinnedNoteFor } from '../lib/history.js'
 import { isSideSet } from '../lib/workout-model.js'
 import { exerciseDetailSheet, exerciseHistorySheet, exerciseNoteSheet, menuSheet } from '../sheets.jsx'
 import Icon from '../components/Icon.jsx'
-import Media from '../components/Media.jsx'
+import Media, { YouTubeButton } from '../components/Media.jsx'
+import { GuidedOwnVideo } from '../components/OwnExerciseMedia.jsx'
 import { Button } from '../components/ui.jsx'
 import './FocusView.css'
 import { youtubeSearchUrl } from '../lib/youtube.js'
@@ -110,7 +111,11 @@ export default function FocusView({
         <button className="iconbtn" aria-label={t('More')} onClick={openExerciseMenu}><Icon name="more" /></button>
       </header>
 
-      <Media ex={ex} />
+      {/* The user's own recorded video for this exercise, above the timer;
+          Media below keeps the catalogue animation (hideOwn avoids showing
+          the same file twice). */}
+      <GuidedOwnVideo ex={ex} />
+      <Media ex={ex} hideOwn />
 
       <div className="focus-context">
         <div className="focus-tags">
@@ -138,7 +143,7 @@ export default function FocusView({
         </div>
       </div>
 
-      {yt && <Button icon="play" style={{ marginTop: 12 }} onClick={() => openExternal(yt)}>{t('Watch on YouTube')}</Button>}
+      {yt && <div style={{ display: 'flex', justifyContent: 'center', marginTop: 12 }}><YouTubeButton url={yt} large /></div>}
       {nextEx && <div className="focus-next">{t('Next')}: <span className={exerciseNameClass(nextEx)}>{exerciseNameFor(nextEx)}</span></div>}
 
       <Button variant="primary" icon="check" data-tour="tick" aria-label={t('Complete set')} onClick={complete}>{set.done ? t('Completed') : t('Complete')}</Button>

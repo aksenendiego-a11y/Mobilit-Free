@@ -280,3 +280,16 @@ describe('Stats redesign', () => {
     expect(rule('.mchip.miss')).toBe('background:var(--surface-2);color:var(--label)')
   })
 })
+
+// Mobility cards hold plain paragraphs, not Rows: the section container must
+// not lend them title type, and the card body needs its own padding, or the
+// text runs flush to the edges and clips (assessment empty state, 1.5.0).
+describe('mobility card text', () => {
+  it('keeps body copy body-sized inside a padded card', () => {
+    expect(css).not.toMatch(/\.mobility-page \.sect[,{][^}]*--fs-title3/)
+    expect(rule('.mobility-page .sect-b')).toMatch(/padding:18px 20px/)
+    expect(rule('.mobility-page .sub')).toMatch(/font-size:var\(--fs-callout\)/)
+    expect(rule('.mobility-page .sub')).toMatch(/font-weight:400/)
+    expect(rule('.mobility-page .sub')).toMatch(/overflow-wrap:break-word/)
+  })
+})

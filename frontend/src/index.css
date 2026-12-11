@@ -4901,8 +4901,17 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 }
 /* Mobility screens: larger, calmer sections and pill choices. */
 .mobility-page .card{padding:22px}
-.mobility-page .sect,.mobility-page .card h2{font-size:var(--fs-title3);font-weight:650;color:var(--label);letter-spacing:-.015em}
-.mobility-page .sub{color:var(--label-2);line-height:1.45}
+/* Section titles only: styling .sect itself made every paragraph inside a
+   mobility card inherit the 20px/650 title type, and .sect-b has no padding
+   of its own (it is built for Row children), so plain text ran flush to the
+   card edges and clipped. Body copy stays body-sized inside a padded card. */
+.mobility-page .card h2{font-size:var(--fs-title3);font-weight:650;color:var(--label);letter-spacing:-.015em}
+.mobility-page .sect-b{padding:18px 20px;overflow-wrap:break-word}
+.mobility-page .sect-b>*{min-width:0}
+.mobility-page .sub{color:var(--label-2);font-size:var(--fs-callout);font-weight:400;line-height:1.45;overflow-wrap:break-word}
+.mobility-page .sect-b p{margin:0}
+.mobility-page .sect-b p+p{margin-top:8px}
+.mobility-page .sect-b .btn{margin-top:14px}
 .mobility-page .chip{min-height:44px;padding:10px 15px;border-radius:99px;font-size:var(--fs-subhead)}
 .mobility-page .chip.on{background:var(--acc);background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--mobility-teal) 55%,var(--acc)));color:var(--on-acc);box-shadow:0 8px 20px rgba(36,120,200,.24);box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 24%,transparent)}
 .mobility-page .seg{border-radius:16px;padding:4px;background:var(--surface-2)}
@@ -4911,7 +4920,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .weekly-day{margin-top:14px;padding:16px;border-radius:20px;background:var(--surface-2)}
 .weekly-day:first-of-type{margin-top:10px}
 .weekly-day .tt{font-weight:650}
-.assessment-score{display:flex;align-items:center;gap:18px}
+.assessment-score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.assessment-score>div{min-width:0;flex:1 1 160px}
 .assessment-score .score-ring{width:112px;height:112px;color:#fff;background:radial-gradient(circle at center,var(--mobility-blue) 0 58%,transparent 59%),conic-gradient(var(--mobility-teal) calc(var(--score)*1%),var(--surface-3) 0)}
 .assessment-areas{display:grid;gap:10px;margin-top:16px}
 .assessment-area{padding:14px 16px;border-radius:18px;background:var(--surface-2)}

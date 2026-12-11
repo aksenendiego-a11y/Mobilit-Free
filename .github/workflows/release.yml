@@ -98,6 +98,8 @@ jobs:
           No aplicativo: Configurações → Sobre e atualizações → Verificar atualizações.
           Primeira instalação: baixe o APK abaixo e instale; o Android pode pedir permissão para instalar de fontes desconhecidas.
 
+          > **A partir da 1.5.2 o Free Mobility tem identificador Android próprio (`com.rev.reserva.mobilityfree`)** e instala ao lado do openGym, sem conflito. Quem está na 1.5.0 ou 1.5.1 (identificador antigo) precisa instalar a 1.5.2 manualmente desta vez: exporte o backup em Configurações → Dados e backup no app antigo, instale este APK e importe o backup no app novo — os dados locais não migram sozinhos. Da 1.5.2 em diante, as atualizações voltam a chegar pelo próprio aplicativo.
+
           O arquivo \`${APK}.sha256\` é a soma de verificação que o aplicativo confere antes de instalar.
           EOF
           gh release create "v${VERSION}" "$APK" "$APK.sha256" SHA256SUMS \

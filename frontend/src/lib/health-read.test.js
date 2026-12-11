@@ -20,6 +20,8 @@ describe('isOwnRecord', () => {
     expect(isOwnRecord({ clientId: 'opengym-bw-2026-10-15', origin: 'x' })).toBe(true)
     expect(isOwnRecord({ origin: 'ch.duartesantos.opengym' })).toBe(true)
     expect(isOwnRecord({ origin: 'ch.duartesantos.opengym.test' })).toBe(true)
+    expect(isOwnRecord({ origin: 'com.rev.reserva.mobilityfree' })).toBe(true)
+    expect(isOwnRecord({ origin: 'com.rev.reserva.mobilityfree.test' })).toBe(true)
     expect(isOwnRecord({ origin: 'ch.duartesantos.opengymx' })).toBe(false)
     expect(isOwnRecord({ origin: 'com.garmin.android.apps.connectmobile', clientId: 'abc' })).toBe(false)
   })

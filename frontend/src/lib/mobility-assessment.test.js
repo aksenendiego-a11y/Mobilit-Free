@@ -103,3 +103,76 @@ describe('mobility assessment', () => {
     expect(assessmentAreaById('nope')).toBeNull()
   })
 })
+
+import {
+  angleBetweenOrientations, assessmentMethodLabel, createGyroAssessment,
+  initialHoldState, scoreFromAngle, scoreGyroAssessment, updateHold,
+} from './mobility-assessment.js'
+
+describe('gyroscope assessment', () => {
+  it('each area has a reference angle and phone-placement protocol', () => {
+    expect(ASSESSMENT_AREAS.map(a => a.referenceDeg)).toEqual([170, 180, 120, 100, 40, 45])
+    for (const area of ASSESSMENT_AREAS) {
+      expect(area.phonePt.length).toBeGreaterThan(20)
+      expect(area.avoidPt.length).toBeGreaterThan(20)
+    }
+  })
+
+  it('scores angle over reference, capped at 100', () => {
+    expect(scoreFromAngle('ombro', 170)).toBe(100)
+    expect(scoreFromAngle('ombro', 85)).toBe(50)
+    expect(scoreFromAngle('ombro', 200)).toBe(100)
+    expect(scoreFromAngle('tornozelo', 20)).toBe(50)
+    expect(scoreFromAngle('ombro', -5)).toBeNull()
+    expect(scoreFromAngle('nope', 90)).toBeNull()
+  })
+
+  it('creates a gyro record with angles, method and overall mean', () => {
+    const rec = createGyroAssessment({
+      ombro: { degrees: 136, method: 'gyro' }, overhead: 180, quadril: 60,
+      cadeia: 50, tornozelo: 40, toracica: 45,
+    }, '2026-12-11')
+    expect(rec.method).toBe('gyro')
+    expect(rec.angles.ombro).toBe(136)
+    expect(rec.scores).toEqual({ ombro: 80, overhead: 100, quadril: 50, cadeia: 50, tornozelo: 100, toracica: 100 })
+    expect(rec.overall).toBe(80)
+    // Weakest areas still drive planner weights from the same scores shape.
+    expect(regionWeightsFromAssessment(rec).quadril).toBeGreaterThan(1)
+  })
+
+  it('labels simulation as simulation, never as a real measurement', () => {
+    const rec = createGyroAssessment({ ombro: { degrees: 170, method: 'simulation' } })
+    expect(rec.method).toBe('simulation')
+    expect(assessmentMethodLabel(rec, 'pt-BR')).toContain('Simulação')
+    expect(assessmentMethodLabel(createGyroAssessment({ ombro: 170 }), 'pt-BR')).toContain('giroscópio')
+    expect(assessmentMethodLabel({ overall: 50 }, 'pt-BR')).toContain('manual antiga')
+    expect(scoreGyroAssessment({})).toBeNull()
+    expect(createGyroAssessment(null)).toBeNull()
+  })
+
+  it('measures rotation between orientations in degrees', () => {
+    const start = { alpha: 0, beta: 0, gamma: 0 }
+    expect(angleBetweenOrientations(start, start)).toBeCloseTo(0)
+    expect(angleBetweenOrientations(start, { alpha: 0, beta: 90, gamma: 0 })).toBeCloseTo(90)
+    expect(angleBetweenOrientations(start, { alpha: 0, beta: 0, gamma: 45 })).toBeCloseTo(45)
+    expect(angleBetweenOrientations(start, { alpha: 40, beta: 0, gamma: 0 })).toBeCloseTo(40)
+    expect(angleBetweenOrientations(start, { alpha: null, beta: null, gamma: null })).toBeNull()
+  })
+
+  it('captures the maximum after holding near it for 2 seconds', () => {
+    let { state, captured } = updateHold(initialHoldState(), 120, 0)
+    expect(captured).toBeNull()
+    ;({ state, captured } = updateHold(state, 121, 1000))
+    expect(captured).toBeNull()
+    ;({ state, captured } = updateHold(state, 120, 3100))
+    expect(captured).toBe(121)
+    // Resting near zero never captures.
+    let rest = updateHold(initialHoldState(), 2, 0)
+    rest = updateHold(rest.state, 2, 5000)
+    expect(rest.captured).toBeNull()
+    // Dropping away from the max resets the hold.
+    let drop = updateHold(initialHoldState(), 100, 0)
+    drop = updateHold(drop.state, 60, 2500)
+    expect(drop.captured).toBeNull()
+  })
+})

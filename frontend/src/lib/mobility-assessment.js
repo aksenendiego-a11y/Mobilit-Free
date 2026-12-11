@@ -1,11 +1,13 @@
-// Mobility assessment with a score, Gowod-style: a guided self-test, one
-// area at a time, that produces a mobility profile (a 0–100 score per area
-// and one overall) and feeds the daily planner, which then spends more time
-// on the lowest-scored areas. Nothing here copies Gowod text, brand or
-// content: the areas, tests and wording are this project's own, and every
-// test movement is a retained catalogue exercise, body weight only, no
-// equipment. Labels are pt-BR first, like the rest of the mobility
-// feature; `name` keeps the canonical English label.
+// Mobility assessment with a score: a guided gyroscope test, one area at
+// a time. The phone works as an inclinometer (DeviceOrientation, fused
+// gyroscope + accelerometer against gravity): calibrate in the start
+// position, move to the limit, hold ~2 s, and the captured angle becomes
+// a 0–100 score per area and one overall, feeding the daily/weekly
+// planner, which spends more time on the lowest-scored areas. It tracks
+// the user's own evolution; it is not a clinical measurement. The old
+// manual 0/50/100 self-rating survives only as legacy scoring below so
+// assessments saved before the gyroscope stay readable. Labels are pt-BR
+// first; `name` keeps the canonical English label.
 import { uid } from './format.js'
 import { CATALOGUE, EXIDX } from './exercises.js'
 import { REGION_IDS } from './mobility-regions.js'
@@ -38,34 +40,58 @@ export function assessmentLevelLabel(level, lang) {
 // retained catalogue exercise that demonstrates the test movement.
 export const ASSESSMENT_AREAS = [
   {
-    id: 'ombro', name: 'Shoulders', pt: 'Ombro', regions: ['ombro', 'escapular'], test: '20108',
-    instructions: 'Standing, reach one hand up your back from below and the other over your shoulder, and try to touch the fingertips of both hands.',
-    instructionsPt: 'Em pé, leve uma mão por trás das costas, por baixo, e a outra por cima do ombro, e tente encostar os dedos das duas mãos.',
+    id: 'ombro', name: 'Shoulders', pt: 'Ombro', regions: ['ombro', 'escapular'], test: '20108', referenceDeg: 170,
+    phone: 'Hold the phone firmly in the hand of the arm being tested, screen facing you, top of the phone pointing up, arm resting by your side.',
+    phonePt: 'Segure o celular firme na mão do braço testado, tela virada para você, topo do celular para cima, braço descansando ao lado do corpo.',
+    instructions: 'Standing, raise the straight arm forward and up as far as you can without leaning back or shrugging, and hold the limit for 2 seconds.',
+    instructionsPt: 'Em pé, levante o braço esticado para a frente e para cima o máximo que conseguir, sem inclinar o tronco para trás nem encolher o ombro, e segure o limite por 2 segundos.',
+    avoid: 'Do not bend the elbow, rotate the wrist or arch your lower back to gain angle.',
+    avoidPt: 'Não dobre o cotovelo, não gire o punho e não arqueie a lombar para ganhar ângulo.',
   },
   {
-    id: 'overhead', name: 'Overhead', pt: 'Acima da cabeça', regions: ['ombro', 'toracica'], test: '20040',
-    instructions: 'With your back to a wall, heels, lower back and head touching it, raise both straight arms overhead until your hands touch the wall, without arching your lower back.',
-    instructionsPt: 'De costas para a parede, calcanhares, lombar e cabeça encostados nela, levante os dois braços esticados até encostar as mãos na parede, sem arquear a lombar.',
+    id: 'overhead', name: 'Overhead', pt: 'Acima da cabeça', regions: ['ombro', 'toracica'], test: '20040', referenceDeg: 180,
+    phone: 'Hold the phone between both hands, screen facing you, arms down in front of your thighs, back to a wall.',
+    phonePt: 'Segure o celular entre as duas mãos, tela virada para você, braços para baixo na frente das coxas, de costas para uma parede.',
+    instructions: 'With heels, lower back and head touching the wall, raise both straight arms overhead toward the wall as far as you can, and hold the limit for 2 seconds.',
+    instructionsPt: 'Com calcanhares, lombar e cabeça encostados na parede, levante os dois braços esticados acima da cabeça em direção à parede o máximo que conseguir, e segure o limite por 2 segundos.',
+    avoid: 'Keep ribs down: if the lower back leaves the wall, the angle is coming from the spine, not the shoulders.',
+    avoidPt: 'Mantenha as costelas para baixo: se a lombar sair da parede, o ângulo está vindo da coluna, não dos ombros.',
   },
   {
-    id: 'quadril', name: 'Hips', pt: 'Quadril', regions: ['quadril'], test: '20008',
-    instructions: 'Squat as low as you can, heels on the floor and chest up, and hold for 5 seconds.',
-    instructionsPt: 'Agache o máximo que conseguir, com os calcanhares no chão e o peito para cima, e segure 5 segundos.',
+    id: 'quadril', name: 'Hips', pt: 'Quadril', regions: ['quadril'], test: '20008', referenceDeg: 120,
+    phone: 'Lying on your back, rest the phone flat on the front of the thigh being tested, screen up, top of the phone toward the knee. Keep it pressed to the thigh.',
+    phonePt: 'Deitado de costas, apoie o celular deitado na frente da coxa testada, tela para cima, topo do celular em direção ao joelho. Mantenha-o pressionado contra a coxa.',
+    instructions: 'With the other leg straight on the floor, bring the knee toward your chest as far as you can, and hold the limit for 2 seconds.',
+    instructionsPt: 'Com a outra perna esticada no chão, traga o joelho em direção ao peito o máximo que conseguir, e segure o limite por 2 segundos.',
+    avoid: 'Do not let the pelvis roll or the straight leg lift; that steals angle from the hip.',
+    avoidPt: 'Não deixe a pelve girar nem a perna esticada levantar; isso rouba ângulo do quadril.',
   },
   {
-    id: 'cadeia', name: 'Posterior chain', pt: 'Cadeia posterior', regions: ['lombar', 'quadril'], test: '20231',
-    instructions: 'Standing with straight legs, fold forward and try to touch the floor with your fingertips.',
-    instructionsPt: 'Em pé, com as pernas esticadas, dobre o tronco para a frente e tente tocar o chão com as pontas dos dedos.',
+    id: 'cadeia', name: 'Posterior chain', pt: 'Cadeia posterior', regions: ['lombar', 'quadril'], test: '20231', referenceDeg: 100,
+    phone: 'Lying on your back, rest the phone flat on the shin of the leg being tested, screen up, top of the phone toward the knee. Keep it pressed to the shin.',
+    phonePt: 'Deitado de costas, apoie o celular deitado na canela da perna testada, tela para cima, topo do celular em direção ao joelho. Mantenha-o pressionado contra a canela.',
+    instructions: 'Keeping the knee straight and the other leg on the floor, raise the leg as far as you can, and hold the limit for 2 seconds.',
+    instructionsPt: 'Mantendo o joelho esticado e a outra perna no chão, levante a perna o máximo que conseguir, e segure o limite por 2 segundos.',
+    avoid: 'Do not bend the knee or roll the pelvis; stop before pain or tingling.',
+    avoidPt: 'Não dobre o joelho nem gire a pelve; pare antes de dor ou formigamento.',
   },
   {
-    id: 'tornozelo', name: 'Ankles', pt: 'Tornozelo', regions: ['tornozelo', 'panturrilha'], test: '20044',
-    instructions: 'Facing a wall, foot about 10 cm from it, drive your knee to the wall without lifting your heel off the floor.',
-    instructionsPt: 'De frente para a parede, com o pé a cerca de 10 cm dela, leve o joelho até a parede sem tirar o calcanhar do chão.',
+    id: 'tornozelo', name: 'Ankles', pt: 'Tornozelo', regions: ['tornozelo', 'panturrilha'], test: '20044', referenceDeg: 40,
+    phone: 'Standing facing a wall, rest the phone flat against the front of the shin, screen facing you, top of the phone up. Keep it pressed to the shin.',
+    phonePt: 'Em pé, de frente para uma parede, apoie o celular deitado na frente da canela, tela virada para você, topo do celular para cima. Mantenha-o pressionado contra a canela.',
+    instructions: 'Foot flat on the floor, drive the knee forward over the toes as far as you can without the heel lifting, and hold the limit for 2 seconds.',
+    instructionsPt: 'Com o pé inteiro no chão, avance o joelho sobre os dedos o máximo que conseguir sem o calcanhar levantar, e segure o limite por 2 segundos.',
+    avoid: 'The heel must stay down and the knee must track over the second toe, not collapse inward.',
+    avoidPt: 'O calcanhar precisa ficar no chão e o joelho deve ir na direção do segundo dedo, sem cair para dentro.',
   },
   {
-    id: 'toracica', name: 'Thoracic spine', pt: 'Torácica', regions: ['toracica', 'escapular'], test: '20248',
-    instructions: 'On all fours, one hand behind your head, rotate that elbow up as far as you can without moving your hips.',
-    instructionsPt: 'De quatro apoios, com uma mão atrás da cabeça, gire o cotovelo para cima o máximo que conseguir, sem mexer o quadril.',
+    id: 'toracica', name: 'Thoracic spine', pt: 'Torácica', regions: ['toracica', 'escapular'], test: '20248', referenceDeg: 45,
+    phone: 'Seated with hips locked (knees together, feet flat), hold the phone flat against the centre of your chest with both hands, screen facing out.',
+    phonePt: 'Sentado com o quadril travado (joelhos juntos, pés no chão), segure o celular deitado no centro do peito com as duas mãos, tela virada para fora.',
+    instructions: 'Rotate the trunk to one side as far as you can without moving the hips or knees, and hold the limit for 2 seconds.',
+    instructionsPt: 'Gire o tronco para um lado o máximo que conseguir, sem mexer o quadril nem os joelhos, e segure o limite por 2 segundos.',
+    avoid: 'Rotation depends less on gravity than the other tests, so calibrate carefully and do not lean sideways to gain angle.',
+    avoidPt: 'A rotação depende menos da gravidade que os outros testes, então calibre com cuidado e não incline o tronco para o lado para ganhar ângulo.',
   },
 ]
 
@@ -83,6 +109,16 @@ export function assessmentAreaLabel(area, lang) {
 export function assessmentAreaInstructions(area, lang) {
   if (!area) return ''
   return String(lang || '').startsWith('pt') ? area.instructionsPt : area.instructions
+}
+
+export function assessmentAreaPhone(area, lang) {
+  if (!area) return ''
+  return String(lang || '').startsWith('pt') ? area.phonePt : area.phone
+}
+
+export function assessmentAreaAvoid(area, lang) {
+  if (!area) return ''
+  return String(lang || '').startsWith('pt') ? area.avoidPt : area.avoid
 }
 
 // What an overall score means: under 40 is limited, 40–69 is developing,
@@ -200,6 +236,123 @@ export function prioritizedRegionIds(assessment, regionIds) {
   const weights = regionWeightsFromAssessment(assessment)
   const ids = (regionIds || []).filter(id => REGION_IDS.includes(id))
   return [...ids].sort((a, b) => weights[b] - weights[a])
+}
+
+
+// ---------------------------------------------------------- gyroscope ---
+// Score from a measured angle: angle / reference, capped at 100, rounded.
+// Non-finite or negative input is missing data, not a zero.
+export function scoreFromAngle(areaId, degrees) {
+  const area = assessmentAreaById(areaId)
+  if (!area || typeof degrees !== 'number' || !Number.isFinite(degrees) || degrees < 0) return null
+  return Math.min(100, Math.round((degrees / area.referenceDeg) * 100))
+}
+
+// Measurements: { areaId: degrees } or { areaId: { degrees, method } },
+// method 'gyro' (real sensor) or 'simulation' (labelled fallback when no
+// sensor answers). Unknown areas / bad angles are ignored.
+export function scoreGyroAssessment(measurements) {
+  const scores = {}
+  const angles = {}
+  const methods = {}
+  for (const area of ASSESSMENT_AREAS) {
+    const raw = measurements?.[area.id]
+    const degrees = typeof raw === 'number' ? raw : raw?.degrees
+    const score = scoreFromAngle(area.id, degrees)
+    if (score == null) continue
+    scores[area.id] = score
+    angles[area.id] = Math.round(degrees)
+    methods[area.id] = raw?.method === 'simulation' ? 'simulation' : 'gyro'
+  }
+  const values = Object.values(scores)
+  if (!values.length) return null
+  const method = Object.values(methods).includes('simulation') ? 'simulation' : 'gyro'
+  return {
+    scores, angles, methods, method,
+    overall: Math.round(values.reduce((n, v) => n + v, 0) / values.length),
+    answered: values.length,
+    total: ASSESSMENT_AREAS.length,
+  }
+}
+
+// A gyroscope assessment record: same scores/overall shape as the legacy
+// record (so planner, dashboard and history keep working), plus the
+// measured angle and method per area. Simulation is stored labelled as
+// simulation, never as a real measurement.
+export function createGyroAssessment(measurements, date) {
+  const scored = scoreGyroAssessment(measurements)
+  if (!scored) return null
+  return {
+    id: uid(),
+    date: date || new Date().toISOString().slice(0, 10),
+    createdAt: Date.now(),
+    scores: scored.scores,
+    angles: scored.angles,
+    methods: scored.methods,
+    method: scored.method,
+    overall: scored.overall,
+  }
+}
+
+export function assessmentMethodLabel(record, lang) {
+  const pt = String(lang || '').startsWith('pt')
+  if (record?.method === 'simulation') return pt ? 'Simulação — não é medição real' : 'Simulation — not a real measurement'
+  if (record?.method === 'gyro') return pt ? 'Medido com o giroscópio' : 'Measured with the gyroscope'
+  return pt ? 'Avaliação manual antiga' : 'Legacy manual assessment'
+}
+
+// DeviceOrientation (alpha around Z, beta around X, gamma around Y, in
+// degrees) as a quaternion. The angle between the calibrated start
+// orientation and the current one is the total rotation magnitude —
+// exactly what an inclinometer test needs, whatever plane the segment
+// moved in. Returns null for a reading with missing axes (no sensor).
+export function quaternionFromOrientation(reading) {
+  const { alpha, beta, gamma } = reading || {}
+  if (![alpha, beta, gamma].every(v => typeof v === 'number' && Number.isFinite(v))) return null
+  const rad = d => (d * Math.PI) / 180
+  const [x, y, z] = [rad(beta) / 2, rad(gamma) / 2, rad(alpha) / 2]
+  const [cx, sx, cy, sy, cz, sz] = [Math.cos(x), Math.sin(x), Math.cos(y), Math.sin(y), Math.cos(z), Math.sin(z)]
+  // Intrinsic Z-X-Y order, as the DeviceOrientation spec defines it.
+  return {
+    w: cz * cx * cy - sz * sx * sy,
+    x: cz * sx * cy - sz * cx * sy,
+    y: cz * cx * sy + sz * sx * cy,
+    z: sz * cx * cy + cz * sx * sy,
+  }
+}
+
+export function angleBetweenOrientations(start, current) {
+  const a = quaternionFromOrientation(start)
+  const b = quaternionFromOrientation(current)
+  if (!a || !b) return null
+  const dot = Math.min(1, Math.abs(a.w * b.w + a.x * b.x + a.y * b.y + a.z * b.z))
+  return (2 * Math.acos(dot) * 180) / Math.PI
+}
+
+// Hold-to-capture: feed live angles with timestamps; once the angle has
+// stayed within `toleranceDeg` of the running maximum for `holdMs`
+// (and past `minDeg`, so resting at the start never captures), the
+// maximum is captured. Pure and clock-injected so it is unit-testable.
+export function initialHoldState() {
+  return { max: 0, stableSince: null }
+}
+
+export function updateHold(state, angle, now, { holdMs = 2000, toleranceDeg = 2.5, minDeg = 8 } = {}) {
+  const next = { max: state?.max || 0, stableSince: state?.stableSince ?? null }
+  if (typeof angle !== 'number' || !Number.isFinite(angle)) return { state: next, captured: null }
+  if (angle > next.max + toleranceDeg) {
+    next.max = angle
+    next.stableSince = null
+  } else {
+    if (angle > next.max) next.max = angle
+    if (angle >= next.max - toleranceDeg && next.max >= minDeg) {
+      if (next.stableSince == null) next.stableSince = now
+      if (now - next.stableSince >= holdMs) return { state: next, captured: Math.round(next.max) }
+    } else {
+      next.stableSince = null
+    }
+  }
+  return { state: next, captured: null }
 }
 
 // Sanity: every assessment area names regions that exist and a test

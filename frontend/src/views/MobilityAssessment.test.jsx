@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 //
-// The mobility assessment view: the guided six-area self-test, saving a
+// The mobility assessment view: the guided six-area gyroscope test, saving a
 // scored profile, and showing the latest profile with its change against
 // the previous one. The scoring math itself is covered in
 // mobility-assessment.test.js; this file covers the view: what it asks,
@@ -63,29 +63,57 @@ describe('MobilityAssessment view', () => {
     expect(button('Take the assessment')).toBeTruthy()
   })
 
-  it('walks through all six tests and saves a scored profile', () => {
+  const orient = (beta) => {
+    const e = new window.Event('deviceorientation')
+    Object.assign(e, { alpha: 0, beta, gamma: 0 })
+    act(() => window.dispatchEvent(e))
+  }
+
+  it('walks through all six gyroscope tests and saves angles + scores', () => {
     click('Take the assessment')
     expect(page.textContent).toContain('Test 1 of 6')
     expect(page.textContent).toContain('Shoulders')
+    expect(page.textContent).toContain('Reference: 170°')
+    // No manual 0/50/100 rating anymore.
+    expect(button('With ease')).toBeUndefined()
     for (let i = 0; i < 6; i++) {
-      click('With ease')
-      if (i < 5) click('Next')
+      orient(0)
+      click('Calibrate start position')
+      orient(90)
+      expect(page.textContent).toContain('90°')
+      click('Capture now')
+      expect(page.textContent).toContain('90°')
+      click(i < 5 ? 'Next' : 'Save assessment')
     }
-    expect(page.textContent).toContain('Test 6 of 6')
-    expect(page.textContent).toContain('Thoracic spine')
-    click('Save assessment')
     expect(mocks.S.mobilityAssessments).toHaveLength(1)
     const saved = mocks.S.mobilityAssessments[0]
-    expect(saved.overall).toBe(100)
-    expect(saved.scores).toEqual({ ombro: 100, overhead: 100, quadril: 100, cadeia: 100, tornozelo: 100, toracica: 100 })
+    expect(saved.method).toBe('gyro')
+    expect(saved.angles).toEqual({ ombro: 90, overhead: 90, quadril: 90, cadeia: 90, tornozelo: 90, toracica: 90 })
+    expect(saved.scores.ombro).toBe(53)
+    expect(saved.scores.tornozelo).toBe(100)
     expect(saved.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(page.textContent).toContain('Measured with the gyroscope')
   })
 
-  it('refuses to move on without answering the current test', () => {
-    click('Take the assessment')
-    expect(button('Next').disabled).toBe(true)
-    click('With difficulty')
-    expect(button('Next').disabled).toBe(false)
+  it('falls back to labelled simulation when no sensor answers', async () => {
+    vi.useFakeTimers()
+    try {
+      click('Take the assessment')
+      await act(async () => { vi.advanceTimersByTime(3100) })
+      expect(page.textContent).toContain('Simulation — not a real measurement')
+      click('Calibrate start position')
+      const slider = page.querySelector('input[type="range"]')
+      expect(slider).toBeTruthy()
+      act(() => {
+        slider.value = '170'
+        slider.dispatchEvent(new window.Event('input', { bubbles: true }))
+        slider.dispatchEvent(new window.Event('change', { bubbles: true }))
+      })
+      click('Capture now')
+      expect(page.textContent).toContain('Simulation — not a real measurement')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('shows the latest profile, its band and the change from the previous one', () => {

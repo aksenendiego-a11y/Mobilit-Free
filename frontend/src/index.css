@@ -4916,6 +4916,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .assessment-areas{display:grid;gap:10px;margin-top:16px}
 .assessment-area{padding:14px 16px;border-radius:18px;background:var(--surface-2)}
 .assessment-area progress{width:100%;height:10px;margin-top:9px;accent-color:var(--mobility-teal)}
+.gyro-illustration{display:block;width:100%;max-width:340px;height:auto;margin:6px auto 12px;border-radius:18px;background:var(--surface-2);padding:8px;box-sizing:border-box}
+.gyro-live{display:grid;gap:6px;margin:14px 0;text-align:center}
+.gyro-degrees{font-size:3rem;font-weight:750;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gyro-live progress{height:12px;accent-color:var(--mobility-teal)}
+.gyro-sim{display:grid;gap:6px;margin:10px 0;font-weight:600}
+.gyro-sim input{width:100%;min-height:44px;accent-color:var(--mobility-teal)}
 .library-page .item .tt,.plan-page .item .tt{font-weight:600}
 .library-page .thumb-x{background:var(--mobility-soft);background:linear-gradient(145deg,var(--mobility-soft),color-mix(in srgb,var(--mobility-teal) 22%,var(--surface)));color:var(--mobility-blue)}
 :root[data-theme="dark"] .library-page .thumb-x,:root:not([data-theme="light"]) .library-page .thumb-x{background:linear-gradient(145deg,#17374d,#12485a);color:#8fd8f2}

@@ -59,6 +59,6 @@ describe('MobilityDashboard', () => {
     expect(page.textContent).toContain('No assessment yet.')
     expect(page.textContent).toContain('No mobility time yet.')
     expect(page.textContent).toContain('Build mobility')
-    expect(page.querySelectorAll('[data-icon="barbellFilled"]')).toHaveLength(2)
+    expect(page.querySelectorAll('[data-icon="athleteLift"]')).toHaveLength(2)
   })
 })

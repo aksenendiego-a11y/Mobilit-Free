@@ -4,6 +4,11 @@ Newest first. Each release is a `## vX.Y.Z (YYYY-MM-DD)` section, and the releas
 GitHub and GitLab are that section, word for word. New work goes under `## Unreleased` until the
 tag. Write it for the people using the app: what changed for them, short, no em dashes.
 
+## v1.5.6 (2026-12-12)
+
+- Ícones de Antes do WOD e Depois do WOD agora mostram um atleta levantando a barra acima da cabeça.
+- Entrando por Antes do WOD ou Depois do WOD, o campo O que montar mostra só a aba Treino de Cross, sem Mobilidade diária e Plano semanal, que continuam na Mobilidade diária.
+
 ## v1.5.5 (2026-12-12)
 
 - Ícones de Antes do WOD e Depois do WOD redesenhados: agora é uma barra com anilhas dos dois lados, bem legível na tela inicial.

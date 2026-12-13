@@ -78,13 +78,14 @@ export default function MobilityDashboard({ S, planName = '', onPlan = null }) {
       <button type="button" onClick={() => nav('/mobility?mode=daily')}>
         <MobilitySilhouette /><span>{t('Daily mobility')}</span>
       </button>
-      {/* Cross of the day: a barbell with plates, white like the stethoscope
-          so it reads on the gradient (the shortcuts sit on the hero). */}
-      <button type="button" onClick={() => nav('/mobility?mode=cross&phase=pre')}>
-        <Icon name="barbellFilled" size={30} style={{ color: '#fff' }} /><span>{t('Before the WOD')}</span>
+      {/* Cross of the day: an athlete lifting the bar overhead, white like the
+          stethoscope so it reads on the gradient (the shortcuts sit on the hero).
+          from=wod makes the builder show only the Cross tab. */}
+      <button type="button" onClick={() => nav('/mobility?mode=cross&phase=pre&from=wod')}>
+        <Icon name="athleteLift" size={30} style={{ color: '#fff' }} /><span>{t('Before the WOD')}</span>
       </button>
-      <button type="button" onClick={() => nav('/mobility?mode=cross&phase=post')}>
-        <Icon name="barbellFilled" size={30} style={{ color: '#fff' }} /><span>{t('After the WOD')}</span>
+      <button type="button" onClick={() => nav('/mobility?mode=cross&phase=post&from=wod')}>
+        <Icon name="athleteLift" size={30} style={{ color: '#fff' }} /><span>{t('After the WOD')}</span>
       </button>
       <button type="button" onClick={() => nav('/mobility/assessment')}>
         <Icon name="stethoscope" style={{ color: '#fff' }} /><span>{t('Mobility assessment')}</span>

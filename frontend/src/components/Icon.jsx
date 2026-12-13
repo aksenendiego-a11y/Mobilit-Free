@@ -31,6 +31,10 @@ const P = {
   // large plate and a smaller plate on each side, readable at shortcut size where
   // the thin stroke version read as a plus sign.
   barbellFilled: <g fill="currentColor" stroke="none"><rect x="1.4" y="11" width="21.2" height="2" rx="1" /><rect x="4.1" y="4.9" width="2.7" height="14.2" rx="1.2" /><rect x="7.5" y="7.4" width="2.1" height="9.2" rx="1" /><rect x="17.2" y="4.9" width="2.7" height="14.2" rx="1.2" /><rect x="14.4" y="7.4" width="2.1" height="9.2" rx="1" /></g>,
+  // Athlete lifting the bar overhead (split jerk), filled with thick strokes so
+  // the figure reads at shortcut size on the gradient hero: bar and plates on
+  // top, arms up to the bar, head, torso and split legs.
+  athleteLift: <g><g fill="currentColor" stroke="none"><rect x="1.2" y="2.6" width="21.6" height="1.8" rx=".9" /><rect x="3.1" y=".9" width="2.5" height="5.2" rx="1.1" /><rect x="18.4" y=".9" width="2.5" height="5.2" rx="1.1" /><circle cx="12" cy="7.6" r="2" /></g><path d="M8.4 3.4 10.7 9.6M15.6 3.4 13.3 9.6" strokeWidth="2.3" /><path d="M12 9.9v4.9M12 14.8 8.7 20.9M12 14.8l3.7 4.6" strokeWidth="2.6" /></g>,
   figureRun: <><circle cx="14.2" cy="4.9" r="1.9" /><path d="M13.4 9.1 9.6 11.4l1.7 3.3-2.4 5.4M13.4 9.1l3.4 1.5 1.4 3.4M11.3 14.7l4.3.9 1.5 4.5M9.6 11.4 6 10.2" /></>,
   figureStrength: <><circle cx="12" cy="5.2" r="2" /><path d="M12 8.4v5.6M12 14 9.2 20.5M12 14l2.8 6.5M8 10.6h8M5.4 9.1v3M18.6 9.1v3" /></>,
   scale: <><rect x="3.4" y="4.4" width="17.2" height="16.2" rx="3.4" /><path d="M8.3 9.2a3.9 3.9 0 0 1 7.4 0" /><path d="M12 9.2v2.5M8.9 16.2h6.2" /></>,

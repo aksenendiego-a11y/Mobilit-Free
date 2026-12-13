@@ -101,6 +101,20 @@ describe('MobilityBuilder view', () => {
     expect(mocks.S.routines[0].name).toBe('Mobilidade para o Cross de hoje')
   })
 
+  it('from the WOD shortcuts shows only the Cross tab, title follows the phase', () => {
+    act(() => root.unmount())
+    mocks.params = new URLSearchParams('mode=cross&phase=post&from=wod')
+    root = createRoot(page)
+    act(() => root.render(<MobilityBuilder />))
+    expect(page.querySelector('h1').textContent).toBe('After the WOD')
+    expect(button('Cross workout')).toBeTruthy()
+    expect(button('Daily mobility')).toBeFalsy()
+    expect(button('Weekly plan')).toBeFalsy()
+    // The When switch still flips pre/post, and the title follows.
+    click('Before the WOD')
+    expect(page.querySelector('h1').textContent).toBe('Before the WOD')
+  })
+
   it('refuses to build a Cross plan with no movement picked', () => {
     click('Cross workout')
     click('Build plan')

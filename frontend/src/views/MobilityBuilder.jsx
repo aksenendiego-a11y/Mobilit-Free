@@ -36,6 +36,9 @@ export default function MobilityBuilder() {
   const [regions, setRegions] = useState(['quadril', 'ombro'])
   const [minutes, setMinutes] = useState(10)
   const [phase, setPhase] = useState(params.get('phase') === 'post' ? 'post' : 'pre')
+  // Entered from the Before/After the WOD shortcuts: only the Cross tab, since
+  // Daily mobility and Weekly plan already live behind the Daily shortcut.
+  const wodOnly = params.get('from') === 'wod'
   const [picked, setPicked] = useState([])
   const [typed, setTyped] = useState('')
   const [query, setQuery] = useState('')
@@ -125,7 +128,7 @@ export default function MobilityBuilder() {
   }, [query, lang])
 
   return <div className="narrow mobility-page">
-    <div className="hdr"><div><h1>{t('Build mobility')}</h1>
+    <div className="hdr"><div><h1>{wodOnly ? t(phase === 'post' ? 'After the WOD' : 'Before the WOD') : t('Build mobility')}</h1>
     <p className="sub">{t('A mobility plan for today, by body region or by your Cross workout.')}</p></div></div>
 
     <Section title={t('Your mobility profile')}>
@@ -138,11 +141,13 @@ export default function MobilityBuilder() {
     </Section>
 
     <Section title={t('What to build')}>
-      <Segmented options={[
-        { value: 'daily', label: t('Daily mobility') },
-        { value: 'weekly', label: t('Weekly plan') },
-        { value: 'cross', label: t('Cross workout') },
-      ]} value={mode} onChange={v => { setMode(v); setPlan(null); setSavedId(null); setError('') }} />
+      <Segmented options={wodOnly
+        ? [{ value: 'cross', label: t('Cross workout') }]
+        : [
+          { value: 'daily', label: t('Daily mobility') },
+          { value: 'weekly', label: t('Weekly plan') },
+          { value: 'cross', label: t('Cross workout') },
+        ]} value={mode} onChange={v => { setMode(v); setPlan(null); setSavedId(null); setError('') }} />
     </Section>
 
 

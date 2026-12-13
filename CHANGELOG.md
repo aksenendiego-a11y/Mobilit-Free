@@ -4,6 +4,10 @@ Newest first. Each release is a `## vX.Y.Z (YYYY-MM-DD)` section, and the releas
 GitHub and GitLab are that section, word for word. New work goes under `## Unreleased` until the
 tag. Write it for the people using the app: what changed for them, short, no em dashes.
 
+## v1.5.5 (2026-12-12)
+
+- Ícones de Antes do WOD e Depois do WOD redesenhados: agora é uma barra com anilhas dos dois lados, bem legível na tela inicial.
+
 ## v1.5.4 (2026-12-12)
 
 - Buscar atualizações agora sempre consulta de novo: uma versão publicada com o app aberto não fica mais escondida até reiniciar o app.

@@ -81,10 +81,10 @@ export default function MobilityDashboard({ S, planName = '', onPlan = null }) {
       {/* Cross of the day: a barbell with plates, white like the stethoscope
           so it reads on the gradient (the shortcuts sit on the hero). */}
       <button type="button" onClick={() => nav('/mobility?mode=cross&phase=pre')}>
-        <Icon name="barbell" style={{ color: '#fff' }} /><span>{t('Before the WOD')}</span>
+        <Icon name="barbellFilled" size={30} style={{ color: '#fff' }} /><span>{t('Before the WOD')}</span>
       </button>
       <button type="button" onClick={() => nav('/mobility?mode=cross&phase=post')}>
-        <Icon name="barbell" style={{ color: '#fff' }} /><span>{t('After the WOD')}</span>
+        <Icon name="barbellFilled" size={30} style={{ color: '#fff' }} /><span>{t('After the WOD')}</span>
       </button>
       <button type="button" onClick={() => nav('/mobility/assessment')}>
         <Icon name="stethoscope" style={{ color: '#fff' }} /><span>{t('Mobility assessment')}</span>

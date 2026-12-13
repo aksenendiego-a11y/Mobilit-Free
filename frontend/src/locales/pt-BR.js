@@ -5,6 +5,7 @@ import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
   "Check for updates now always asks again, so a release published while the app is open shows up right away.": "Buscar atualizações agora sempre consulta de novo, então uma versão publicada com o app aberto aparece na hora.",
+  "Before and after the WOD now show a proper barbell with plates on both sides.": "Antes e Depois do WOD agora mostram uma barra com anilhas dos dois lados, bem legível.",
   "Free Mobility everywhere: inherited names and links from the original project are gone from every screen.": "Free Mobility em tudo: nomes e links herdados do projeto original saíram de todas as telas.",
   "First update delivered inside the app from the new identity.": "Primeira atualização entregue dentro do app a partir da nova identidade.",
   "Free Mobility now has its own app identity: it installs alongside other apps without conflict.": "O Free Mobility agora tem identidade própria de aplicativo: instala ao lado de outros apps, sem conflito.",

@@ -320,7 +320,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     if (checking) return
     setChecking(true)
     try {
-      const info = await checkForUpdate()
+      const info = await checkForUpdate({ force: true })
       setUpdateInfo(info)
       if (!info.hasUpdate) { toast(t('You have the latest version.')); forgetDownloadedUpdate() }
     } catch {

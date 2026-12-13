@@ -4,6 +4,10 @@ Newest first. Each release is a `## vX.Y.Z (YYYY-MM-DD)` section, and the releas
 GitHub and GitLab are that section, word for word. New work goes under `## Unreleased` until the
 tag. Write it for the people using the app: what changed for them, short, no em dashes.
 
+## v1.5.4 (2026-12-12)
+
+- Buscar atualizações agora sempre consulta de novo: uma versão publicada com o app aberto não fica mais escondida até reiniciar o app.
+
 ## v1.5.3 (2026-12-12)
 
 - Free Mobility em tudo: nomes, links e referências herdados do projeto original saíram de todas as telas. Marca única, uso local, sem login nem pagamento.

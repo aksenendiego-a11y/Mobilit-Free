@@ -56,12 +56,16 @@ export function compareSemver(a, b) {
  *   - sumsUrl: direct download URL of the combined SHA256SUMS file when the release has no
  *     per-APK .sha256 (v1.4.5 shipped only that), or null; sumsApiUrl is its API link
  */
-// One request per app session: Settings is opened often, GitHub does not need to hear
-// about it every time. The promise is cached, a failure is not.
+// Automatic checks share one request per app session: Settings is opened often, GitHub does
+// not need to hear about it every time. The promise is cached, a failure is not. A manual
+// "Check for updates" tap passes { force: true } and always asks again: a release published
+// while the app was open must not stay invisible until the next restart (2026-12-12, the
+// 1.5.3 release landed a minute after the session's first check and the manual tap kept
+// answering "latest version" from that cache).
 let cached = null
 export function resetUpdateCheck() { cached = null }
-export async function checkForUpdate() {
-  if (!cached) cached = fetchLatest().catch(e => { cached = null; throw e })
+export async function checkForUpdate({ force = false } = {}) {
+  if (force || !cached) cached = fetchLatest().catch(e => { cached = null; throw e })
   return cached
 }
 async function fetchLatest() {

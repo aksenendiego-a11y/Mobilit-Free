@@ -18,6 +18,9 @@ const DAY_MS = 24 * 3600 * 1000
 /** The top changes of a version, as { icon, text } rows. Functions, so t() reads the language
  *  at the moment the sheet opens. */
 export const NOTES = {
+  '1.5.4': () => [
+    { icon: 'download', text: t('Check for updates now always asks again, so a release published while the app is open shows up right away.') },
+  ],
   '1.5.3': () => [
     { icon: 'sparkles', text: t('Free Mobility everywhere: inherited names and links from the original project are gone from every screen.') },
     { icon: 'download', text: t('First update delivered inside the app from the new identity.') },

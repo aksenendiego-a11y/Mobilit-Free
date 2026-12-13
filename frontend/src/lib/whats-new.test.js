@@ -76,6 +76,6 @@ describe('Settings → About', () => {
     expect(latestNoted('1.5.0')).toBe('1.5.0')
     expect(latestNoted('1.5.1')).toBe('1.5.1')
     expect(latestNoted('1.5.2')).toBe('1.5.2')
-    expect(latestNoted('test')).toBe('1.5.3')
+    expect(latestNoted('test')).toBe('1.5.4')
   })
 })

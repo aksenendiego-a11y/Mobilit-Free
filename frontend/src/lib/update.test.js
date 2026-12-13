@@ -62,6 +62,18 @@ describe('checkForUpdate', () => {
     expect(result.hashUrl).toBe(null)
   })
 
+  it('a manual check asks GitHub again instead of answering from the session cache', async () => {
+    // The app opened before a release landed: the automatic check cached "no update",
+    // and the manual tap must not repeat it (Free Mobility 1.5.2 vs the 1.5.3 release).
+    mockFetch({ tag_name: 'v' + __APP_VERSION__, assets: [] })
+    expect((await checkForUpdate()).hasUpdate).toBe(false)
+    mockFetch({ tag_name: 'v99.0.0', assets: [] })
+    expect((await checkForUpdate()).hasUpdate).toBe(false)
+    const fresh = await checkForUpdate({ force: true })
+    expect(fresh.hasUpdate).toBe(true)
+    expect(fresh.latestVersion).toBe('99.0.0')
+  })
+
   it('reports no update when the latest release is older than current', async () => {
     mockFetch({ tag_name: 'v0.0.1', assets: [] })
     const result = await checkForUpdate()

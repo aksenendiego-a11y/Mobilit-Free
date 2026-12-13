@@ -260,3 +260,12 @@ describe('English-name switches with every exercise-name pack', () => {
     _setLangState('en', {}, null, null)
   })
 })
+
+describe('brand (Free Mobility is the only visible brand)', () => {
+  it('swaps inherited names in translated text', async () => {
+    const { brand } = await import('./i18n-core.js')
+    expect(brand('Open openGym, get it from Google Play or opengym.ch')).toBe('Open Free Mobility, get it from GitHub or GitHub')
+    expect(brand('Documents/openGym')).toBe('Documents/FreeMobility')
+    expect(t('Your year in openGym')).toBe('Your year in Free Mobility')
+  })
+})

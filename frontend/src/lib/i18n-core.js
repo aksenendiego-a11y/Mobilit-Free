@@ -81,6 +81,20 @@ export const getLang = () => lang
 export const dateLocale = () => DATE_LOCALES[lang] || 'en-GB'
 export const getVersion = () => version
 
+
+// Free Mobility is the only brand the user sees (1.5.3): inherited strings still name the
+// upstream app in their source keys and in every locale pack, so the swap happens here, at
+// the one place all translated text passes through. Keys and internal identifiers are
+// untouched, so saved data and deep links keep working.
+export const brand = v => typeof v !== 'string' ? v : v
+  .replaceAll('Documents/openGym', 'Documents/FreeMobility')
+  .replaceAll('openGym Offline', 'Free Mobility Offline')
+  .replaceAll('openGym', 'Free Mobility')
+  .replaceAll('opengym.ch', 'GitHub')
+  .replaceAll('Google Play', 'GitHub')
+  .replaceAll('Play Store', 'GitHub')
+  .replaceAll('App Store', 'GitHub')
+
 // Translate a source string; {0},{1}… are replaced with args (also on the English fallback).
 export function t(s, ...args) {
   let v = dict[s] || s
@@ -91,7 +105,7 @@ export function t(s, ...args) {
     v = (typeof args[0] === 'number' && forms[pluralCategory(args[0])]) || forms.other || forms.many || forms.one || s
   }
   for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i])
-  return v
+  return brand(v)
 }
 
 /* ------------------------------------------------------------------ plurals --
@@ -128,7 +142,7 @@ export function tn(one, other, n, ...rest) {
       let v = form
       const args = [n, ...rest]
       for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i])
-      return v
+      return brand(v)
     }
   }
   return t(n === 1 ? one : other, n, ...rest)
@@ -144,7 +158,7 @@ export function tnf(one, other, n, shown, ...rest) {
   if (!v) v = (n === 1 ? dict[one] : (typeof forms === 'string' ? forms : null)) || (n === 1 ? one : other)
   const args = [shown, ...rest]
   for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i])
-  return v
+  return brand(v)
 }
 
 // The English steps and descriptions of 5,000+ exercises are too big to sit in the bundle every

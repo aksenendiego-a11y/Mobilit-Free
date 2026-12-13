@@ -4,6 +4,8 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "Free Mobility everywhere: inherited names and links from the original project are gone from every screen.": "Free Mobility em tudo: nomes e links herdados do projeto original saíram de todas as telas.",
+  "First update delivered inside the app from the new identity.": "Primeira atualização entregue dentro do app a partir da nova identidade.",
   "Free Mobility now has its own app identity: it installs alongside other apps without conflict.": "O Free Mobility agora tem identidade própria de aplicativo: instala ao lado de outros apps, sem conflito.",
   "Fixed clipped text in the mobility assessment card: smaller type, proper padding, nothing cut off at the edges.": "Texto cortado no cartão da avaliação de mobilidade corrigido: fonte menor, espaçamento adequado, nada cortado nas bordas.",
   "New look: Sora type and a blue-to-teal gradient across the app.": "Visual novo: fonte Sora e degradê azul para teal em todo o aplicativo.",

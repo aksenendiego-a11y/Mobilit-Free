@@ -12,7 +12,7 @@ import { useStore } from '../store/useStore.js'
 import { t, getLang, exerciseNameFor } from '../lib/i18n.js'
 import { EXIDX } from '../lib/exercises.js'
 import { REGIONS, regionById, regionLabel } from '../lib/mobility-regions.js'
-import { CROSS_MOVEMENTS, crossMovementLabel, resolveCrossMovement } from '../lib/cross-mobility-map.js'
+import { CROSS_MOVEMENTS, EQUIPMENT_FILTERS, crossMovementLabel, movementEquipment, resolveCrossMovement } from '../lib/cross-mobility-map.js'
 import { buildMobilityPlan, buildCrossPlan, planToRoutine, MOBILITY_DURATIONS } from '../lib/mobility-planner.js'
 import { latestAssessment, scoreBand, scoreBandLabel } from '../lib/mobility-assessment.js'
 import { buildWeeklyPlan, isWeeklyPlan, weeklyDayStatus, WEEK_ORDER, DEFAULT_WEEKDAYS } from '../lib/mobility-weekly.js'
@@ -36,12 +36,13 @@ export default function MobilityBuilder() {
   const [regions, setRegions] = useState(['quadril', 'ombro'])
   const [minutes, setMinutes] = useState(10)
   const [phase, setPhase] = useState(params.get('phase') === 'post' ? 'post' : 'pre')
-  // Entered from the Before/After the WOD shortcuts: only the Cross tab, since
+  // Entered from the Before/After the workout shortcuts: only the Cross tab, since
   // Daily mobility and Weekly plan already live behind the Daily shortcut.
   const wodOnly = params.get('from') === 'wod'
   const [picked, setPicked] = useState([])
   const [typed, setTyped] = useState('')
   const [query, setQuery] = useState('')
+  const [equipment, setEquipment] = useState('all')
   const [plan, setPlan] = useState(null)
   const [unresolved, setUnresolved] = useState([])
   const [savedId, setSavedId] = useState(null)
@@ -119,17 +120,17 @@ export default function MobilityBuilder() {
   // label or keyword as the user types (accent- and case-insensitive).
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   const shownMovements = useMemo(() => {
-    const q = norm(query).trim()
-    if (!q) return CROSS_MOVEMENTS
+    const q = norm(query).trim().replace(/\bdumbell\b/g, 'dumbbell').replace(/\bhalteres\b/g, 'dumbbell').replace(/\bhaltere\b/g, 'dumbbell')
     return CROSS_MOVEMENTS.filter(m =>
-      norm(crossMovementLabel(m, lang)).includes(q) ||
-      norm(m.name).includes(q) ||
-      m.keywords.some(k => norm(k).includes(q)))
-  }, [query, lang])
+      (equipment === 'all' || movementEquipment(m) === equipment) &&
+      (!q || norm(crossMovementLabel(m, lang)).includes(q) ||
+        norm(m.name).includes(q) ||
+        m.keywords.some(k => norm(k).includes(q))))
+  }, [query, lang, equipment])
 
   return <div className="narrow mobility-page">
-    <div className="hdr"><div><h1>{wodOnly ? t(phase === 'post' ? 'After the WOD' : 'Before the WOD') : t('Build mobility')}</h1>
-    <p className="sub">{t('A mobility plan for today, by body region or by your Cross workout.')}</p></div></div>
+    <div className="hdr"><div><h1>{wodOnly ? t(phase === 'post' ? 'After the workout' : 'Before the workout') : t('Build mobility')}</h1>
+    <p className="sub">{t('A mobility plan for today, by body region or by your Workout of the day.')}</p></div></div>
 
     <Section title={t('Your mobility profile')}>
       {assessment
@@ -142,11 +143,11 @@ export default function MobilityBuilder() {
 
     <Section title={t('What to build')}>
       <Segmented options={wodOnly
-        ? [{ value: 'cross', label: t('Cross workout') }]
+        ? [{ value: 'cross', label: t('Workout of the day') }]
         : [
           { value: 'daily', label: t('Daily mobility') },
           { value: 'weekly', label: t('Weekly plan') },
-          { value: 'cross', label: t('Cross workout') },
+          { value: 'cross', label: t('Workout of the day') },
         ]} value={mode} onChange={v => { setMode(v); setPlan(null); setSavedId(null); setError('') }} />
     </Section>
 
@@ -215,9 +216,14 @@ export default function MobilityBuilder() {
           {regionLabel(r, lang)}</button>)}
       </div>
     </Section> : mode === 'cross' ? <>
-      <Section title={t('Cross movements')} footer={t('Pick from the list, or type a movement and add it.')}>
+      <Section title={t('Workout movements')} footer={t('Pick from the list, or type a movement and add it.')}>
         <div className="row" style={{ marginBottom: 10 }}>
           <TextField value={query} onChange={e => setQuery(e.target.value)} placeholder={t('Search movements…')} />
+        </div>
+        <div className="chips-row" style={{ marginBottom: 10 }} aria-label={t('Equipment')}>
+          {EQUIPMENT_FILTERS.map(eq => <button key={eq} type="button" className={'chip' + (equipment === eq ? ' on' : '')}
+            aria-pressed={equipment === eq} onClick={() => setEquipment(eq)}>
+            {t({ all: 'All', dumbbells: 'Dumbbells', barbell: 'Barbell', kettlebell: 'Kettlebell', gymnastics: 'Gymnastics', cardio: 'Cardio', other: 'Other' }[eq])} {eq === 'all' ? CROSS_MOVEMENTS.length : CROSS_MOVEMENTS.filter(m => movementEquipment(m) === eq).length}</button>)}
         </div>
         {shownMovements.length === 0 && <p className="sub">{t('No movement matched “{0}”.', query.trim())}</p>}
         <div className="chips-row">
@@ -233,8 +239,8 @@ export default function MobilityBuilder() {
       </Section>
       <Section title={t('When')}>
         <Segmented options={[
-          { value: 'pre', label: t('Before the WOD') },
-          { value: 'post', label: t('After the WOD') },
+          { value: 'pre', label: t('Before the workout') },
+          { value: 'post', label: t('After the workout') },
         ]} value={phase} onChange={setPhase} />
       </Section>
     </> : null}

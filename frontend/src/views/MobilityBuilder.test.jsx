@@ -91,7 +91,7 @@ describe('MobilityBuilder view', () => {
   })
 
   it('builds a Cross plan from picked movements', () => {
-    click('Cross workout')
+    click('Workout of the day')
     click('Snatch')
     click('Deadlift')
     click('Build plan')
@@ -106,23 +106,23 @@ describe('MobilityBuilder view', () => {
     mocks.params = new URLSearchParams('mode=cross&phase=post&from=wod')
     root = createRoot(page)
     act(() => root.render(<MobilityBuilder />))
-    expect(page.querySelector('h1').textContent).toBe('After the WOD')
-    expect(button('Cross workout')).toBeTruthy()
+    expect(page.querySelector('h1').textContent).toBe('After the workout')
+    expect(button('Workout of the day')).toBeTruthy()
     expect(button('Daily mobility')).toBeFalsy()
     expect(button('Weekly plan')).toBeFalsy()
     // The When switch still flips pre/post, and the title follows.
-    click('Before the WOD')
-    expect(page.querySelector('h1').textContent).toBe('Before the WOD')
+    click('Before the workout')
+    expect(page.querySelector('h1').textContent).toBe('Before the workout')
   })
 
   it('refuses to build a Cross plan with no movement picked', () => {
-    click('Cross workout')
+    click('Workout of the day')
     click('Build plan')
     expect(page.textContent).toContain('Pick at least one movement.')
   })
 
   it('filters the 131-movement list by search text', () => {
-    click('Cross workout')
+    click('Workout of the day')
     expect(page.textContent).toContain('Deadlift')
     const search = page.querySelector('input[placeholder="Search movements…"]')
     expect(search, 'search field').toBeTruthy()
@@ -145,8 +145,8 @@ describe('MobilityBuilder view', () => {
     mocks.params = new URLSearchParams('mode=cross&phase=post')
     root = createRoot(page)
     act(() => root.render(<MobilityBuilder />))
-    expect(page.textContent).toContain('Cross movements')
-    expect(button('After the WOD').getAttribute('aria-selected') ?? button('After the WOD').className).toBeTruthy()
+    expect(page.textContent).toContain('Workout movements')
+    expect(button('After the workout').getAttribute('aria-selected') ?? button('After the workout').className).toBeTruthy()
   })
 
   it('generates a weekly plan, persists it, and shows rest days', () => {

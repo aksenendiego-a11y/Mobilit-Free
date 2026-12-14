@@ -4,6 +4,14 @@ Newest first. Each release is a `## vX.Y.Z (YYYY-MM-DD)` section, and the releas
 GitHub and GitLab are that section, word for word. New work goes under `## Unreleased` until the
 tag. Write it for the people using the app: what changed for them, short, no em dashes.
 
+## v1.5.7 (2026-12-14)
+
+- Rótulos genéricos: Antes do treino, Depois do treino e Treino do dia, sem marcas de terceiros nas telas. Nomes dos exercícios continuam em inglês.
+- Botão Por músculo removido da tela Exercícios.
+- Novo tema Escuro atlético em Configurações, Aparência: azul-marinho profundo, cartões escuros e acentos teal e lima, alternável com claro, escuro e sistema.
+- Movimentos do treino com filtro por equipamento: 131 movimentos, 20 de halteres, e busca que aceita dumbbell, dumbell e halteres.
+- Política de privacidade em Configurações, Sobre e atualizações. Dados só no aparelho, sem conta e sem coleta.
+
 ## v1.5.6 (2026-12-12)
 
 - Ícones de Antes do WOD e Depois do WOD agora mostram um atleta levantando a barra acima da cabeça.

@@ -18,12 +18,18 @@ const DAY_MS = 24 * 3600 * 1000
 /** The top changes of a version, as { icon, text } rows. Functions, so t() reads the language
  *  at the moment the sheet opens. */
 export const NOTES = {
+  '1.5.7': () => [
+    { icon: 'sparkles', text: t('Generic labels: Before the workout, After the workout and Workout of the day.') },
+    { icon: 'moon', text: t('New Athletic dark theme in Settings, Appearance, alongside light, dark and system.') },
+    { icon: 'bolt', text: t('Workout movements now filter by equipment, with 20 dumbbell movements and search that accepts dumbell and halteres.') },
+    { icon: 'info', text: t('Privacy policy is now in Settings, About and updates.') },
+  ],
   '1.5.6': () => [
-    { icon: 'athleteLift', text: t('Before and after the WOD now show an athlete lifting the bar overhead.') },
-    { icon: 'bolt', text: t('Opening from Before or After the WOD shows only the Cross workout tab.') },
+    { icon: 'athleteLift', text: t('Before and after the workout now show an athlete lifting the bar overhead.') },
+    { icon: 'bolt', text: t('Opening from Before or After the workout shows only the Workout of the day tab.') },
   ],
   '1.5.5': () => [
-    { icon: 'barbellFilled', text: t('Before and after the WOD now show a proper barbell with plates on both sides.') },
+    { icon: 'barbellFilled', text: t('Before and after the workout now show a proper barbell with plates on both sides.') },
   ],
   '1.5.4': () => [
     { icon: 'download', text: t('Check for updates now always asks again, so a release published while the app is open shows up right away.') },

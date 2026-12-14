@@ -46,9 +46,9 @@ describe('MobilityDashboard', () => {
 
     clickText('Mobilidade de quadril')
     expect(onPlan).toHaveBeenCalledOnce()
-    clickText('Before the WOD')
+    clickText('Before the workout')
     expect(nav).toHaveBeenCalledWith('/mobility?mode=cross&phase=pre')
-    clickText('After the WOD')
+    clickText('After the workout')
     expect(nav).toHaveBeenCalledWith('/mobility?mode=cross&phase=post')
     clickText('Daily mobility')
     expect(nav).toHaveBeenCalledWith('/mobility?mode=daily')

@@ -100,7 +100,6 @@ export default function Library() {
     <div className="hdr lib-hdr"><div><h1>{t('Exercises')}</h1></div>
       <div className="row lib-hdr-btns" style={{ gap: 6 }}>
         {community && <Button size="sm" variant="tinted" icon="globe" onClick={() => nav('/community')}>{t('Community')}</Button>}
-        <Button size="sm" variant="tinted" onClick={() => nav('/muscles')}><MobilitySilhouette />{t('By muscle')}</Button>
       </div>
       <div className="sub lib-count">{t('{0} mobility and stretching exercises', EXDB.length + ownCount)}</div>
     </div>

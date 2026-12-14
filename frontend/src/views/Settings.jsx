@@ -496,7 +496,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
   const layout = ['list', 'compact', 'focus'].includes(S.workoutView) ? S.workoutView : 'cards'
   const layoutLabel = { cards: t('Cards'), list: t('List'), compact: t('Compact') }[layout]
   const activeProfile = (S.equipProfiles || []).find(p => p.id === S.activeEquipId)
-  const themeLabel = { dark: t('Dark'), light: t('Light'), system: t('System') }[S.theme || 'light'] || t('Light')
+  const themeLabel = { dark: t('Dark'), light: t('Light'), athletic: t('Athletic dark'), system: t('System') }[S.theme || 'light'] || t('Light')
   // The value a root row shows, so most questions are answered without opening the page.
   const preview = {
     workout: () => (S.restSec > 0 ? t('{0} rest', fmtRest(S.restSec)) : t('No rest timer')) + ' · ' + layoutLabel,
@@ -957,6 +957,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             options={[
               { value: 'dark', icon: 'moon', label: t('Dark') },
               { value: 'light', icon: 'sun', label: t('Light') },
+              { value: 'athletic', icon: 'bolt', label: t('Athletic dark') },
               { value: 'system', icon: 'gear', label: t('System') },
             ]}
             value={S.theme || 'light'}
@@ -1165,6 +1166,11 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       {/* The version, where the support template tells people to look for it. On the phone
           build there is no address bar and no about box, so without this there is no way to tell
           which build you are running, or whether an update actually installed. */}
+      <Section>
+        <Row icon="info" iconTint="var(--teal)" title={t('Privacy policy')}
+          subtitle={t('Your data stays on this device. No account, no collection.')} accessory="chevron"
+          onClick={() => window.open('https://github.com/aksenendiego-a11y/Mobilit-Free/blob/main/PRIVACY.md', '_blank', 'noopener')} />
+      </Section>
       <div className="dim small sp-version">
         Free Mobility v{__APP_VERSION__} · {t('free & open source (AGPL v3)')}<br />
         <a href="https://github.com/aksenendiego-a11y/Mobilit-Free" target="_blank" rel="noopener"><span>{t('Source code')}</span></a>
@@ -1334,6 +1340,11 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
             accessory="chevron" onClick={() => nav('/assistants')} className="sp-root-row" />}
         </Section>
       ))}
+      <Section>
+        <Row icon="info" iconTint="var(--teal)" title={t('Privacy policy')}
+          subtitle={t('Your data stays on this device. No account, no collection.')} accessory="chevron"
+          onClick={() => window.open('https://github.com/aksenendiego-a11y/Mobilit-Free/blob/main/PRIVACY.md', '_blank', 'noopener')} />
+      </Section>
       <div className="dim small sp-version">Free Mobility v{__APP_VERSION__}</div>
     </>}
   </div>

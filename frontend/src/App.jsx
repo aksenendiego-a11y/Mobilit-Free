@@ -133,16 +133,16 @@ const scrollPositions = new Map()
 bindUI(useUI)   // lets the shared controls open sheets without importing the store at module scope
 
 // theme === 'system' follows the OS/browser preference instead of a fixed choice.
-const resolveTheme = theme => theme === 'light' || theme === 'dark'
+const resolveTheme = theme => theme === 'light' || theme === 'dark' || theme === 'athletic'
   ? theme
   : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 
 function applyPrefs(theme, accent) {
   const de = document.documentElement
   de.dataset.theme = resolveTheme(theme)
-  applyAccent(de, accent, de.dataset.theme)
+  applyAccent(de, accent, de.dataset.theme === 'light' ? 'light' : 'dark')
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.content = de.dataset.theme === 'light' ? '#f3f8fb' : '#071521'
+  if (meta) meta.content = de.dataset.theme === 'light' ? '#f3f8fb' : de.dataset.theme === 'athletic' ? '#050d1f' : '#071521'
   if (MOBILE) { setSystemBarsLight(de.dataset.theme === 'light'); setSystemAccent(accent) }
 }
 

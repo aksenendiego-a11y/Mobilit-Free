@@ -82,10 +82,10 @@ export default function MobilityDashboard({ S, planName = '', onPlan = null }) {
           stethoscope so it reads on the gradient (the shortcuts sit on the hero).
           from=wod makes the builder show only the Cross tab. */}
       <button type="button" onClick={() => nav('/mobility?mode=cross&phase=pre&from=wod')}>
-        <Icon name="athleteLift" size={30} style={{ color: '#fff' }} /><span>{t('Before the WOD')}</span>
+        <Icon name="athleteLift" size={30} style={{ color: '#fff' }} /><span>{t('Before the workout')}</span>
       </button>
       <button type="button" onClick={() => nav('/mobility?mode=cross&phase=post&from=wod')}>
-        <Icon name="athleteLift" size={30} style={{ color: '#fff' }} /><span>{t('After the WOD')}</span>
+        <Icon name="athleteLift" size={30} style={{ color: '#fff' }} /><span>{t('After the workout')}</span>
       </button>
       <button type="button" onClick={() => nav('/mobility/assessment')}>
         <Icon name="stethoscope" style={{ color: '#fff' }} /><span>{t('Mobility assessment')}</span>

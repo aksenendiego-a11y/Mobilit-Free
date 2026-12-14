@@ -4,6 +4,13 @@ Newest first. Each release is a `## vX.Y.Z (YYYY-MM-DD)` section, and the releas
 GitHub and GitLab are that section, word for word. New work goes under `## Unreleased` until the
 tag. Write it for the people using the app: what changed for them, short, no em dashes.
 
+## v1.5.8 (2026-12-14)
+
+- Acesso por convite: o aplicativo abre bloqueado e só entra com código FM-XXXX-XXXX ou como administrador.
+- Solicitar acesso pelo WhatsApp ou e-mail direto da tela de entrada.
+- Painel do administrador neste aparelho para gerar, revogar e reativar códigos. Sem servidor nesta versão.
+- Tema Escuro atlético como padrão em instalações novas, alternável em Configurações, Aparência.
+
 ## v1.5.7 (2026-12-14)
 
 - Rótulos genéricos: Antes do treino, Depois do treino e Treino do dia, sem marcas de terceiros nas telas. Nomes dos exercícios continuam em inglês.

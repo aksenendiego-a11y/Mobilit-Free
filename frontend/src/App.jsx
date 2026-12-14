@@ -70,6 +70,7 @@ import { useAnimPacksBoot, useAnimOffer } from './components/Animations.jsx'
 import { useNfcTagLinks } from './components/Nfc.jsx'
 import { useRoutineLinks } from './components/RoutineShare.jsx'
 import Login from './views/Login.jsx'
+import InviteGate, { inviteUnlocked } from './components/InviteGate.jsx'
 import PermissionSteps from './views/PermissionSteps.jsx'
 import Home from './views/Home.jsx'
 import { tintCss } from './lib/streak-icons.js'
@@ -370,9 +371,10 @@ function Shell() {
   }, [inWorkout])
   // The chat owns the bottom of the screen as well: its composer sits where the tabs would be.
   // The first-launch card has no tabs either: they changed the route behind it.
-  const noTabs = inWorkout || loc.pathname === '/coach' || permSteps
+  const noTabs = !inviteOk || inWorkout || loc.pathname === '/coach' || permSteps
 
-  const authed = user || isGuest
+  const [inviteOk, setInviteOk] = useState(() => inviteUnlocked())
+  const authed = (user || isGuest) && inviteOk
   // The first setup is through (local-only first launch, and the phone's permission
   // steps): "Want a 1-minute tour?" once, on a profile with nothing logged yet, or "Finish the
   // tour?" once after one was closed halfway (lib/tour.js). In the first idle moment after the
@@ -397,7 +399,7 @@ function Shell() {
     </div>
   )
 
-  const view = l => (!authed ? <Login /> : permSteps ? <PermissionSteps /> : (
+  const view = l => (!inviteOk ? <InviteGate onUnlock={() => setInviteOk(true)} /> : !authed ? <Login /> : permSteps ? <PermissionSteps /> : (
     <Routes location={l}>
       <Route path="/home" element={<Home />} />
       {/* A module switched off (Settings → Modules, lib/modules.js) takes its screens with it: the

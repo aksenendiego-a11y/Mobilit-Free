@@ -1,0 +1,30 @@
+// Free Mobility — online invite validation. Separate Worker from ../worker.js
+// (the opengym.ch failover): deploying this one never touches that one.
+// Full step-by-step for Diego: README.md in this folder.
+//
+// Secrets (never in this file, never in chat): ADMIN_SETUP_TOKEN, CODE_PEPPER
+//   npx wrangler secret put ADMIN_SETUP_TOKEN -c cloudflare/invites/wrangler.jsonc
+//   npx wrangler secret put CODE_PEPPER       -c cloudflare/invites/wrangler.jsonc
+{
+  "name": "free-mobility-invites",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "free-mobility-invites",
+      // Filled in after: npx wrangler d1 create free-mobility-invites
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Days a device may keep working offline after its last successful
+    // online validation. The app reads the value the API returns.
+    "GRACE_DAYS": "7",
+    // CORS origin for browser calls. The Android app sends no fixed web
+    // origin, and auth is a bearer token (no cookies), so "*" is the default.
+    "ALLOWED_ORIGIN": "*"
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"free-mobility-invites-worker","private":true,"scripts":{"db:migrate:remote":"npx wrangler d1 migrations apply free-mobility-invites --remote -c wrangler.jsonc","deploy":"npx wrangler deploy -c wrangler.jsonc","dev":"npx wrangler dev -c wrangler.jsonc","test":"node --test worker.test.mjs"},"type":"module"}

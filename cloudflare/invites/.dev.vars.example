@@ -1,0 +1,4 @@
+# Local dev only: copy to .dev.vars (gitignored) with throwaway values.
+# Production secrets go through: npx wrangler secret put <NAME> -c wrangler.jsonc
+CODE_PEPPER=dev-only-pepper-change-me
+ADMIN_SETUP_TOKEN=dev-only-setup-token-change-me

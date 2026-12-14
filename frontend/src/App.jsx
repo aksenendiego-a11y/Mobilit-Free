@@ -71,6 +71,7 @@ import { useNfcTagLinks } from './components/Nfc.jsx'
 import { useRoutineLinks } from './components/RoutineShare.jsx'
 import Login from './views/Login.jsx'
 import InviteGate, { inviteUnlocked } from './components/InviteGate.jsx'
+import { INVITE_ONLINE, onlineRevalidate } from './lib/invite.js'
 import PermissionSteps from './views/PermissionSteps.jsx'
 import Home from './views/Home.jsx'
 import { tintCss } from './lib/streak-icons.js'
@@ -374,6 +375,15 @@ function Shell() {
   const noTabs = !inviteOk || inWorkout || loc.pathname === '/coach' || permSteps
 
   const [inviteOk, setInviteOk] = useState(() => inviteUnlocked())
+  // Online invites: revalidate the device token on open. A definitive refusal
+  // (revoked/expired) locks the gate again; a network error changes nothing
+  // and the offline grace period in lib/invite.js decides. Local mode: no-op.
+  useEffect(() => {
+    if (!INVITE_ONLINE) return
+    let live = true
+    onlineRevalidate().then(r => { if (live && r.definitive) setInviteOk(false) })
+    return () => { live = false }
+  }, [])
   const authed = (user || isGuest) && inviteOk
   // The first setup is through (local-only first launch, and the phone's permission
   // steps): "Want a 1-minute tour?" once, on a profile with nothing logged yet, or "Finish the

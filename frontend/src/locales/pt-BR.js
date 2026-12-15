@@ -4495,6 +4495,7 @@ export const PT_BR_OVERRIDES = {
   "Your data stays on this device. No account, no collection.": "Seus dados ficam neste aparelho. Sem conta, sem coleta.",
   "Generic labels: Before the workout, After the workout and Workout of the day.": "Rótulos genéricos: Antes do treino, Depois do treino e Treino do dia.",
   "New Athletic dark theme in Settings, Appearance, alongside light, dark and system.": "Novo tema Escuro atlético em Configurações, Aparência, ao lado de claro, escuro e sistema.",
+  "Athletic dark is back as the app background on existing installs too. Pick another theme in Settings, Appearance and your choice stays.": "O Escuro atlético voltou a ser o fundo do aplicativo também em instalações existentes. Se trocar o tema em Configurações, Aparência, sua escolha fica.",
   "Workout movements now filter by equipment, with 20 dumbbell movements and search that accepts dumbell and halteres.": "Movimentos do treino agora filtram por equipamento, com 20 movimentos de halteres e busca que aceita dumbell e halteres.",
   "Privacy policy is now in Settings, About and updates.": "A política de privacidade agora está em Configurações, Sobre e atualizações.",
   "Before and after the workout now show an athlete lifting the bar overhead.": "Antes e Depois do treino agora mostram um atleta levantando a barra acima da cabeça.",

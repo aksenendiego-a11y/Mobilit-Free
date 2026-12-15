@@ -28,7 +28,7 @@ describe('the two defaults', () => {
     expect(ACCENTS.brand).toBe('#a3e635')
     expect(ACCENTS.lime).toBe('#30d158')
     expect(DEF.accent).toBe('sky')
-    expect(DEF.theme).toBe('light')
+    expect(DEF.theme).toBe('athletic')
   })
   it('the brand green comes first in the picker, the old one stays as Classic green', () => {
     expect(Object.keys(ACCENTS)[0]).toBe('sky')
@@ -73,6 +73,13 @@ describe('a copy saved on this device before 1.4.5', () => {
     localStorage.setItem(KEY, JSON.stringify({ ...clone(DEF), accent: 'custom', accentCustom: '#FF00AA' }))
     const S = await boot()
     expect(accentValue(S)).toBe('#ff00aa')
+  })
+  it('saved on the old light default: boots athletic dark, explicit light after migration stays', async () => {
+    localStorage.setItem(KEY, JSON.stringify({ ...clone(DEF), theme: 'light', themeAthleticDefault: false }))
+    expect((await boot()).theme).toBe('athletic')
+    vi.resetModules()
+    localStorage.setItem(KEY, JSON.stringify({ ...clone(DEF), theme: 'light', themeAthleticDefault: true }))
+    expect((await boot()).theme).toBe('light')
   })
   it('an empty saved object (storage that held only {}) is a profile, not a fresh install', async () => {
     localStorage.setItem(KEY, '{}')

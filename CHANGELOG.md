@@ -4,6 +4,10 @@ Newest first. Each release is a `## vX.Y.Z (YYYY-MM-DD)` section, and the releas
 GitHub and GitLab are that section, word for word. New work goes under `## Unreleased` until the
 tag. Write it for the people using the app: what changed for them, short, no em dashes.
 
+## v1.5.10 (2026-12-15)
+
+- Correção: o tema Escuro atlético volta a ser o fundo do aplicativo também em instalações existentes. O tema claro salvo pelas versões antigas é migrado uma única vez; quem trocar o tema depois em Configurações, Aparência, mantém a própria escolha.
+
 ## v1.5.9 (2026-12-15)
 
 - Correção: o aplicativo abria numa tela escura vazia na 1.5.8. A tela de acesso por convite e o tema Escuro atlético voltam a aparecer normalmente, sem perder dados.

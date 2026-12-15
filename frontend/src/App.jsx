@@ -372,9 +372,8 @@ function Shell() {
   }, [inWorkout])
   // The chat owns the bottom of the screen as well: its composer sits where the tabs would be.
   // The first-launch card has no tabs either: they changed the route behind it.
-  const noTabs = !inviteOk || inWorkout || loc.pathname === '/coach' || permSteps
-
   const [inviteOk, setInviteOk] = useState(() => inviteUnlocked())
+  const noTabs = !inviteOk || inWorkout || loc.pathname === '/coach' || permSteps
   // Online invites: revalidate the device token on open. A definitive refusal
   // (revoked/expired) locks the gate again; a network error changes nothing
   // and the offline grace period in lib/invite.js decides. Local mode: no-op.

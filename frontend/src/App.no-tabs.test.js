@@ -12,4 +12,11 @@ describe('first launch', () => {
     expect(app).not.toContain('needsMobileOnboarding')
     expect(app).toMatch(/\{!noTabs && <TabBar /)
   })
+
+  it('declares inviteOk before noTabs reads it (1.5.8 blank-screen regression)', () => {
+    // const is in the temporal dead zone until its declaration runs: reading
+    // inviteOk in noTabs before the useState line threw on every render and
+    // left only the dark boot background on screen.
+    expect(app.indexOf('const [inviteOk')).toBeLessThan(app.indexOf('const noTabs'))
+  })
 })

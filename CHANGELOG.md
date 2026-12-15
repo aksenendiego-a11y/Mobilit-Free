@@ -4,6 +4,10 @@ Newest first. Each release is a `## vX.Y.Z (YYYY-MM-DD)` section, and the releas
 GitHub and GitLab are that section, word for word. New work goes under `## Unreleased` until the
 tag. Write it for the people using the app: what changed for them, short, no em dashes.
 
+## v1.5.9 (2026-12-15)
+
+- Correção: o aplicativo abria numa tela escura vazia na 1.5.8. A tela de acesso por convite e o tema Escuro atlético voltam a aparecer normalmente, sem perder dados.
+
 ## v1.5.8 (2026-12-14)
 
 - Acesso por convite: o aplicativo abre bloqueado e só entra com código FM-XXXX-XXXX ou como administrador.

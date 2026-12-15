@@ -18,6 +18,9 @@ const DAY_MS = 24 * 3600 * 1000
 /** The top changes of a version, as { icon, text } rows. Functions, so t() reads the language
  *  at the moment the sheet opens. */
 export const NOTES = {
+  '1.5.9': () => [
+    { icon: 'lock', text: t('Fixed the blank dark screen on opening: invite access and the Athletic dark theme show normally again.') },
+  ],
   '1.5.8': () => [
     { icon: 'lock', text: t('Invite-only access: the app opens locked and only enters with an invite code or as administrator.') },
     { icon: 'moon', text: t('Athletic dark is now the default theme on new installs.') },

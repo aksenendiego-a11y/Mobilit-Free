@@ -4,6 +4,10 @@ Newest first. Each release is a `## vX.Y.Z (YYYY-MM-DD)` section, and the releas
 GitHub and GitLab are that section, word for word. New work goes under `## Unreleased` until the
 tag. Write it for the people using the app: what changed for them, short, no em dashes.
 
+## v1.5.11 (2026-12-16)
+
+- Correção: no tema Escuro atlético, o cartão principal da tela inicial agora é azul-marinho profundo com cartões escuros e acentos teal e lima. Antes ele continuava azul claro sobre o fundo escuro.
+
 ## v1.5.10 (2026-12-15)
 
 - Correção: o tema Escuro atlético volta a ser o fundo do aplicativo também em instalações existentes. O tema claro salvo pelas versões antigas é migrado uma única vez; quem trocar o tema depois em Configurações, Aparência, mantém a própria escolha.

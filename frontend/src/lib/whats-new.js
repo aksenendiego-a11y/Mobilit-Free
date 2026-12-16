@@ -18,6 +18,9 @@ const DAY_MS = 24 * 3600 * 1000
 /** The top changes of a version, as { icon, text } rows. Functions, so t() reads the language
  *  at the moment the sheet opens. */
 export const NOTES = {
+  '1.5.11': () => [
+    { icon: 'moon', text: t('Athletic dark now paints the main home card deep navy too, with dark inner cards and teal and lime accents. No more light blue card on the dark background.') },
+  ],
   '1.5.10': () => [
     { icon: 'moon', text: t('Athletic dark is back as the app background on existing installs too. Pick another theme in Settings, Appearance and your choice stays.') },
   ],

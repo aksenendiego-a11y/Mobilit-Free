@@ -4916,6 +4916,32 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
   .mobility-shortcuts{grid-template-columns:repeat(2,1fr)}
   .mobility-shortcuts button{min-height:62px}
 }
+/* Athletic dark hero/cards (1.5.11): the base hero gradient above is the light
+   blue-to-teal wash and ignores the theme tokens, so on the athletic theme the
+   whole main card stayed light blue over the dark background. Deep navy card,
+   dark inner cards with a teal hairline, teal/lime only as accents. */
+:root[data-theme="athletic"] .mobility-hero{
+  background:linear-gradient(145deg,#050d1f 0%,#081a38 46%,#083344 100%);
+  box-shadow:inset 0 0 0 1px rgba(45,212,191,.28),var(--hero-shadow);
+}
+:root[data-theme="athletic"] .mobility-hero::after{background:rgba(45,212,191,.10)}
+:root[data-theme="athletic"] .mobility-eyebrow{color:#a3e635}
+:root[data-theme="athletic"] .mobility-hero-link{background:rgba(45,212,191,.14);box-shadow:inset 0 0 0 1px rgba(45,212,191,.4);color:#5eead4}
+:root[data-theme="athletic"] .score-ring{
+  background:radial-gradient(circle at center,#081a38 0 58%,transparent 59%),conic-gradient(#2dd4bf calc(var(--score)*1%),rgba(94,234,212,.18) 0);
+  box-shadow:inset 0 0 0 1px rgba(45,212,191,.35),0 14px 30px rgba(0,0,0,.4);
+}
+:root[data-theme="athletic"] .mobility-stat,
+:root[data-theme="athletic"] .mobility-shortcuts button{
+  background:rgba(11,29,56,.82);box-shadow:inset 0 0 0 1px rgba(45,212,191,.26);
+}
+:root[data-theme="athletic"] .mobility-stat-icon{background:rgba(45,212,191,.16);color:#5eead4}
+:root[data-theme="athletic"] .mobility-plan{background:#0b1d38;color:#f4fbff;box-shadow:inset 0 0 0 1px rgba(45,212,191,.32),0 12px 28px rgba(0,0,0,.35)}
+:root[data-theme="athletic"] .mobility-plan-icon{background:rgba(163,230,53,.16);color:#a3e635}
+:root[data-theme="athletic"] .mobility-plan-label{color:#5eead4}
+:root[data-theme="athletic"] .mobility-plan .chev{color:#5eead4}
+:root[data-theme="athletic"] .settings-hero{background:linear-gradient(145deg,#050d1f 0%,#081a38 46%,#083344 100%);box-shadow:inset 0 0 0 1px rgba(45,212,191,.28),var(--hero-shadow)}
+:root[data-theme="athletic"] .assessment-score .score-ring{background:radial-gradient(circle at center,#081a38 0 58%,transparent 59%),conic-gradient(#2dd4bf calc(var(--score)*1%),rgba(94,234,212,.18) 0)}
 /* Mobility screens: larger, calmer sections and pill choices. */
 .mobility-page .card{padding:22px}
 /* Section titles only: styling .sect itself made every paragraph inside a

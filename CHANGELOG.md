@@ -4,6 +4,10 @@ Newest first. Each release is a `## vX.Y.Z (YYYY-MM-DD)` section, and the releas
 GitHub and GitLab are that section, word for word. New work goes under `## Unreleased` until the
 tag. Write it for the people using the app: what changed for them, short, no em dashes.
 
+## v1.5.12 (2026-12-17)
+
+- A tela de código de acesso foi removida: o aplicativo e o PWA abrem direto, sem código de convite ou senha de administrador, mantendo os dados e as funções de Configurações.
+
 ## v1.5.11 (2026-12-16)
 
 - Correção: no tema Escuro atlético, o cartão principal da tela inicial agora é azul-marinho profundo com cartões escuros e acentos teal e lima. Antes ele continuava azul claro sobre o fundo escuro.

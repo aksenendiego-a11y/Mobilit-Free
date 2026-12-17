@@ -46,7 +46,21 @@ export const ASSESSMENT_AREAS = [
     instructions: 'Standing, raise the straight arm forward and up as far as you can without leaning back or shrugging, and hold the limit for 2 seconds.',
     instructionsPt: 'Em pé, levante o braço esticado para a frente e para cima o máximo que conseguir, sem inclinar o tronco para trás nem encolher o ombro, e segure o limite por 2 segundos.',
     avoid: 'Do not bend the elbow, rotate the wrist or arch your lower back to gain angle.',
-    avoidPt: 'Não dobre o cotovelo, não gire o punho e não arqueie a lombar para ganhar ângulo.',
+    avoidPt: 'Evite: dobrar o cotovelo, girar o punho ou arquear as costas.',
+    steps: [
+      'Stand up. Keep your arm down, next to your body.',
+      'Hold the phone in the hand of that arm. Screen facing you, top of the phone up.',
+      'Tap the start button. Do not move yet.',
+      'Raise your straight arm forward and up, as high as you can.',
+      'Stop at your limit. Hold still for 2 seconds. The app saves by itself.',
+    ],
+    stepsPt: [
+      'Fique em pé. Deixe o braço para baixo, encostado no corpo.',
+      'Segure o celular na mão desse braço. Tela virada para você, topo do celular para cima.',
+      'Toque no botão de começar. Não se mexa ainda.',
+      'Levante o braço esticado para a frente e para cima, o mais alto que conseguir.',
+      'Pare no seu limite. Fique parado por 2 segundos. O app salva sozinho.',
+    ],
   },
   {
     id: 'overhead', name: 'Overhead', pt: 'Acima da cabeça', regions: ['ombro', 'toracica'], test: '20040', referenceDeg: 180,
@@ -55,7 +69,21 @@ export const ASSESSMENT_AREAS = [
     instructions: 'With heels, lower back and head touching the wall, raise both straight arms overhead toward the wall as far as you can, and hold the limit for 2 seconds.',
     instructionsPt: 'Com calcanhares, lombar e cabeça encostados na parede, levante os dois braços esticados acima da cabeça em direção à parede o máximo que conseguir, e segure o limite por 2 segundos.',
     avoid: 'Keep ribs down: if the lower back leaves the wall, the angle is coming from the spine, not the shoulders.',
-    avoidPt: 'Mantenha as costelas para baixo: se a lombar sair da parede, o ângulo está vindo da coluna, não dos ombros.',
+    avoidPt: 'Evite: tirar a lombar da parede. Se sair, você foi longe demais.',
+    steps: [
+      'Stand with your back to a wall. Heels, lower back and head touching the wall.',
+      'Hold the phone with both hands in front of your thighs. Screen facing you.',
+      'Tap the start button. Do not move yet.',
+      'Raise both straight arms up, toward the wall behind you.',
+      'Stop at your limit. Hold still for 2 seconds. The app saves by itself.',
+    ],
+    stepsPt: [
+      'Fique de costas para uma parede. Calcanhares, lombar e cabeça encostados na parede.',
+      'Segure o celular com as duas mãos na frente das coxas. Tela virada para você.',
+      'Toque no botão de começar. Não se mexa ainda.',
+      'Levante os dois braços esticados para cima, em direção à parede atrás de você.',
+      'Pare no seu limite. Fique parado por 2 segundos. O app salva sozinho.',
+    ],
   },
   {
     id: 'quadril', name: 'Hips', pt: 'Quadril', regions: ['quadril'], test: '20008', referenceDeg: 120,
@@ -64,7 +92,21 @@ export const ASSESSMENT_AREAS = [
     instructions: 'With the other leg straight on the floor, bring the knee toward your chest as far as you can, and hold the limit for 2 seconds.',
     instructionsPt: 'Com a outra perna esticada no chão, traga o joelho em direção ao peito o máximo que conseguir, e segure o limite por 2 segundos.',
     avoid: 'Do not let the pelvis roll or the straight leg lift; that steals angle from the hip.',
-    avoidPt: 'Não deixe a pelve girar nem a perna esticada levantar; isso rouba ângulo do quadril.',
+    avoidPt: 'Evite: girar o quadril ou levantar a perna que está no chão.',
+    steps: [
+      'Lie on your back. One leg straight on the floor.',
+      'Put the phone flat on the front of the other thigh. Screen up, top toward the knee. Press it to the thigh and do not let it slide.',
+      'Tap the start button. Do not move yet.',
+      'Bring that knee toward your chest, as far as you can. Keep holding the phone on the thigh.',
+      'Stop at your limit. Hold still for 2 seconds. The app saves by itself.',
+    ],
+    stepsPt: [
+      'Deite de costas. Uma perna fica esticada no chão.',
+      'Apoie o celular deitado na frente da outra coxa. Tela para cima, topo em direção ao joelho. Pressione contra a coxa e não deixe escorregar.',
+      'Toque no botão de começar. Não se mexa ainda.',
+      'Traga esse joelho em direção ao peito, o máximo que conseguir. Continue segurando o celular na coxa.',
+      'Pare no seu limite. Fique parado por 2 segundos. O app salva sozinho.',
+    ],
   },
   {
     id: 'cadeia', name: 'Posterior chain', pt: 'Cadeia posterior', regions: ['lombar', 'quadril'], test: '20231', referenceDeg: 100,
@@ -73,7 +115,21 @@ export const ASSESSMENT_AREAS = [
     instructions: 'Keeping the knee straight and the other leg on the floor, raise the leg as far as you can, and hold the limit for 2 seconds.',
     instructionsPt: 'Mantendo o joelho esticado e a outra perna no chão, levante a perna o máximo que conseguir, e segure o limite por 2 segundos.',
     avoid: 'Do not bend the knee or roll the pelvis; stop before pain or tingling.',
-    avoidPt: 'Não dobre o joelho nem gire a pelve; pare antes de dor ou formigamento.',
+    avoidPt: 'Evite: dobrar o joelho ou girar o quadril. Pare se doer ou formigar.',
+    steps: [
+      'Lie on your back. One leg stays on the floor.',
+      'Put the phone flat on the shin of the other leg. Screen up, top toward the knee. Press it to the shin and do not let it slide.',
+      'Tap the start button. Do not move yet.',
+      'Raise that leg with the knee straight, as high as you can. Keep holding the phone on the shin.',
+      'Stop at your limit. Hold still for 2 seconds. The app saves by itself.',
+    ],
+    stepsPt: [
+      'Deite de costas. Uma perna fica no chão.',
+      'Apoie o celular deitado na canela da outra perna. Tela para cima, topo em direção ao joelho. Pressione contra a canela e não deixe escorregar.',
+      'Toque no botão de começar. Não se mexa ainda.',
+      'Levante essa perna com o joelho esticado, o mais alto que conseguir. Continue segurando o celular na canela.',
+      'Pare no seu limite. Fique parado por 2 segundos. O app salva sozinho.',
+    ],
   },
   {
     id: 'tornozelo', name: 'Ankles', pt: 'Tornozelo', regions: ['tornozelo', 'panturrilha'], test: '20044', referenceDeg: 40,
@@ -82,7 +138,21 @@ export const ASSESSMENT_AREAS = [
     instructions: 'Foot flat on the floor, drive the knee forward over the toes as far as you can without the heel lifting, and hold the limit for 2 seconds.',
     instructionsPt: 'Com o pé inteiro no chão, avance o joelho sobre os dedos o máximo que conseguir sem o calcanhar levantar, e segure o limite por 2 segundos.',
     avoid: 'The heel must stay down and the knee must track over the second toe, not collapse inward.',
-    avoidPt: 'O calcanhar precisa ficar no chão e o joelho deve ir na direção do segundo dedo, sem cair para dentro.',
+    avoidPt: 'Evite: levantar o calcanhar ou deixar o joelho cair para dentro.',
+    steps: [
+      'Stand facing a wall, close to it. Foot flat on the floor.',
+      'Press the phone flat against the front of your shin. Screen facing you, top up. Do not let it slide.',
+      'Tap the start button. Do not move yet.',
+      'Bend the knee forward, over your toes, as far as you can. The heel stays on the floor.',
+      'Stop at your limit. Hold still for 2 seconds. The app saves by itself.',
+    ],
+    stepsPt: [
+      'Fique em pé, de frente e perto de uma parede. Pé inteiro no chão.',
+      'Pressione o celular deitado na frente da canela. Tela virada para você, topo para cima. Não deixe escorregar.',
+      'Toque no botão de começar. Não se mexa ainda.',
+      'Avance o joelho para a frente, sobre os dedos do pé, o máximo que conseguir. O calcanhar fica no chão.',
+      'Pare no seu limite. Fique parado por 2 segundos. O app salva sozinho.',
+    ],
   },
   {
     id: 'toracica', name: 'Thoracic spine', pt: 'Torácica', regions: ['toracica', 'escapular'], test: '20248', referenceDeg: 45,
@@ -91,7 +161,21 @@ export const ASSESSMENT_AREAS = [
     instructions: 'Rotate the trunk to one side as far as you can without moving the hips or knees, and hold the limit for 2 seconds.',
     instructionsPt: 'Gire o tronco para um lado o máximo que conseguir, sem mexer o quadril nem os joelhos, e segure o limite por 2 segundos.',
     avoid: 'Rotation depends less on gravity than the other tests, so calibrate carefully and do not lean sideways to gain angle.',
-    avoidPt: 'A rotação depende menos da gravidade que os outros testes, então calibre com cuidado e não incline o tronco para o lado para ganhar ângulo.',
+    avoidPt: 'Evite: inclinar o tronco para o lado. É girar, não inclinar.',
+    steps: [
+      'Sit down. Knees together, feet flat on the floor. Your hips do not move in this test.',
+      'Hold the phone flat on the middle of your chest with both hands. Screen facing out.',
+      'Tap the start button. Do not move yet.',
+      'Turn your trunk to one side, as far as you can. Hips and knees stay still.',
+      'Stop at your limit. Hold still for 2 seconds. The app saves by itself.',
+    ],
+    stepsPt: [
+      'Sente-se. Joelhos juntos, pés no chão. Neste teste, o quadril não se mexe.',
+      'Segure o celular deitado no meio do peito com as duas mãos. Tela virada para fora.',
+      'Toque no botão de começar. Não se mexa ainda.',
+      'Gire o tronco para um lado, o máximo que conseguir. Quadril e joelhos ficam parados.',
+      'Pare no seu limite. Fique parado por 2 segundos. O app salva sozinho.',
+    ],
   },
 ]
 
@@ -114,6 +198,11 @@ export function assessmentAreaInstructions(area, lang) {
 export function assessmentAreaPhone(area, lang) {
   if (!area) return ''
   return String(lang || '').startsWith('pt') ? area.phonePt : area.phone
+}
+
+export function assessmentAreaSteps(area, lang) {
+  if (!area) return []
+  return String(lang || '').startsWith('pt') ? (area.stepsPt || []) : (area.steps || [])
 }
 
 export function assessmentAreaAvoid(area, lang) {

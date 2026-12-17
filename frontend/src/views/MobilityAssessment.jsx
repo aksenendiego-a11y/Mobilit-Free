@@ -13,7 +13,7 @@ import { useStore } from '../store/useStore.js'
 import { t, getLang } from '../lib/i18n.js'
 import {
   ASSESSMENT_AREAS, angleBetweenOrientations, assessmentAreaAvoid,
-  assessmentAreaInstructions, assessmentAreaLabel, assessmentAreaPhone,
+  assessmentAreaLabel, assessmentAreaSteps,
   assessmentDelta, assessmentMethodLabel, createGyroAssessment,
   initialHoldState, latestAssessment, scoreBand, scoreBandLabel,
   scoreFromAngle, updateHold,
@@ -179,8 +179,9 @@ export default function MobilityAssessment() {
       <Section title={t('Test {0} of {1}', step + 1, ASSESSMENT_AREAS.length)}>
         <h2>{assessmentAreaLabel(area, lang)}</h2>
         <GyroIllustration areaId={area.id} title={assessmentAreaLabel(area, lang)} />
-        <p><strong>{t('Phone:')}</strong> {assessmentAreaPhone(area, lang)}</p>
-        <p>{assessmentAreaInstructions(area, lang)}</p>
+        <ol className="assessment-steps">
+          {assessmentAreaSteps(area, lang).map(stepText => <li key={stepText}>{stepText}</li>)}
+        </ol>
         <p className="sub">{assessmentAreaAvoid(area, lang)}</p>
         <p className="sub">{t('Reference: {0}°. Stop if it hurts — never force the movement.', area.referenceDeg)}</p>
 

@@ -18,6 +18,9 @@ const DAY_MS = 24 * 3600 * 1000
 /** The top changes of a version, as { icon, text } rows. Functions, so t() reads the language
  *  at the moment the sheet opens. */
 export const NOTES = {
+  '1.5.13': () => [
+    { icon: 'sparkles', text: t('The mobility assessment now explains each test in short numbered steps: where the phone goes, the position, the movement and when to stop. Same tests, same measurement.') },
+  ],
   '1.5.12': () => [
     { icon: 'sparkles', text: t('The access-code screen is gone: the app opens directly, with your data and Settings kept.') },
   ],

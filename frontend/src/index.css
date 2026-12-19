@@ -4962,6 +4962,17 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .mobility-page .seg{border-radius:16px;padding:4px;background:var(--surface-2)}
 .mobility-page .seg button{min-height:44px;border-radius:12px;font-weight:600}
 .mobility-page .item{border-radius:20px}
+/* Ready-made plans ("Planos prontos"): one tappable card per joint plan,
+   the chosen one ringed in the accent, level tag on the right. */
+.preset-card{display:flex;align-items:center;gap:12px;width:100%;text-align:start;
+  background:var(--surface-2);border:1px solid var(--sep);
+  border:1px solid color-mix(in srgb,var(--sep) 45%,transparent);
+  border-radius:20px;padding:16px;min-height:68px;color:var(--label);font:inherit;cursor:pointer}
+.preset-card .grow{flex:1;min-width:0}
+.preset-card .tt{display:block;font-weight:650}
+.preset-card .ss{display:block;margin-top:2px;color:var(--label-2);font-size:var(--fs-subhead);line-height:1.4}
+.preset-card.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.preset-card:active{transform:scale(var(--press-scale-card))}
 .weekly-day{margin-top:14px;padding:16px;border-radius:20px;background:var(--surface-2)}
 .weekly-day:first-of-type{margin-top:10px}
 .weekly-day .tt{font-weight:650}

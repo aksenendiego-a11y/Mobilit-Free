@@ -18,6 +18,9 @@ const DAY_MS = 24 * 3600 * 1000
 /** The top changes of a version, as { icon, text } rows. Functions, so t() reads the language
  *  at the moment the sheet opens. */
 export const NOTES = {
+  '1.5.14': () => [
+    { icon: 'sparkles', text: t('Exercise photos now show the start and finish position, and ready-made ankle, hip, shoulder and athlete plans adapt their level to your mobility assessment.') },
+  ],
   '1.5.13': () => [
     { icon: 'sparkles', text: t('The mobility assessment now explains each test in short numbered steps: where the phone goes, the position, the movement and when to stop. Same tests, same measurement.') },
   ],

@@ -15,6 +15,7 @@ import { REGIONS, regionById, regionLabel } from '../lib/mobility-regions.js'
 import { CROSS_MOVEMENTS, EQUIPMENT_FILTERS, crossMovementLabel, movementEquipment, resolveCrossMovement } from '../lib/cross-mobility-map.js'
 import { buildMobilityPlan, buildCrossPlan, planToRoutine, MOBILITY_DURATIONS } from '../lib/mobility-planner.js'
 import { latestAssessment, scoreBand, scoreBandLabel } from '../lib/mobility-assessment.js'
+import { PRESET_PLANS, presetById, presetLabel, presetFocus, presetScore, levelForScore, levelLabel, buildPresetPlan, athleteDiagnosis, athleteAreaLabel, buildAthletePlan } from '../lib/mobility-presets.js'
 import { buildWeeklyPlan, isWeeklyPlan, weeklyDayStatus, WEEK_ORDER, DEFAULT_WEEKDAYS } from '../lib/mobility-weekly.js'
 import { DAYN, fmtDate, todayISO } from '../lib/format.js'
 import { Button, Section, Segmented, TextField } from '../components/ui.jsx'
@@ -29,11 +30,14 @@ export default function MobilityBuilder() {
   const assessment = latestAssessment(S.mobilityAssessments || [])
   const [params] = useSearchParams()
   const weeklyPlan = isWeeklyPlan(S.mobilityWeeklyPlan) ? S.mobilityWeeklyPlan : null
-  const [mode, setMode] = useState(['cross', 'weekly'].includes(params.get('mode')) ? params.get('mode') : 'daily')
+  const [mode, setMode] = useState(['cross', 'weekly', 'preset'].includes(params.get('mode')) ? params.get('mode') : 'daily')
   const [weekdays, setWeekdays] = useState(weeklyPlan?.weekdays?.length ? weeklyPlan.weekdays : DEFAULT_WEEKDAYS)
   const [weeklyMinutes, setWeeklyMinutes] = useState(weeklyPlan?.minutes || 10)
   const [savedDays, setSavedDays] = useState({})
   const [regions, setRegions] = useState(['quadril', 'ombro'])
+  const [presetId, setPresetId] = useState('quadril')
+  const [levelOverride, setLevelOverride] = useState(null)
+  const [athleteDelta, setAthleteDelta] = useState(0)
   const [minutes, setMinutes] = useState(10)
   const [phase, setPhase] = useState(params.get('phase') === 'post' ? 'post' : 'pre')
   // Entered from the Before/After the workout shortcuts: only the Cross tab, since
@@ -54,7 +58,12 @@ export default function MobilityBuilder() {
   const generate = () => {
     setError('')
     setSavedId(null)
-    if (mode === 'daily') {
+    if (mode === 'preset') {
+      setPlan(presetId === 'atleta'
+        ? buildAthletePlan({ minutes, assessment, levelDelta: athleteDelta })
+        : buildPresetPlan({ presetId, minutes, assessment, levelOverride }))
+      setUnresolved([])
+    } else if (mode === 'daily') {
       if (!regions.length) { setError(t('Pick at least one region.')); return }
       setPlan(buildMobilityPlan({ regions, minutes, phase: 'daily', assessment }))
       setUnresolved([])
@@ -82,7 +91,13 @@ export default function MobilityBuilder() {
 
   const save = (startAfter) => {
     if (!plan) return
-    const routine = planToRoutine(plan)
+    const routine = plan.kind === 'preset'
+      ? planToRoutine(plan, `${presetLabel(presetById(plan.presetId), lang)} — ${t('Level {0}', plan.level)}`)
+      : plan.kind === 'athlete'
+        ? planToRoutine(plan, plan.focus.length
+          ? `${t('Athlete plan')} — ${t('Focus: {0}', plan.diagnosis.filter(a => plan.focus.includes(a.id)).slice(0, 2).map(a => athleteAreaLabel(a, lang)).join(', '))}`
+          : t('Athlete plan'))
+        : planToRoutine(plan)
     update(s => { s.routines.push(routine) })
     setSavedId(routine.id)
     if (startAfter) startOrPreview([routine.id])
@@ -146,6 +161,7 @@ export default function MobilityBuilder() {
         ? [{ value: 'cross', label: t('Workout of the day') }]
         : [
           { value: 'daily', label: t('Daily mobility') },
+          { value: 'preset', label: t('Ready plans') },
           { value: 'weekly', label: t('Weekly plan') },
           { value: 'cross', label: t('Workout of the day') },
         ]} value={mode} onChange={v => { setMode(v); setPlan(null); setSavedId(null); setError('') }} />
@@ -209,6 +225,76 @@ export default function MobilityBuilder() {
       </Section>
     </>}
 
+    {mode === 'preset' && <Section title={t('Ready plans')}
+      footer={t('The level comes from your mobility assessment: low mobility never gets a harder exercise.')}>
+      <div className="list">
+        <button type="button"
+          className={'preset-card' + (presetId === 'atleta' ? ' on' : '')}
+          aria-pressed={presetId === 'atleta'}
+          onClick={() => { setPresetId('atleta'); setAthleteDelta(0); setPlan(null); setSavedId(null); setError('') }}>
+          <span className="grow">
+            <span className="tt">{t('Athlete plan')}</span>
+            <span className="ss">{t('Whole body from your assessment, with focus on what needs work.')}</span>
+            <span className="ss">{assessment
+              ? t('Focus: {0}', athleteDiagnosis(assessment).filter(a => a.status === 'priority' || a.status === 'improve').map(a => athleteAreaLabel(a, lang)).join(', ') || t('keep it up'))
+              : t('No assessment yet — balanced at level 1.')}</span>
+          </span>
+          <span className="tag acc">{assessment ? assessment.overall : t('Level {0}', 1)}</span>
+        </button>
+        {PRESET_PLANS.map(preset => {
+          const score = presetScore(preset, assessment)
+          const level = levelForScore(score)
+          return <button key={preset.id} type="button"
+            className={'preset-card' + (presetId === preset.id ? ' on' : '')}
+            aria-pressed={presetId === preset.id}
+            onClick={() => { setPresetId(preset.id); setLevelOverride(null); setPlan(null); setSavedId(null); setError('') }}>
+            <span className="grow">
+              <span className="tt">{presetLabel(preset, lang)}</span>
+              <span className="ss">{presetFocus(preset, lang)}</span>
+              <span className="ss">{score == null
+                ? t('No assessment yet — starts at level 1.')
+                : t('Your score: {0} — {1}', score, levelLabel(level, lang))}</span>
+            </span>
+            <span className="tag acc">{t('Level {0}', level)}</span>
+          </button>
+        })}
+      </div>
+      {presetId === 'atleta' && <div className="list" style={{ marginTop: 12 }}>
+        {buildAthletePlan({ minutes, assessment, levelDelta: athleteDelta }).diagnosis.map(area => (
+          <div key={area.id} className="item">
+            <span className="grow">
+              <span className="tt">{athleteAreaLabel(area, lang)}{area.score != null ? ` · ${area.score}` : ''}</span>
+              <span className="ss">{t({
+                priority: 'Priority — needs work', improve: 'Needs work',
+                maintain: 'Good — keep it up', unknown: 'Not assessed yet',
+              }[area.status])} · {levelLabel(Math.min(3, Math.max(1, area.level + athleteDelta)), lang)}</span>
+            </span>
+            <span className="tag">{t('{0} exercises', area.exercises)}</span>
+          </div>
+        ))}
+      </div>}
+      <div className="row" style={{ marginTop: 12 }}>
+        <Button variant="tinted"
+          disabled={presetId === 'atleta' ? athleteDelta <= -1
+            : (levelOverride ?? levelForScore(presetScore(presetById(presetId), assessment))) <= 1}
+          onClick={() => presetId === 'atleta'
+            ? setAthleteDelta(d => Math.max(-1, d - 1))
+            : setLevelOverride(l => Math.max(1, (l ?? levelForScore(presetScore(presetById(presetId), assessment))) - 1))}>
+          {t('Lighter today')}</Button>
+        <Button variant="tinted"
+          disabled={presetId === 'atleta' ? athleteDelta >= 1
+            : (levelOverride ?? levelForScore(presetScore(presetById(presetId), assessment))) >= 3}
+          onClick={() => presetId === 'atleta'
+            ? setAthleteDelta(d => Math.min(1, d + 1))
+            : setLevelOverride(l => Math.min(3, (l ?? levelForScore(presetScore(presetById(presetId), assessment))) + 1))}>
+          {t('Harder today')}</Button>
+      </div>
+      {presetId !== 'atleta' && levelOverride != null && <p className="sub" style={{ marginTop: 8 }}>
+        {t('Adjusted for today: {0}. Your assessment does not change.', levelLabel(levelOverride, lang))}</p>}
+      {presetId === 'atleta' && athleteDelta !== 0 && <p className="sub" style={{ marginTop: 8 }}>
+        {t('Adjusted for today. Your assessment does not change.')}</p>}
+    </Section>}
+
     {mode === 'daily' ? <Section title={t('Body regions')} footer={t('Pick one or more regions.')}>
       <div className="chips-row">
         {REGIONS.map(r => <button key={r.id} type="button" className={'chip' + (regions.includes(r.id) ? ' on' : '')}
@@ -261,13 +347,18 @@ export default function MobilityBuilder() {
             if (!ex) return null
             return <div key={item.id + i} className="item">
               <span className="grow"><span className="tt">{exerciseNameFor(ex)}</span>
-                <span className="ss">{regionLabel(regionById(item.region), lang)}</span></span>
+                <span className="ss">{item.area ? athleteAreaLabel({ name: item.areaName, pt: item.areaPt }, lang) : regionLabel(regionById(item.region), lang)}</span></span>
+              {item.level && <span className="tag">{t('Level {0}', item.level)}</span>}
               <span className="tag">{fmtSec(item.sec)}</span>
             </div>
           })}
         </div>
         <p className="sub">{t('{0} exercises, {1} in total.', plan.items.length, fmtSec(plan.totalSec))}</p>
-        {plan.assessmentId && <p className="sub">{t('Prioritizing your lowest-scored areas.')}</p>}
+        {plan.kind === 'preset' && <p className="sub">{plan.score == null
+          ? t('No assessment yet — this plan starts at level 1.')
+          : t('Level set by your assessment score: {0}.', plan.score)}</p>}
+        {plan.kind === 'athlete' && <p className="sub">{t('Focus on what needs work; good areas keep a maintenance dose.')}</p>}
+        {plan.assessmentId && plan.kind !== 'preset' && plan.kind !== 'athlete' && <p className="sub">{t('Prioritizing your lowest-scored areas.')}</p>}
         {unresolved.length > 0 && <p className="sub">{t('Not matched: {0}', unresolved.join(', '))}</p>}
       </Section>
       {savedId

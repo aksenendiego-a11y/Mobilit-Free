@@ -45,10 +45,15 @@ export function checkMobileBundle(root) {
 
 /** The exercise media of every copy, against the catalogue (check-app-media.mjs).
  * A build without APP_MEDIA_DIR may carry no media at all (placeholders, media not licensed
- * yet); a release build with APP_MEDIA_DIR stays strict (#962). */
+ * yet), or exactly Free Mobility's approved own-photo manifest while the remaining exercises
+ * still use placeholders; a release build with APP_MEDIA_DIR stays strict (#962). */
 export function checkMobileMedia(root, exdb, { allowNoMedia = !process.env.APP_MEDIA_DIR } = {}) {
+  const manifest = join(root, 'src/lib/own-exercise-photos.json')
+  const ownPhotoIds = allowNoMedia && existsSync(manifest)
+    ? new Set(JSON.parse(readFileSync(manifest, 'utf8')))
+    : null
   return COPIES.map(rel => join(root, rel)).filter(existsSync)
-    .flatMap(dir => checkAppMedia(dir, exdb, { allowNoMedia }))
+    .flatMap(dir => checkAppMedia(dir, exdb, { allowNoMedia, ownPhotoIds }))
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

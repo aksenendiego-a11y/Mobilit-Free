@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { imgSrc, gifSrc, isVideoSrc, isCustomEx, figureOf } from '../lib/exercises.js'
+import { imgSrc, gifSrc, isVideoSrc, isCustomEx, figureOf, hasOwnExercisePhoto } from '../lib/exercises.js'
 import { MOBILE } from '../lib/mobile.js'
 import { useStore } from '../store/useStore.js'
 import { t, exerciseNameFor } from '../lib/i18n.js'
@@ -74,7 +74,8 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
   const clip = ex.gif && isVideoSrc(gif) ? gif : null
   const clipSrc = useClipInMemory(clip)
   const mini = minimizable && gifSize === 'mini'
-  const hidden = !ex.gif || (minimizable && gifSize === 'off')
+  const ownPhoto = hasOwnExercisePhoto(ex)
+  const hidden = (!ex.gif && !ownPhoto) || (minimizable && gifSize === 'off')
   const hasClip = !hidden && failed == null && !anim.still && Boolean(clip && clipSrc)
   const videoRef = useRef(null)
   useEffect(() => {
@@ -97,6 +98,18 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
   }, [hasClip, clipSrc])
   if (hidden) return null
   const toggleSize = e => { e.stopPropagation(); update(s => { s.gifSize = mini ? 'full' : 'mini' }) }
+  if (ownPhoto) return (
+    <div className={'exmedia own-exercise-photo' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id}>
+      {failed === 'all'
+        ? <div className="exmedia-x"><MobilitySilhouette /></div>
+        : <img decoding="async" draggable={false} src={imgSrc(ex, body)} alt={exerciseNameFor(ex)} onError={() => setFailed('all')} />}
+      {minimizable && (
+        <button className="giftoggle" aria-label={nameIn(sayAs || exerciseNameText(ex), mini ? t('Expand') : t('Minimize'))} onClick={toggleSize}>
+          <Icon name={mini ? 'expand' : 'minimize'} />{mini ? t('Expand') : t('Minimize')}
+        </button>
+      )}
+    </div>
+  )
   const showGif = playing && failed == null && !anim.still
   const showingAnim = failed == null && !anim.still && (hasClip || playing)
   const onError = () => {

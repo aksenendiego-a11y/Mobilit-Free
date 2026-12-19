@@ -1,6 +1,7 @@
 import { EXDB, EXALIAS } from './exercises-data.js'
 import MUSCLE_MAP from './exercise-muscle-map.json' with { type: 'json' }
 import V13_IDS from './catalogue-v13-ids.json' with { type: 'json' }
+import OWN_EXERCISE_PHOTOS from './own-exercise-photos.json' with { type: 'json' }
 import { t, getVersion, exerciseNameSearchText, bindOwnExercise } from './i18n-core.js'
 import { exerciseAliases, aliasSnapshot } from './exercise-aliases.js'
 
@@ -224,6 +225,11 @@ export const figureOf = S => (S?.exFigure === 'female' || S?.exFigure === 'male'
   : (S?.body === 'female' ? 'female' : 'male')
 const drawing = (ex, figure) => (figure === 'female' ? ex.fv : figure === 'male' ? ex.mv : null) || null
 export const imgSrc = (ex, figure) => IMG_BASE + (drawing(ex, figure) ? drawing(ex, figure) + '.webp' : ex.img)
+// Free Mobility's own start-to-finish exercise photos are added progressively. The manifest is
+// the source of truth for which stills actually ship, so exercises still waiting for a photo keep
+// the silhouette instead of requesting a missing catalogue clip or still.
+const OWN_EXERCISE_PHOTO_IDS = new Set(OWN_EXERCISE_PHOTOS.map(String))
+export const hasOwnExercisePhoto = ex => OWN_EXERCISE_PHOTO_IDS.has(String(ex?.id))
 const clipFile = f => (CLIP_EXT !== '.mp4' && f.endsWith('.mp4') ? f.slice(0, -4) + CLIP_EXT : f)
 export const gifSrc = (ex, figure) => GIF_BASE + clipFile(drawing(ex, figure) ? drawing(ex, figure) + '.mp4' : ex.gif)
 // The catalogue's animations are short MP4 loops; a fork's or an older build's may still be GIFs.

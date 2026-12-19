@@ -134,6 +134,14 @@ describe('Media gifSize', () => {
     expect(host.querySelector('.exmedia img')).toBeTruthy()
     expect(host.querySelector('.exmedia.mini')).toBeFalsy()
   })
+
+  it('shows a shipped Free Mobility exercise photo directly, without requesting a catalogue clip', () => {
+    mount({ ex: { id: '20001', n: '90 to 90', img: '20001.webp', gif: '20001.mp4' }, minimizable: true })
+    expect(host.querySelector('.exmedia.own-exercise-photo img').getAttribute('src')).toMatch(/exercise-media\/still\/20001\.webp$/)
+    expect(host.querySelector('video')).toBeNull()
+    expect(host.querySelector('.gifhint')).toBeNull()
+    expect(host.querySelector('.giftoggle')).toBeTruthy()
+  })
 })
 
 /* ---------------------------------------------------------------- custom exercises -------- */

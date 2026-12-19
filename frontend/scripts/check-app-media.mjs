@@ -87,9 +87,12 @@ const sample = names => names.slice(0, 5).join(', ') + (names.length > 5 ? ` and
 /** Problems with one built copy (dist/, ios/App/App/public, ...); [] when it is whole.
  * With allowNoMedia, a copy carrying no exercise media at all (neither stills nor animations:
  * a fork shipping placeholders because its media is not licensed yet) is whole too. Partial
- * media still fails — stills without animations is exactly the #962 build. Release builds
- * (APP_MEDIA_DIR set, finish-ipa.sh) never pass allowNoMedia and stay strict. */
-export function checkAppMedia(dir, exdb, { allowNoMedia = false } = {}) {
+ * catalogue media still fails — stills without animations is exactly the #962 build. Release
+ * builds (APP_MEDIA_DIR set, finish-ipa.sh) never pass allowNoMedia and stay strict.
+ * Free Mobility's own start-to-finish photos are the deliberate exception: when ownPhotoIds is
+ * given, exactly those stills must ship, no catalogue animations are expected, and exercises
+ * outside the manifest keep placeholders until their own photo is approved. */
+export function checkAppMedia(dir, exdb, { allowNoMedia = false, ownPhotoIds = null } = {}) {
   const js = exercisesChunk(dir)
   if (!js) return [`${dir}: no bundle chunk names ${DEFAULT_CLIP_BASE}, cannot tell what the app asks for`]
   const cfg = bundleMediaConfig(js)
@@ -100,6 +103,21 @@ export function checkAppMedia(dir, exdb, { allowNoMedia = false } = {}) {
   const list = sub => {
     const d = join(dir, sub)
     return existsSync(d) ? new Set(readdirSync(d)) : null
+  }
+  if (ownPhotoIds) {
+    const byId = new Map(exdb.map(ex => [ex.id, ex]))
+    const wantOwn = new Set([...ownPhotoIds].map(id => byId.get(id)?.img || `${id}.webp`))
+    const stillHave = list(DEFAULT_STILL_BASE) || new Set()
+    const clipHave = list(DEFAULT_CLIP_BASE) || new Set()
+    const missing = [...wantOwn].filter(n => !stillHave.has(n)).sort()
+    const extra = [...stillHave].filter(n => n.endsWith('.webp') && !wantOwn.has(n)).sort()
+    if (missing.length)
+      problems.push(`${dir}/${DEFAULT_STILL_BASE}: ${missing.length} of ${wantOwn.size} approved Free Mobility exercise photos are missing: ${sample(missing)}`)
+    if (extra.length)
+      problems.push(`${dir}/${DEFAULT_STILL_BASE}: ${extra.length} exercise photos ship without being in the approved manifest: ${sample(extra)}`)
+    if (clipHave.size)
+      problems.push(`${dir}/${DEFAULT_CLIP_BASE}: ${clipHave.size} catalogue animations ship in a Free Mobility own-photo build: ${sample([...clipHave].sort())}`)
+    return problems
   }
   if (allowNoMedia) {
     const clipHave = list(DEFAULT_CLIP_BASE), stillHave = list(DEFAULT_STILL_BASE)

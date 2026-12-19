@@ -26,7 +26,7 @@ const header = px => {
 const STILLS = ['0001', '9001', '0002', '9002', '0003'].map(n => `exercise-media/still/${n}.webp`)
 const clipsOf = ext => ['0001', '9001', '0002', '9002', '0003'].map(n => `exercise-media/clip/${n}${ext}`)
 
-function run(files, { env = 'VITE_CLIP_EXT:`webp`,', px = 180, allowNoMedia = false } = {}) {
+function run(files, { env = 'VITE_CLIP_EXT:`webp`,', px = 180, allowNoMedia = false, ownPhotoIds = null } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'check-media-'))
   try {
     mkdirSync(join(dir, 'assets'), { recursive: true })
@@ -35,7 +35,7 @@ function run(files, { env = 'VITE_CLIP_EXT:`webp`,', px = 180, allowNoMedia = fa
       mkdirSync(join(dir, f, '..'), { recursive: true })
       writeFileSync(join(dir, f), f.endsWith('.webp') && f.includes('/clip/') ? header(px) : '')
     }
-    return checkAppMedia(dir, DB, { allowNoMedia }).map(p => p.replace(dir + '/', ''))
+    return checkAppMedia(dir, DB, { allowNoMedia, ownPhotoIds }).map(p => p.replace(dir + '/', ''))
   } finally { rmSync(dir, { recursive: true, force: true }) }
 }
 
@@ -88,6 +88,18 @@ describe('check-app-media', () => {
     expect(run(STILLS, { env: '', allowNoMedia: true })).toHaveLength(1)
     // And without the flag, no media at all still fails (release builds).
     expect(run([], { env: '' }).length).toBeGreaterThan(0)
+  })
+
+  it('passes exactly the approved Free Mobility own-photo subset, with placeholders for the rest', () => {
+    const ownPhotoIds = new Set(['0001', '0002'])
+    const ownStills = ['exercise-media/still/0001.webp', 'exercise-media/still/0002.webp']
+    expect(run(ownStills, { env: '', allowNoMedia: true, ownPhotoIds })).toEqual([])
+    expect(run(ownStills.slice(0, 1), { env: '', allowNoMedia: true, ownPhotoIds })[0])
+      .toMatch(/1 of 2 approved Free Mobility exercise photos are missing: 0002\.webp/)
+    expect(run([...ownStills, 'exercise-media/still/9002.webp'], { env: '', allowNoMedia: true, ownPhotoIds })[0])
+      .toMatch(/ship without being in the approved manifest: 9002\.webp/)
+    expect(run([...ownStills, 'exercise-media/clip/0001.mp4'], { env: '', allowNoMedia: true, ownPhotoIds })[0])
+      .toMatch(/catalogue animations ship in a Free Mobility own-photo build/)
   })
 
   it('leaves a build that loads its media from elsewhere alone', () => {

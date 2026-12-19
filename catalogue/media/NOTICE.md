@@ -10,7 +10,10 @@ system. See [NOTICE.md](../../NOTICE.md) for the full picture.
 
 ## Mobilit-Free fork
 
-The stills (`still/`) and animations (`clip/`) were REMOVED from this fork: they are licensed
-from Gym Visual for openGym only and may not be reused in an independent app. This fork ships
-without exercise media until the maintainer licenses media from gymvisual.com or creates their
-own images/videos. The app therefore shows exercises without animated demos for now.
+The Gym Visual stills and animations were REMOVED from this fork: they are licensed from Gym
+Visual for openGym only and may not be reused in an independent app.
+
+The WebP files now being added under `still/` are Free Mobility's own AI-generated
+start-to-finish exercise photos, created for this fork and added progressively by exercise id.
+They are not Gym Visual media. Exercises whose own photo has not been added yet keep the app's
+placeholder, and this fork still ships without the removed Gym Visual animations.

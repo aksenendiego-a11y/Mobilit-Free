@@ -29,7 +29,10 @@ describe('Brazilian Portuguese exercise instructions', () => {
     for (const [id, steps] of Object.entries(ptBR)) {
       const exercise = exercises.get(id)
       expect(exercise, `unknown exercise ${id}`).toBeDefined()
-      expect(steps, id).toHaveLength(EN[id].length)
+      // Mobilit-Free fork: pt-BR steps are exercise-specific (4–5), not a
+      // step-for-step translation of the generic English fallback.
+      expect(steps.length, id).toBeGreaterThanOrEqual(4)
+      expect(steps.length, id).toBeLessThanOrEqual(5)
       steps.forEach((step, index) => {
         expect(step.trim(), `${id} step ${index + 1}`).not.toBe('')
         expect(step, `${id} step ${index + 1}`).not.toBe(EN[id][index])

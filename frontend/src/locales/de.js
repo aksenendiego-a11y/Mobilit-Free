@@ -6074,4 +6074,5 @@ export default {
   "Top speed": "Top speed",
   "Streaks, challenges, badges and recaps.": "Streaks, challenges, badges and recaps.",
   "Exercise photos now show the start and finish position, and ready-made ankle, hip, shoulder and athlete plans adapt their level to your mobility assessment.": "Exercise photos now show the start and finish position, and ready-made ankle, hip, shoulder and athlete plans adapt their level to your mobility assessment.",
+  "282 exercises now have start-to-finish photos, and every exercise has its own step-by-step instructions.": "282 exercises now have start-to-finish photos, and every exercise has its own step-by-step instructions.",
 }

@@ -18,6 +18,9 @@ const DAY_MS = 24 * 3600 * 1000
 /** The top changes of a version, as { icon, text } rows. Functions, so t() reads the language
  *  at the moment the sheet opens. */
 export const NOTES = {
+  '1.5.16': () => [
+    { icon: 'sparkles', text: t('Complete catalogue: all 291 exercises now have start-to-finish photos.') },
+  ],
   '1.5.15': () => [
     { icon: 'sparkles', text: t('282 exercises now have start-to-finish photos, and every exercise has its own step-by-step instructions.') },
   ],

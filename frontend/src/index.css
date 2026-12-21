@@ -5120,3 +5120,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .lp-list .lp-card{padding:4px 6px;gap:3px}
 .lp-list .lp-card i{height:5px}
 @media (prefers-reduced-motion:reduce){.lp-opt:active{transform:none}}
+
+.assessment-photo{margin:10px 0;border-radius:18px;overflow:hidden}
+.assessment-slider{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:14px 16px;border-radius:16px;background:var(--surface-2)}
+.assessment-weakest{outline:2px solid var(--danger,#fb7185)}

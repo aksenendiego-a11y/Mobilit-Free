@@ -4,7 +4,8 @@ import {
   ASSESSMENT_AREAS, ASSESSMENT_LEVELS, assessmentAreaById, assessmentDelta,
   createAssessment, latestAssessment, prioritizedRegionIds,
   regionScoresFromAssessment, regionWeightsFromAssessment, scoreAssessment,
-  scoreBand, validateAssessmentAreas,
+  scoreBand, validateAssessmentAreas, ASSESSMENT_TESTS, createAssessment10,
+  scoreAssessment10, scoreTestFromAngle,
 } from './mobility-assessment.js'
 
 describe('mobility assessment', () => {
@@ -174,5 +175,53 @@ describe('gyroscope assessment', () => {
     let drop = updateHold(initialHoldState(), 100, 0)
     drop = updateHold(drop.state, 60, 2500)
     expect(drop.captured).toBeNull()
+  })
+})
+
+
+describe('10-test assessment', () => {
+  it('walks the approved order: new leg tests, kept gyro tests, lotus and rotations', () => {
+    expect(ASSESSMENT_TESTS.map(t => t.id)).toEqual([
+      'standing-forward-bend', 'ombro', 'overhead', 'straddle-split', 'lotus',
+      'quadril', 'freeze', 'compass', 'toracica', 'knee-to-wall',
+    ])
+    expect(ASSESSMENT_TESTS.filter(t => t.kind === 'slider').map(t => t.id))
+      .toEqual(['standing-forward-bend', 'lotus', 'freeze', 'compass', 'knee-to-wall'])
+    for (const t of ASSESSMENT_TESTS) {
+      expect(EXIDX[t.photo], `${t.id} photo ${t.photo}`).toBeTruthy()
+      expect(t.stepsPt.length).toBeGreaterThanOrEqual(4)
+      if (t.kind === 'slider') expect(t.levels.map(l => l.score)).toEqual([0, 25, 50, 75, 100])
+    }
+    expect(scoreTestFromAngle('straddle-split', 60)).toBe(50)
+    expect(scoreTestFromAngle('standing-forward-bend', 60)).toBeNull()
+  })
+
+  it('region score is the mean of its tests, overall the mean of regions, weakest is focus', () => {
+    const scored = scoreAssessment10({
+      'standing-forward-bend': { score: 25, level: 1, method: 'slider' },
+      ombro: { score: 100, degrees: 170, method: 'gyro' },
+      overhead: { score: 50, degrees: 90, method: 'gyro' },
+      freeze: { score: 50, level: 2, method: 'slider' },
+      compass: { score: 0, level: 0, method: 'slider' },
+      'straddle-split': { score: 50, degrees: 60, method: 'gyro' },
+      lotus: { score: 100, level: 4, method: 'slider' },
+      quadril: { score: 50, degrees: 60, method: 'gyro' },
+      toracica: { score: 100, degrees: 45, method: 'gyro' },
+      'knee-to-wall': { score: 75, level: 3, method: 'slider' },
+    })
+    expect(scored.regionScores).toEqual({ ombro: 50, quadril: 67, cadeia: 25, tornozelo: 75, toracica: 100 })
+    expect(scored.overall).toBe(63)
+    expect(scored.weakest).toBe('cadeia')
+    expect(scored.answered).toBe(10)
+    const record = createAssessment10({ 'knee-to-wall': { score: 50, level: 2, method: 'slider' } }, '2026-12-20')
+    expect(record.version).toBe(10)
+    expect(record.regionScores).toEqual({ tornozelo: 50 })
+    expect(regionScoresFromAssessment(record).tornozelo).toBe(50)
+  })
+
+  it('legacy records still score regions the old way', () => {
+    const legacy = createAssessment({ ombro: 0, overhead: 50, quadril: 100, cadeia: 100, tornozelo: 50, toracica: 0 }, '2026-12-01')
+    expect(regionScoresFromAssessment(legacy).ombro).toBe(25)
+    expect(regionScoresFromAssessment(legacy).tornozelo).toBe(50)
   })
 })

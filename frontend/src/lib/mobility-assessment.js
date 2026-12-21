@@ -276,7 +276,7 @@ export function latestAssessment(list) {
 export function assessmentDelta(prev, next) {
   if (!prev || !next) return null
   const areas = {}
-  for (const area of ASSESSMENT_AREAS) {
+  for (const area of [...ASSESSMENT_AREAS, ...ASSESSMENT_TESTS]) {
     if (typeof prev.scores?.[area.id] === 'number' && typeof next.scores?.[area.id] === 'number') {
       areas[area.id] = next.scores[area.id] - prev.scores[area.id]
     }
@@ -289,6 +289,17 @@ export function assessmentDelta(prev, next) {
 // left out (the planner treats it as unprioritized, weight 1).
 export function regionScoresFromAssessment(assessment) {
   if (!assessment) return {}
+  // 10-test records store region scores directly (ombro/quadril/cadeia/
+  // tornozelo/toracica); map them onto planner regions.
+  if (assessment.regionScores) {
+    const out = {}
+    for (const [group, regions] of Object.entries(ASSESSMENT_GROUP_REGIONS)) {
+      const score = assessment.regionScores[group]
+      if (typeof score !== 'number') continue
+      for (const region of regions) if (REGION_IDS.includes(region)) out[region] = score
+    }
+    if (Object.keys(out).length) return out
+  }
   const sums = {}
   const counts = {}
   for (const area of ASSESSMENT_AREAS) {
@@ -387,6 +398,7 @@ export function assessmentMethodLabel(record, lang) {
   const pt = String(lang || '').startsWith('pt')
   if (record?.method === 'simulation') return pt ? 'Simulação — não é medição real' : 'Simulation — not a real measurement'
   if (record?.method === 'gyro') return pt ? 'Medido com o giroscópio' : 'Measured with the gyroscope'
+  if (record?.method === 'mixed') return pt ? 'Giroscópio + resultado inserido' : 'Gyroscope + inserted result'
   return pt ? 'Avaliação manual antiga' : 'Legacy manual assessment'
 }
 
@@ -457,4 +469,128 @@ export function validateAssessmentAreas(list = CATALOGUE) {
     else if (ex.eq !== 'body weight') problems.push(`${area.id}: test exercise ${area.test} needs equipment (${ex.eq})`)
   }
   return problems
+}
+
+
+// ------------------------------------------------- 10-test assessment ---
+// Approved by Diego on 2026-12-20: GOWOD-style flow — instructions with
+// the character photo + do/avoid checklist, then insert the result
+// (discrete slider compared with the image, or gyroscope holding 3 s),
+// finishing with overall score, region bars and the weakest region as
+// focus. Shoulder/hip/thoracic gyroscope tests are the previous ones,
+// unchanged; leg tests are new (standing forward bend, straddle split,
+// knee to wall) plus lotus and shoulder rotations by slider. Legacy
+// 6-area records stay readable: scores keep the same shape, region
+// scores are stored alongside, and presets read old and new keys.
+export const ASSESSMENT_GROUPS = [
+  { id: 'ombro', name: 'Shoulders', pt: 'Ombro' },
+  { id: 'quadril', name: 'Hips', pt: 'Quadril' },
+  { id: 'cadeia', name: 'Posterior chain', pt: 'Cadeia posterior' },
+  { id: 'tornozelo', name: 'Ankles', pt: 'Tornozelo' },
+  { id: 'toracica', name: 'Thoracic spine', pt: 'Torácica' },
+]
+export const ASSESSMENT_GROUP_REGIONS = {
+  ombro: ['ombro', 'escapular'],
+  quadril: ['quadril'],
+  cadeia: ['lombar', 'quadril'],
+  tornozelo: ['tornozelo', 'panturrilha'],
+  toracica: ['toracica', 'escapular'],
+}
+export function assessmentGroupLabel(group, lang) {
+  const g = ASSESSMENT_GROUPS.find(x => x.id === group)
+  if (!g) return group || ''
+  return String(lang || '').startsWith('pt') ? g.pt : g.name
+}
+const gyroTest = (areaId, group, photo) => {
+  const a = assessmentAreaById(areaId)
+  return { id: a.id, name: a.name, pt: a.pt, group, kind: 'gyro', photo: photo || a.test,
+    referenceDeg: a.referenceDeg, holdMs: 2000, steps: a.steps, stepsPt: a.stepsPt, avoid: a.avoid, avoidPt: a.avoidPt }
+}
+const sliderLevels = pairs => pairs.map(([score, pt, name]) => ({ score, pt, name }))
+export const ASSESSMENT_TESTS = [
+  { id: 'standing-forward-bend', name: 'standing forward bend', pt: 'standing forward bend', group: 'cadeia', kind: 'slider', photo: '20231',
+    stepsPt: ['Fique em pé, um pé na frente do outro, pernas esticadas.', 'Incline o tronco em direção ao pé da frente, o máximo que conseguir.', 'Segure a posição por 5 segundos.', 'Veja até onde suas mãos chegaram e marque no controle.'],
+    steps: ['Stand with one foot in front of the other, legs straight.', 'Fold your trunk toward the front foot as far as you can.', 'Hold the position for 5 seconds.', 'Check how far your hands reached and mark it on the slider.'],
+    avoidPt: 'Evite: dobrar os joelhos ou apoiar as palmas das mãos no chão.',
+    avoid: 'Do not bend the knees or put your palms on the floor.',
+    levels: sliderLevels([[0,'Mãos acima do joelho','Hands above the knee'],[25,'Mãos no meio da canela','Hands mid-shin'],[50,'Mãos no tornozelo','Hands at the ankle'],[75,'Mãos na ponta do pé','Hands at the toes'],[100,'Mãos além do pé','Hands past the foot']]) },
+  gyroTest('ombro', 'ombro'),
+  gyroTest('overhead', 'ombro'),
+  { id: 'straddle-split', name: 'the straddle split', pt: 'the straddle split', group: 'quadril', kind: 'gyro', photo: '20237', referenceDeg: 120, holdMs: 3000,
+    stepsPt: ['Sente-se no chão, pernas esticadas e abertas o máximo que conseguir.', 'Encoste a borda do celular na face interna da coxa esquerda.', 'Toque no botão de começar. Não se mexa ainda.', 'Mova o celular para a face interna da coxa direita, sem fechar as pernas.', 'Segure por 3 segundos. O app valida sozinho.'],
+    steps: ['Sit on the floor, legs straight and open as wide as you can.', 'Rest the edge of the phone against the inner left thigh.', 'Tap the start button. Do not move yet.', 'Move the phone to the inner right thigh without closing the legs.', 'Hold for 3 seconds. The app validates by itself.'],
+    avoidPt: 'Evite: dobrar os joelhos ou girar as pernas para dentro.',
+    avoid: 'Do not bend the knees or roll the legs inward.' },
+  { id: 'lotus', name: 'the lotus', pt: 'the lotus', group: 'quadril', kind: 'slider', photo: '20124',
+    stepsPt: ['Sente-se no chão com as pernas esticadas.', 'Coloque a sola de um pé na coxa oposta, como na foto.', 'Deixe o joelho descer em direção ao chão, sem forçar com as mãos.', 'Segure 5 segundos e marque a altura do joelho no controle.'],
+    steps: ['Sit on the floor with legs straight.', 'Place the sole of one foot on the opposite thigh, as in the photo.', 'Let the knee lower toward the floor without pushing it down.', 'Hold 5 seconds and mark the knee height on the slider.'],
+    avoidPt: 'Evite: forçar o joelho para baixo ou sentir dor no joelho.',
+    avoid: 'Do not force the knee down or push through knee pain.',
+    levels: sliderLevels([[0,'Joelho bem alto, longe do chão','Knee high, far from the floor'],[25,'Joelho desceu um pouco','Knee lowered a little'],[50,'Joelho na metade do caminho','Knee halfway down'],[75,'Joelho quase encosta no chão','Knee almost touches the floor'],[100,'Joelho encostado no chão','Knee resting on the floor']]) },
+  gyroTest('quadril', 'quadril'),
+  { id: 'freeze', name: 'the freeze test', pt: 'the freeze test', group: 'ombro', kind: 'slider', photo: '20188',
+    stepsPt: ['Deite de costas, braço aberto a 90° do corpo, cotovelo dobrado a 90° com a mão para cima.', 'Gire o antebraço para trás, em direção ao chão, o máximo que conseguir.', 'Segure 5 segundos, sem levantar as costas do chão.', 'Marque no controle a distância do punho até o chão.'],
+    steps: ['Lie on your back, arm out at 90° from the body, elbow bent 90° with the hand up.', 'Rotate the forearm backward toward the floor as far as you can.', 'Hold 5 seconds without lifting your back off the floor.', 'Mark the wrist-to-floor distance on the slider.'],
+    avoidPt: 'Evite: arquear as costas ou tirar o cotovelo do chão.',
+    avoid: 'Do not arch your back or lift the elbow off the floor.',
+    levels: sliderLevels([[0,'Punho longe do chão','Wrist far from the floor'],[25,'Punho desceu um pouco','Wrist lowered a little'],[50,'Punho na metade do caminho','Wrist halfway down'],[75,'Punho quase encosta no chão','Wrist almost touches the floor'],[100,'Costas da mão no chão','Back of the hand on the floor']]) },
+  { id: 'compass', name: 'the compass', pt: 'the compass', group: 'ombro', kind: 'slider', photo: '20214',
+    stepsPt: ['Fique em pé, tronco ereto.', 'Leve uma mão por trás das costas e suba pela coluna o máximo que conseguir.', 'Segure 5 segundos, sem inclinar o tronco.', 'Marque no controle até onde a mão chegou.'],
+    steps: ['Stand tall.', 'Reach one hand behind your back and climb up the spine as far as you can.', 'Hold 5 seconds without leaning the trunk.', 'Mark how high the hand reached on the slider.'],
+    avoidPt: 'Evite: inclinar o tronco para o lado para ganhar altura.',
+    avoid: 'Do not lean the trunk sideways to gain height.',
+    levels: sliderLevels([[0,'Mão no quadril','Hand at the hip'],[25,'Mão na lombar','Hand at the lower back'],[50,'Mão no meio das costas','Hand mid-back'],[75,'Mão entre as escápulas','Hand between the shoulder blades'],[100,'Mão acima das escápulas','Hand above the shoulder blades']]) },
+  gyroTest('toracica', 'toracica'),
+  { id: 'knee-to-wall', name: 'knee to wall', pt: 'knee to wall', group: 'tornozelo', kind: 'slider', photo: '20282',
+    stepsPt: ['Fique de frente para uma parede, pé perpendicular a ela.', 'Avance o joelho tentando tocar a parede, sem levantar o calcanhar.', 'Afaste o pé aos poucos até achar a maior distância em que o joelho ainda toca.', 'Marque no controle a distância do pé até a parede.'],
+    steps: ['Face a wall, foot perpendicular to it.', 'Drive the knee toward the wall without lifting the heel.', 'Move the foot back little by little to the farthest distance where the knee still touches.', 'Mark the foot-to-wall distance on the slider.'],
+    avoidPt: 'Evite: levantar o calcanhar ou deixar o joelho cair para dentro.',
+    avoid: 'Do not lift the heel or let the knee collapse inward.',
+    levels: sliderLevels([[0,'Joelho não toca nem com o pé colado','Knee cannot touch even with foot at the wall'],[25,'Joelho toca com o pé a uns 5 cm','Knee touches with foot about 5 cm away'],[50,'Joelho toca com o pé a uns 8 cm','Knee touches with foot about 8 cm away'],[75,'Joelho toca com o pé a uns 11 cm','Knee touches with foot about 11 cm away'],[100,'Joelho toca com o pé a 14 cm ou mais','Knee touches with foot 14 cm or more away']]) },
+]
+export const ASSESSMENT_TEST_IDS = ASSESSMENT_TESTS.map(t => t.id)
+export function assessmentTestById(id) { return ASSESSMENT_TESTS.find(t => t.id === id) || null }
+export function assessmentTestLabel(test, lang) {
+  if (!test) return ''
+  return String(lang || '').startsWith('pt') ? test.pt : test.name
+}
+export function scoreTestFromAngle(testId, degrees) {
+  const test = assessmentTestById(testId)
+  if (!test || test.kind !== 'gyro' || typeof degrees !== 'number' || !Number.isFinite(degrees) || degrees < 0) return null
+  return Math.min(100, Math.round((degrees / test.referenceDeg) * 100))
+}
+// results: { testId: { score, method, degrees?, level? } }. Region score
+// is the mean of its tests; overall is the mean of region scores (so a
+// region with more tests does not outweigh the others); weakest is the
+// lowest region — the focus the plans spend extra time on.
+export function scoreAssessment10(results) {
+  const scores = {}; const angles = {}; const methods = {}; const levels = {}
+  for (const test of ASSESSMENT_TESTS) {
+    const r = results?.[test.id]
+    if (!r || typeof r.score !== 'number' || !Number.isFinite(r.score)) continue
+    scores[test.id] = Math.max(0, Math.min(100, Math.round(r.score)))
+    methods[test.id] = r.method || (test.kind === 'slider' ? 'slider' : 'gyro')
+    if (typeof r.degrees === 'number') angles[test.id] = Math.round(r.degrees)
+    if (typeof r.level === 'number') levels[test.id] = r.level
+  }
+  if (!Object.keys(scores).length) return null
+  const regionScores = {}
+  for (const group of ASSESSMENT_GROUPS) {
+    const values = ASSESSMENT_TESTS.filter(t => t.group === group.id && typeof scores[t.id] === 'number').map(t => scores[t.id])
+    if (values.length) regionScores[group.id] = Math.round(values.reduce((n, v) => n + v, 0) / values.length)
+  }
+  const regionValues = Object.values(regionScores)
+  const weakest = Object.entries(regionScores).sort((a, b) => a[1] - b[1])[0]?.[0] || null
+  const method = Object.values(methods).includes('simulation') ? 'simulation' : 'mixed'
+  return { scores, angles, methods, levels, method, regionScores, weakest,
+    overall: Math.round(regionValues.reduce((n, v) => n + v, 0) / regionValues.length),
+    answered: Object.keys(scores).length, total: ASSESSMENT_TESTS.length }
+}
+export function createAssessment10(results, date) {
+  const scored = scoreAssessment10(results)
+  if (!scored) return null
+  return { id: uid(), date: date || new Date().toISOString().slice(0, 10), createdAt: Date.now(),
+    version: 10, scores: scored.scores, angles: scored.angles, methods: scored.methods,
+    levels: scored.levels, method: scored.method, regionScores: scored.regionScores,
+    weakest: scored.weakest, overall: scored.overall }
 }

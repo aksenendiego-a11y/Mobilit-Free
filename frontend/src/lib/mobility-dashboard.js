@@ -4,7 +4,7 @@
 // numbers can be tested without rendering the screen.
 import { EXIDX } from './exercises.js'
 import { workoutDay, workoutDuration } from './history.js'
-import { ASSESSMENT_AREAS } from './mobility-assessment.js'
+import { ASSESSMENT_AREAS, ASSESSMENT_TESTS, assessmentGroupLabel } from './mobility-assessment.js'
 
 export const MOBILITY_CATEGORIES = new Set(['mobility', 'stretching', 'yoga', 'pilates'])
 
@@ -63,8 +63,13 @@ export function mobilityTimeSummary(workouts, { todayIso = null, weekStartIso = 
 // there is no assessment to focus from.
 export function weakestAssessmentArea(assessment) {
   if (!assessment?.scores) return null
+  // 10-test records: weakest region is the focus.
+  if (assessment.regionScores && assessment.weakest) {
+    const score = assessment.regionScores[assessment.weakest]
+    if (typeof score === 'number') return { area: { id: assessment.weakest, pt: assessmentGroupLabel(assessment.weakest, 'pt'), name: assessmentGroupLabel(assessment.weakest, 'en') }, score }
+  }
   let weakest = null
-  for (const area of ASSESSMENT_AREAS) {
+  for (const area of [...ASSESSMENT_TESTS, ...ASSESSMENT_AREAS]) {
     const score = assessment.scores[area.id]
     if (typeof score !== 'number') continue
     if (!weakest || score < weakest.score) weakest = { area, score }

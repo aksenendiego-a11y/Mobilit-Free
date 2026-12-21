@@ -69,36 +69,41 @@ describe('MobilityAssessment view', () => {
     act(() => window.dispatchEvent(e))
   }
 
-  it('walks through all six gyroscope tests and saves angles + scores', () => {
+  it('walks through all ten tests (slider + gyroscope) and saves scores', () => {
     click('Take the assessment')
-    expect(page.textContent).toContain('Test 1 of 6')
-    expect(page.textContent).toContain('Shoulders')
-    expect(page.textContent).toContain('Reference: 170°')
-    // No manual 0/50/100 rating anymore.
-    expect(button('With ease')).toBeUndefined()
-    for (let i = 0; i < 6; i++) {
-      orient(0)
-      click('Calibrate start position')
-      orient(90)
-      expect(page.textContent).toContain('90°')
-      click('Capture now')
-      expect(page.textContent).toContain('90°')
-      click(i < 5 ? 'Next' : 'Save assessment')
+    expect(page.textContent).toContain('Test 1 of 10')
+    expect(page.textContent).toContain('standing forward bend')
+    for (let i = 0; i < 10; i++) {
+      if (button('Insert your result')) {
+        click('Insert your result')
+        click('Save result')
+      } else {
+        orient(0)
+        click('Calibrate start position')
+        orient(90)
+        expect(page.textContent).toContain('90°')
+        click('Capture now')
+      }
+      click(i < 9 ? 'Next' : 'Save assessment')
     }
     expect(mocks.S.mobilityAssessments).toHaveLength(1)
     const saved = mocks.S.mobilityAssessments[0]
-    expect(saved.method).toBe('gyro')
-    expect(saved.angles).toEqual({ ombro: 90, overhead: 90, quadril: 90, cadeia: 90, tornozelo: 90, toracica: 90 })
+    expect(saved.version).toBe(10)
+    expect(saved.method).toBe('mixed')
+    expect(Object.keys(saved.scores)).toHaveLength(10)
     expect(saved.scores.ombro).toBe(53)
-    expect(saved.scores.tornozelo).toBe(100)
-    expect(saved.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    expect(page.textContent).toContain('Measured with the gyroscope')
+    expect(saved.scores['standing-forward-bend']).toBe(50)
+    expect(saved.regionScores.cadeia).toBe(50)
+    expect(saved.weakest).toBeTruthy()
+    expect(page.textContent).toContain('Gyroscope + inserted result')
+    expect(page.textContent).toContain('Your weakest region is')
   })
 
   it('falls back to labelled simulation when no sensor answers', async () => {
     vi.useFakeTimers()
     try {
       click('Take the assessment')
+      click('Skip this area')
       await act(async () => { vi.advanceTimersByTime(3100) })
       expect(page.textContent).toContain('Simulation — not a real measurement')
       click('Calibrate start position')

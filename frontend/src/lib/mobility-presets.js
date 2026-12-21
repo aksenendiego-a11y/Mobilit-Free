@@ -27,7 +27,7 @@ import { slotsFor } from './mobility-planner.js'
 // in this fork; plan names and focus lines are pt-BR first.
 export const PRESET_PLANS = [
   {
-    id: 'tornozelo', region: 'tornozelo', areas: ['tornozelo'],
+    id: 'tornozelo', region: 'tornozelo', areas: ['knee-to-wall', 'tornozelo'],
     name: 'Ankle mobility', pt: 'Mobilidade de tornozelo',
     focus: 'Dorsiflexion, calves and feet — the base of the squat and of running.',
     focusPt: 'Dorsiflexão, panturrilha e pé — base do agachamento e da corrida.',
@@ -40,7 +40,7 @@ export const PRESET_PLANS = [
     ],
   },
   {
-    id: 'quadril', region: 'quadril', areas: ['quadril'],
+    id: 'quadril', region: 'quadril', areas: ['quadril', 'lotus', 'straddle-split'],
     name: 'Hip mobility', pt: 'Mobilidade de quadril',
     focus: 'Rotation, hip flexors and adductors — the base of the squat and of lifting.',
     focusPt: 'Rotação, flexores e adutores — base do agachamento e do LPO.',
@@ -52,7 +52,7 @@ export const PRESET_PLANS = [
     ],
   },
   {
-    id: 'ombro', region: 'ombro', areas: ['ombro', 'overhead'],
+    id: 'ombro', region: 'ombro', areas: ['ombro', 'overhead', 'freeze', 'compass'],
     name: 'Shoulder mobility', pt: 'Mobilidade de ombro',
     focus: 'Overhead range, rotation and shoulder blades — press, snatch and gymnastics.',
     focusPt: 'Overhead, rotação e escápula — press, snatch e ginástica.',
@@ -188,11 +188,11 @@ const ATHLETE_POOLS = {
 }
 
 export const ATHLETE_AREAS = [
-  { id: 'tornozelo', region: 'tornozelo', areas: ['tornozelo'], name: 'Ankles', pt: 'Tornozelo', pool: () => presetById('tornozelo').exercises },
-  { id: 'quadril', region: 'quadril', areas: ['quadril'], name: 'Hips', pt: 'Quadril', pool: () => presetById('quadril').exercises },
-  { id: 'cadeia', region: 'lombar', areas: ['cadeia'], name: 'Posterior chain', pt: 'Cadeia posterior', pool: () => ATHLETE_POOLS.cadeia },
+  { id: 'tornozelo', region: 'tornozelo', areas: ['knee-to-wall', 'tornozelo'], name: 'Ankles', pt: 'Tornozelo', pool: () => presetById('tornozelo').exercises },
+  { id: 'quadril', region: 'quadril', areas: ['quadril', 'lotus', 'straddle-split'], name: 'Hips', pt: 'Quadril', pool: () => presetById('quadril').exercises },
+  { id: 'cadeia', region: 'lombar', areas: ['standing-forward-bend', 'cadeia'], name: 'Posterior chain', pt: 'Cadeia posterior', pool: () => ATHLETE_POOLS.cadeia },
   { id: 'toracica', region: 'toracica', areas: ['toracica'], name: 'Thoracic spine', pt: 'Torácica', pool: () => ATHLETE_POOLS.toracica },
-  { id: 'ombro', region: 'ombro', areas: ['ombro', 'overhead'], name: 'Shoulders', pt: 'Ombro', pool: () => presetById('ombro').exercises },
+  { id: 'ombro', region: 'ombro', areas: ['ombro', 'overhead', 'freeze', 'compass'], name: 'Shoulders', pt: 'Ombro', pool: () => presetById('ombro').exercises },
 ]
 
 export function athleteAreaLabel(area, lang) {

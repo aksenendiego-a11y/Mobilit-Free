@@ -4429,6 +4429,16 @@ export const PT_BR_OVERRIDES = {
   "Measure at least one area to save.": "Meça pelo menos uma área para salvar.",
   "Weakest areas get more time in your daily and weekly plans.": "As áreas mais fracas ganham mais tempo nos seus planos diário e semanal.",
   "Six short gyroscope tests, one per area. It tracks your own evolution — it is not a clinical measurement.": "Seis testes curtos com giroscópio, um por área. Acompanha sua própria evolução — não é uma medição clínica.",
+  "Ten short tests: follow the steps, insert your result, and get your mobility score.": "São 10 testes curtos: siga os passos, insira seu resultado e receba sua pontuação de mobilidade.",
+  "Do the test first, then insert your result.": "Faça o teste primeiro, depois insira seu resultado.",
+  "Insert your result": "Inserir os resultados",
+  "Drag until the description matches your position.": "Arraste até a descrição parecer com a sua posição.",
+  "Save result": "Salvar resultado",
+  "Back": "Voltar",
+  "Move the phone slowly and hold for 3 seconds — capture is automatic.": "Mova o celular devagar e segure por 3 segundos — a captura é automática.",
+  "Focus": "Foco",
+  "Your weakest region is {0}. Your plans give it extra focus.": "Sua região mais fraca é {0}. Seus planos dão foco extra nela.",
+  "Ten short tests — gyroscope and slider. It tracks your own evolution — it is not a clinical measurement.": "Dez testes curtos — giroscópio e controle deslizante. Acompanha sua própria evolução — não é uma medição clínica.",
   "History": "Histórico",
   "Save assessment": "Salvar avaliação",
   "Answer this test to continue.": "Responda este teste para continuar.",
@@ -4537,6 +4547,7 @@ export const PT_BR_OVERRIDES = {
   "Exercise photos now show the start and finish position, and ready-made ankle, hip, shoulder and athlete plans adapt their level to your mobility assessment.": "As fotos dos exercícios agora mostram a posição inicial e a final, e os planos prontos de tornozelo, quadril, ombro e atleta adaptam o nível à sua avaliação de mobilidade.",
   "282 exercises now have start-to-finish photos, and every exercise has its own step-by-step instructions.": "282 exercícios agora têm foto da posição inicial à final, e cada exercício ganhou seu passo a passo específico.",
   "Complete catalogue: all 291 exercises now have start-to-finish photos.": "Catálogo completo: os 291 exercícios agora têm foto da posição inicial à final.",
+  "New mobility assessment with 10 tests: result slider, gyroscope straddle split and focus on your weakest region.": "Nova avaliação de mobilidade com 10 testes: slider de resultado, giroscópio no straddle split e foco no seu ponto fraco.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

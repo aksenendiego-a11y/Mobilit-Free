@@ -6089,4 +6089,5 @@ export default {
   "Exercise photos now show the start and finish position, and ready-made ankle, hip, shoulder and athlete plans adapt their level to your mobility assessment.": "As fotos dos exercícios agora mostram a posição inicial e a final, e os planos prontos de tornozelo, quadril, ombro e atleta adaptam o nível à sua avaliação de mobilidade.",
   "282 exercises now have start-to-finish photos, and every exercise has its own step-by-step instructions.": "282 exercícios agora têm foto da posição inicial à final, e cada exercício ganhou seu passo a passo específico.",
   "Complete catalogue: all 291 exercises now have start-to-finish photos.": "Catálogo completo: os 291 exercícios agora têm foto da posição inicial à final.",
+  "New mobility assessment with 10 tests: result slider, gyroscope straddle split and focus on your weakest region.": "Nova avaliação de mobilidade com 10 testes: slider de resultado, giroscópio no straddle split e foco no seu ponto fraco.",
 }

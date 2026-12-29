@@ -430,30 +430,49 @@ export function angleBetweenOrientations(start, current) {
   return (2 * Math.acos(dot) * 180) / Math.PI
 }
 
-// Hold-to-capture: feed live angles with timestamps; once the angle has
-// stayed within `toleranceDeg` of the running maximum for `holdMs`
-// (and past `minDeg`, so resting at the start never captures), the
-// maximum is captured. Pure and clock-injected so it is unit-testable.
+// Hold-to-capture: feed live angles with timestamps; capture only once
+// the angle has stayed truly still — within `toleranceDeg` of the angle
+// where the hold window started (the anchor), near the running maximum
+// and past `minDeg` so resting at the start never captures — for the
+// whole `holdMs`. Moving out of the anchor band in either direction
+// restarts the window, so a slow continuous raise never counts as
+// holding still (Diego, real phone, 2026-12-28: it saved mid-raise
+// because the old logic compared against the moving maximum, which a
+// rising angle is always within tolerance of). Pure and clock-injected
+// so it is unit-testable; `holdProgress` (0–1) drives the on-screen
+// "hold still" countdown.
 export function initialHoldState() {
-  return { max: 0, stableSince: null }
+  return { max: 0, stableSince: null, stableAngle: null }
 }
 
 export function updateHold(state, angle, now, { holdMs = 2000, toleranceDeg = 2.5, minDeg = 8 } = {}) {
-  const next = { max: state?.max || 0, stableSince: state?.stableSince ?? null }
-  if (typeof angle !== 'number' || !Number.isFinite(angle)) return { state: next, captured: null }
-  if (angle > next.max + toleranceDeg) {
-    next.max = angle
-    next.stableSince = null
-  } else {
-    if (angle > next.max) next.max = angle
-    if (angle >= next.max - toleranceDeg && next.max >= minDeg) {
-      if (next.stableSince == null) next.stableSince = now
-      if (now - next.stableSince >= holdMs) return { state: next, captured: Math.round(next.max) }
-    } else {
-      next.stableSince = null
-    }
+  const next = {
+    max: state?.max || 0,
+    stableSince: state?.stableSince ?? null,
+    stableAngle: state?.stableAngle ?? null,
   }
-  return { state: next, captured: null }
+  if (typeof angle !== 'number' || !Number.isFinite(angle)) {
+    return { state: next, captured: null, holdProgress: 0 }
+  }
+  if (angle > next.max) next.max = angle
+  const nearMax = angle >= next.max - toleranceDeg
+  if (!nearMax || next.max < minDeg) {
+    next.stableSince = null
+    next.stableAngle = null
+    return { state: next, captured: null, holdProgress: 0 }
+  }
+  if (next.stableSince == null || next.stableAngle == null
+    || Math.abs(angle - next.stableAngle) > toleranceDeg) {
+    // First still sample, or movement out of the anchor band: (re)start.
+    next.stableSince = now
+    next.stableAngle = angle
+    return { state: next, captured: null, holdProgress: 0 }
+  }
+  const heldMs = now - next.stableSince
+  if (heldMs >= holdMs) {
+    return { state: next, captured: Math.round(next.max), holdProgress: 1 }
+  }
+  return { state: next, captured: null, holdProgress: Math.max(0, heldMs / holdMs) }
 }
 
 // Sanity: every assessment area names regions that exist and a test
@@ -501,47 +520,47 @@ export function assessmentGroupLabel(group, lang) {
   if (!g) return group || ''
   return String(lang || '').startsWith('pt') ? g.pt : g.name
 }
-const gyroTest = (areaId, group, photo) => {
+const gyroTest = (areaId, group, photo, video) => {
   const a = assessmentAreaById(areaId)
-  return { id: a.id, name: a.name, pt: a.pt, group, kind: 'gyro', photo: photo || a.test,
+  return { id: a.id, name: a.name, pt: a.pt, group, kind: 'gyro', photo: photo || a.test, video,
     referenceDeg: a.referenceDeg, holdMs: 2000, steps: a.steps, stepsPt: a.stepsPt, avoid: a.avoid, avoidPt: a.avoidPt }
 }
 const sliderLevels = pairs => pairs.map(([score, pt, name]) => ({ score, pt, name }))
 export const ASSESSMENT_TESTS = [
-  { id: 'standing-forward-bend', name: 'standing forward bend', pt: 'standing forward bend', group: 'cadeia', kind: 'slider', photo: '20231',
+  { id: 'standing-forward-bend', name: 'standing forward bend', pt: 'standing forward bend', group: 'cadeia', kind: 'slider', photo: '20231', video: '01-standing-forward-bend.mp4',
     stepsPt: ['Fique em pé, um pé na frente do outro, pernas esticadas.', 'Incline o tronco em direção ao pé da frente, o máximo que conseguir.', 'Segure a posição por 5 segundos.', 'Veja até onde suas mãos chegaram e marque no controle.'],
     steps: ['Stand with one foot in front of the other, legs straight.', 'Fold your trunk toward the front foot as far as you can.', 'Hold the position for 5 seconds.', 'Check how far your hands reached and mark it on the slider.'],
     avoidPt: 'Evite: dobrar os joelhos ou apoiar as palmas das mãos no chão.',
     avoid: 'Do not bend the knees or put your palms on the floor.',
     levels: sliderLevels([[0,'Mãos acima do joelho','Hands above the knee'],[25,'Mãos no meio da canela','Hands mid-shin'],[50,'Mãos no tornozelo','Hands at the ankle'],[75,'Mãos na ponta do pé','Hands at the toes'],[100,'Mãos além do pé','Hands past the foot']]) },
-  gyroTest('ombro', 'ombro'),
-  gyroTest('overhead', 'ombro'),
-  { id: 'straddle-split', name: 'the straddle split', pt: 'the straddle split', group: 'quadril', kind: 'gyro', photo: '20237', referenceDeg: 120, holdMs: 3000,
+  gyroTest('ombro', 'ombro', null, '02-ombro.mp4'),
+  gyroTest('overhead', 'ombro', null, '03-acima-da-cabeca.mp4'),
+  { id: 'straddle-split', name: 'the straddle split', pt: 'the straddle split', group: 'quadril', kind: 'gyro', photo: '20237', video: '04-straddle-split.mp4', referenceDeg: 120, holdMs: 3000,
     stepsPt: ['Sente-se no chão, pernas esticadas e abertas o máximo que conseguir.', 'Encoste a borda do celular na face interna da coxa esquerda.', 'Toque no botão de começar. Não se mexa ainda.', 'Mova o celular para a face interna da coxa direita, sem fechar as pernas.', 'Segure por 3 segundos. O app valida sozinho.'],
     steps: ['Sit on the floor, legs straight and open as wide as you can.', 'Rest the edge of the phone against the inner left thigh.', 'Tap the start button. Do not move yet.', 'Move the phone to the inner right thigh without closing the legs.', 'Hold for 3 seconds. The app validates by itself.'],
     avoidPt: 'Evite: dobrar os joelhos ou girar as pernas para dentro.',
     avoid: 'Do not bend the knees or roll the legs inward.' },
-  { id: 'lotus', name: 'the lotus', pt: 'the lotus', group: 'quadril', kind: 'slider', photo: '20124',
+  { id: 'lotus', name: 'the lotus', pt: 'the lotus', group: 'quadril', kind: 'slider', photo: '20124', video: '05-lotus.mp4',
     stepsPt: ['Sente-se no chão com as pernas esticadas.', 'Coloque a sola de um pé na coxa oposta, como na foto.', 'Deixe o joelho descer em direção ao chão, sem forçar com as mãos.', 'Segure 5 segundos e marque a altura do joelho no controle.'],
     steps: ['Sit on the floor with legs straight.', 'Place the sole of one foot on the opposite thigh, as in the photo.', 'Let the knee lower toward the floor without pushing it down.', 'Hold 5 seconds and mark the knee height on the slider.'],
     avoidPt: 'Evite: forçar o joelho para baixo ou sentir dor no joelho.',
     avoid: 'Do not force the knee down or push through knee pain.',
     levels: sliderLevels([[0,'Joelho bem alto, longe do chão','Knee high, far from the floor'],[25,'Joelho desceu um pouco','Knee lowered a little'],[50,'Joelho na metade do caminho','Knee halfway down'],[75,'Joelho quase encosta no chão','Knee almost touches the floor'],[100,'Joelho encostado no chão','Knee resting on the floor']]) },
-  gyroTest('quadril', 'quadril'),
-  { id: 'freeze', name: 'the freeze test', pt: 'the freeze test', group: 'ombro', kind: 'slider', photo: '20188',
+  gyroTest('quadril', 'quadril', null, '06-quadril.mp4'),
+  { id: 'freeze', name: 'the freeze test', pt: 'the freeze test', group: 'ombro', kind: 'slider', photo: '20188', video: '07-freeze-test.mp4',
     stepsPt: ['Deite de costas, braço aberto a 90° do corpo, cotovelo dobrado a 90° com a mão para cima.', 'Gire o antebraço para trás, em direção ao chão, o máximo que conseguir.', 'Segure 5 segundos, sem levantar as costas do chão.', 'Marque no controle a distância do punho até o chão.'],
     steps: ['Lie on your back, arm out at 90° from the body, elbow bent 90° with the hand up.', 'Rotate the forearm backward toward the floor as far as you can.', 'Hold 5 seconds without lifting your back off the floor.', 'Mark the wrist-to-floor distance on the slider.'],
     avoidPt: 'Evite: arquear as costas ou tirar o cotovelo do chão.',
     avoid: 'Do not arch your back or lift the elbow off the floor.',
     levels: sliderLevels([[0,'Punho longe do chão','Wrist far from the floor'],[25,'Punho desceu um pouco','Wrist lowered a little'],[50,'Punho na metade do caminho','Wrist halfway down'],[75,'Punho quase encosta no chão','Wrist almost touches the floor'],[100,'Costas da mão no chão','Back of the hand on the floor']]) },
-  { id: 'compass', name: 'the compass', pt: 'the compass', group: 'ombro', kind: 'slider', photo: '20214',
+  { id: 'compass', name: 'the compass', pt: 'the compass', group: 'ombro', kind: 'slider', photo: '20214', video: '08-compass.mp4',
     stepsPt: ['Fique em pé, tronco ereto.', 'Leve uma mão por trás das costas e suba pela coluna o máximo que conseguir.', 'Segure 5 segundos, sem inclinar o tronco.', 'Marque no controle até onde a mão chegou.'],
     steps: ['Stand tall.', 'Reach one hand behind your back and climb up the spine as far as you can.', 'Hold 5 seconds without leaning the trunk.', 'Mark how high the hand reached on the slider.'],
     avoidPt: 'Evite: inclinar o tronco para o lado para ganhar altura.',
     avoid: 'Do not lean the trunk sideways to gain height.',
     levels: sliderLevels([[0,'Mão no quadril','Hand at the hip'],[25,'Mão na lombar','Hand at the lower back'],[50,'Mão no meio das costas','Hand mid-back'],[75,'Mão entre as escápulas','Hand between the shoulder blades'],[100,'Mão acima das escápulas','Hand above the shoulder blades']]) },
-  gyroTest('toracica', 'toracica'),
-  { id: 'knee-to-wall', name: 'knee to wall', pt: 'knee to wall', group: 'tornozelo', kind: 'slider', photo: '20282',
+  gyroTest('toracica', 'toracica', null, '09-toracica.mp4'),
+  { id: 'knee-to-wall', name: 'knee to wall', pt: 'knee to wall', group: 'tornozelo', kind: 'slider', photo: '20282', video: '10-knee-to-wall.mp4',
     stepsPt: ['Fique de frente para uma parede, pé perpendicular a ela.', 'Avance o joelho tentando tocar a parede, sem levantar o calcanhar.', 'Afaste o pé aos poucos até achar a maior distância em que o joelho ainda toca.', 'Marque no controle a distância do pé até a parede.'],
     steps: ['Face a wall, foot perpendicular to it.', 'Drive the knee toward the wall without lifting the heel.', 'Move the foot back little by little to the farthest distance where the knee still touches.', 'Mark the foot-to-wall distance on the slider.'],
     avoidPt: 'Evite: levantar o calcanhar ou deixar o joelho cair para dentro.',

@@ -4424,6 +4424,8 @@ export const PT_BR_OVERRIDES = {
   "Simulated angle": "Ângulo simulado",
   "Recalibrate": "Recalibrar",
   "Capture now": "Capturar agora",
+  "Hold still…": "Segure parado…",
+  "Hold still… {0}s": "Segure parado… {0}s",
   "Measure again": "Medir de novo",
   "Skip this area": "Pular esta área",
   "Measure at least one area to save.": "Meça pelo menos uma área para salvar.",
@@ -4548,6 +4550,7 @@ export const PT_BR_OVERRIDES = {
   "282 exercises now have start-to-finish photos, and every exercise has its own step-by-step instructions.": "282 exercícios agora têm foto da posição inicial à final, e cada exercício ganhou seu passo a passo específico.",
   "Complete catalogue: all 291 exercises now have start-to-finish photos.": "Catálogo completo: os 291 exercícios agora têm foto da posição inicial à final.",
   "New mobility assessment with 10 tests: result slider, gyroscope straddle split and focus on your weakest region.": "Nova avaliação de mobilidade com 10 testes: slider de resultado, giroscópio no straddle split e foco no seu ponto fraco.",
+  "Explanatory videos in every assessment test, and the gyroscope measurement now only saves after you hold still at your limit.": "Vídeos explicativos em cada teste da avaliação, e a medição com giroscópio agora só salva depois de segurar parado no limite.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

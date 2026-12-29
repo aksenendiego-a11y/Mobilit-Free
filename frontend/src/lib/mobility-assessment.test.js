@@ -176,6 +176,48 @@ describe('gyroscope assessment', () => {
     drop = updateHold(drop.state, 60, 2500)
     expect(drop.captured).toBeNull()
   })
+
+  it('never captures while the angle keeps rising slowly, only after 2 s truly still', () => {
+    // Diego on a real phone (2026-12-28): "mal levantei o braço e ele
+    // salvou" — a slow continuous raise must not count as holding still.
+    let state = initialHoldState()
+    let captured = null
+    for (let i = 0; i <= 30; i += 1) {
+      ;({ state, captured } = updateHold(state, 10 + i, i * 100))
+      expect(captured).toBeNull()
+    }
+    // Now truly still at 40°: captures only once 2 s have passed.
+    ;({ state, captured } = updateHold(state, 40, 4900))
+    expect(captured).toBeNull()
+    ;({ state, captured } = updateHold(state, 40.4, 5100))
+    expect(captured).toBe(40)
+  })
+
+  it('a brief pause under 2 s followed by more movement restarts the hold', () => {
+    let state = initialHoldState()
+    let captured = null
+    for (const [angle, now] of [[50, 0], [50, 500], [50, 1000], [58, 1200], [66, 1400], [74, 1600]]) {
+      ;({ state, captured } = updateHold(state, angle, now))
+      expect(captured).toBeNull()
+    }
+    ;({ state, captured } = updateHold(state, 74, 3500))
+    expect(captured).toBeNull()
+    ;({ state, captured } = updateHold(state, 74, 3700))
+    expect(captured).toBe(74)
+  })
+
+  it('straddle split holds 3 s still before capturing', () => {
+    let state = initialHoldState()
+    let captured = null
+    for (let i = 0; i <= 20; i += 1) {
+      ;({ state, captured } = updateHold(state, 20 + i * 3, i * 100, { holdMs: 3000 }))
+      expect(captured).toBeNull()
+    }
+    ;({ state, captured } = updateHold(state, 80, 4900, { holdMs: 3000 }))
+    expect(captured).toBeNull()
+    ;({ state, captured } = updateHold(state, 80, 5100, { holdMs: 3000 }))
+    expect(captured).toBe(80)
+  })
 })
 
 

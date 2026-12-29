@@ -27,6 +27,21 @@ function ScoreBar({ score }) {
   return <progress max="100" value={score} aria-label={`${score}/100`} style={{ width: '100%' }}>{score}/100</progress>
 }
 
+// Approved explanatory video per test (Diego, 2026-12-28), served as a
+// local asset so it works in the PWA (relative to the Pages base) and
+// inside the APK. No autoplay: the user taps play. The start-to-finish
+// photo stays as poster and as fallback outside the instruction phase.
+function TestVideo({ test }) {
+  const ex = EXIDX[test.photo]
+  if (!test.video) return <TestPhoto test={test} />
+  return <div className="assessment-video">
+    <video key={test.id} controls playsInline preload="metadata"
+      poster={ex ? imgSrc(ex) : undefined}
+      src={`assessment-videos/${test.video}`}
+      aria-label={assessmentTestLabel(test, getLang())} />
+  </div>
+}
+
 function TestPhoto({ test }) {
   const ex = EXIDX[test.photo]
   if (!ex) return null
@@ -50,6 +65,7 @@ export default function MobilityAssessment() {
   const [simAngle, setSimAngle] = useState(0)
   const [levelIdx, setLevelIdx] = useState(2)
   const [captured, setCaptured] = useState(null) // {score, degrees?, method}
+  const [holdProgress, setHoldProgress] = useState(0) // 0–1 still-hold countdown
 
   const lang = getLang()
   const pt = String(lang || '').startsWith('pt')
@@ -79,6 +95,7 @@ export default function MobilityAssessment() {
     const score = scoreTestFromAngle(current.id, degrees)
     setCaptured({ score, degrees: Math.round(degrees), method })
     setResults(r => ({ ...r, [current.id]: { score, degrees: Math.round(degrees), method } }))
+    setHoldProgress(0)
     setPhase('captured')
     try { vibrate([80, 40, 80]) } catch { /* no vibration here */ }
   }
@@ -97,9 +114,10 @@ export default function MobilityAssessment() {
         const angle = angleBetweenOrientations(calibrationRef.current, readingRef.current)
         if (angle != null) {
           setLiveAngle(angle)
-          const { state, captured: cap } = updateHold(holdRef.current, angle, performance.now(),
+          const { state, captured: cap, holdProgress: hp } = updateHold(holdRef.current, angle, performance.now(),
             { holdMs: testRef.current?.holdMs || 2000 })
           holdRef.current = state
+          setHoldProgress(hp || 0)
           if (cap != null) captureRef.current(cap, 'gyro')
         }
       }
@@ -119,9 +137,10 @@ export default function MobilityAssessment() {
     holdRef.current = initialHoldState()
     const started = performance.now()
     const id = setInterval(() => {
-      const { state, captured: cap } = updateHold(holdRef.current, simAngle, performance.now(),
+      const { state, captured: cap, holdProgress: hp } = updateHold(holdRef.current, simAngle, performance.now(),
         { holdMs: testRef.current?.holdMs || 2000 })
       holdRef.current = state
+      setHoldProgress(hp || 0)
       if (cap != null && performance.now() - started > 300) {
         clearInterval(id)
         captureRef.current(cap, 'simulation')
@@ -156,6 +175,7 @@ export default function MobilityAssessment() {
     setError('')
     if (test.kind === 'slider') { setLevelIdx(2); setPhase('slider'); return }
     holdRef.current = initialHoldState()
+    setHoldProgress(0)
     setLiveAngle(0)
     setSimAngle(0)
     if (sensor === 'live') {
@@ -169,6 +189,7 @@ export default function MobilityAssessment() {
     const level = test.levels[levelIdx]
     setCaptured({ score: level.score, method: 'slider' })
     setResults(r => ({ ...r, [test.id]: { score: level.score, level: levelIdx, method: 'slider' } }))
+    setHoldProgress(0)
     setPhase('captured')
     try { vibrate([80, 40, 80]) } catch { /* no vibration here */ }
   }
@@ -206,7 +227,7 @@ export default function MobilityAssessment() {
       <Section title={t('Test {0} of {1}', step + 1, ASSESSMENT_TESTS.length)}>
         <h2>{assessmentTestLabel(test, lang)}</h2>
         <p className="sub">{assessmentGroupLabel(test.group, lang)}</p>
-        <TestPhoto test={test} />
+        {phase === 'instruct' ? <TestVideo test={test} /> : <TestPhoto test={test} />}
         <ol className="assessment-steps">
           {steps.map(stepText => <li key={stepText}>{stepText}</li>)}
         </ol>
@@ -250,6 +271,13 @@ export default function MobilityAssessment() {
             <p className="sub">{test.holdMs >= 3000
               ? t('Move the phone slowly and hold for 3 seconds — capture is automatic.')
               : t('Move slowly to your limit and hold for 2 seconds — capture is automatic.')}</p>
+            {holdProgress > 0 && <>
+              <progress max="1" value={holdProgress} style={{ width: '100%' }}
+                aria-label={t('Hold still…')} />
+              <p className="sub" role="status">{t('Hold still… {0}s',
+                Math.max(0, ((test.holdMs || 2000) * (1 - holdProgress)) / 1000)
+                  .toFixed(1).replace('.', pt ? ',' : '.'))}</p>
+            </>}
           </div>
           {sensor === 'simulation' && <label className="gyro-sim">
             <span>{t('Simulated angle')}</span>

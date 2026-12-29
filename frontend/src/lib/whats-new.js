@@ -18,6 +18,9 @@ const DAY_MS = 24 * 3600 * 1000
 /** The top changes of a version, as { icon, text } rows. Functions, so t() reads the language
  *  at the moment the sheet opens. */
 export const NOTES = {
+  '1.5.19': () => [
+    { icon: 'sparkles', text: t('Corrected photos and instructions for 10 exercises, checked against the reference execution.') },
+  ],
   '1.5.18': () => [
     { icon: 'sparkles', text: t('Explanatory videos in every assessment test, and the gyroscope measurement now only saves after you hold still at your limit.') },
   ],

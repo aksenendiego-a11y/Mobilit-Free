@@ -6106,4 +6106,5 @@ export default {
   "Complete catalogue: all 291 exercises now have start-to-finish photos.": "Complete catalogue: all 291 exercises now have start-to-finish photos.",
   "New mobility assessment with 10 tests: result slider, gyroscope straddle split and focus on your weakest region.": "New mobility assessment with 10 tests: result slider, gyroscope straddle split and focus on your weakest region.",
   "Explanatory videos in every assessment test, and the gyroscope measurement now only saves after you hold still at your limit.": "Explanatory videos in every assessment test, and the gyroscope measurement now only saves after you hold still at your limit.",
+  "Corrected photos and instructions for 10 exercises, checked against the reference execution.": "Corrected photos and instructions for 10 exercises, checked against the reference execution.",
 }

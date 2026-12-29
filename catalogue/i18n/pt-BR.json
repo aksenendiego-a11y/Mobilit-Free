@@ -78,13 +78,13 @@
  },
  "20008": {
   "name": "Active Deep Squat",
-  "description": "Agachamento profundo ativo para mobilizar tornozelos, joelhos e quadris com controle do tronco. Cuidado: Use apoio se perder o equilíbrio e evite dor nos joelhos, quadris ou tornozelos.",
+  "description": "Agachamento profundo ativo em split para mobilizar tornozelos, joelhos e quadris, descendo um joelho quase ao chão. Cuidado: Use apoio se perder o equilíbrio e evite dor nos joelhos, quadris ou tornozelos.",
   "instructions": [
-   "Fique em pé com os pés um pouco além da largura dos ombros e as pontas levemente para fora.",
+   "Fique em pé e dê um passo à frente, em posição de split, com o tronco ereto.",
    "Estenda os braços à frente para equilíbrio e mantenha o peito aberto.",
-   "Desça entre os calcanhares, deixando os joelhos acompanharem a direção dos pés, até o agachamento mais profundo que controlar.",
-   "Na posição final, mantenha os calcanhares no chão, empurre os joelhos para fora com os cotovelos se necessário e respire.",
-   "Empurre o chão para subir e repita, sem deixar os joelhos caírem para dentro."
+   "Desça dobrando os dois joelhos, levando o joelho de trás em direção ao chão até quase encostar.",
+   "Na posição final, mantenha o pé da frente todo no chão e o joelho acompanhando a direção dos dedos.",
+   "Empurre o chão para subir, troque a perna da frente e alterne os lados."
   ]
  },
  "20009": {
@@ -111,35 +111,35 @@
  },
  "20011": {
   "name": "Active Hinge",
-  "description": "Dobradiça de quadril com mãos na parede para alongar posteriores e abrir ombros e dorsais. Cuidado: Não force os ombros nem trave os joelhos; reduza a inclinação se a lombar arredondar.",
+  "description": "Dobradiça de quadril com as mãos altas na parede para alongar posteriores, ombros e dorsais. Cuidado: Não force os ombros nem trave os joelhos; reduza a inclinação se a lombar arredondar.",
   "instructions": [
-   "Fique de frente para uma parede, afastado o suficiente para apoiar as palmas na altura dos ombros com braços estendidos.",
+   "Fique de frente para uma parede, afastado o suficiente para apoiar as palmas bem altas na parede, acima da cabeça, com os braços estendidos.",
    "Mantenha os pés na largura do quadril, joelhos levemente dobrados e coluna longa.",
-   "Empurre o quadril para trás, inclinando o tronco a partir do quadril enquanto as mãos permanecem na parede.",
-   "Desça até o tronco ficar inclinado e os braços alongados acima da cabeça, sentindo posteriores da coxa e dorsais.",
+   "Empurre o quadril para trás, inclinando o tronco a partir do quadril enquanto as mãos permanecem altas na parede.",
+   "Desça até o tronco ficar longo e inclinado, em linha com os braços, sentindo posteriores da coxa e dorsais.",
    "Traga o quadril para a frente para voltar em pé e repita sem arredondar as costas."
   ]
  },
  "20012": {
   "name": "Active Lat Stretch",
-  "description": "Alongamento ativo do dorsal com inclinação lateral e alcance do braço por cima da cabeça. Cuidado: Evite comprimir a lateral da lombar ou prender a respiração; o alongamento deve ficar nas costelas e no dorsal.",
+  "description": "Alongamento ativo do dorsal de frente para a parede, com os braços altos apoiados e o quadril afastando. Cuidado: Evite dor nos ombros ou comprimir a lombar; o alongamento deve ficar nos dorsais e nas costelas.",
   "instructions": [
-   "Fique em pé com os pés na largura do quadril e eleve um braço acima da cabeça.",
-   "Segure o punho elevado com a outra mão ou apenas alcance longe para o lado oposto.",
-   "Incline o tronco lateralmente, empurrando o quadril levemente para o lado contrário, até alongar o dorsal e as costelas.",
-   "Mantenha o peito voltado para a frente, sem girar o tronco para baixo.",
-   "Volte ao centro devagar, repita e troque de lado."
+   "Fique de frente para uma parede e apoie as duas mãos bem altas na parede, acima da cabeça, com os braços estendidos.",
+   "Dê um passo para trás mantendo as mãos apoiadas e a coluna longa.",
+   "Afaste o quadril para trás, inclinando o tronco e deixando os braços alongarem acima da cabeça.",
+   "Na posição final, empurre levemente a parede com as palmas e sinta os dorsais alongarem, sem arredondar as costas.",
+   "Caminhe de volta em direção à parede, fique em pé e repita."
   ]
  },
  "20013": {
   "name": "Active Pec Stretch",
-  "description": "Abertura ativa do peito com mãos atrás do corpo, afastando os braços e expandindo as costelas. Cuidado: Não force os ombros para trás se houver dor ou formigamento nos braços.",
+  "description": "Abertura ativa do peito de lado para a parede, com o braço estendido para trás apoiado e o tronco girando para longe. Cuidado: Não force o ombro se houver dor ou formigamento no braço.",
   "instructions": [
-   "Fique em pé com os pés na largura do quadril e entrelace os dedos atrás das costas.",
-   "Estenda os cotovelos e afaste as mãos do corpo, abrindo o peito.",
-   "Leve os ombros para trás e para baixo, mantendo as costelas sem projetar excessivamente para a frente.",
-   "Eleve levemente as mãos atrás do corpo até sentir alongar peitorais e frente dos ombros.",
-   "Solte a tensão devagar e repita sem inclinar o tronco para a frente."
+   "Fique em pé de lado para uma parede, com os pés na largura do quadril.",
+   "Estenda o braço mais perto da parede para trás, na altura do ombro, e apoie a palma na parede.",
+   "Mantenha o braço fixo e gire o tronco para longe da parede, abrindo o peito.",
+   "Na posição final, sinta alongar o peitoral e a frente do ombro, sem encolher o pescoço.",
+   "Volte o tronco devagar, solte a mão da parede, repita e troque de lado."
   ]
  },
  "20014": {
@@ -155,11 +155,11 @@
  },
  "20015": {
   "name": "Active Prayer Lat Stretch",
-  "description": "Alongamento de dorsais e ombros ajoelhado, com quadril recuado e braços estendidos no chão. Cuidado: Evite dor nos ombros ou joelhos; use almofada sob os joelhos se precisar.",
+  "description": "Alongamento de dorsais e ombros ajoelhado, com o quadril nos calcanhares, braços estendidos e a cabeça encostando no chão. Cuidado: Evite dor nos ombros ou joelhos; use almofada sob os joelhos se precisar.",
   "instructions": [
-   "Ajoelhe-se e recue o quadril em direção aos calcanhares.",
+   "Ajoelhe-se e recue o quadril até sentar nos calcanhares.",
    "Estenda os braços à frente com as palmas no chão e os dedos apontando para a frente.",
-   "Alongue a coluna, abaixe o peito em direção ao chão e deixe a cabeça entre os braços.",
+   "Alongue a coluna e abaixe o tronco até a cabeça encostar no chão, entre os braços.",
    "Empurre levemente o chão com as palmas para aumentar o alcance, sentindo dorsais, ombros e tríceps alongarem.",
    "Volte devagar à posição ajoelhada e repita sem prender a respiração."
   ]
@@ -177,12 +177,12 @@
  },
  "20017": {
   "name": "Active Quad Stretch",
-  "description": "Alongamento ativo do quadríceps em pé, levando o calcanhar ao glúteo com a coxa atrás do corpo. Cuidado: Não puxe o pé com força nem arqueie a lombar; evite dor na frente do joelho.",
+  "description": "Alongamento ativo do quadríceps meio-ajoelhado, puxando o pé de trás em direção ao glúteo com o tronco ereto. Cuidado: Não puxe o pé com força nem arqueie a lombar; evite dor na frente do joelho.",
   "instructions": [
-   "Fique em pé e segure um apoio se precisar de equilíbrio.",
-   "Dobre um joelho e segure o pé ou tornozelo atrás do corpo com a mão do mesmo lado.",
-   "Encaixe a pelve, contraia o glúteo e leve a coxa para trás até o calcanhar se aproximar do glúteo.",
-   "Mantenha os joelhos próximos, o tronco ereto e o peito aberto na posição final.",
+   "Fique meio-ajoelhado, com um joelho no chão e o outro pé apoiado à frente.",
+   "Segure o pé de trás com a mão do mesmo lado e puxe-o em direção ao glúteo.",
+   "Encaixe a pelve, contraia o glúteo e mantenha o tronco ereto e o peito aberto.",
+   "Na posição final, sinta alongar a frente da coxa de trás sem arquear a lombar.",
    "Solte o pé devagar, repita e troque de perna."
   ]
  },
@@ -298,13 +298,13 @@
  },
  "20028": {
   "name": "Alternating Dynamic Hamstring Stretch",
-  "description": "Alongamento dinâmico alternado dos posteriores, alcançando a mão em direção ao pé oposto. Cuidado: Não force a lombar em rotação; dobre levemente os joelhos se os posteriores estiverem muito tensos.",
+  "description": "Alongamento dinâmico alternado dos posteriores, com a perna estendida à frente e o tronco inclinando sobre ela. Cuidado: Não force a lombar; dobre levemente o joelho da frente se os posteriores estiverem muito tensos.",
   "instructions": [
-   "Fique em pé com os pés afastados e os braços abertos em T.",
-   "Mantenha as pernas estendidas ou levemente dobradas e o peito aberto.",
-   "Incline a partir do quadril e gire o tronco, levando uma mão em direção ao pé oposto.",
-   "Retorne ao centro com os braços em T antes de trocar o lado.",
-   "Alterne os alcances em ritmo lento, sem balançar para ganhar amplitude."
+   "Fique em pé e dê um passo à frente, com a perna da frente estendida e o calcanhar no chão, dedos apontando para cima.",
+   "Mantenha a perna de trás levemente dobrada e o peito aberto.",
+   "Incline o tronco a partir do quadril sobre a perna estendida, alcançando as mãos em direção ao pé da frente.",
+   "Volte em pé, troque a perna da frente e repita do outro lado.",
+   "Alterne os lados em ritmo dinâmico e controlado, sem balançar para ganhar amplitude."
   ]
  },
  "20029": {
@@ -320,13 +320,13 @@
  },
  "20030": {
   "name": "Alternating Frog Rotation",
-  "description": "Rotação alternada no frog para mobilizar quadris, combinando abertura dos adutores com rotação interna. Cuidado: Use almofada sob os joelhos e evite dor na virilha, joelhos ou lombar.",
+  "description": "Rotação alternada no frog para mobilizar quadris e tronco, abrindo o peito com a mão atrás da cabeça. Cuidado: Use almofada sob os joelhos e evite dor na virilha, joelhos ou lombar.",
   "instructions": [
-   "Entre na posição de sapo: joelhos abertos, canelas paralelas e antebraços apoiados no chão.",
-   "Recue o quadril em direção aos calcanhares até sentir alongar a parte interna das coxas.",
-   "Mantendo o joelho no chão, eleve um pé girando a coxa para dentro, sem deslocar muito o quadril.",
-   "Desça o pé devagar e retorne à base do frog.",
-   "Alterne os pés, respirando e mantendo as costas longas."
+   "Entre na posição de sapo: joelhos bem abertos, canelas no chão e quadril recuado.",
+   "Apoie um antebraço no chão à frente e coloque a outra mão atrás da cabeça.",
+   "Gire o tronco abrindo o peito para o lado da mão atrás da cabeça, com o cotovelo apontando para cima.",
+   "Volte o tronco ao centro, troque o apoio e a mão atrás da cabeça.",
+   "Alterne os lados devagar, mantendo os joelhos abertos e o quadril recuado."
   ]
  },
  "20031": {
@@ -1141,12 +1141,13 @@
  },
  "20110": {
   "name": "Forearms Active Stretch",
-  "description": "Flexão ativa do punho com o braço estendido para mobilizar antebraço e extensores do punho. Cuidado: Não force o punho além de uma amplitude confortável e sem dor.",
+  "description": "Alongamento ativo dos flexores do antebraço ajoelhado, com as palmas no chão e os dedos apontando para trás até encostarem no joelho. Cuidado: Não force os punhos além de uma amplitude confortável e sem dor.",
   "instructions": [
-   "Estenda um braço à frente na altura do ombro, cotovelo estendido e palma voltada para baixo.",
-   "Mantenha o ombro abaixado e os dedos relaxados, sem usar a outra mão para puxar.",
-   "Dobre ativamente o punho, apontando os dedos para baixo até sentir o trabalho e o alongamento no antebraço.",
-   "Volte a mão à posição neutra, repita o movimento e depois troque de braço."
+   "Ajoelhe-se e apoie as palmas no chão à frente dos joelhos, com os dedos apontando para trás, em direção aos joelhos.",
+   "Mantenha os braços estendidos e as palmas bem apoiadas no chão.",
+   "Recue o quadril em direção aos calcanhares, aumentando o alongamento dos antebraços.",
+   "Na posição final, recue até as pontas dos dedos encostarem nos joelhos, sem tirar as palmas do chão.",
+   "Volte o quadril para a frente devagar e repita."
   ]
  },
  "20111": {
@@ -1905,13 +1906,13 @@
  },
  "20183": {
   "name": "PNF Shoulder Internal Rotation",
-  "description": "PNF para rotação interna do ombro com a mão atrás das costas, alternando contração isométrica e relaxamento. Cuidado: Não puxe o punho com força nem continue se houver dor na frente do ombro.",
+  "description": "PNF para rotação interna do ombro deitado de lado, girando o antebraço até a palma encostar no chão para o outro lado. Cuidado: Não force o ombro nem continue se houver dor na frente do ombro.",
   "instructions": [
-   "Leve a mão direita atrás das costas, com o dorso da mão encostado na região lombar e o cotovelo apontando para trás.",
-   "Com a mão esquerda, segure o punho direito e deslize a mão direita suavemente para cima pelas costas até sentir alongamento no ombro.",
-   "Sem deixar a mão subir, empurre a mão direita para baixo contra a resistência da mão esquerda por alguns segundos, com força leve a moderada.",
-   "Relaxe e deslize a mão direita um pouco mais para cima, apenas até uma amplitude confortável.",
-   "Repita o ciclo de contrair e relaxar, abaixe o braço devagar e faça do outro lado."
+   "Deite-se de lado, com a cabeça baixa e o cotovelo do braço de baixo plantado no chão à frente do rosto, antebraço levantado.",
+   "Com a mão de cima, segure o punho ou o antebraço do braço de baixo.",
+   "Empurre levemente o antebraço contra a resistência da mão de cima por alguns segundos, com força leve a moderada.",
+   "Relaxe e gire o antebraço para o outro lado, em direção ao quadril e aos pés, até a palma da mão de baixo encostar totalmente no chão.",
+   "Mantenha a mão de cima sobre a mão apoiada no chão, respire, volte devagar e faça do outro lado."
   ]
  },
  "20184": {
